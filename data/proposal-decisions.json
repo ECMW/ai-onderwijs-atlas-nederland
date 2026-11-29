@@ -587,6 +587,20 @@
       "decision": "rejected",
       "decidedAt": "2026-11-27T07:36:42Z",
       "reason": "De officiële Kennisnet-detailpagina is bereikbaar. Zij behandelt gewijzigde privacyrechten van leerlingen maar niet specifiek AI; het verdwijnen van de homepagelink is geen bewijs van bronverlies of Atlasrelevante aanbodwijziging."
+    },
+    {
+      "proposalId": "proposal-e978e463a9aebaee",
+      "evidenceHash": "f968a33d5ce0b2cbf0bca913703ec7f7e8fc47c00e2c58ddde85e703863c826e",
+      "decision": "rejected",
+      "decidedAt": "2026-11-29T07:40:59Z",
+      "reason": "Het NKO-deadlineoverzicht heeft een oude datumreeks verwijderd, maar het artifact koppelt deze niet aan een specifiek Atlas-record. Geen actueel subsidie- of callrecord bevat de vervallen data 18 november 2026 en 20 januari 2027."
+    },
+    {
+      "proposalId": "proposal-cdff99e1506fe1e1",
+      "evidenceHash": "00f5d44df0362ec8e4c450bae0a55e50c2b905c87407b5f84bc45dff5daf01ab",
+      "decision": "rejected",
+      "decidedAt": "2026-11-29T07:40:59Z",
+      "reason": "De officiële SURF-communitypagina kondigt de start van Tech Trends 2028 aan, maar bevat geen zelfstandige les, training, subsidieronde of direct bruikbaar onderwijsaanbod voor opname."
     }
   ]
 }

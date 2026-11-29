@@ -42904,5 +42904,165 @@
       "reflection": "Welk verschil zou je interpretatie van het interview veranderen en welke onzekerheid blijft na terugluisteren over?",
       "sourceUrl": "https://zenodo.org/records/6785845"
     }
+  },
+  {
+    "id": "scottish-ai-childrens-rights-teaching-pack",
+    "title": "Children’s Rights & AI – zes lessen over kinderrechten",
+    "providerName": "Children’s Parliament, Scottish AI Alliance en The Alan Turing Institute",
+    "subtype": "Lespakket voor groep 7-8 over AI en kinderrechten",
+    "description": "Zes uitgewerkte lessen laten kinderen onderzoeken waar AI in hun leven en op school voorkomt. In de les over onderwijs vergelijken zij toepassingen, voordelen en risico’s, ontwerpen zij een droomschool en bespreken zij wanneer AI volgens hen niet gebruikt hoort te worden.",
+    "purpose": "Kinderen een onderbouwde stem geven in keuzes over AI op school.",
+    "audiences": [
+      "Leraren",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "Het Engelstalige pakket, de zes lesplannen, presentaties en werkbladen zijn vrij te downloaden zonder account.",
+    "sourceUrls": [
+      {
+        "label": "Scottish AI Alliance – Children’s Rights & AI Teaching Pack",
+        "url": "https://www.scottishai.com/children-and-ai/teachingpack",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "kinderrechten",
+      "AI op school",
+      "leerlingstem",
+      "privacy",
+      "droomschool"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "notes": "Ontwikkeld voor Scottish Primary 5-7. De docent kan de Engelstalige scenario’s en gespreksvragen vooraf in het Nederlands voorbereiden. Les 4 duurt circa 90 minuten en vraagt ruimte voor groepswerk.",
+    "verificationNote": "De officiële overzichtspagina en het volledige negendelige lesplan van les 4 zijn gecontroleerd. Het lesplan bevat leerdoelen, voorbereiding, tijdsindicaties, casussen, een ontwerpopdracht en reflectievragen over kinderrechten, gegevensgebruik, eerlijkheid en inclusie.",
+    "recordType": "guidance",
+    "legacyType": "Lesmateriaal",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-11-29",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "edinburgh-smart-speakers-and-ai"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-11-29",
+        "type": "added",
+        "summary": "Opgenomen na controle van het volledige lesplan en de praktische klasopdracht."
+      }
+    ],
+    "publicationDate": null,
+    "lessonStart": {
+      "sectors": [
+        "PO"
+      ],
+      "level": "PO · groep 7-8",
+      "question": "Wanneer helpt AI kinderen op school en wanneer hoort een school AI juist niet te gebruiken?",
+      "learningGoal": "Voor een concrete AI-toepassing voordelen, risico’s en gevolgen voor kinderrechten afwegen en een eigen ontwerpkeuze toelichten.",
+      "activityType": "Casusonderzoek en ontwerp van een droomschool",
+      "preparation": "Download les 4, de vier onderwijscasussen en de presentaties. Leg papier klaar en bereid kernbegrippen over kinderrechten en gegevensgebruik voor.",
+      "task": "Laat groepjes één casus onderzoeken. Zij markeren hoe het systeem kan helpen, wat zij aantrekkelijk vinden en welke risico’s zij zien. Daarna ontwerpen leerlingen een droomschool waarin zij per gekozen AI-toepassing uitleggen waarom die wel of niet past.",
+      "reflection": "Welke beslissing over AI op school mogen kinderen volgens jou meebepalen, en welk recht wil je daarmee beschermen?",
+      "sourceUrl": "https://www.scottishai.com/children-and-ai/teachingpack"
+    }
+  },
+  {
+    "id": "open-university-genai-doctoral-guidance",
+    "title": "GenAI bij promotieonderzoek – afspraken en verklaring",
+    "providerName": "The Open University Graduate School",
+    "subtype": "Richtlijn en voorbeeldverklaringen voor promotieonderzoek",
+    "description": "Een institutionele richtlijn voor promovendi, begeleiders en examinatoren. Zij maakt concreet welke afspraken vooraf nodig zijn, welke gegevens niet in onbeoordeelde AI-tools horen en hoe gebruik van een tool, versie, doel, menselijke controle en beperkingen in voortgangsdocumenten en het proefschrift kan worden verklaard.",
+    "purpose": "GenAI-gebruik in promotieonderzoek vooraf begrenzen en achteraf controleerbaar verantwoorden.",
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "availabilityText": "De Engelstalige richtlijn en de voorbeelden voor een gebruiksverklaring zijn openbaar leesbaar zonder account.",
+    "sourceUrls": [
+      {
+        "label": "Open University Graduate School – guidance on generative AI and doctoral education",
+        "url": "https://university.open.ac.uk/students/research/services/position-statement-and-guidance-generative-ai-and-doctoral-education",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "promotieonderzoek",
+      "proefschrift",
+      "AI-verklaring",
+      "begeleiding",
+      "wetenschappelijke integriteit"
+    ],
+    "subjects": [],
+    "notes": "Dit is beleid van The Open University, geen algemene Nederlandse norm. Controleer daarnaast de regels van de eigen graduate school, ethische commissie, financier en uitgever.",
+    "verificationNote": "De volledige officiële pagina is gecontroleerd op de rollen van promovendus, begeleider en examinator, de grenzen rond vertrouwelijke en ongepubliceerde gegevens, de vereiste gezamenlijke afspraken en de elementen van de voorbeeldverklaring.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-11-29",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "goettingen-ai-disclosure-systematic-reviews"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-11-29",
+        "type": "added",
+        "summary": "Opgenomen na controle van de richtlijn, de verantwoordingsvelden en de afbakening voor promotieonderzoek."
+      }
+    ],
+    "publicationDate": null,
+    "lessonStart": {
+      "sectors": [
+        "WO"
+      ],
+      "level": "WO · promovendi en begeleiders",
+      "question": "Welke rol speelde GenAI in dit onderzoekswerk en welke menselijke afweging bleef doorslaggevend?",
+      "learningGoal": "Een controleerbare GenAI-afspraak en conceptverklaring opstellen voor een concrete onderzoeksactiviteit.",
+      "activityType": "Begeleidingsgesprek met verantwoordingssjabloon",
+      "preparation": "Kies één voorgenomen of afgeronde onderzoeksactiviteit en lees de onderdelen over verantwoordelijkheid, gegevensbescherming en gebruiksverklaringen.",
+      "task": "Leg samen vast: tool en versie, doel en werkwijze, welke gegevens wel of niet zijn ingevoerd, welke uitkomst de onderzoeker zelf heeft gecontroleerd, bekende beperkingen en de datum. Markeer afzonderlijk wat in een voortgangsdocument of proefschrift moet worden verklaard.",
+      "reflection": "Welke keuze moet de promovendus in een mondelinge verdediging zelf kunnen uitleggen, en welke informatie mag nooit in deze tool terechtkomen?",
+      "sourceUrl": "https://university.open.ac.uk/students/research/services/position-statement-and-guidance-generative-ai-and-doctoral-education"
+    }
   }
 ]
