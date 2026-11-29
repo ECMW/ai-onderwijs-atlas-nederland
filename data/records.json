@@ -42987,12 +42987,12 @@
     }
   },
   {
-    "id": "open-university-genai-doctoral-guidance",
-    "title": "GenAI bij promotieonderzoek – afspraken en verklaring",
-    "providerName": "The Open University Graduate School",
-    "subtype": "Richtlijn en voorbeeldverklaringen voor promotieonderzoek",
-    "description": "Een institutionele richtlijn voor promovendi, begeleiders en examinatoren. Zij maakt concreet welke afspraken vooraf nodig zijn, welke gegevens niet in onbeoordeelde AI-tools horen en hoe gebruik van een tool, versie, doel, menselijke controle en beperkingen in voortgangsdocumenten en het proefschrift kan worden verklaard.",
-    "purpose": "GenAI-gebruik in promotieonderzoek vooraf begrenzen en achteraf controleerbaar verantwoorden.",
+    "id": "kcl-generative-ai-doctoral-assessment",
+    "title": "Generative AI: Guidance for doctoral students, supervisors and examiners",
+    "providerName": "King’s College London",
+    "subtype": "Richtlijn en verklaring voor promotieonderzoek",
+    "description": "Een institutionele richtlijn voor promovendi, begeleiders en examinatoren. Zij maakt concreet wat zij vooraf moeten bespreken over vertrouwelijkheid, auteursrecht, gegevensbescherming en ethiek, hoe toestemming schriftelijk wordt vastgelegd en hoe AI-gebruik bij de indiening van een proefschrift wordt verklaard.",
+    "purpose": "GenAI-gebruik in promotieonderzoek vooraf begrenzen en bij de beoordeling controleerbaar verantwoorden.",
     "audiences": [
       "Onderzoekers",
       "Promovendi"
@@ -43005,11 +43005,11 @@
       "Publieke waarden en ethiek",
       "AI-geletterdheid"
     ],
-    "availabilityText": "De Engelstalige richtlijn en de voorbeelden voor een gebruiksverklaring zijn openbaar leesbaar zonder account.",
+    "availabilityText": "De Engelstalige richtlijn en de twee verklaringsopties voor een proefschrift zijn openbaar leesbaar zonder account.",
     "sourceUrls": [
       {
-        "label": "Open University Graduate School – guidance on generative AI and doctoral education",
-        "url": "https://university.open.ac.uk/students/research/services/position-statement-and-guidance-generative-ai-and-doctoral-education",
+        "label": "King’s College London – guidance for doctoral assessment",
+        "url": "https://www.kcl.ac.uk/about/strategy/learning-and-teaching/ai-guidance/doctoral-assessment",
         "sourceType": "official"
       }
     ],
@@ -43020,13 +43020,13 @@
     "keywords": [
       "promotieonderzoek",
       "proefschrift",
-      "AI-verklaring",
+      "proefschriftverklaring",
       "begeleiding",
       "wetenschappelijke integriteit"
     ],
     "subjects": [],
-    "notes": "Dit is beleid van The Open University, geen algemene Nederlandse norm. Controleer daarnaast de regels van de eigen graduate school, ethische commissie, financier en uitgever.",
-    "verificationNote": "De volledige officiële pagina is gecontroleerd op de rollen van promovendus, begeleider en examinator, de grenzen rond vertrouwelijke en ongepubliceerde gegevens, de vereiste gezamenlijke afspraken en de elementen van de voorbeeldverklaring.",
+    "notes": "Dit is de richtlijn van King’s College London, geen algemene Nederlandse norm. De twee verklaringsopties en toegestane vormen van taalondersteuning gelden binnen deze instelling; controleer daarnaast altijd de eigen graduate-school-, ethiek-, financier- en uitgeversregels.",
+    "verificationNote": "De volledige officiële pagina is gecontroleerd op de rollen van promovendus, begeleider en examinator, de voorafgaande bespreking van vertrouwelijkheid, auteursrecht, gegevensbescherming en ethiek, schriftelijke vastlegging van toestemming en de twee verklaringsopties bij thesisindiening.",
     "recordType": "guidance",
     "legacyType": "Handreiking",
     "organizationIds": [],
@@ -43059,10 +43059,10 @@
       "question": "Welke rol speelde GenAI in dit onderzoekswerk en welke menselijke afweging bleef doorslaggevend?",
       "learningGoal": "Een controleerbare GenAI-afspraak en conceptverklaring opstellen voor een concrete onderzoeksactiviteit.",
       "activityType": "Begeleidingsgesprek met verantwoordingssjabloon",
-      "preparation": "Kies één voorgenomen of afgeronde onderzoeksactiviteit en lees de onderdelen over verantwoordelijkheid, gegevensbescherming en gebruiksverklaringen.",
-      "task": "Leg samen vast: tool en versie, doel en werkwijze, welke gegevens wel of niet zijn ingevoerd, welke uitkomst de onderzoeker zelf heeft gecontroleerd, bekende beperkingen en de datum. Markeer afzonderlijk wat in een voortgangsdocument of proefschrift moet worden verklaard.",
+      "preparation": "Kies één voorgenomen of afgeronde onderzoeksactiviteit en lees de onderdelen over voorafgaand overleg, vertrouwelijkheid en de thesisverklaring.",
+      "task": "Leg samen vast: het doel en de beoogde AI-hulp, welke vertrouwelijke of auteursrechtelijk beschermde gegevens niet mogen worden ingevoerd, hoe het eigen auteurschap behouden blijft, welke toestemming nodig is en hoe die schriftelijk wordt gedocumenteerd. Kies daarna de passende verklaringsoptie en benoem de gebruikte tool met link.",
       "reflection": "Welke keuze moet de promovendus in een mondelinge verdediging zelf kunnen uitleggen, en welke informatie mag nooit in deze tool terechtkomen?",
-      "sourceUrl": "https://university.open.ac.uk/students/research/services/position-statement-and-guidance-generative-ai-and-doctoral-education"
+      "sourceUrl": "https://www.kcl.ac.uk/about/strategy/learning-and-teaching/ai-guidance/doctoral-assessment"
     }
   }
 ]
