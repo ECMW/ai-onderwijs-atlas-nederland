@@ -17906,7 +17906,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-07-03",
-    "lastVerified": "2026-07-27",
+    "lastVerified": "2026-12-01",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -17942,12 +17942,19 @@
       "AI-governance",
       "AI-geletterdheid"
     ],
-    "notes": null,
+    "notes": "De UNESCO-overzichtspagina noemt de gids na de update van 25 november niet meer in de zichtbare selectie. De canonieke detailpagina en de gekoppelde UNESDOC-publicatie blijven rechtstreeks bereikbaar; afwezigheid uit het overzicht is daarom geen bewijs dat de gids is ingetrokken.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De canonieke UNESCO-detailpagina is op 1 december rechtstreeks geopend en bevestigt titel, doelgroepen, publicatiedatum en de gekoppelde Engelstalige publicatie. Het artifactsignaal betrof alleen het verdwijnen uit een overzicht.",
     "changeHistory": [
       {
         "date": "2026-07-27",
         "type": "added",
         "summary": "Toegevoegd na controle van de officiële UNESCO-publicatiepagina."
+      },
+      {
+        "date": "2026-12-01",
+        "type": "updated",
+        "summary": "Directe UNESCO-detailpagina herbevestigd; een verdwenen overzichtslink leidde niet tot archivering."
       }
     ]
   },
@@ -39037,11 +39044,11 @@
     ],
     "status": "planned",
     "callStatus": "forthcoming",
-    "availabilityText": "Aangekondigd. Npuls noemt midden november en verwacht de oproeplink in de laatste week van november 2026. Op 22 november stonden de indienroute, de sluitingsdatum en het bedrag nog niet op de programmapagina.",
+    "availabilityText": "Voorwaardelijk aangekondigd. Npuls schrijft inmiddels dat het om een oproep voor zes praktijkgerichte onderzoeken gaat, maar publiceert op 1 december nog geen oproeplink, aanvraagroute, sluitingsdatum, bedrag of formele deelnamevoorwaarden.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-01",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -39080,12 +39087,17 @@
     ],
     "notes": "Npuls meldt dat er per geselecteerd onderzoek geld beschikbaar zal zijn. De programmapagina beschrijft de selectie en kondigt de publicatie van de oproeplink aan.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Op 22 november zijn de twee passages over praktijkgericht onderzoek en de openbare links op de Npuls-pagina gecontroleerd. Het aantal beoogde onderzoeken en de sectorverdeling zijn bevestigd. Bij publicatie van de oproep kunnen de voorwaarden en indienroute worden geverifieerd.",
+    "verificationNote": "De volledige AIDO-programmapagina is op 1 december opnieuw gecontroleerd. Npuls bevestigt zes beoogde praktijkonderzoeken, verdeeld over mbo, hbo en wo. De aangekondigde oproeplink, aanvraagroute, sluitingsdatum, het bedrag en de formele voorwaarden ontbreken nog; daarom blijft de status aangekondigd.",
     "changeHistory": [
       {
         "date": "2026-11-22",
         "type": "added",
         "summary": "Oproep als aangekondigd vastgelegd op basis van de programmapagina van Npuls. De indienroute en exacte termijnen zijn nog niet bevestigd."
+      },
+      {
+        "date": "2026-12-01",
+        "type": "updated",
+        "summary": "Aankondiging hercontroleerd; Npuls noemt de oproep nu in lopende tekst, maar publiceert nog geen bruikbare aanvraagroute of formele voorwaarden."
       }
     ]
   },
@@ -41208,13 +41220,13 @@
       "Subsidies en financiering",
       "Lesgeven en leren met AI"
     ],
-    "status": "open_call",
-    "callStatus": "open_call",
-    "availabilityText": "Het huidige digitale loket staat open tot en met 1 december 2026 om 08.00 uur; het loket vermeldt geen tijdzone. Een account voor Mijn Fonds kan tot vijf werkdagen kosten. De projectregeling wijzigt in 2027; voorwaarden en een eventuele volgende openstelling zijn nog niet bekendgemaakt.",
+    "status": "closed_call",
+    "callStatus": "closed_call",
+    "availabilityText": "Gesloten: de geregistreerde aanvraaglink is na 1 december 2026 om 08.00 uur niet meer geldig. De algemene regelingspagina toont tegenstrijdig nog 'Status: Open' en een looptijd tot 2028, terwijl de paginametadata de regeling gesloten noemt en documenten voor 2027 nog worden bijgewerkt. Een volgende openstelling is daarom nog niet als beschikbaar bevestigd.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-12-01",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41258,14 +41270,19 @@
       "AI als creatief instrument",
       "culturele instelling"
     ],
-    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. Aanvragen worden op volgorde van binnenkomst behandeld. Het sluitingsuur is door het aanvraagloket bevestigd, maar de tijdzone wordt daar niet genoemd.",
+    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De openbare regelingspagina en haar metadata spreken elkaar na het verstrijken van de geregistreerde loketdeadline tegen. De Atlas houdt de ronde gesloten totdat een nieuwe geldige aanvraaglink en actuele 2027-voorwaarden zijn bevestigd.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De openbare regelingspagina is volledig gelezen voor doelgroep, AI-relevantie, bedragen en samenwerkingsvoorwaarden. Het actuele aanvraagloket is afzonderlijk geopend en bevestigt dat de regeling nu open is tot 1 december 2026 om 08.00 uur.",
+    "verificationNote": "De openbare regelingspagina en de geregistreerde aanvraaglink zijn op 1 december na 08.00 uur opnieuw gecontroleerd. De aanvraaglink antwoordt dat de URL niet meer geldig is. De regelingspagina toont nog oude openstellingsinformatie, maar noemt tegelijk dat de documenten en voorwaarden voor 2027 worden bijgewerkt; de metadata noemt de regeling gesloten.",
     "changeHistory": [
       {
         "date": "2026-11-24",
         "type": "added",
         "summary": "De voorwaardelijke AI-relevantie, bevoegde aanvrager, verplichte schoolpartner, bedragen, huidige openstelling en eerstvolgende sluiting zijn bij het Fonds gecontroleerd."
+      },
+      {
+        "date": "2026-12-01",
+        "type": "updated",
+        "summary": "Ronde gesloten na het verstrijken van de geregistreerde loketdeadline; de aanvraaglink is niet meer geldig en een nieuwe 2027-openstelling is nog niet bevestigd."
       }
     ]
   },
@@ -43064,5 +43081,80 @@
       "reflection": "Welke keuze moet de promovendus in een mondelinge verdediging zelf kunnen uitleggen, en welke informatie mag nooit in deze tool terechtkomen?",
       "sourceUrl": "https://www.kcl.ac.uk/about/strategy/learning-and-teaching/ai-guidance/doctoral-assessment"
     }
+  },
+  {
+    "id": "unesco-iite-ai-ict-inclusion-neurodiverse-learners-2026",
+    "title": "AI en ICT voor inclusie van neurodiverse leerlingen – onderzoek en 22 praktijkcases",
+    "providerName": "UNESCO IITE",
+    "subtype": "Internationaal onderzoeksrapport en praktijkcasussen",
+    "description": "Een wereldwijd kwalitatief onderzoek naar AI, ICT en ondersteunende technologie voor leerlingen met autisme, ADHD en leerproblemen. Het rapport combineert een gerichte literatuurstudie, tien expertinterviews en 22 internationale praktijkcases en beschrijft zowel kansen als barrières rond leerlingparticipatie, docentcapaciteit, toegankelijkheid, governance en gelijke toegang.",
+    "purpose": "Schoolleiders, docenten en beleidsmakers helpen inclusieve technologie niet alleen op functies, maar ook op zeggenschap, uitvoerbaarheid, veiligheid en toegankelijkheid te beoordelen.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsinstellingen",
+      "Onderzoekers",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Beleid en governance",
+      "Lesgeven en leren met AI",
+      "Onderzoek"
+    ],
+    "subjects": [],
+    "keywords": [
+      "inclusief onderwijs",
+      "autisme",
+      "ADHD",
+      "leerproblemen",
+      "ondersteunende technologie",
+      "leerlingparticipatie",
+      "toegankelijkheid"
+    ],
+    "sourceUrls": [
+      {
+        "label": "UNESCO IITE – onderzoeksrapport en download",
+        "url": "https://iite.unesco.org/publications/report-on-the-use-of-ai-and-ict-to-support-the-inclusion-of-children-with-autism-adhd-and-learning-disabilities/",
+        "sourceType": "official"
+      },
+      {
+        "label": "UNESCO IITE – verzameling van 22 praktijkcases",
+        "url": "https://iite.unesco.org/publications/ai-and-ict-to-support-the-inclusion-of-children-with-autism-adhd-and-learning-disabilities-a-collection-of-best-practices/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Beide Engelstalige publicaties zijn zonder account als PDF beschikbaar via UNESCO IITE.",
+    "notes": "De studie is een internationale kwalitatieve synthese, geen effectevaluatie van één toepassing. De 22 cases zijn doelgericht verzameld als veelbelovende of leerzame voorbeelden; ze bewijzen niet dat een hulpmiddel in iedere Nederlandse schoolcontext werkt. De officiële UNESCO-pagina's spreken elkaar tegen over 2025 of 2026 als publicatiejaar, daarom blijft de publicatiedatum onbekend.",
+    "verificationNote": "De twee officiële IITE-publicatiepagina's en geselecteerde delen van beide volledige rapporten zijn gecontroleerd, waaronder doel, methode, geïntegreerde bevindingen, cross-case synthese en aanbevelingen. Niet iedere pagina en afzonderlijke case is integraal gelezen.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "knowledge",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-01",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-01",
+        "type": "added",
+        "summary": "Toegevoegd na controle van het officiële onderzoeksrapport, de methode en de afzonderlijke verzameling praktijkcases."
+      }
+    ],
+    "publicationDate": null
   }
 ]
