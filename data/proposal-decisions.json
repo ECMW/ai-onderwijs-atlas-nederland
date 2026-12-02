@@ -811,6 +811,62 @@
       "decision": "rejected",
       "decidedAt": "2026-12-01T08:45:00+01:00",
       "reason": "De canonieke UNESCO-detailpagina en de gekoppelde publicatie zijn rechtstreeks bereikbaar. Alleen de overzichtslink verdween; het bestaande TVET-record is herbevestigd en niet gearchiveerd."
+    },
+    {
+      "proposalId": "proposal-8b0d18e7acfebd3f",
+      "evidenceHash": "4aecb8cf84109045444d09556b0f8683539d6e51173718962dbc2d8a0ade0124",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De Kennisnet-opinie bespreekt de verantwoordelijkheid van scholen voor AI, maar ontsluit geen afzonderlijke les, training, regeling of herbruikbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-a9b0b592a2fb9a92",
+      "evidenceHash": "305864f73ca7054d7733f230c926389029e2699a024a86e86c57586ce345e2e6",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De startaankondiging voor Tech Trends 2028 is een trendsignaal en geen zelfstandig onderwijsaanbod; een eerdere bewijsversie is om dezelfde reden afgewezen."
+    },
+    {
+      "proposalId": "proposal-c09b3cba0b938650",
+      "evidenceHash": "96553d3bd7394e94dc32c056e000e3e40fc298a60715f3ac4bd1b11f4243f894",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De verdwenen overzichtslink verwijst naar de verstreken Onderwijsdagen 2026 en is niet gekoppeld aan een canoniek Atlas-record; afwezigheid uit het overzicht onderbouwt geen gegevenswijziging."
+    },
+    {
+      "proposalId": "proposal-c8ea2cd98f253f8c",
+      "evidenceHash": "23f6a20d62a028299fbbdff9aafc6afce850d412f39019de6583138a70508670",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "Het MBO Digitaal-artikel is een terugblik met sessietips voor een verstreken evenement en bevat geen zelfstandig, duurzaam toegankelijk AI-onderwijsmateriaal."
+    },
+    {
+      "proposalId": "proposal-136b4d70b71a0997",
+      "evidenceHash": "4649ed583a68133200113d9016b8e129c07ea4642a5530d67c5906243f4c714b",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "Het SURF-communityartikel is een beschouwing over leren met AI en geen zelfstandige les, training, regeling of herbruikbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-ac7ff1dc8a91a8a9",
+      "evidenceHash": "2c4583724548c4745280a3fb52aad6b3ec615b01ac9df48e4e6815ced4340bf8",
+      "decision": "accepted",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De officiële SIA-detailpagina bevestigt dat de Atlasronde Take-off hbo na 1 december 2026 om 14.00 uur gesloten is; het doelrecord is daarop bijgewerkt. De overige nieuwe datums uit het overzicht zijn niet zonder eigen detailbron aan Atlas-records gekoppeld."
+    },
+    {
+      "proposalId": "proposal-bd45633a34270708",
+      "evidenceHash": "6edfc8882e7f92770c79f938177237e083e97e176f7438ba71726642d26f2382",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De THCS-ronde betreft transformatie van zorgstelsels en toont geen specifieke AI-onderwijsroute voor Nederlandse scholen, opleidingen of onderwijsonderzoekers."
+    },
+    {
+      "proposalId": "proposal-2e6475c4f92728a3",
+      "evidenceHash": "98d9110822a3115a8ad7834359fece53926709b9e49b363b2cee89530536c13d",
+      "decision": "rejected",
+      "decidedAt": "2026-12-02T08:33:00+01:00",
+      "reason": "De verdwenen NKO-datums horen bij verlopen intentietermijnen zonder gekoppeld Atlas-record. De resterende datums onderbouwen geen nieuwe AI-onderwijsronde of correctie van een bestaande vermelding."
     }
   ]
 }
