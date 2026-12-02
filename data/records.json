@@ -15046,12 +15046,12 @@
       "Subsidies en financiering",
       "Implementatie en adoptie"
     ],
-    "status": "open_call",
-    "availabilityText": "Indienen bij Regieorgaan SIA vóór 1 december 2026, 14.00 uur Nederlandse tijd.",
+    "status": "closed_call",
+    "availabilityText": "Gesloten: de deadline voor deze ronde was 1 december 2026 om 14.00 uur Nederlandse tijd. SIA toont de detailpagina nu als gesloten; de beoordelingsprocedure loopt.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-02",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -15082,7 +15082,7 @@
     "applicantTypes": [
       "Bekostigde hogescholen"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed_call",
     "recurrence": "Periodiek",
     "language": [
       "nl"
@@ -15104,6 +15104,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "SIA heeft de najaarsronde geopend. De indienperiode, de officiële aanvrager en het bedrag per aanvraag en voor de hele ronde zijn gecontroleerd."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "updated",
+      "summary": "Ronde gesloten na de deadline van 1 december 2026 om 14.00 uur; de officiële detailpagina toont de status gesloten."
       }
     ],
     "applicationDeadlineAt": "2026-12-01T14:00:00+01:00"
@@ -40396,11 +40401,11 @@
       "Curriculumontwikkeling"
     ],
     "status": "planned",
-    "availabilityText": "De call en voorwaarden zijn gepubliceerd. Het Nederlandse projectopzetformulier is beschikbaar. Voor KA240 zijn geen adviesgesprekken; de eerstvolgende openbare voorbereiding is de online voorlichting voor po en vo op 2 december 2026 van 15.45 tot 16.15 uur CET. Het formele Nederlandse aanvraagformulier was op 26 november nog niet zichtbaar. De aanvraagdeadline is 9 maart 2027 om 12.00 uur Nederlandse tijd.",
+    "availabilityText": "De call, voorwaarden en het Nederlandse projectopzetformulier zijn beschikbaar. Het Nationaal Agentschap biedt voor KA240 één online adviesgesprek per aanvraag; het ingevulde projectopzetformulier moet uiterlijk 14 december 2026 worden gemaild en gesprekken worden op beschikbaarheid tot eind januari ingepland. De online voorlichting voor po en vo is op 2 december 2026 van 15.45 tot 16.15 uur CET. Het formele aanvraagformulier is nog niet als beschikbaar bevestigd. De aanvraagdeadline is 9 maart 2027 om 12.00 uur Nederlandse tijd.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-26",
+    "lastVerified": "2026-12-02",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -40414,7 +40419,7 @@
         "sourceType": "official"
       },
       {
-        "label": "Nationaal Agentschap — geen adviesgesprekken voor KA240, call 2027",
+      "label": "Nationaal Agentschap — adviesgesprekken voor KA240, call 2027",
         "url": "https://www.erasmusplus.nl/actueel/agenda/adviesgesprekken-small-scale-partnerships-cooperation-partnerships-en-european-partnerships-school-development-call-2027/6400",
         "sourceType": "official"
       },
@@ -40470,10 +40475,15 @@
         "date": "2026-11-26",
         "type": "corrected",
         "summary": "Onjuiste adviesroute verwijderd: het Nationaal Agentschap biedt voor KA240 geen adviesgesprekken. Projectopzetformulier, online voorlichting en ontbrekend formeel aanvraagformulier opnieuw gecontroleerd."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "corrected",
+      "summary": "De actuele adviespagina biedt KA240 inmiddels wel één adviesgesprek per aanvraag; deadline en werkwijze voor het insturen van het projectopzetformulier zijn toegevoegd."
       }
     ],
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De Europese Commissie bevestigt coördinator, consortiumopbouw, looptijd, vast projectbedrag en deadline. Het Nederlandse agentschap publiceert het projectopzetformulier en een online voorlichting, sluit adviesgesprekken voor KA240 expliciet uit en toonde op 26 november nog geen formeel aanvraagformulier."
+    "verificationNote": "De Europese Commissie bevestigt coördinator, consortiumopbouw, looptijd, vast projectbedrag en deadline. De actuele Nederlandse adviespagina noemt KA240 expliciet, staat maximaal één gesprek per aanvraag toe en beschrijft het insturen van het projectopzetformulier vóór 14 december. De voorlichtingspagina is volledig gelezen; een formeel aanvraagformulier voor 2027 is nog niet als beschikbaar bevestigd."
   },
   {
     "id": "msca-staff-exchanges-2027",
@@ -41220,13 +41230,13 @@
       "Subsidies en financiering",
       "Lesgeven en leren met AI"
     ],
-    "status": "closed_call",
-    "callStatus": "closed_call",
-    "availabilityText": "Gesloten: de geregistreerde aanvraaglink is na 1 december 2026 om 08.00 uur niet meer geldig. De algemene regelingspagina toont tegenstrijdig nog 'Status: Open' en een looptijd tot 2028, terwijl de paginametadata de regeling gesloten noemt en documenten voor 2027 nog worden bijgewerkt. Een volgende openstelling is daarom nog niet als beschikbaar bevestigd.",
+    "status": "open_call",
+    "callStatus": "open_call",
+    "availabilityText": "Open via een nieuwe officiële Mijn Fonds-link. De regelingspagina zegt dat er anders dan in 2025-2026 geen tijdelijke sluiting tussen 31 december en 31 maart is, terwijl het aanvraagloket als eindmoment 31 december 2026 om 00.01 uur toont. Door die tegenspraak is geen latere deadline bevestigd; controleer het loket vóór indiening.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41236,7 +41246,7 @@
       },
       {
         "label": "Mijn Fonds – actueel aanvraagloket en sluitingsmoment",
-        "url": "https://aims.cultuurparticipatie.nl/AUUID/EC16DB98B",
+        "url": "https://aims.cultuurparticipatie.nl/AUUID/1222E7146",
         "sourceType": "official"
       }
     ],
@@ -41247,9 +41257,9 @@
     "accessType": "public",
     "costType": "unknown",
     "fundingAmount": "€ 25.000 tot € 65.000 per project. Voor aanvragers in Europees Nederland is de bijdrage maximaal 80% van de projectkosten; in Caribisch Nederland maximaal 100%. Het subsidieplafond bedraagt € 5.787.862.",
-    "fundingDeadline": "2026-12-01",
+    "fundingDeadline": null,
     "applicationOpenDate": "2026-03-02",
-    "applicationDeadline": "2026-12-01",
+    "applicationDeadline": null,
     "fundingMin": 25000,
     "fundingMax": 65000,
     "totalBudget": 5787862,
@@ -41270,9 +41280,9 @@
       "AI als creatief instrument",
       "culturele instelling"
     ],
-    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De openbare regelingspagina en haar metadata spreken elkaar na het verstrijken van de geregistreerde loketdeadline tegen. De Atlas houdt de ronde gesloten totdat een nieuwe geldige aanvraaglink en actuele 2027-voorwaarden zijn bevestigd.",
+    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De nieuwe officiële aanvraaglink is geldig, maar het daar genoemde eindmoment botst met de regelingspagina die expliciet geen tijdelijke sluiting rond de jaarwisseling aankondigt. De Atlas houdt de ronde open zonder onbewezen deadline en vermeldt de tegenspraak.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De openbare regelingspagina en de geregistreerde aanvraaglink zijn op 1 december na 08.00 uur opnieuw gecontroleerd. De aanvraaglink antwoordt dat de URL niet meer geldig is. De regelingspagina toont nog oude openstellingsinformatie, maar noemt tegelijk dat de documenten en voorwaarden voor 2027 worden bijgewerkt; de metadata noemt de regeling gesloten.",
+    "verificationNote": "De volledige officiële projectenpagina en de nieuwe, werkende Mijn Fonds-link zijn op 2 december gecontroleerd. De projectenpagina bevestigt open status, AI als mogelijke digitale technologie, aanvrager, schoolpartner, bedragen, documenten en eerstvolgende stap. De onderling tegenstrijdige informatie over de jaarwisselingsdeadline blijft expliciet als onzekerheid staan.",
     "changeHistory": [
       {
         "date": "2026-11-24",
@@ -41283,6 +41293,11 @@
         "date": "2026-12-01",
         "type": "updated",
         "summary": "Ronde gesloten na het verstrijken van de geregistreerde loketdeadline; de aanvraaglink is niet meer geldig en een nieuwe 2027-openstelling is nog niet bevestigd."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "corrected",
+      "summary": "Nieuwe officiële aanvraaglink gevonden en open status hersteld; een harde deadline blijft onbekend door tegenstrijdige informatie tussen loket en regelingspagina."
       }
     ]
   },
@@ -43156,5 +43171,171 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "edinburgh-teach-ai-literacy-handbook",
+    "title": "Teach AI Literacy – handboek en leerlingactiviteiten",
+    "providerName": "University of Edinburgh en Responsible AI UK",
+    "subtype": "Handboek met AI-curriculum en klasactiviteiten",
+    "description": "Een uitgebreid Engelstalig handboek voor bovenbouw primair en voortgezet onderwijs met een AI-geletterdheidsraamwerk, kinderrechten, verantwoord gebruik en een catalogus van korte en langere leerlingactiviteiten. De activiteiten behandelen onder meer aanbevelingssystemen, generatieve media, trainingsdata, bias, duurzaamheid en menselijke keuzevrijheid.",
+    "purpose": "Leraren helpen AI-geletterdheid als samenhangende leerlijn te behandelen en leerlingen concrete AI-toepassingen kritisch te laten onderzoeken.",
+    "audiences": [
+      "Leraren",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Lesgeven en leren met AI",
+      "Curriculumontwikkeling"
+    ],
+    "availabilityText": "Het Engelstalige handboek van 71 pagina’s is zonder account als PDF te lezen en downloaden.",
+    "sourceUrls": [
+      {
+        "label": "Responsible AI UK – beschrijving en doelgroep",
+        "url": "https://rai.ac.uk/toolkits/teach-ai-literacy-handbook/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "AI-geletterdheid",
+      "kinderrechten",
+      "aanbevelingssystemen",
+      "bias",
+      "generatieve media",
+      "menselijke keuzevrijheid"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "notes": "Ontwikkeld voor de Schotse Broad General Education en daarom niet één-op-één gekoppeld aan Nederlandse leerjaren. De uitgave noemt zichzelf work-in-progress. De repository vermeldt dat het auteursrecht bij de auteur of andere rechthebbenden blijft; een open hergebruiklicentie is niet aangetroffen.",
+    "verificationNote": "De officiële RAi UK-pagina en de volledige inhoudsopgave, uitgangspunten, het curriculumraamwerk, de catalogus met leerlingactiviteiten en de rechtenpagina van de 71 pagina’s tellende uitgevers-pdf zijn gecontroleerd. De afzonderlijke externe activiteiten zijn niet allemaal integraal geopend.",
+    "recordType": "guidance",
+    "legacyType": "Lesmateriaal",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-02",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "scottish-ai-childrens-rights-teaching-pack"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-02",
+        "type": "added",
+        "summary": "Toegevoegd na controle van het volledige handboek, de doelgroep, de activiteiten en de hergebruikbeperking."
+      }
+    ],
+    "publicationDate": null,
+    "lessonStart": {
+      "sectors": [
+        "VO"
+      ],
+      "level": "VO · onderbouw",
+      "question": "Hoe beïnvloedt een aanbevelingssysteem wat jij ziet en welke keuze houd je zelf?",
+      "learningGoal": "Bij één eigen media- of platformvoorbeeld uitleggen welke gegevens en voorspellingen een aanbeveling kunnen sturen en welke menselijke correctie mogelijk blijft.",
+      "activityType": "Kritische analyse van een aanbeveling",
+      "preparation": "Lees in het handboek de activiteit ‘How AI influences you’ en kies een platformvoorbeeld dat zonder persoonsgegevens klassikaal kan worden besproken.",
+      "task": "Laat leerlingen een aanbeveling reconstrueren: wat werd getoond, welke eerdere handelingen kunnen hebben meegespeeld, welk belang heeft het platform en welke alternatieve keuze kan de gebruiker maken? Laat groepen hun aannames van verifieerbare feiten scheiden.",
+      "reflection": "Wanneer helpt personalisatie jou en wanneer verkleint zij ongemerkt je keuzeruimte?",
+      "sourceUrl": "https://rai.ac.uk/toolkits/teach-ai-literacy-handbook/"
+    }
+  },
+  {
+    "id": "uu-genai-citeren-wetenschappelijk-werk",
+    "title": "GenAI citeren en documenteren in wetenschappelijk werk",
+    "providerName": "Universiteit Utrecht",
+    "subtype": "Nederlandse citatie- en verantwoordingsvoorbeelden",
+    "description": "Praktische voorbeelden voor het citeren, erkennen en documenteren van GenAI-gebruik. De pagina onderscheidt direct overgenomen output van procesondersteuning en geeft aparte aanwijzingen voor scripties en proefschriften, subsidieaanvragen en wetenschappelijke publicaties.",
+    "purpose": "Onderzoekers en studenten helpen AI-gebruik herleidbaar te verantwoorden zonder menselijke eindverantwoordelijkheid of eigen auteurschap uit beeld te laten verdwijnen.",
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Studenten"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "availabilityText": "De Nederlandstalige richtlijn en voorbeeldverklaringen zijn zonder account openbaar leesbaar.",
+    "sourceUrls": [
+      {
+        "label": "Universiteit Utrecht – GenAI citeren in je werk",
+        "url": "https://www.uu.nl/organisatie/ai-beleid/onderzoekers/genai-citeren-in-je-werk",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "GenAI citeren",
+      "AI-gebruiksverklaring",
+      "proefschrift",
+      "subsidieaanvraag",
+      "wetenschappelijke publicatie",
+      "auteurschap"
+    ],
+    "subjects": [],
+    "notes": "De voorbeelden zijn praktische UU-richtlijnen, geen universele citatiestandaard. Controleer daarnaast altijd de regels van de eigen opleiding, graduate school, financier en uitgever. De pagina noemt geen afzonderlijke publicatiedatum of open hergebruiklicentie.",
+    "verificationNote": "De volledige officiële pagina is gecontroleerd op de vereiste brongegevens, het onderscheid tussen citeren en erkennen en de aparte voorbeelden voor scripties en proefschriften, subsidieaanvragen en wetenschappelijke artikelen.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-02",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "kcl-generative-ai-doctoral-assessment"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-02",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de Nederlandse citatie- en verantwoordingsvoorbeelden voor verschillende onderzoeksoutputs."
+      }
+    ],
+    "publicationDate": null,
+    "lessonStart": {
+      "sectors": [
+        "WO"
+      ],
+      "level": "WO · studenten, promovendi en onderzoekers",
+      "question": "Welke informatie heeft een lezer nodig om jouw gebruik van GenAI te kunnen beoordelen?",
+      "learningGoal": "Voor één eigen onderzoeksoutput een controleerbare verklaring over GenAI-gebruik opstellen en deze op de juiste plek opnemen.",
+      "activityType": "Schrijf- en controleopdracht",
+      "preparation": "Kies een scriptiehoofdstuk, proefschrift, subsidieaanvraag of artikel en noteer tool, versie, doel, datum en invloed op de uiteindelijke inhoud.",
+      "task": "Schrijf eerst een korte erkenning van procesondersteuning en daarna, indien van toepassing, een verklaring voor wezenlijk gebruik. Controleer of tool, ontwikkelaar, versie, URL, datum, gebruiksdoel en menselijke verificatie expliciet zijn en plaats de verklaring volgens het gekozen outputtype.",
+      "reflection": "Welke passage maakt zichtbaar wat de onderzoeker zelf heeft ontworpen, gecontroleerd en besloten?",
+      "sourceUrl": "https://www.uu.nl/organisatie/ai-beleid/onderzoekers/genai-citeren-in-je-werk"
+    }
   }
 ]
