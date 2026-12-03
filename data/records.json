@@ -43337,5 +43337,174 @@
       "reflection": "Welke passage maakt zichtbaar wat de onderzoeker zelf heeft ontworpen, gecontroleerd en besloten?",
       "sourceUrl": "https://www.uu.nl/organisatie/ai-beleid/onderzoekers/genai-citeren-in-je-werk"
     }
+  },
+  {
+    "id": "amai-wat-is-jouw-idee-voor-ai",
+    "title": "Wat is jouw idee voor AI?",
+    "providerName": "Kenniscentrum Data & Maatschappij en amai!",
+    "subtype": "AI-ideatiekaarten met workshopdraaiboek",
+    "description": "Met 23 ‘wat als’-vragen in zeven categorieën verkennen deelnemers waar AI iets kan toevoegen aan een eigen vraagstuk. De categoriekaarten beschrijven mogelijke voordelen en nadelen. Het draaiboek helpt een team om het probleem af te bakenen, ideeën te bedenken en daaruit een selectie te maken.",
+    "purpose": "Vanuit een concreet vraagstuk mogelijke AI-toepassingen bedenken en nagaan welke kansen een team over het hoofd ziet.",
+    "audiences": [
+      "Beleidsmakers",
+      "Onderwijsprofessionals"
+    ],
+    "sectors": [
+      "Overheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Implementatie en adoptie",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [],
+    "availabilityText": "De Nederlandstalige kaarten en het draaiboek zijn zonder account te downloaden. Voor de volledige workshop rekent de handleiding op ongeveer tweeënhalf uur.",
+    "sourceUrls": [
+      {
+        "label": "Kaartenset en toelichting van het Kenniscentrum",
+        "url": "https://data-en-maatschappij.ai/tools/tool-ai-ideatiekaarten-2",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de AI-ideatiekaarten (PDF)",
+        "url": "https://data-en-maatschappij.ai/uploads/Tools-downloads/Amai_kaartenset_Update_WEB.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het workshopdraaiboek (PDF)",
+        "url": "https://data-en-maatschappij.ai/uploads/Tools-downloads/Handleiding-Workshop-Wat-is-jouw-idee-voor-AI.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Europese Commissie – artikel 5 van de AI-verordening",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI-ideatiekaarten",
+      "AI-ideeënkaarten",
+      "AI Ideation Cards",
+      "AI-kansen",
+      "AI opportunity framework",
+      "brainstorm",
+      "ontwerpvraag",
+      "workshop",
+      "amai!",
+      "AIxDESIGN"
+    ],
+    "eligibility": "De workshop is toegankelijk voor mensen met weinig AI-ervaring. Het Kenniscentrum noemt onder meer beleidsmakers als doelgroep. Onderwijsteams kunnen een eigen vraagstuk inbrengen.",
+    "notes": "De set is ontwikkeld binnen amai! naar een concept van AIxDESIGN. Een kaart noemt emotieherkenning bij leerlingen als voorbeeld. Artikel 5, lid 1, onder f, van de EU-AI-verordening verbiedt het gebruik van AI om in onderwijsinstellingen emoties uit biometrische gegevens af te leiden, behalve om medische of veiligheidsredenen.",
+    "verificationNote": "De huidige kaartenset bevat 23 vraagkaarten, zoals de aanbodpagina aangeeft. Het bijbehorende draaiboek noemt 24. De telling in de vermelding volgt de kaartenset zelf.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [
+      "oecd-ai-in-government-suitability-canvas",
+      "europese-ai-verordening-ai-act"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de kaartenset, het workshopdraaiboek en de toelichting van de aanbieder."
+      }
+    ]
+  },
+  {
+    "id": "oecd-ai-in-government-suitability-canvas",
+    "title": "AI in Government Suitability Canvas",
+    "providerName": "OECD",
+    "subtype": "Afwegingskader met invulbaar werkblad",
+    "description": "Dit werkblad helpt publieke teams beslissen of AI past bij een concreet probleem. Ze beschrijven het gewenste resultaat, vergelijken oplossingen zonder AI en onderzoeken welke extra waarde AI kan bieden. Daarna beoordelen ze of de benodigde gegevens beschikbaar zijn en of de aanpak uitvoerbaar is.",
+    "purpose": "Onderbouwen of de verwachte meerwaarde van AI opweegt tegen kosten, risico’s en uitvoeringslasten vergeleken met een alternatief zonder AI.",
+    "audiences": [
+      "Beleidsmakers",
+      "Bestuurders",
+      "Onderwijsprofessionals"
+    ],
+    "sectors": [
+      "Overheid"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Implementatie en adoptie"
+    ],
+    "subjects": [],
+    "availabilityText": "Het Engelstalige canvas is beschikbaar als bewerkbare PowerPoint met één werkblad. Het begeleidende OESO-rapport licht de afweging toe in hoofdstuk 2.",
+    "sourceUrls": [
+      {
+        "label": "OESO – canvas en gebruiksinstructie",
+        "url": "https://oecd-opsi.org/toolkits/ai-in-government-suitability-canvas/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het bewerkbare canvas (PowerPoint)",
+        "url": "https://www.oecd-opsi.org/wp-content/uploads/2026/07/AI-in-Government-Suitability-Canvas.pptx",
+        "sourceType": "official"
+      },
+      {
+        "label": "OESO-rapport – figuur 2.1 en toelichting (PDF, p. 25)",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/11/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_d6c47906/ce9b3ad9-en.pdf#page=27",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "OESO",
+      "OECD",
+      "canvas",
+      "AI opportunity framework",
+      "AI-kansen",
+      "afwegingskader",
+      "publieke sector",
+      "alternatieven zonder AI",
+      "meerwaarde",
+      "haalbaarheid"
+    ],
+    "notes": "De OESO ontwikkelde het canvas voor teams in de publieke sector. Een onderwijsteam kan het bijvoorbeeld gebruiken om een AI-assistent bij de studentenbalie te vergelijken met het verduidelijken van de informatie voor studenten.",
+    "verificationNote": "De officiële toolkitpagina, het bewerkbare werkblad en figuur 2.1 van het OESO-rapport zijn gecontroleerd. De toolkitpagina vermeldt alleen 2026 als publicatiejaar van het canvas.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [
+      "amai-wat-is-jouw-idee-voor-ai"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de OESO-toolkit, het bewerkbare werkblad en de toelichting in het rapport."
+      }
+    ]
   }
 ]
