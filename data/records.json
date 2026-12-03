@@ -41232,11 +41232,11 @@
     ],
     "status": "open_call",
     "callStatus": "open_call",
-    "availabilityText": "Open via een nieuwe officiële Mijn Fonds-link. De regelingspagina zegt dat er anders dan in 2025-2026 geen tijdelijke sluiting tussen 31 december en 31 maart is, terwijl het aanvraagloket als eindmoment 31 december 2026 om 00.01 uur toont. Door die tegenspraak is geen latere deadline bevestigd; controleer het loket vóór indiening.",
+  "availabilityText": "Open via Mijn Fonds. De officiële projectenpagina noemt 31 december 2026 als einde van de aanvraagperiode; het aanvraagloket specificeert 31 december om 00.01 uur zonder tijdzone. Behandel daarom 30 december als de veilige laatste indieningsdag en controleer het loket vóór verzending.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-03",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41257,9 +41257,9 @@
     "accessType": "public",
     "costType": "unknown",
     "fundingAmount": "€ 25.000 tot € 65.000 per project. Voor aanvragers in Europees Nederland is de bijdrage maximaal 80% van de projectkosten; in Caribisch Nederland maximaal 100%. Het subsidieplafond bedraagt € 5.787.862.",
-    "fundingDeadline": null,
+  "fundingDeadline": "2026-12-31",
     "applicationOpenDate": "2026-03-02",
-    "applicationDeadline": null,
+  "applicationDeadline": "2026-12-31",
     "fundingMin": 25000,
     "fundingMax": 65000,
     "totalBudget": 5787862,
@@ -41280,9 +41280,9 @@
       "AI als creatief instrument",
       "culturele instelling"
     ],
-    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De nieuwe officiële aanvraaglink is geldig, maar het daar genoemde eindmoment botst met de regelingspagina die expliciet geen tijdelijke sluiting rond de jaarwisseling aankondigt. De Atlas houdt de ronde open zonder onbewezen deadline en vermeldt de tegenspraak.",
+  "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De projectenpagina noemt zowel 31 december 2026 als einde van de huidige aanvraagperiode als de mededeling dat er vanaf 2027 geen tijdelijke sluiting tussen 31 december en 31 maart is. De actuele 2026-call heeft daarmee een onderbouwde einddatum; voorwaarden en documenten voor een eventuele aansluitende openstelling kunnen wijzigen.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De volledige officiële projectenpagina en de nieuwe, werkende Mijn Fonds-link zijn op 2 december gecontroleerd. De projectenpagina bevestigt open status, AI als mogelijke digitale technologie, aanvrager, schoolpartner, bedragen, documenten en eerstvolgende stap. De onderling tegenstrijdige informatie over de jaarwisselingsdeadline blijft expliciet als onzekerheid staan.",
+  "verificationNote": "De volledige officiële projectenpagina en het werkende Mijn Fonds-loket zijn op 3 december gecontroleerd. Beide bevestigen de open status en 31 december 2026 als einddatum van de huidige aanvraagperiode; alleen het loket noemt 00.01 uur en geen tijdzone. De projectenpagina bevestigt daarnaast AI als mogelijke digitale technologie, aanvrager, schoolpartner, bedragen, documenten en eerstvolgende stap.",
     "changeHistory": [
       {
         "date": "2026-11-24",
@@ -41298,6 +41298,11 @@
       "date": "2026-12-02",
       "type": "corrected",
       "summary": "Nieuwe officiële aanvraaglink gevonden en open status hersteld; een harde deadline blijft onbekend door tegenstrijdige informatie tussen loket en regelingspagina."
+    },
+    {
+      "date": "2026-12-03",
+      "type": "corrected",
+      "summary": "De huidige aanvraagdeadline op 31 december 2026 vastgelegd nadat zowel de projectenpagina als het aanvraagloket die datum bevestigden; het loket noemt 00.01 uur zonder tijdzone."
       }
     ]
   },
@@ -43337,5 +43342,147 @@
       "reflection": "Welke passage maakt zichtbaar wat de onderzoeker zelf heeft ontworpen, gecontroleerd en besloten?",
       "sourceUrl": "https://www.uu.nl/organisatie/ai-beleid/onderzoekers/genai-citeren-in-je-werk"
     }
+  },
+  {
+    "id": "kennisnet-ppo-onderzoekssessie-generatieve-ai-vo",
+    "title": "Onderzoekssessie Pedagogisch Perspectief op Onderwijstechnologie – generatieve AI",
+    "providerName": "Kennisnet en Universiteit Utrecht",
+    "subtype": "Gratis begeleide onderzoekssessie voor schoolteams",
+    "description": "Een drie uur durende onderzoekssessie waarin een VO-onderwijsteam samen met de schoolleider en een onderzoeker generatieve AI bekijkt vanuit vorming, macht en regie en kinderrechten. Een ICT-coördinator of i-coach kan aansluiten; de school ontvangt handvatten om de technologie vanuit pedagogisch perspectief te beoordelen.",
+    "purpose": "Een schoolteam laten onderzoeken wat generatieve AI betekent voor leerlingen, leraren en de bestuurlijke regie voordat de school keuzes over inzet maakt.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "IT-professionals"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Beleid en governance",
+      "Professionalisering",
+      "AI-geletterdheid"
+    ],
+    "availabilityText": "Scholen kunnen zich via het Kennisnet-formulier aanmelden voor een gratis sessie. De actuele inschrijfoptie noemt generatieve AI in het voortgezet onderwijs; een sessiedatum en sluitingsdatum zijn niet gepubliceerd.",
+    "sourceUrls": [
+      {
+        "label": "Kennisnet – inhoud, doelgroep en inschrijving onderzoekssessies PPO",
+        "url": "https://www.kennisnet.nl/nieuws/onderzoekssessies-pedagogisch-perspectief-op-onderwijstechnologie-ppo-van-start/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "generatieve AI",
+      "pedagogisch perspectief",
+      "schoolteam",
+      "kinderrechten",
+      "macht en regie",
+      "onderzoekssessie"
+    ],
+    "subjects": [],
+    "notes": "De sessie wordt alleen als AI-aanbod voor het VO opgenomen; de afzonderlijke PO-optie gaat over adaptieve rekenmethodes. Kennisnet vermeldt dat alleen audio wordt opgenomen voor landelijk onderzoek en dat gegevens anoniem worden verwerkt. Dit is een verklaring van de aanbieder, geen onafhankelijke privacy-audit. Het formulier vraagt organisatie- en contactgegevens. Een open hergebruiklicentie is niet vermeld.",
+    "verificationNote": "De volledige Kennisnet-detailpagina en het bereikbare inschrijfformulier zijn gecontroleerd op aanbieder, doelgroep, duur, drie perspectieven, kosten, actuele AI-optie, registratie en audio-opname. Er is geen sessiedatum of inschrijfdeadline gepubliceerd en er zijn geen gegevens ingestuurd.",
+    "recordType": "training",
+    "legacyType": "Training",
+    "organizationIds": [
+      "kennisnet"
+    ],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "kennisnet-ethiekkompas",
+      "surf-kennisnet-waardenwijzer-2025"
+    ],
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de officiële sessiebeschrijving, de actuele VO-optie over generatieve AI en het inschrijfformulier."
+      }
+    ],
+    "publicationDate": "2026-11-12"
+  },
+  {
+    "id": "york-ai-assisted-marking-feedback-human-oversight",
+    "title": "Guidance on AI-assisted Marking and Feedback",
+    "providerName": "University of York",
+    "subtype": "Praktijkrichtlijn met tien beginselen en scenario’s",
+    "description": "Een Engelstalige richtlijn voor verantwoord gebruik van AI bij nakijken en feedback. Zij stelt dat cijfers door mensen worden toegekend en werkt transparantie, goedgekeurde tools, gegevensbescherming, teambrede afspraken, studentenfeedback en menselijke controle uit in tien beginselen en praktijkscenario’s.",
+    "purpose": "Docenten en toetsteams helpen expliciete grenzen en controlepunten vast te leggen voor AI-ondersteund nakijken en feedback.",
+    "audiences": [
+      "Docenten",
+      "Toetsdeskundigen",
+      "Examencommissies",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Beleid en governance",
+      "Privacy en AVG",
+      "Publieke waarden en ethiek"
+    ],
+    "availabilityText": "De volledige Engelstalige richtlijn en zes uitgewerkte scenario’s zijn zonder account openbaar leesbaar.",
+    "sourceUrls": [
+      {
+        "label": "University of York – AI-assisted marking and feedback",
+        "url": "https://www.york.ac.uk/about/ai/education/marking_and_feedback/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "AI-assisted marking",
+      "feedback",
+      "menselijke controle",
+      "transparantie",
+      "studentgegevens",
+      "toetsbeleid"
+    ],
+    "subjects": [],
+    "notes": "Dit is institutionele richtlijn van de University of York en geen Nederlandse norm. De voorbeelden veronderstellen lokaal goedgekeurde tools en instellingsbeleid. De pagina bevat geen open hergebruiklicentie. Uitspraken over vertrouwen en kwaliteit zijn normatieve ontwerpkeuzes en geen zelfstandig aangetoond effect.",
+    "verificationNote": "De volledige officiële pagina is gecontroleerd op de tien beginselen, de afbakening dat de mens cijfers toekent, de zes scenario’s, transparantie, persoonsgegevens, instellingsgoedkeuring en de aanbeveling voor een afdelingsverklaring. De scenario’s zijn niet in de praktijk gevalideerd.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-waaier-voor-toetsen"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de volledige richtlijn, de beginselen en de praktijkscenario’s."
+      }
+    ],
+    "publicationDate": null
   }
 ]

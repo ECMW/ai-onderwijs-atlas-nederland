@@ -867,6 +867,69 @@
       "decision": "rejected",
       "decidedAt": "2026-12-02T08:33:00+01:00",
       "reason": "De verdwenen NKO-datums horen bij verlopen intentietermijnen zonder gekoppeld Atlas-record. De resterende datums onderbouwen geen nieuwe AI-onderwijsronde of correctie van een bestaande vermelding."
+    },
+    {
+      "proposalId": "proposal-0f747dfe379de12b",
+      "evidenceHash": "a5b167c6af32db22b8991e63ecdebc9a23f9776deb58eb5478d469ad52c31a24",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De officiële edusources-pagina biedt een opdracht over duurzaamheid tijdens een zorgstage en bevat geen aangetoonde AI-component; dit is geen AI-onderwijsaanbod voor de Atlas."
+    },
+    {
+      "proposalId": "proposal-37453cec22a60a6e",
+      "evidenceHash": "c724b25905dbc36e27f72f4c17949cf9e20f4c69522f75d4ee8249798042851a",
+      "decision": "accepted",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De bereikbare Kennisnet-detailpagina en het inschrijfformulier bevestigen een gratis drie-uurs onderzoekssessie voor VO-schoolteams over generatieve AI. Het aanbod is als nieuwe bronvaste training opgenomen."
+    },
+    {
+      "proposalId": "proposal-570846efa35da0b7",
+      "evidenceHash": "84c4b5ab79737c604570f165814db4a734c63fb49b05f1c25588b4207023ba19",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De officiële edusources-pagina bevat inspiratiekaartjes over duurzaamheid in de zorg en geen aangetoonde AI-inhoud; opname zou de Atlas buiten scope verbreden."
+    },
+    {
+      "proposalId": "proposal-61388491c4540164",
+      "evidenceHash": "4663af11e6e616d2cb8c684834cc07e23457703a93e2ebf13cd4f8dd147afdd7",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De officiële Take-off-detailpagina is bereikbaar en bevestigt de al vastgelegde gesloten status en deadline van 1 december 2026 om 14.00 uur. Verwijdering uit het open-rondesoverzicht is geen reden om het canonieke record te archiveren."
+    },
+    {
+      "proposalId": "proposal-82a067c5b179d1d1",
+      "evidenceHash": "184a85cdb4ff7cab38ab10422bd39dd88f48dae7220eef594142383f930aa505",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De verdwenen edusources-vermelding gaat over LLO-rollen en bevat in het artifact geen AI-component of gekoppeld Atlas-record. De 404 onderbouwt daarom geen publieke gegevenswijziging."
+    },
+    {
+      "proposalId": "proposal-86a92d6b267ee553",
+      "evidenceHash": "59701e32603617279df2eb5c4503d4dc7c080cf2b07161559099a9b3a8b976a1",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De NKO-detailpagina is bereikbaar en beschrijft een brede opschalingsbeurs zonder specifieke AI-onderwijsroute. De verplichte intentieverklaring sloot bovendien op 1 december; er is geen gekoppeld Atlas-record om te corrigeren."
+    },
+    {
+      "proposalId": "proposal-ad505cb72cf52a70",
+      "evidenceHash": "7485204315869a178773a1b5c567293a02f72522f1491ee01e8ba5d7f8944c1d",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "Het SURF-communityartikel over AI in het examenlokaal is rechtstreeks bereikbaar. Het blijft een beschouwende praktijkpublicatie zonder zelfstandige les, training of uitvoerbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-ddecc8af5077a85e",
+      "evidenceHash": "d32d051174b344e77043ac3dce7584cc74c6c6188b09fcde5bb48faf22579056",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "Dit signaal betreft dezelfde bereikbare SURF-publicatie als proposal-ad505cb72cf52a70 en levert geen afzonderlijk aanbod of canonieke wijziging op."
+    },
+    {
+      "proposalId": "proposal-e508dd62996143d0",
+      "evidenceHash": "17c50c0a7884fcf9ae469bd8abd3ec13324754e98388f7a83fc8d7cd51aff936",
+      "decision": "rejected",
+      "decidedAt": "2026-12-03T08:41:28+01:00",
+      "reason": "De SURF-privacycommunity is rechtstreeks bereikbaar. De verdwenen overzichtslink 'Lid worden' is navigatie en geen zelfstandig AI-onderwijsaanbod of wijziging van een canoniek record."
     }
   ]
 }
