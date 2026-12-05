@@ -43506,5 +43506,152 @@
         "summary": "Toegevoegd na controle van de OESO-toolkit, het bewerkbare werkblad en de toelichting in het rapport."
       }
     ]
+  },
+  {
+    "id": "harvard-aim2-artificial-intelligence-in-medicine-ii",
+    "title": "Artificial Intelligence in Medicine II",
+    "providerName": "Harvard Medical School – Zitnik Lab",
+    "subtype": "Collegemateriaal met literatuurlijsten",
+    "description": "Harvard Medical School publiceert de slides en literatuurlijsten van alle dertien colleges uit het voorjaar van 2026. De reeks begint met taalverwerking in medische teksten en eindigt met het volgen van gezondheid door de tijd. De weeklinks volgen de volgorde van de cursus.",
+    "purpose": "De oorspronkelijke colleges over kunstmatige intelligentie in geneeskunde en biomedisch onderzoek kunnen raadplegen voor onderwijs en zelfstudie.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Statistiek"
+    ],
+    "keywords": [
+      "medische informatica",
+      "geneeskunde",
+      "biomedisch onderzoek",
+      "AIM2",
+      "BMIF 203",
+      "BMI 702",
+      "medische beeldanalyse",
+      "generatieve AI",
+      "zorg"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de volledige cursus bij Harvard",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Cursusbeschrijving en toelating bij Harvard",
+        "url": "https://dbmi.hms.harvard.edu/education/courses/bmif-203",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 1 · Taalverwerking in medische teksten I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-1",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 2 · Taalverwerking in medische teksten II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-2",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 3 · Generatieve AI en RAG",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-3",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 4 · AI-agenten",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-4",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 5 · Medische beeldanalyse I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-5",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 6 · Medische beeldanalyse II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-6",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 7 · Betrouwbare AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-7",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 8 · AI voor grafen en netwerken I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-8",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 9 · AI voor grafen en netwerken II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-9",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 10 · Moleculaire AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-10",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 11 · Multimodale AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-11",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 12 · Ethische en juridische aspecten",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-12",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 13 · Longitudinale AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-13",
+        "sourceType": "official"
+      },
+      {
+        "label": "Syllabus van de cursus",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/syllabus/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De Engelstalige slides en literatuurlijsten zijn gratis en zonder Harvard-account te openen. Deelname aan het Harvard-vak is beperkt. De beoordeelde quizzen worden via Canvas afgenomen. Toegang tot volledige artikelen kan per uitgever verschillen.",
+    "notes": "Oorspronkelijk collegemateriaal van Harvard onder leiding van Marinka Zitnik. Elke weeklink opent het betreffende college in het cursusoverzicht, met de slides en de bijbehorende literatuurlijst.",
+    "verificationNote": "Op 5 december 2026 zijn de dertien weeksecties in de volgorde van het officiële programma gecontroleerd. Alle dertien slidebestanden openden als PDF en alle dertien literatuurlijsten als openbare collegepagina. De syllabus en de beschrijving bij BMIF 203 geven de onderwijs- en toelatingscontext.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-05",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-05",
+        "type": "added",
+        "summary": "De dertien colleges uit de voorjaarseditie 2026 opgenomen met verwijzingen naar het oorspronkelijke Harvard-materiaal."
+      }
+    ],
+    "publicationDate": null
   }
 ]
