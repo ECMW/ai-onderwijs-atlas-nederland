@@ -41342,11 +41342,11 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "De Engelstalige conceptvragenlijst begint op pagina 6, na de toelichting. Voor instellingen die onder de verplichting zullen vallen loopt de aanmeldtermijn voor de praktijktest met een eigen systeem tot en met 4 december 2026. De openbare consultatie loopt tot en met 15 januari 2027.",
+    "availabilityText": "De Engelstalige conceptvragenlijst begint op pagina 6, na de toelichting. De aanmeldtermijn voor de praktijktest met een eigen systeem sloot op 4 december 2026. De openbare consultatie loopt nog tot en met 15 januari 2027.",
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-11-16",
-    "lastVerified": "2026-11-26",
+    "lastVerified": "2026-12-06",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41360,7 +41360,7 @@
         "sourceType": "official"
       },
       {
-        "label": "Praktijktest met een eigen systeem – aanmelden t/m 4 december 2026",
+        "label": "Praktijktest met een eigen systeem – aanmelding gesloten op 4 december 2026",
         "url": "https://ec.europa.eu/eusurvey/runner/draftFRIAtesting",
         "sourceType": "official"
       },
@@ -41416,6 +41416,11 @@
         "date": "2026-11-26",
         "type": "added",
         "summary": "Conceptvragenlijst, toelichting en beide Europese reactietermijnen gecontroleerd."
+      },
+      {
+        "date": "2026-12-06",
+        "type": "updated",
+        "summary": "De verstreken aanmelding voor de praktijktest als gesloten gemarkeerd; de openbare consultatie blijft open tot en met 15 januari 2027."
       }
     ]
   },

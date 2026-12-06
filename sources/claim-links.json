@@ -45,15 +45,15 @@
         "record_id": "eu-fria-grondrechten-ai-onderwijs",
         "field": "availabilityText"
       },
-      "claim": "De aanmeldtermijn voor de praktijktest met een eigen systeem loopt tot en met 4 december 2026, de publieke consultatie tot en met 15 januari 2027.",
+      "claim": "De aanmeldtermijn voor de praktijktest met een eigen systeem sloot op 4 december 2026; de publieke consultatie loopt tot en met 15 januari 2027.",
       "source_ids": [
         "ec-fria-consultatie-2026"
       ],
       "evidence_status": "SUPPORTED",
-      "assessment": "De Commissie publiceert een afzonderlijke aanmeldroute voor gebruiksverantwoordelijken en een feedbackformulier voor het publiek.",
-      "review_by": "2026-12-05",
+      "assessment": "De Commissie publiceert een afzonderlijke, inmiddels verstreken aanmeldroute voor gebruiksverantwoordelijken en een feedbackformulier voor het publiek dat tot en met 15 januari 2027 openstaat.",
+      "review_by": "2027-01-16",
       "claim_kind": "source_statement",
-      "last_reviewed": "2026-11-26",
+      "last_reviewed": "2026-12-06",
       "time_sensitive": true
     },
     {
