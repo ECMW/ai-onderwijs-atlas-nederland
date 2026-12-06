@@ -1,31 +1,73 @@
 name: Automatic contribution screening
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'data/records.json'
+  workflow_run:
+    workflows: ["Validate contribution"]
+    types: [completed]
 
-permissions:
-  contents: read
-  pull-requests: write
-  issues: write
+permissions: {}
 
 concurrency:
-  group: atlas-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: atlas-screen-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 
 jobs:
-  screen:
-    # Form submissions already pass the dedicated admission and publication gates.
-    # Keep the legacy screener for external PRs and the daily updater only.
-    if: ${{ !github.event.pull_request.draft && !(github.event.pull_request.user.login == 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'codex/inzending-')) }}
+  resolve:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      base: ${{ steps.pr.outputs.base }}
+      head: ${{ steps.pr.outputs.head }}
+      trusted: ${{ steps.pr.outputs.trusted }}
+    steps:
+      - name: Find the open data contribution for the validated commit
+        id: pr
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const run = context.payload.workflow_run;
+            const target = context.payload.repository;
+            if (!run.head_repository || !run.head_branch) return;
+            // Fork validation runs can have an empty pull_requests array.
+            const prs = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', base: target.default_branch,
+              head: `${run.head_repository.owner.login}:${run.head_branch}`, per_page: 100
+            });
+            const pr = prs.find(p => p.head.repo?.id === run.head_repository.id &&
+              p.head.ref === run.head_branch && p.head.sha === run.head_sha && p.base.repo?.id === target.id);
+            if (!pr || pr.draft) return;
+            const sameRepo = pr.head.repo.id === target.id;
+            if (sameRepo && pr.user.login === 'github-actions[bot]' && pr.head.ref.startsWith('codex/inzending-')) return;
+            const files = await github.paginate(github.rest.pulls.listFiles, {owner, repo, pull_number: pr.number, per_page: 100});
+            if (!files.some(f => f.filename === 'data/records.json' || f.previous_filename === 'data/records.json')) return;
+            core.setOutput('number', pr.number);
+            core.setOutput('base', pr.base.sha);
+            core.setOutput('head', pr.head.sha);
+            core.setOutput('trusted', sameRepo && pr.head.ref.startsWith('agent/daily-atlas-'));
+
+  screen:
+    needs: resolve
+    if: needs.resolve.outputs.number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      statuses: write
+    env:
+      PR_NUMBER: ${{ needs.resolve.outputs.number }}
+      BASE_SHA: ${{ needs.resolve.outputs.base }}
+      HEAD_SHA: ${{ needs.resolve.outputs.head }}
+      TRUSTED_AUTOMATION: ${{ needs.resolve.outputs.trusted }}
     steps:
       - name: Check out trusted Atlas controls
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ needs.resolve.outputs.base }}
           fetch-depth: 1
 
       - uses: actions/setup-python@v7
@@ -33,19 +75,16 @@ jobs:
           python-version: '3.12'
 
       - name: Read only the proposed data files
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           git fetch --no-tags --depth=1 origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/origin/atlas-pr-${PR_NUMBER}"
-          git show "refs/remotes/origin/atlas-pr-${PR_NUMBER}:data/records.json" > "$RUNNER_TEMP/candidate-records.json"
-          git show "refs/remotes/origin/atlas-pr-${PR_NUMBER}:data/proposal-decisions.json" > "$RUNNER_TEMP/candidate-proposal-decisions.json"
-          git diff --name-only HEAD "refs/remotes/origin/atlas-pr-${PR_NUMBER}" > "$RUNNER_TEMP/changed-files.txt"
+          test "$(git rev-parse "refs/remotes/origin/atlas-pr-${PR_NUMBER}")" = "$HEAD_SHA"
+          git show "${HEAD_SHA}:data/records.json" > "$RUNNER_TEMP/candidate-records.json"
+          git show "${HEAD_SHA}:data/proposal-decisions.json" > "$RUNNER_TEMP/candidate-proposal-decisions.json"
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed-files.txt"
 
       - name: Screen structure, duplicates, status and official sources
         id: review
         continue-on-error: true
-        env:
-          TRUSTED_AUTOMATION: ${{ github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'agent/daily-atlas-') }}
         run: |
           set +e
           trusted_argument=""
@@ -75,14 +114,17 @@ jobs:
             const fs = require('fs');
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const issue_number = context.payload.pull_request.number;
+            const issue_number = Number(process.env.PR_NUMBER);
+            const {data: pr} = await github.rest.pulls.get({owner, repo, pull_number: issue_number});
+            if (pr.state !== 'open' || pr.draft || pr.head.sha !== process.env.HEAD_SHA || pr.base.sha !== process.env.BASE_SHA) {
+              core.setFailed('De pull request is gewijzigd tijdens de broncontrole.');
+              return;
+            }
             const eligible = process.env.ELIGIBLE === 'true';
-            const trustedAutomation =
-              context.payload.pull_request.head.repo.full_name === `${owner}/${repo}` &&
-              context.payload.pull_request.head.ref.startsWith('agent/daily-atlas-');
+            const trustedAutomation = process.env.TRUSTED_AUTOMATION === 'true';
             const marker = '<!-- atlas-automatic-review -->';
             const report = fs.readFileSync(process.env.REPORT_PATH, 'utf8');
-            const body = `${marker}\n${report}`;
+            const body = `${marker}\nGecontroleerde commit: ${process.env.HEAD_SHA}\n\n${report}`;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
             const previous = comments.find(comment => comment.user?.type === 'Bot' && comment.body?.includes(marker));
             if (previous) {
@@ -131,3 +173,16 @@ jobs:
       - name: Mark an unresolved contribution as failed
         if: ${{ steps.review.outputs.eligible != 'true' }}
         run: exit 1
+
+      - name: Attach the result to the screened commit
+        if: ${{ always() && !cancelled() }}
+        uses: actions/github-script@v9
+        env:
+          PASSED: ${{ job.status == 'success' && steps.review.outputs.eligible == 'true' }}
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              ...context.repo, sha: process.env.HEAD_SHA, context: 'Atlas broncontrole',
+              state: process.env.PASSED === 'true' ? 'success' : 'failure',
+              target_url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            });

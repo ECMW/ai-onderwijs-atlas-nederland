@@ -15104,11 +15104,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "SIA heeft de najaarsronde geopend. De indienperiode, de officiële aanvrager en het bedrag per aanvraag en voor de hele ronde zijn gecontroleerd."
-    },
-    {
-      "date": "2026-12-02",
-      "type": "updated",
-      "summary": "Ronde gesloten na de deadline van 1 december 2026 om 14.00 uur; de officiële detailpagina toont de status gesloten."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "updated",
+        "summary": "Ronde gesloten na de deadline van 1 december 2026 om 14.00 uur; de officiële detailpagina toont de status gesloten."
       }
     ],
     "applicationDeadlineAt": "2026-12-01T14:00:00+01:00"
@@ -40419,7 +40419,7 @@
         "sourceType": "official"
       },
       {
-      "label": "Nationaal Agentschap — adviesgesprekken voor KA240, call 2027",
+        "label": "Nationaal Agentschap — adviesgesprekken voor KA240, call 2027",
         "url": "https://www.erasmusplus.nl/actueel/agenda/adviesgesprekken-small-scale-partnerships-cooperation-partnerships-en-european-partnerships-school-development-call-2027/6400",
         "sourceType": "official"
       },
@@ -40475,11 +40475,11 @@
         "date": "2026-11-26",
         "type": "corrected",
         "summary": "Onjuiste adviesroute verwijderd: het Nationaal Agentschap biedt voor KA240 geen adviesgesprekken. Projectopzetformulier, online voorlichting en ontbrekend formeel aanvraagformulier opnieuw gecontroleerd."
-    },
-    {
-      "date": "2026-12-02",
-      "type": "corrected",
-      "summary": "De actuele adviespagina biedt KA240 inmiddels wel één adviesgesprek per aanvraag; deadline en werkwijze voor het insturen van het projectopzetformulier zijn toegevoegd."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "corrected",
+        "summary": "De actuele adviespagina biedt KA240 inmiddels wel één adviesgesprek per aanvraag; deadline en werkwijze voor het insturen van het projectopzetformulier zijn toegevoegd."
       }
     ],
     "verificationMethod": "agent_primary_source_review",
@@ -41232,11 +41232,11 @@
     ],
     "status": "open_call",
     "callStatus": "open_call",
-  "availabilityText": "Open via Mijn Fonds. De officiële projectenpagina noemt 31 december 2026 als einde van de aanvraagperiode; het aanvraagloket specificeert 31 december om 00.01 uur zonder tijdzone. Behandel daarom 30 december als de veilige laatste indieningsdag en controleer het loket vóór verzending.",
+    "availabilityText": "Open via Mijn Fonds. De officiële projectenpagina noemt 31 december 2026 als einde van de aanvraagperiode; het aanvraagloket specificeert 31 december om 00.01 uur zonder tijdzone. Behandel daarom 30 december als de veilige laatste indieningsdag en controleer het loket vóór verzending.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-  "lastVerified": "2026-12-03",
+    "lastVerified": "2026-12-06",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41257,9 +41257,9 @@
     "accessType": "public",
     "costType": "unknown",
     "fundingAmount": "€ 25.000 tot € 65.000 per project. Voor aanvragers in Europees Nederland is de bijdrage maximaal 80% van de projectkosten; in Caribisch Nederland maximaal 100%. Het subsidieplafond bedraagt € 5.787.862.",
-  "fundingDeadline": "2026-12-31",
+    "fundingDeadline": "2026-12-31",
     "applicationOpenDate": "2026-03-02",
-  "applicationDeadline": "2026-12-31",
+    "applicationDeadline": "2026-12-31",
     "fundingMin": 25000,
     "fundingMax": 65000,
     "totalBudget": 5787862,
@@ -41280,9 +41280,9 @@
       "AI als creatief instrument",
       "culturele instelling"
     ],
-  "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De projectenpagina noemt zowel 31 december 2026 als einde van de huidige aanvraagperiode als de mededeling dat er vanaf 2027 geen tijdelijke sluiting tussen 31 december en 31 maart is. De actuele 2026-call heeft daarmee een onderbouwde einddatum; voorwaarden en documenten voor een eventuele aansluitende openstelling kunnen wijzigen.",
+    "notes": "Dit is een brede cultuureducatieregeling en daarom alleen voorwaardelijk AI-relevant: AI of andere digitale technologie moet onderdeel zijn van het cultuureducatieve project. De projectenpagina noemt zowel 31 december 2026 als einde van de huidige aanvraagperiode als de mededeling dat er vanaf 2027 geen tijdelijke sluiting tussen 31 december en 31 maart is. De actuele 2026-call heeft daarmee een onderbouwde einddatum; voorwaarden en documenten voor een eventuele aansluitende openstelling kunnen wijzigen.",
     "verificationMethod": "agent_primary_source_review",
-  "verificationNote": "De volledige officiële projectenpagina en het werkende Mijn Fonds-loket zijn op 3 december gecontroleerd. Beide bevestigen de open status en 31 december 2026 als einddatum van de huidige aanvraagperiode; alleen het loket noemt 00.01 uur en geen tijdzone. De projectenpagina bevestigt daarnaast AI als mogelijke digitale technologie, aanvrager, schoolpartner, bedragen, documenten en eerstvolgende stap.",
+    "verificationNote": "De volledige officiële projectenpagina en het werkende Mijn Fonds-loket zijn op 6 december gecontroleerd. Beide bevestigen de open status en 31 december 2026 als einddatum van de huidige aanvraagperiode; alleen het loket noemt 00.01 uur en geen tijdzone. De projectenpagina bevestigt daarnaast AI als mogelijke digitale technologie, aanvrager, schoolpartner, bedragen, documenten en eerstvolgende stap.",
     "changeHistory": [
       {
         "date": "2026-11-24",
@@ -41293,16 +41293,21 @@
         "date": "2026-12-01",
         "type": "updated",
         "summary": "Ronde gesloten na het verstrijken van de geregistreerde loketdeadline; de aanvraaglink is niet meer geldig en een nieuwe 2027-openstelling is nog niet bevestigd."
-    },
-    {
-      "date": "2026-12-02",
-      "type": "corrected",
-      "summary": "Nieuwe officiële aanvraaglink gevonden en open status hersteld; een harde deadline blijft onbekend door tegenstrijdige informatie tussen loket en regelingspagina."
-    },
-    {
-      "date": "2026-12-03",
-      "type": "corrected",
-      "summary": "De huidige aanvraagdeadline op 31 december 2026 vastgelegd nadat zowel de projectenpagina als het aanvraagloket die datum bevestigden; het loket noemt 00.01 uur zonder tijdzone."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "corrected",
+        "summary": "Nieuwe officiële aanvraaglink gevonden en open status hersteld; een harde deadline blijft onbekend door tegenstrijdige informatie tussen loket en regelingspagina."
+      },
+      {
+        "date": "2026-12-03",
+        "type": "corrected",
+        "summary": "De huidige aanvraagdeadline op 31 december 2026 vastgelegd nadat zowel de projectenpagina als het aanvraagloket die datum bevestigden; het loket noemt 00.01 uur zonder tijdzone."
+      },
+      {
+        "date": "2026-12-06",
+        "type": "verified",
+        "summary": "De officiële projectenpagina en het aanvraagloket opnieuw gecontroleerd; open status, einddatum en de veilige laatste indieningsdag blijven ongewijzigd."
       }
     ]
   },
@@ -43344,6 +43349,322 @@
     }
   },
   {
+    "id": "amai-wat-is-jouw-idee-voor-ai",
+    "title": "Wat is jouw idee voor AI?",
+    "providerName": "Kenniscentrum Data & Maatschappij en amai!",
+    "subtype": "AI-ideatiekaarten met workshopdraaiboek",
+    "description": "Met 23 ‘wat als’-vragen in zeven categorieën verkennen deelnemers waar AI iets kan toevoegen aan een eigen vraagstuk. De categoriekaarten beschrijven mogelijke voordelen en nadelen. Het draaiboek helpt een team om het probleem af te bakenen, ideeën te bedenken en daaruit een selectie te maken.",
+    "purpose": "Vanuit een concreet vraagstuk mogelijke AI-toepassingen bedenken en nagaan welke kansen een team over het hoofd ziet.",
+    "audiences": [
+      "Beleidsmakers",
+      "Onderwijsprofessionals"
+    ],
+    "sectors": [
+      "Overheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Implementatie en adoptie",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [],
+    "availabilityText": "De Nederlandstalige kaarten en het draaiboek zijn zonder account te downloaden. Voor de volledige workshop rekent de handleiding op ongeveer tweeënhalf uur.",
+    "sourceUrls": [
+      {
+        "label": "Kaartenset en toelichting van het Kenniscentrum",
+        "url": "https://data-en-maatschappij.ai/tools/tool-ai-ideatiekaarten-2",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de AI-ideatiekaarten (PDF)",
+        "url": "https://data-en-maatschappij.ai/uploads/Tools-downloads/Amai_kaartenset_Update_WEB.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het workshopdraaiboek (PDF)",
+        "url": "https://data-en-maatschappij.ai/uploads/Tools-downloads/Handleiding-Workshop-Wat-is-jouw-idee-voor-AI.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Europese Commissie – artikel 5 van de AI-verordening",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI-ideatiekaarten",
+      "AI-ideeënkaarten",
+      "AI Ideation Cards",
+      "AI-kansen",
+      "AI opportunity framework",
+      "brainstorm",
+      "ontwerpvraag",
+      "workshop",
+      "amai!",
+      "AIxDESIGN"
+    ],
+    "eligibility": "De workshop is toegankelijk voor mensen met weinig AI-ervaring. Het Kenniscentrum noemt onder meer beleidsmakers als doelgroep. Onderwijsteams kunnen een eigen vraagstuk inbrengen.",
+    "notes": "De set is ontwikkeld binnen amai! naar een concept van AIxDESIGN. Een kaart noemt emotieherkenning bij leerlingen als voorbeeld. Artikel 5, lid 1, onder f, van de EU-AI-verordening verbiedt het gebruik van AI om in onderwijsinstellingen emoties uit biometrische gegevens af te leiden, behalve om medische of veiligheidsredenen.",
+    "verificationNote": "De huidige kaartenset bevat 23 vraagkaarten, zoals de aanbodpagina aangeeft. Het bijbehorende draaiboek noemt 24. De telling in de vermelding volgt de kaartenset zelf.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [
+      "oecd-ai-in-government-suitability-canvas",
+      "europese-ai-verordening-ai-act"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de kaartenset, het workshopdraaiboek en de toelichting van de aanbieder."
+      }
+    ]
+  },
+  {
+    "id": "oecd-ai-in-government-suitability-canvas",
+    "title": "AI in Government Suitability Canvas",
+    "providerName": "OECD",
+    "subtype": "Afwegingskader met invulbaar werkblad",
+    "description": "Dit werkblad helpt publieke teams beslissen of AI past bij een concreet probleem. Ze beschrijven het gewenste resultaat, vergelijken oplossingen zonder AI en onderzoeken welke extra waarde AI kan bieden. Daarna beoordelen ze of de benodigde gegevens beschikbaar zijn en of de aanpak uitvoerbaar is.",
+    "purpose": "Onderbouwen of de verwachte meerwaarde van AI opweegt tegen kosten, risico’s en uitvoeringslasten vergeleken met een alternatief zonder AI.",
+    "audiences": [
+      "Beleidsmakers",
+      "Bestuurders",
+      "Onderwijsprofessionals"
+    ],
+    "sectors": [
+      "Overheid"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Implementatie en adoptie"
+    ],
+    "subjects": [],
+    "availabilityText": "Het Engelstalige canvas is beschikbaar als bewerkbare PowerPoint met één werkblad. Het begeleidende OESO-rapport licht de afweging toe in hoofdstuk 2.",
+    "sourceUrls": [
+      {
+        "label": "OESO – canvas en gebruiksinstructie",
+        "url": "https://oecd-opsi.org/toolkits/ai-in-government-suitability-canvas/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het bewerkbare canvas (PowerPoint)",
+        "url": "https://www.oecd-opsi.org/wp-content/uploads/2026/07/AI-in-Government-Suitability-Canvas.pptx",
+        "sourceType": "official"
+      },
+      {
+        "label": "OESO-rapport – figuur 2.1 en toelichting (PDF, p. 25)",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/11/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_d6c47906/ce9b3ad9-en.pdf#page=27",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "OESO",
+      "OECD",
+      "canvas",
+      "AI opportunity framework",
+      "AI-kansen",
+      "afwegingskader",
+      "publieke sector",
+      "alternatieven zonder AI",
+      "meerwaarde",
+      "haalbaarheid"
+    ],
+    "notes": "De OESO ontwikkelde het canvas voor teams in de publieke sector. Een onderwijsteam kan het bijvoorbeeld gebruiken om een AI-assistent bij de studentenbalie te vergelijken met het verduidelijken van de informatie voor studenten.",
+    "verificationNote": "De officiële toolkitpagina, het bewerkbare werkblad en figuur 2.1 van het OESO-rapport zijn gecontroleerd. De toolkitpagina vermeldt alleen 2026 als publicatiejaar van het canvas.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-03",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [
+      "amai-wat-is-jouw-idee-voor-ai"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-03",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de OESO-toolkit, het bewerkbare werkblad en de toelichting in het rapport."
+      }
+    ]
+  },
+  {
+    "id": "harvard-aim2-artificial-intelligence-in-medicine-ii",
+    "title": "Artificial Intelligence in Medicine II",
+    "providerName": "Harvard Medical School – Zitnik Lab",
+    "subtype": "Collegemateriaal met literatuurlijsten",
+    "description": "Harvard Medical School publiceert de slides en literatuurlijsten van alle dertien colleges uit het voorjaar van 2026. De reeks begint met taalverwerking in medische teksten en eindigt met het volgen van gezondheid door de tijd. De weeklinks volgen de volgorde van de cursus.",
+    "purpose": "De oorspronkelijke colleges over kunstmatige intelligentie in geneeskunde en biomedisch onderzoek kunnen raadplegen voor onderwijs en zelfstudie.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Statistiek"
+    ],
+    "keywords": [
+      "medische informatica",
+      "geneeskunde",
+      "biomedisch onderzoek",
+      "AIM2",
+      "BMIF 203",
+      "BMI 702",
+      "medische beeldanalyse",
+      "generatieve AI",
+      "zorg"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de volledige cursus bij Harvard",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Cursusbeschrijving en toelating bij Harvard",
+        "url": "https://dbmi.hms.harvard.edu/education/courses/bmif-203",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 1 · Taalverwerking in medische teksten I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-1",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 2 · Taalverwerking in medische teksten II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-2",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 3 · Generatieve AI en RAG",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-3",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 4 · AI-agenten",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-4",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 5 · Medische beeldanalyse I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-5",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 6 · Medische beeldanalyse II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-6",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 7 · Betrouwbare AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-7",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 8 · AI voor grafen en netwerken I",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-8",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 9 · AI voor grafen en netwerken II",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-9",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 10 · Moleculaire AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-10",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 11 · Multimodale AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-11",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 12 · Ethische en juridische aspecten",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-12",
+        "sourceType": "official"
+      },
+      {
+        "label": "College 13 · Longitudinale AI",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/#week-13",
+        "sourceType": "official"
+      },
+      {
+        "label": "Syllabus van de cursus",
+        "url": "https://zitniklab.hms.harvard.edu/AIM2/syllabus/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De Engelstalige slides en literatuurlijsten zijn gratis en zonder Harvard-account te openen. Deelname aan het Harvard-vak is beperkt. De beoordeelde quizzen worden via Canvas afgenomen. Toegang tot volledige artikelen kan per uitgever verschillen.",
+    "notes": "Oorspronkelijk collegemateriaal van Harvard onder leiding van Marinka Zitnik. Elke weeklink opent het betreffende college in het cursusoverzicht, met de slides en de bijbehorende literatuurlijst.",
+    "verificationNote": "Op 5 december 2026 zijn de dertien weeksecties in de volgorde van het officiële programma gecontroleerd. Alle dertien slidebestanden openden als PDF en alle dertien literatuurlijsten als openbare collegepagina. De syllabus en de beschrijving bij BMIF 203 geven de onderwijs- en toelatingscontext.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-05",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-05",
+        "type": "added",
+        "summary": "De dertien colleges uit de voorjaarseditie 2026 opgenomen met verwijzingen naar het oorspronkelijke Harvard-materiaal."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
     "id": "kennisnet-ppo-onderzoekssessie-generatieve-ai-vo",
     "title": "Onderzoekssessie Pedagogisch Perspectief op Onderwijstechnologie – generatieve AI",
     "providerName": "Kennisnet en Universiteit Utrecht",
@@ -43393,7 +43714,7 @@
       "kennisnet"
     ],
     "status": "available",
-    "lastVerified": "2026-12-03",
+    "lastVerified": "2026-12-06",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -43464,7 +43785,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-12-03",
+    "lastVerified": "2026-12-06",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],

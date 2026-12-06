@@ -930,6 +930,153 @@
       "decision": "rejected",
       "decidedAt": "2026-12-03T08:41:28+01:00",
       "reason": "De SURF-privacycommunity is rechtstreeks bereikbaar. De verdwenen overzichtslink 'Lid worden' is navigatie en geen zelfstandig AI-onderwijsaanbod of wijziging van een canoniek record."
+    },
+    {
+      "proposalId": "proposal-dc3311ec9ecefe23",
+      "evidenceHash": "9b011615fe75e63be12b23e732e8a54e37c962373e148f14d48e9d37fe4f1b82",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het verschil betreft een verdwenen historische NWO-deadline uit het algemene calloverzicht. Het signaal heeft geen doelrecord en onderbouwt geen actuele AI-onderwijscall of canonieke correctie."
+    },
+    {
+      "proposalId": "proposal-5258306806212a21",
+      "evidenceHash": "99bdffc49614d2f441a130cf196a8a2ce9ddf0e7ac394ce63720394de08f6edc",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De wijziging is een herschikking van het brede Erasmus+-deadlineoverzicht. De voor het Atlas-record relevante KA240-deadline blijft officieel 9 maart 2027 om 12.00 uur Nederlandse tijd; er is geen recordcorrectie nodig."
+    },
+    {
+      "proposalId": "proposal-be2db468120d44b9",
+      "evidenceHash": "3cd42dad9f456c352073b25e6e0ec1b03d4864f1c05429b7dc6601342ba5e2e8",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het verdwenen TNO-overzichtsitem is een beschouwend nieuws- of inzichtartikel zonder gekoppeld Atlas-record, aanvraagroute of zelfstandig onderwijsaanbod."
+    },
+    {
+      "proposalId": "proposal-8b204f2f45e78f4c",
+      "evidenceHash": "bb7c93b113e9158c653e971bcdb3b4c18357874cf49878b0e2c40b771e4a67c1",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De UNESCO-vermelding kondigt Digital Learning Week van 2 tot en met 5 september 2025 aan. Dit verstreken evenement is geen nieuw actueel aanbod."
+    },
+    {
+      "proposalId": "proposal-1cd51a3bd558d164",
+      "evidenceHash": "6f7916d7673306a98b13ecfe9f03be56099e927d77318b41c99169dd3c15b1dd",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen NWO-vermelding betreft arbeidsmarkt, energietransitie en digitalisering in de gebouwde omgeving. Het signaal toont geen specifieke AI-onderwijsroute en heeft geen gekoppeld Atlas-record."
+    },
+    {
+      "proposalId": "proposal-953740fd1c8f9d92",
+      "evidenceHash": "6eb3a56d4db3ebd9fdaf3a8b61709d992a353147637fca9bb8c5a9a7360e8591",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De SURF-privacycommunity is een algemene themapagina en geen zelfstandig AI-onderwijsmateriaal, training of regeling; een andere bewijsversie is eerder om dezelfde reden afgewezen."
+    },
+    {
+      "proposalId": "proposal-e1f18220de74e666",
+      "evidenceHash": "70b35959f0e2f50a87b8e6d7aeb0b393b92f56b00c2f1a3eedeb5aea2c7e6a86",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De canonieke UNESCO-publicatiepagina en de gekoppelde rapportlink zijn rechtstreeks bereikbaar. Alleen de link in het thematische overzicht verdween; het bestaande record blijft correct."
+    },
+    {
+      "proposalId": "proposal-5941914f3e8a7688",
+      "evidenceHash": "3f1478cdc1680b63865a1973d656a9684bb880eb96eedcbd57cb86088abf2c28",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen Edustandaard-vermelding is een werkgroepbijeenkomst over onderwijssemantiek zonder aangetoonde AI-component of gekoppeld Atlas-record."
+    },
+    {
+      "proposalId": "proposal-d2fb9aa49bdd9ef6",
+      "evidenceHash": "374ca1fb8827081eb187e9e97aa39d13f13f7abf20ab7994d01090c8e27729ad",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen SURF-link is een oproep voor een werkgroep interoperabiliteit in onderwijslogistiek. Het signaal toont geen specifieke AI-inhoud of zelfstandig aanbod voor de Atlas."
+    },
+    {
+      "proposalId": "proposal-b177f92ad1104592",
+      "evidenceHash": "241275a19bcd79374470b93168a639d3db668975e4497a6e09ce8c6d800341e6",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen SURF-link betreft de algemene community onderwijslogistiek en geen afzonderlijke AI-les, training, regeling of toepasbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-a1e714d83d86074d",
+      "evidenceHash": "6f79290650497ad0acb2fc134caffa7c6531487cff2b6d1350d8cd2bd1b4ddd7",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het SURF-stuk over SXSW 2026 is een trend- en reflectieartikel en geen zelfstandig onderwijsaanbod of herbruikbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-8ab74771bb650c6d",
+      "evidenceHash": "582c5a2b31e599fe5a8028c451e3881cd761fc14ba480e5f67c2e9c03cffcffc",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen overzichtslink wijst naar de algemene SURF-privacycommunity. Afwezigheid uit het SURF-hoofdoverzicht onderbouwt geen wijziging van een canoniek Atlas-record."
+    },
+    {
+      "proposalId": "proposal-174f96341790fef1",
+      "evidenceHash": "5484f7250ab8654617a91bad5beef14b9d56c251e40739817b66380ce58a8291",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De MBO Digitaal-blog 'Wat moeten we vooral niet aan AI overlaten' is een beschouwende bijdrage en ontsluit geen afzonderlijke les, training of uitvoerbaar werkmateriaal."
+    },
+    {
+      "proposalId": "proposal-d80b79285534ab93",
+      "evidenceHash": "955cc9f7355a1c3009a4fccc4dfa709aabed235b774fdc54191aaa06ddcd3597",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het SURF-artikel beschrijft een cloudinfrastructuurexperiment en geen zelfstandig AI-onderwijsaanbod; het later verdwenen overzichtsitem verandert dat oordeel niet."
+    },
+    {
+      "proposalId": "proposal-e9e10bec6428ad46",
+      "evidenceHash": "9311e780c3edb6f13aa29129ea40916c6e0eec3a4c7025e1a5e15cd956799ccc",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Hetzelfde algemene cloudinfrastructuurartikel is uit het SURF-overzicht verdwenen. Er is geen gekoppeld record of canonieke AI-onderwijswijziging."
+    },
+    {
+      "proposalId": "proposal-d410d33705eb8ca1",
+      "evidenceHash": "5dde3c42ce6c5ec87a4e417e7772fd9d33c0531a34744609a73e07d46982bf2e",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De NKO-vermelding gaat over kansrijke aanpakken uit de praktijk zonder aangetoonde AI-route of gekoppeld Atlas-record. Verdwijnen uit een open-callsfilter onderbouwt geen Atlas-correctie."
+    },
+    {
+      "proposalId": "proposal-9f6ae5b5a32bc382",
+      "evidenceHash": "80d75ad6fcf3fac4bb59ff301e181b439f7b11892be4d047face2cef2956fd50",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De verdwenen MBO Digitaal-vermelding is een persoonlijke blog over David Van Reybrouck zonder aangetoonde AI-inhoud of zelfstandig onderwijsaanbod."
+    },
+    {
+      "proposalId": "proposal-ecc4511502ec372b",
+      "evidenceHash": "95cfdf4d55842a43113730e3981eb91174594af0bdb7e37ef1874ddee51f1070",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het trendartikel over SXSW 2026 is uit het SURF-overzicht verdwenen. Het was geen zelfstandig aanbod en heeft geen gekoppeld Atlas-record."
+    },
+    {
+      "proposalId": "proposal-a5d5458affd29bbe",
+      "evidenceHash": "4b0e0f805c0082649866bd9dffa625c1d1134e57940b88bae8c09b128f1d73a3",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het verdwenen SURF-stuk beschrijft infrastructuur voor Nederlandse spraakherkenning en geen zelfstandige les, training of regeling; er is geen doelrecord."
+    },
+    {
+      "proposalId": "proposal-3c11477a8ff27171",
+      "evidenceHash": "5e20fdf7aea0c2b3316df52cf65f1fe3a6629012d00c66431537e70257ab34e0",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "De SURF-pagina is een algemene werkgroep voor bibliotheken en open online onderwijs en toont geen specifieke AI-inhoud of zelfstandig onderwijsaanbod."
+    },
+    {
+      "proposalId": "proposal-375e944cfea327f9",
+      "evidenceHash": "4619f05dae1a452cbf1dec577a7a89f8d71838d214b8784eebbdedd439789968",
+      "decision": "rejected",
+      "decidedAt": "2026-12-06T09:05:00+01:00",
+      "reason": "Het Perusall-praktijkverhaal gaat over sociaal annoteren voorafgaand aan de les en bevat in het signaal geen aangetoonde AI-component of zelfstandige nieuwe toolbron."
     }
   ]
 }
