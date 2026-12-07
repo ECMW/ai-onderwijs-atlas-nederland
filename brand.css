@@ -662,3 +662,20 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory [data-selection-actions] { margin-block-start: .35rem; }
 .lesson-directory .directory-jumps > summary { color: var(--brand-bluegray-deep); }
 .lesson-directory [data-copy-feedback]:empty { margin: 0; }
+
+.catalog-home .catalog-intro { padding: .8rem 1.25rem 0; }
+.catalog-home .catalog-intro h1 { position: static; width: auto; height: auto; margin: 0; clip: auto; white-space: normal; }
+.catalog-home .sidebar-title, .catalog:not(.catalog-home) .home-submit { display: none; }
+.catalog-home .home-submit { margin-inline: 1rem; }
+.card-extra { padding: 0 1rem .5rem; }
+.card-extra summary { display: list-item; width: fit-content; padding-block: .65rem; cursor: pointer; }
+.listing-row .offer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+@media (max-width: 767px) {
+  .catalog-home .catalog-intro { padding: .65rem .75rem 0; }
+  .catalog-home .catalog-intro h1 { font-size: 1.55rem; }
+  .catalog-sidebar > .sidebar-title { display: none; }
+  .practice-link small { max-width: 100%; white-space: normal; }
+  .offer-main-actions { align-items: start; }
+  .catalog-home .catalog-sidebar > .mobile-filter { display: inline-flex; width: auto; margin: 0 .4rem .3rem .8rem; }
+  .catalog-home .home-submit { margin: 0 .4rem .3rem; font-size: .88rem; }
+}
