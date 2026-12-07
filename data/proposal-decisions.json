@@ -1077,6 +1077,111 @@
       "decision": "rejected",
       "decidedAt": "2026-12-06T09:05:00+01:00",
       "reason": "Het Perusall-praktijkverhaal gaat over sociaal annoteren voorafgaand aan de les en bevat in het signaal geen aangetoonde AI-component of zelfstandige nieuwe toolbron."
+    },
+    {
+      "proposalId": "proposal-06eb4b18dcd9529a",
+      "evidenceHash": "7e0dcfe9ea5a85f3a576447b40bd392754fa662464e1995777501f34e436cafc",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Het SURF-stuk is een algemeen verslag van De Onderwijsdagen 2026 en geen zelfstandig AI-onderwijsaanbod of aanvraagroute."
+    },
+    {
+      "proposalId": "proposal-0880b21ec609260d",
+      "evidenceHash": "e8bedabc518fec3584ec4bbab91f6633d5e9b18b4ea227f4124062b80b99d163",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Het ECIO-artikel gaat over inclusieondersteuning en toont geen AI-component of zelfstandig Atlas-aanbod."
+    },
+    {
+      "proposalId": "proposal-6bfd89ed9a98c416",
+      "evidenceHash": "0323a06dfb57671e62082e8c738ac9026b9ca3d20f00c957ec10179dab0e9b69",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Dit is algemene navigatie naar de SURF-community onderwijslogistiek zonder specifieke AI-inhoud of zelfstandig aanbod."
+    },
+    {
+      "proposalId": "proposal-995abdfb1fc712b7",
+      "evidenceHash": "a83595e2c3e8ab9062156e456909bfc7919ca5924d8657c2b933407b43f671e9",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De verdwenen werkgroeplink is algemene communitynavigatie zonder AI-inhoud of gekoppeld Atlas-record."
+    },
+    {
+      "proposalId": "proposal-c99ecce6e42b19d2",
+      "evidenceHash": "bd5306b319a7fa30e15725cd3918501e6e9cddbf9cbed873fce3b2fb500d835c",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De oproep betreft interoperabiliteit binnen onderwijslogistiek en bevat geen aangetoonde AI-component of zelfstandig Atlas-aanbod."
+    },
+    {
+      "proposalId": "proposal-ec23b25f8f4bb6bd",
+      "evidenceHash": "e4b55f96b9da21a5327b5f40e10c0b4b3f635b3692b3066b8c0a339cde54a4af",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Het Tech Trends 2028-stuk is een trend- en reflectieartikel, geen zelfstandig bruikbaar onderwijsaanbod."
+    },
+    {
+      "proposalId": "proposal-47ee448437e6ed3b",
+      "evidenceHash": "f07673e0360b6ddc3a35b6479bb89604d2f95ea7c14de479316c74ed47115d77",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Dit is een persoonlijke CPB-contactlink en geen aanbod, bronrecord of inhoudelijke wijziging."
+    },
+    {
+      "proposalId": "proposal-518777f3a4ba1ec8",
+      "evidenceHash": "6313b4f1ed5e46cb890fdb11a14649f58b0d631954c1745c70ecd9e8a383e110",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Dit is een persoonlijke CPB-contactlink en geen aanbod, bronrecord of inhoudelijke wijziging."
+    },
+    {
+      "proposalId": "proposal-523e88dc584ad802",
+      "evidenceHash": "1f572fed82ae2e16ef5f0bd4c66ea2d37dc9ccd988d5b976975af4682ab52fba",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Dit is een generieke CPB-contactlink en geen aanbod, bronrecord of inhoudelijke wijziging."
+    },
+    {
+      "proposalId": "proposal-5d0ea852bd803fbd",
+      "evidenceHash": "b70d4379c1d66e556a81a9d22ae2a4dc17fe67d722bacc1c23e0695cd1621d44",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "Dit is een persoonlijke CPB-contactlink en geen aanbod, bronrecord of inhoudelijke wijziging."
+    },
+    {
+      "proposalId": "proposal-7965da5a2e5feecd",
+      "evidenceHash": "332dfdc344a6dc065b2e8d284f2f2c58100f7eef077f03064f1e225e0cf8c6fd",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De verdwenen CPB-contactlink wijst op rotatie van een navigatietoken en niet op wijziging van de canonieke publicatie."
+    },
+    {
+      "proposalId": "proposal-7af475f61a1d97a6",
+      "evidenceHash": "8be730e62fb8dde7e84d05a8bab368fec313e75925e42fe02c9dad8a19e7832d",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De CPB-link naar een niet-beschikbare Engelse versie is navigatie en geen zelfstandig aanbod of recordwijziging."
+    },
+    {
+      "proposalId": "proposal-ba5e8c94ea081034",
+      "evidenceHash": "332b376c52ce2483e25aed12e5d5f31f61e19fab73b0c648493e8531466b3ead",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De verdwenen CPB-contactlink wijst op rotatie van een navigatietoken en niet op wijziging van de canonieke publicatie."
+    },
+    {
+      "proposalId": "proposal-c3b529ad71d1c96d",
+      "evidenceHash": "a512231ab1e27597965355914b1d02def0a65d88fb61d8e40e61d1dc62f75403",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De verdwenen CPB-contactlink wijst op rotatie van een navigatietoken en niet op wijziging van de canonieke publicatie."
+    },
+    {
+      "proposalId": "proposal-fa00c662fa1260d9",
+      "evidenceHash": "75d56077fb4f46d23147702b752fb80dd6ecb2037f01efeaf1d64b2f63a1ced4",
+      "decision": "rejected",
+      "decidedAt": "2026-12-07T21:15:00+01:00",
+      "reason": "De verdwenen generieke CPB-contactlink wijst op rotatie van een navigatietoken en niet op wijziging van de canonieke publicatie."
     }
   ]
 }
