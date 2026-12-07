@@ -1250,7 +1250,7 @@ test('the compact catalogue keeps order, detail links, funding deadlines and che
   assert.doesNotMatch(list, /class="offer-facts"|class="description"/);
 });
 
-test('every offer fact groups its own label and value before the description, actions and comparison control', () => {
+test('the description precedes offer facts, actions and the comparison control', () => {
   const item = {...record('workshop', '2026-10-05'), recordType:'training', legacyType:'Training',
     description:'Beschrijving met <persoonlijke> keuze.', language:['nl'], costType:'free', sectors:['HBO','WO'],
     applicationDeadline:'2026-11-20', startDate:'2026-12-01', endDate:'2026-12-03', commercialStatus:'commercial',
@@ -1264,7 +1264,7 @@ test('every offer fact groups its own label and value before the description, ac
   assert.deepEqual(labels, ['Verschenen op','Aanbieder','Status','Aanmelddeadline','Periode','Commercieel karakter','Kosten','Toegang','Taal','Voor wie','Sectoren']);
   assert.match(facts, /commercial-label is-commercial/);
   assert.match(facts, /<div class="sector-chips"><span>HBO<\/span><span>WO<\/span><\/div>/);
-  const sections = ['class="type-label"','<h2>','<dl','</dl>','<p class="description">Beschrijving met &lt;persoonlijke&gt; keuze.</p>',
+  const sections = ['class="type-label"','<h2>','<p class="description">Beschrijving met &lt;persoonlijke&gt; keuze.</p>','<dl','</dl>',
     'class="card-actions','>Bekijk details</a>','>Delen via e-mail</a>','data-sheet-pick='];
   const order = sections.map(section => html.indexOf(section));
   assert.ok(order.every((position,index) => position >= 0 && (!index || position > order[index-1])));
@@ -1569,7 +1569,7 @@ test('VSO is absent from sector filters and visible sector labels', () => {
   assert.ok(!api.simpleCard(item).includes('<span>VSO</span>'));
   assert.ok(!api.offerFacts(item).includes('VSO'));
 });
-test('offer cards show all public sectors and give the official source after the access terms', () => {
+test('offer cards show all public sectors and expose paid or restricted access before the source', () => {
   const item = {
     ...record('leskaart'),
     offerCategory: 'materials',
@@ -1583,7 +1583,9 @@ test('offer cards show all public sectors and give the official source after the
   for (const sector of item.sectors) assert.ok(html.includes(`<span>${sector}</span>`), sector);
   const officialAction = html.match(/<a [^>]*href="https:\/\/example\.org\/leskaart"[^>]*>Bekijk materiaal&nbsp;↗<\/a>/);
   assert.ok(officialAction);
-  assert.ok(html.indexOf('<dt>Toegang</dt>') < officialAction.index);
+  assert.ok(html.includes('<dt>Toegang</dt>'));
+  const paid = load([item]).simpleCard({...item, accessType:'paid', costType:'paid'});
+  assert.ok(paid.indexOf('<dt>Toegang</dt>') < paid.indexOf('class="card-cta primary"'));
   assert.ok(officialAction.index < html.indexOf('>Bekijk details</a>'));
   assert.ok(html.includes('>Delen via e-mail</a>'));
   assert.ok(!html.includes('https://example.org/secondary'));
@@ -3094,9 +3096,21 @@ test('language can be combined with sector and is preserved in task links and th
   const filters = api.catalogFilterPanel(['materials'], ['Docenten'], ['Voorbeeld']);
   assert.match(filters, /data-facet="language" value="nl"\s+checked\s*><span>Nederlands<\/span><small>2<\/small>/);
   assert.match(filters, /<span>Engels<\/span><small>2<\/small>/);
-  assert.match(api.resultsMarkup(), /class="practice-link" href="[^"]*language=nl[^"]*q=les/);
+  assert.match(api.resultsMarkup(), /class="practice-link" href="[^"]*language=nl[^"]*type=materials/);
   assert.match(api.resultsMarkup(), /data-remove="language\|nl">Nederlands ×/);
   assert.match(api.resultsMarkup(), /<dt>Taal<\/dt><dd>Nederlands, Engels<\/dd>/);
   assert.match(api.meetingSheetMarkup(), /<dt>Taal<\/dt><dd>Nederlands<\/dd>/);
   assert.match(api.stateHref(), /language=nl/);
+});
+
+test('ordinary Dutch material queries find the maker and preserve sector when broadening', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  const hits = q => api.recordsForCriteria({q}).map(record => record.id).sort();
+  assert.deepEqual(hits('beslisbomen'), hits('beslisboom'));
+  assert.ok(hits('beslisboom').includes('codehs-sorting-with-decision-trees'));
+  assert.ok(api.recordsForCriteria({q:'AI in een podcast vermelden'}).some(row => row.providerName === 'NPO'));
+  const html = load(materials, '#zoeken?sector=PO&q=beslisboom+groep+4').resultsMarkup();
+  assert.match(html, /href="(?=[^"]*sector=PO)(?=[^"]*q=beslisboom(?:&amp;|"))[^"]*">Zoek alleen op/);
 });

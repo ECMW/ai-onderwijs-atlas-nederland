@@ -57,7 +57,9 @@
     'ai infrastructuur': 'Data en infrastructuur', ethiek: 'Publieke waarden en ethiek'
   };
   const SYNONYMS = [
-    ['ecosysteem', 'ecosystemen'],
+    ['ecosysteem', 'ecosystemen'], ['beslisboom', 'beslisbomen'],
+    ['deepfake', 'deepfakes', 'nepbeeld', 'nepbeelden'],
+    ['werkblad', 'werkbladen', 'leerlingblad', 'knipblad'],
     ['ai literacy', 'ai geletterdheid'], ['toetsen', 'toetsing', 'examinering'],
     ['lesontwerp', 'lesvoorbereiding', 'lesplanning', 'lesplan', 'lesplannen'],
     ['privacy', 'avg', 'persoonsgegevens'], ['ai wet', 'ai act', 'ai verordening'],
@@ -118,7 +120,7 @@
     Hulpmiddel: ['hulpmiddel'], Organisatie: ['organisatie', 'kennisorganisatie', 'instelling'],
     'Subsidie of call,Subsidie': ['subsidie', 'subsidies', 'call', 'calls']
   };
-  const QUERY_STOPWORDS = new Set(['ik', 'ben', 'wij', 'zijn', 'zoek', 'zoeken', 'iets', 'over', 'voor', 'de', 'het', 'een', 'en', 'of', 'naar', 'graag', 'wil', 'willen', 'nodig', 'informatie']);
+  const QUERY_STOPWORDS = new Set(['ik', 'ben', 'wij', 'zijn', 'zoek', 'zoeken', 'iets', 'over', 'voor', 'de', 'het', 'een', 'en', 'of', 'naar', 'graag', 'wil', 'willen', 'nodig', 'informatie', 'in']);
   const SECTOR_QUERY_NAMES = {
     PO: ['primair onderwijs', 'basisonderwijs', 'basisschool', 'basisscholen'],
     VO: ['voortgezet onderwijs', 'middelbare school', 'middelbare scholen'],
@@ -291,7 +293,7 @@
     Privacyprofessionals: 'Privacyprofessional', Onderzoekers: 'Onderzoeker', Studenten: 'Student', Leerlingen: 'Leerling' }[value] || value);
 
   const recordText = record => normalize([
-    record.title, record.description, record.purpose, record.providerName,
+    record.title, record.description, record.purpose, record.providerName, record.availabilityText,
     record.lessonStart ? 'les lesstart lesstarts' : '', record.lessonStart?.question, record.lessonStart?.level,
     record.lessonStart?.task, record.lessonStart?.learningGoal, record.lessonStart?.activityType,
     ...(record.authors || []), record.isbn, record.bookCategory, record.legacyType, record.subtype, record.status, ...(record.audiences || []), ...(record.sectors || []),
@@ -494,6 +496,10 @@
     const assignmentRules = tokens.some(token => ASSIGNMENT_RULE_TERMS.has(token)) && studentAssignmentQuestion(normalized);
     const learnerAudiences = assignmentRules ? ['Studenten', 'Leerlingen'].filter(role =>
       tokens.includes(normalize(role)) || tokens.includes(normalize(personaLabel(role)))) : [];
+    if (tokens.includes('ai') && tokens.includes('vermelden')) {
+      const group = groups.find(alternatives => alternatives.some(words => words.join(' ') === 'vermelden'));
+      if (group) group.push(['transparantie']);
+    }
     const plan = {normalized, groups, assignmentRules, learnerAudiences, sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
     if (searchPlans.size >= 50) searchPlans.delete(searchPlans.keys().next().value);
     searchPlans.set(normalized, plan);
@@ -541,7 +547,10 @@
     const query = normalize(criteria.q);
     const title = normalize(record.title);
     let score = queryMatchQuality(record, criteria.q) * 100 + (title === query ? 100 : phrasePresent(title, query) ? 60 : 0);
-    queryTerms(criteria.q).forEach(term => {
+    if (/^ai in de (?:klas|les)$/.test(query) && record.offerCategory === 'materials' && record.status === 'available') score += 150;
+    const terms = queryTerms(criteria.q);
+    if (!query.includes(' ') && terms.some(term => phrasePresent(title, term))) score += 100;
+    terms.forEach(term => {
       if (normalize(recordThemes(record).join(' ')).includes(term)) score += 25;
       if (normalize((record.keywords || []).join(' ')).includes(term)) score += 20;
       if (normalize(record.description).includes(term)) score += 8;
@@ -1262,10 +1271,26 @@
   function sheetPickMarkup(record, label = 'Kies voor vergelijking of overleg') {
     return `<label class="sheet-pick"><input type="checkbox" data-sheet-pick="${escapeHtml(record.id)}" aria-label="${label}: ${escapeHtml(record.title)}" ${sheetPicks.has(record.id) ? 'checked' : ''}> ${label}</label>`;
   }
+  const sentenceBreaks = Intl.Segmenter && new Intl.Segmenter('nl', {granularity:'sentence'});
+  function cardSummary(record) {
+    const text = (isFunding(record) ? record.purpose || '' : record.description || record.purpose || '').trim();
+    if (text && sentenceBreaks) {
+      for (const {segment} of sentenceBreaks.segment(text)) return segment.trim();
+    }
+    return text;
+  }
+  function cardSourceLink(record) {
+    const source = primarySource(record);
+    if (!source) return '';
+    const action = escapeHtml(sourceActionLabel(record));
+    return `<a class="card-cta primary" href="${escapeHtml(source.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer" aria-label="${action}: ${escapeHtml(record.title)}">${action}&nbsp;↗</a>`;
+  }
   function catalogueResult(record) {
     if (!compactResults) return simpleCard(record, true);
     const sectors = (record.sectors || []).filter(sector => sector !== 'VSO').join(', ');
-    const context = [record.providerName, sectors];
+    const context = [record.providerName, sectors, languageList(record)];
+    if (!isFunding(record) && record.status !== 'available') context.push(displayStatus(record));
+    if (['restricted', 'paid', 'registration_required'].includes(record.accessType)) context.push(accessLabel(record));
     if (state.sort === 'added' || isPublicationSort()) {
       const added = state.sort === 'added';
       const date = added ? addedDate(record) : publicationDate(record);
@@ -1277,12 +1302,13 @@
       · ${practicalDates(record)}</p>` : '';
     return `<article class="listing-row" data-record-id="${escapeHtml(record.id)}" data-offer-card>
       <div><h2><a href="#item/${escapeHtml(record.id)}">${escapeHtml(record.title)}</a></h2>
+        <p class="listing-summary">${escapeHtml(cardSummary(record))}</p>
         ${summary ? `<p class="listing-context">${summary}</p>` : ''}${funding}</div>
-      <div class="offer-links">${sheetPickMarkup(record, 'Vergelijken')}</div></article>`;
+      <div class="offer-links">${cardSourceLink(record)}${sheetPickMarkup(record, 'Vergelijken')}</div></article>`;
   }
   function simpleCard(record, showPublicationDate = false, recency = null) {
     const sectors = (record.sectors || []).filter(sector => sector !== 'VSO');
-    const sourceItem = primarySource(record);
+    const material = record.offerCategory === 'materials';
     const detailLabel = lessonForSectors(record, values('sector')) ? `Lesstart · ${record.lessonStart.level}` : 'Bekijk details';
     const commercial = commercialBadge(record);
     const funding = isFunding(record);
@@ -1297,26 +1323,30 @@
       dateFact = cardFact(label, date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(dateLabel(date))}</time>` :
         (added ? 'Toevoegdatum onbekend' : 'Publicatiedatum onbekend'));
     }
+    const costFact = cardFact('Kosten', escapeHtml(costLabel(record)));
+    const accessFact = cardFact('Toegang', escapeHtml(accessLabel(record)));
+    const audienceFact = cardFact('Voor wie', escapeHtml(factValue((record.audiences || []).join(', '))));
+    const ordinaryAccess = material && record.accessType === 'public' && record.costType === 'free';
     return `<article class="result-card" data-record-id="${escapeHtml(record.id)}" data-offer-card>
       <div class="card-body"><span class="type-label">${escapeHtml(offerLabel(record))}</span>
         <h2><a href="#item/${escapeHtml(record.id)}">${escapeHtml(record.title)}</a></h2>
+        <p class="description">${escapeHtml(cardSummary(record))}</p>
         <dl class="offer-facts">${dateFact}
           ${cardFact('Aanbieder', escapeHtml(factValue(record.providerName)))}
-          ${cardFact('Status', `<span class="status-text ${trustTone(record)}">${escapeHtml(displayStatus(record))}</span>`)}
+          ${material && record.status === 'available' ? '' : cardFact('Status', `<span class="status-text ${trustTone(record)}">${escapeHtml(displayStatus(record))}</span>`)}
           ${opening ? cardFact('Aanvragen vanaf', `<time datetime="${opening}">${escapeHtml(dateLabel(opening))}</time>`) : ''}
           ${practicalDateRows(record).map(([label, value]) => cardFact(label || 'Aanvraagperiode', value)).join('')}
           ${commercial ? cardFact('Commercieel karakter', commercial) : ''}
           ${funding ? cardFact('Aanvragers', escapeHtml(fundingApplicants(record))) :
-            cardFact('Kosten', escapeHtml(costLabel(record))) + cardFact('Toegang', escapeHtml(accessLabel(record))) + cardFact('Taal', escapeHtml(languageList(record)))}
+            (ordinaryAccess ? '' : costFact + accessFact) + cardFact('Taal', escapeHtml(languageList(record)))}
           ${amount && amount !== 'Varieert' ? cardFact('Bedrag', escapeHtml(amount)) : ''}
-          ${cardFact('Voor wie', escapeHtml(factValue((record.audiences || []).join(', '))))}
+          ${material ? '' : audienceFact}
           ${sectors.length ? cardFact('Sectoren', `<div class="sector-chips">${sectors.map(sector => `<span>${escapeHtml(sector)}</span>`).join('')}</div>`) : ''}
         </dl>
-        <p class="description">${escapeHtml(factValue(record.description))}</p>
       </div>
       <div class="card-actions offer-links">
         <div class="offer-main-actions">
-          ${sourceItem ? `<a class="card-cta primary" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(sourceActionLabel(record))}: ${escapeHtml(record.title)}">${escapeHtml(sourceActionLabel(record))}&nbsp;↗</a>` : ''}
+          ${cardSourceLink(record)}
           <div class="offer-secondary-actions">
             <a class="card-cta" href="#item/${escapeHtml(record.id)}" aria-label="${escapeHtml(detailLabel)}: ${escapeHtml(record.title)}">${escapeHtml(detailLabel)}</a>
             <a class="card-cta share-email" href="${escapeHtml(emailShareHref(record))}" aria-label="Delen via e-mail: ${escapeHtml(record.title)}">Delen via e-mail</a>
@@ -1324,6 +1354,7 @@
         </div>
         ${showPublicationDate ? sheetPickMarkup(record) : ''}
       </div>
+      ${material ? `<details class="card-extra"><summary>${ordinaryAccess ? 'Kosten, toegang en doelgroep' : 'Doelgroep'}</summary><dl class="offer-facts">${(ordinaryAccess ? costFact + accessFact : '') + audienceFact}</dl></details>` : ''}
     </article>`;
   }
 
@@ -1669,7 +1700,7 @@
     }).map(([id, sheet]) => ({href:'#' + id, label:sheet.title, meta:sheet.level + ' · ' + sheet.activity}));
   }
   function isLessonSelection(criteria) {
-    return (criteria.q === 'les' && criteria.type === 'materials') || ['lesstart', 'lesstarts'].includes(normalize(criteria.q));
+    return ((!criteria.q || criteria.q === 'les') && criteria.type === 'materials') || ['lesstart', 'lesstarts'].includes(normalize(criteria.q));
   }
   function matchingWorksheetRoutes(criteria) {
     return worksheetRoutes(criteria.q, criteria, isLessonSelection(criteria));
@@ -1777,6 +1808,21 @@
         if (count) return {candidate:topic, count};
       }
     }
+    // Suggest a single subject only when a title or keyword in the selection names it.
+    const words = [...new Set(question.split(' '))];
+    if (words.length > 1) {
+      const topics = words.filter(word => word.length >= 4 && !QUERY_STOPWORDS.has(word) && !REQUEST_WORDS.has(word));
+      const bounded = recordsForCriteria({...state, q:''});
+      const suggestions = topics.map(candidate => {
+        const named = bounded.filter(record => (record.keywords || []).some(keyword => normalize(keyword) === candidate)
+          || normalize(record.title).split(' ').includes(candidate)).length;
+        return {candidate, named};
+      }).filter(item => item.named).sort((a,b) => a.named - b.named);
+      if (suggestions.length) {
+        const {candidate} = suggestions[0];
+        return {candidate, count:recordsForCriteria({...state, q:candidate}).length, broader:true};
+      }
+    }
     const rawCandidates = [
       ...themeOptions(), ...SYNONYMS.flat(),
       ...records.map(record => record.providerName).filter(Boolean)
@@ -1811,7 +1857,7 @@
   const CURRENT_FUNDING_STATUSES = [STATUS_LABELS.open_call, ...ANNOUNCED_FUNDING_STATUSES];
   const FUNDING_CRITERIA = { type: FUNDING_TYPES.join(','), status: CURRENT_FUNDING_STATUSES.join(',') };
   const PRACTICE_ROUTES = [
-    { label: 'Een les voorbereiden', detail: 'Opdrachten voor de klas en lesmateriaal', criteria: { q: 'les', type: 'materials' } },
+    { label: 'Een les voorbereiden', detail: 'Opdrachten voor de klas en lesmateriaal', criteria: { type: 'materials' } },
     { label: 'Een toets herontwerpen', detail: 'Een toetsafspraak maken en toetsmateriaal vinden', criteria: ASSESSMENT_CRITERIA },
     { label: 'AI-afspraken maken', detail: 'Een teamproef opzetten en afspraken vinden', criteria: AGREEMENT_CRITERIA },
     { label: 'Scholing vinden', detail: 'Cursussen, workshops en trainerskits', criteria: { type: 'Training', status: 'Direct beschikbaar' } },
@@ -2486,7 +2532,7 @@
     if (state.sort !== 'relevant' && new URLSearchParams(location.hash.split('?')[1]).has('sort')) context.sort = state.sort;
     if (isFundingSelection()) return fundingNavigation(context);
     if (state.q || FILTER_KEYS.some(key => !['sector', 'vak', 'audience', 'language'].includes(key) && values(key).length)) {
-      const task = PRACTICE_ROUTES.find(route => Object.entries(route.criteria).every(([key, value]) => state[key] === value));
+      const task = PRACTICE_ROUTES.find(route => (!state.q || route.criteria.q || isLessonSelection(state)) && Object.entries(route.criteria).every(([key, value]) => state[key] === value));
       let work = '';
       if (isLessonSelection(state)) {
         const materials = stateHref({ q: '', type: 'materials', language: 'nl', cost: 'Gratis' });
@@ -2641,7 +2687,7 @@
     const relaxations = relaxationSuggestions(worksheetCount);
     const notice = worksheetCount ? '<p>Geen andere treffers in de catalogus.</p>' :
       `<span class="eyebrow">Geen exacte match</span><h2>We helpen u verder</h2>${alternative ?
-        `<a class="alternative" href="${escapeHtml(stateHref({ q: alternative.candidate }))}">Bedoelde u <strong>${escapeHtml(alternative.candidate)}</strong>? <span>${alternative.count} ${alternative.count === 1 ? 'resultaat' : 'resultaten'}</span></a>` :
+        `<a class="alternative" href="${escapeHtml(stateHref({ q: alternative.candidate }))}">${alternative.broader ? 'Zoek alleen op' : 'Bedoelde u'} <strong>${escapeHtml(alternative.candidate)}</strong>${alternative.broader ? '' : '?'} <span>${alternative.count} ${alternative.count === 1 ? 'resultaat' : 'resultaten'}</span></a>` :
         `<p>${state.q ? 'Uw zoekopdracht levert binnen deze selectie geen resultaten op.' : 'Er is geen aanbod met deze combinatie van filters.'}</p>`}`;
     return `<div class="empty">${notice}
       ${actions}
@@ -2686,7 +2732,7 @@
     const outcome = selectedSearch ? (resultRecords.length || onlyAtlas ? ' data-atlas-search-hits' : ' data-atlas-empty-search') : '';
     const home = !location.hash || location.hash.split('?')[0] === '#home';
     const spotlight = home ? homeSpotlightMarkup() : '';
-    return `${spotlight}${practiceNavigation()}${profileNavigation(home)}<header class="result-head"${outcome}><h2 tabindex="-1">${escapeHtml(heading)}</h2>
+    return `${practiceNavigation()}${spotlight}${profileNavigation(home)}<header class="result-head"${outcome}><h2 tabindex="-1">${escapeHtml(heading)}</h2>
       <details class="result-options"><summary>Sorteer, vergelijk of deel</summary>
         <div class="result-options-body"><label for="sort">Sorteren</label><select id="sort" aria-describedby="sort-summary">${Object.entries(SORT_OPTIONS).map(([key, label]) => `<option value="${key}" ${state.sort === key ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('')}</select>
         <p class="result-summary" id="sort-summary" aria-live="polite">${escapeHtml(sortSummary)}</p>
@@ -2747,6 +2793,12 @@
   function updateSearchResults() {
     const panel = document.querySelector('#results-panel');
     if (!panel) return renderSearch();
+    const home = !location.hash || location.hash.split('?')[0] === '#home';
+    const catalog = panel.closest?.('.catalog');
+    if (catalog) {
+      catalog.classList.toggle('catalog-home', home);
+      catalog.querySelector('.catalog-intro h1').textContent = home ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs';
+    }
     const optionsOpen = panel.querySelector('.result-options')?.open;
     panel.innerHTML = resultsMarkup();
     if (optionsOpen) panel.querySelector('.result-options').open = true;
@@ -2779,7 +2831,7 @@
       return primaryDifference || a.localeCompare(b, 'nl');
     });
     const results = resultsMarkup();
-    main.innerHTML = `<section class="catalog"><header class="catalog-intro"><h1>Zoek AI-aanbod voor uw onderwijs</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p>${isHome ? '<a class="material-proposal-link" href="#bijdragen">Lesmateriaal voorstellen</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
+    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p></header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
     bindSearchPage();
     const view = resultView();
     if (restoring || view.focusId) {
@@ -3311,14 +3363,14 @@
     params.delete('van');
     const group = params.get('groep');
     if (group !== null) {
-      if (params.getAll('groep').length !== 1 || !['po', 'vo', 'mbo', 'ho', 'overig', 'werkbladen'].includes(group)) return '';
+      if (params.getAll('groep').length !== 1 || !['po', 'vo', 'mbo', 'ho', 'overig', 'werkbladen', 'materialen'].includes(group)) return '';
       params.delete('groep');
     }
     for (const [key, value] of params) {
-      if (!['sector', 'vak', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
+      if (!['sector', 'vak', 'q', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
           !value.trim() || value.length > (key === 'vak' ? 512 : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
       if (key === 'minuten' && (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return '';
-      if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.lessonStart?.sectors?.includes(sector)))) return '';
+      if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.offerCategory === 'materials' && item.sectors?.includes(sector)))) return '';
     }
     if (group) {
       const slug = location.hash.split('?')[0].match(/^#(?:item\/([a-z0-9-]+)|(werkblad-[a-z0-9-]+))$/);

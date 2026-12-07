@@ -6,6 +6,7 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
+from catalogue_feed import official_sources
 from public_assets import versioned_html
 from source_library import _canonical_locator
 from validate_data import valid_lesson_start
@@ -63,6 +64,26 @@ def lesson_card(record, sector_group=None):
 </article>"""
 
 
+def material_card(record, sectors, sources):
+    title = escape(record["title"])
+    record_id = quote(record["id"], safe="")
+    subjects = escape(", ".join(record.get("subjects", [])))
+    languages = escape(", ".join(LANGUAGES.get(code, code) for code in record.get("language", [])))
+    maker = escape(record.get("providerName", ""))
+    keywords = escape(" ".join(record.get("keywords", [])))
+    links = [f'<a href="{escape(source["url"])}">{escape(source.get("label") or "Open de bron")}</a>' for source in sources]
+    return f"""<article data-material data-keywords="{keywords}">
+  <h3>{title}</h3>
+  <p>{escape(record.get("description", ""))}</p>
+  <dl><div><dt>Maker</dt><dd>{maker}</dd></div>
+    <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
+    <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
+    <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div></dl>
+  <p>{' · '.join(links)}</p>
+  <a class="directory-card-link" href="../#item/{record_id}">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>
+</article>"""
+
+
 def worksheet_card(identifier, sheet):
     slug = identifier.removeprefix("werkblad-")
     title = escape(sheet["title"])
@@ -83,14 +104,23 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
     raw = (root / "data/data-v2.js").read_text(encoding="utf-8").strip()
     published = json.loads(raw.removeprefix("window.ATLAS_RECORDS=").removesuffix(";"))["records"]
     grouped = {key: [] for key, _, _ in SECTOR_GROUPS}
+    materials = []
     for record in published:
         if record.get("status") != "available" or record.get("offerCategory") != "materials":
             continue
-        if not record.get("lessonStart") or not valid_lesson_start(record):
+        lesson = record.get("lessonStart")
+        sources = official_sources(record)
+        if not lesson:
+            if sources:
+                materials.append((record, record.get("sectors", []), sources))
             continue
-        lesson = record["lessonStart"]
+        if not valid_lesson_start(record):
+            continue
         if not _canonical_locator(lesson["sourceUrl"]):
             continue
+        extra = [sector for sector in record.get("sectors", []) if sector not in lesson["sectors"]]
+        if extra and sources:
+            materials.append((record, extra, sources))
         matches = [key for key, _, sectors in SECTOR_GROUPS if sectors.intersection(lesson["sectors"])]
         for key in matches or ["overig"]:
             grouped[key].append(record)
@@ -101,6 +131,11 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
         cards = ''.join(worksheet_card(key, sheet) for key, sheet in worksheets.items())
         sections.append(f'<section aria-labelledby="werkbladen"><h2 id="werkbladen">Werkbladen van de Atlas</h2>{cards}</section>')
     sectors_present = {sector for rows in grouped.values() for row in rows for sector in row["lessonStart"]["sectors"]}
+    if materials:
+        sectors_present.update(sector for _, sectors, _ in materials for sector in sectors)
+        links.insert(0, '<a href="#materialen">Lesmateriaal van makers</a>')
+        cards = "".join(material_card(*item) for item in sorted(materials, key=lambda x: x[0]["title"].casefold()))
+        sections.append(f'<section aria-labelledby="materialen"><h2 id="materialen">Lesmateriaal van makers</h2>{cards}</section>')
     sector_labels = {"PO": "Primair onderwijs", "VO": "Voortgezet onderwijs", "MBO": "Middelbaar beroepsonderwijs",
                      "HBO": "Hoger beroepsonderwijs", "WO": "Wetenschappelijk onderwijs"}
     sector_labels.update({value: value for value in sorted(sectors_present - sector_labels.keys())})

@@ -53,6 +53,19 @@ class LessonDirectoryTests(unittest.TestCase):
                 self.assertNotIn('25% stijging', pupil)
                 self.assertNotIn('zichtbaar worteltje', pupil)
 
+    def test_direct_material_keeps_original_links_and_sector_without_a_lesson_start(self):
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'lesmateriaal/index.html'
+            generate_lesson_directory(ROOT, page)
+            html = page.read_text(encoding='utf-8')
+            card = next(block for block in html.split('<article data-material') if 'href="../#item/codehs-sorting-with-decision-trees"' in block.split('</article>')[0])
+            card = card.split('</article>')[0]
+            self.assertIn('data-directory-sectors="PO"', card)
+            self.assertIn('>CodeHS<', card)
+            self.assertIn('>Engels<', card)
+            self.assertIn('Print het leerlingblad', card)
+            self.assertIn('data-filter-query', html)
+
     def test_own_worksheet_has_a_static_pupil_link_and_an_independent_teacher_link(self):
         sheet = {'title': 'Tellen & vergelijken', 'level': 'Vmbo', 'sectors': ['VO'],
                  'subjects': ['Biologie'], 'goal': 'Eigen metingen vergelijken', 'activity': 'Kiemproef'}

@@ -11,6 +11,7 @@
   };
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const query = form.querySelector('[data-filter-query]');
   const subjects = form.querySelector('[data-filter-subject]');
   const goals = form.querySelector('[data-filter-goal]');
   const activities = form.querySelector('[data-filter-activity]');
@@ -19,7 +20,7 @@
   const sectorOptions = new Set([...sector.querySelectorAll('option')].map(option => option.value));
   const knownSectors = new Set([...sectorOptions, 'Onderzoek', 'Overheid']);
   let importedSector, unknownSector = false;
-  const fields = {sector, vak:subjects, doel:goals, activiteit:activities, minuten:duration};
+  const fields = {...(query ? {q:query} : {}), sector, vak:subjects, doel:goals, activiteit:activities, minuten:duration};
   const advanced = form.querySelector('[data-more-filters]');
   const advancedFields = [goals, activities, duration];
   const advancedCount = form.querySelector('[data-more-count]');
@@ -39,6 +40,7 @@
     link.hidden = false;
     return {
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
+      material:card.dataset.material !== undefined, text:normalize(card.textContent + ' ' + (card.dataset.keywords || '')),
       sectors:card.querySelector('[data-directory-sectors]').dataset.directorySectors.split(' '),
       subject:content('[data-directory-subject]'), goal:content('[data-directory-goal], h3'),
       activity:content('[data-directory-activity], [data-directory-task]'),
@@ -110,14 +112,17 @@
     feedback.textContent = '';
     fallback.hidden = true;
     const visible = new Set(), sections = new Set();
+    const materials = new Set(), lessons = new Set();
+    const keywords = terms(query?.value || '');
     let worksheetCount = 0;
     for (const item of cards) {
       item.link.setAttribute('href', item.id + '?' + context + '&groep=' + encodeURIComponent(item.group));
       item.card.hidden = !(!unknownSector && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
-        (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
+        matches(keywords, item.text) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
         (max === null || (item.minutes !== null && item.minutes <= max)));
       if (!item.card.hidden) {
         if (item.worksheet && !visible.has(item.id)) worksheetCount++;
+        if (!item.worksheet) (item.material ? materials : lessons).add(item.id);
         visible.add(item.id);
         sections.add(item.section);
       }
@@ -126,20 +131,22 @@
       section.hidden = !sections.has(section);
       if (link) link.hidden = section.hidden;
     }
-    const lessonCount = visible.size - worksheetCount;
+    const lessonCount = lessons.size;
+    for (const id of lessons) materials.delete(id);
     const counts = [];
     if (worksheetCount) counts.push(worksheetCount + (worksheetCount === 1 ? ' werkblad' : ' werkbladen'));
+    if (materials.size) counts.push(materials.size + (materials.size === 1 ? ' materiaal van een maker' : ' materialen van makers'));
     if (lessonCount) counts.push(lessonCount + (lessonCount === 1 ? ' lesstart' : ' lesstarts'));
     status.textContent = unknownSector ? 'Onbekende onderwijssector in deze link. Kies een sector of wis de filters.'
       : invalid ? 'Vul bij de duur een heel aantal minuten van minimaal 1 in.'
       : counts.join(' en ') || 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.';
-    const catalogFilters = ['sector', 'vak'].filter(key => params.has(key));
+    const catalogFilters = ['sector', 'vak', 'q'].filter(key => params.has(key));
     catalogSearch.hidden = visible.size > 0 || unknownSector || invalid || !catalogFilters.length;
     if (!catalogSearch.hidden) {
       const catalog = new URLSearchParams({type:'materials'});
       for (const key of catalogFilters) catalog.set(key, params.get(key));
       catalogSearch.setAttribute('href', '../#zoeken?' + catalog);
-      catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.join(' en ');
+      catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.map(key => key === 'q' ? 'trefwoord' : key).join(' en ');
     }
     jump.disabled = !visible.size;
     if (jumps) jumps.hidden = !visible.size;

@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 7 december 2026 · Van lesvraag naar het oorspronkelijke materiaal
+
+Een PO-docent die een papieren les over beslisbomen zocht, kon het CodeHS-knipblad vanuit de lesgids niet vinden. Het stond al in de catalogus. Een mbo- of hbo-docent vond de NPO-casussen met ‘podcast’, maar kreeg bij ‘AI in een podcast vermelden’ geen resultaat. Beide routes zijn vooraf in de browser geprobeerd.
+
+De lesgids ontsluit de 163 direct beschikbare materialen via de bestaande publieke gegevens. De 4 Atlas-werkbladen en de lesstarts blijven herkenbaar. ‘Een les voorbereiden’ opent de volledige materiaalcategorie, ook met de gekozen sector. Titel, maker en trefwoord zijn in de gids doorzoekbaar. De kaarten en de lijst tonen de eerste beschrijvende zin, materiaaltaal en een rechtstreekse bronlink. De startpagina zet de zoekvraag en de taken boven de wisselende uitlichting. Er is geen les bijgeschreven. De wijzigingen hergebruiken de canonieke beschrijvingen en bronlinks.
+
+In Edge leidde ‘Een les voorbereiden’ met PO via de lesgids naar het oorspronkelijke CodeHS-leerlingblad (PDF). Kopiëren van de selectielink en terugkeren via de leskaart behielden sector en trefwoord. De podcastvraag vond de NPO-bron. ‘Beslisbomen’ en ‘beslisboom’ hadden dezelfde twee treffers. Bij ‘beslisboom groep 4’ kon de bezoeker apart kiezen om breder te zoeken. Op 390 × 844 begon de toelichting van NPO bij y=569 (eerder 871) en de bronknop bij y=804 (eerder 1046). Op 1280 × 850 verschoof die knop van 682 naar 537. De bron, lijstkeuze, vergelijking en beide uitlichtingsbestemmingen zijn ook bij 320 pixels breed geopend of bediend.
+
+De onderhoudslast blijft beperkt tot de bestaande projectie, zoekwoorden en templates. De proef toont vindbaarheid voor deze vragen. Hoe vaak docenten het juiste materiaal kiezen en wat het in hun les oplevert, is onbekend. Volgende proef: laat een VO- of mbo-docent vanuit een eigen vakvraag zelfstandig een bron kiezen en controleren of niveau en toegang passen.
+
 ## 27 november 2026 · Een bijdrage zonder account versturen
 
 Een docent kan nu vanaf de startpagina of lesgids lesmateriaal voorstellen met een formulier. De eerdere e-mailknop vroeg om een eigen mailprogramma en leverde geen voorstel op in de wachtrij voor beheer. De nieuwe route zet de inzending in een besloten GitHub-issue. Het formulier bevestigt ontvangst nadat GitHub het issue heeft aangemaakt. Hetzelfde formulier verwerkt voorstellen voor aanbod, correcties en feedback. Bij een correctie vanuit een detailpagina staat de link naar de vermelding klaar. E-mail blijft beschikbaar als alternatief.
