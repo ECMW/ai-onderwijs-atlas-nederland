@@ -8810,12 +8810,12 @@
       "AI-geletterdheid",
       "Professionalisering"
     ],
-    "status": "open_call",
-    "availabilityText": "Open tot 1 oktober 2026 om 17.00 CEST",
+    "status": "archived",
+    "availabilityText": "Gesloten op 1 oktober 2026 om 17.00 CEST.",
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-04-10",
-    "lastVerified": "2026-07-12",
+    "lastVerified": "2026-12-07",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8843,7 +8843,7 @@
       "Onderwijsinstellingen",
       "Publieke en private organisaties"
     ],
-    "callStatus": "open",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "en"
@@ -8854,11 +8854,18 @@
       "AI training"
     ],
     "notes": null,
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële HaDEA-pagina is op 7 december 2026 gecontroleerd en markeert de oproep als gesloten; de gepubliceerde sluiting was 1 oktober 2026 om 17.00 CEST.",
     "changeHistory": [
       {
         "date": "2026-07-12",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 2: Europese en internationale AI-onderwijsbronnen."
+      },
+      {
+        "date": "2026-12-07",
+        "type": "updated",
+        "summary": "Status bijgewerkt naar gesloten na controle van de officiële HaDEA-pagina."
       }
     ]
   },
@@ -8887,12 +8894,12 @@
       "Onderzoek",
       "AI-geletterdheid"
     ],
-    "status": "open_call",
-    "availabilityText": "Open tot 1 oktober 2026",
+    "status": "archived",
+    "availabilityText": "Gesloten; de officiële deadline was 1 oktober 2026.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-12",
+    "lastVerified": "2026-12-07",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8920,7 +8927,7 @@
       "Maatschappelijke organisaties",
       "Technologiepartners"
     ],
-    "callStatus": "open",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "en"
@@ -8932,11 +8939,18 @@
       "media literacy"
     ],
     "notes": null,
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële Europese Commissie-pagina is op 7 december 2026 gecontroleerd en noemt 1 oktober 2026 als indieningsdeadline. De oproep is daarom na het verstrijken van de termijn gesloten.",
     "changeHistory": [
       {
         "date": "2026-07-12",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 2: Europese en internationale AI-onderwijsbronnen."
+      },
+      {
+        "date": "2026-12-07",
+        "type": "updated",
+        "summary": "Status bijgewerkt naar gesloten nadat de officiële indieningsdeadline was verstreken."
       }
     ]
   },
@@ -39047,18 +39061,23 @@
       "Lesgeven en leren met AI",
       "Subsidies en financiering"
     ],
-    "status": "planned",
-    "callStatus": "forthcoming",
-    "availabilityText": "Voorwaardelijk aangekondigd. Npuls schrijft inmiddels dat het om een oproep voor zes praktijkgerichte onderzoeken gaat, maar publiceert op 1 december nog geen oproeplink, aanvraagroute, sluitingsdatum, bedrag of formele deelnamevoorwaarden.",
+    "status": "open_call",
+    "callStatus": "open_call",
+    "availabilityText": "Open voor onderzoeksvoorstellen uit mbo, hbo en wo. Deadline 1 februari 2027 om 23.59 uur; de officiële pagina vermeldt geen tijdzone. Npuls selecteert zes projecten, twee per sector.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-07",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Npuls: onderzoekslijn en aankondiging van de oproep",
-        "url": "https://www.npuls.nl/ai-en-data-onderzoeksprogramma-aido",
+        "label": "Npuls: open call en voorwaarden",
+        "url": "https://npuls.nl/aido-praktijkgericht-onderzoek",
+        "sourceType": "official"
+      },
+      {
+        "label": "Npuls: AIDO-programma en sectorverdeling",
+        "url": "https://npuls.nl/ai-en-data-onderzoeksprogramma-aido",
         "sourceType": "official"
       }
     ],
@@ -39070,15 +39089,19 @@
     "geographicScope": "Nederland",
     "accessType": "public",
     "costType": "unknown",
-    "fundingAmount": null,
-    "fundingDeadline": null,
+    "fundingAmount": "€30.000 per geselecteerd onderzoeksproject",
+    "fundingDeadline": "2027-02-01",
     "applicationOpenDate": null,
-    "applicationDeadline": null,
-    "fundingMin": null,
-    "fundingMax": null,
+    "applicationDeadline": "2027-02-01",
+    "fundingMin": 30000,
+    "fundingMax": 30000,
     "totalBudget": null,
-    "eligibility": "Het aangekondigde onderzoek richt zich op praktijkvragen binnen Nederlandse mbo-, hbo- en wo-instellingen. De formele eisen aan de aanvrager volgen bij de oproep.",
-    "applicantTypes": [],
+    "eligibility": "Onderzoeksvoorstellen uit Nederlandse mbo-, hbo- en wo-instellingen over AI of data in de eigen onderwijspraktijk. Npuls selecteert twee projecten per sector; de instelling sluit de financiële overeenkomst met Npuls.",
+    "applicantTypes": [
+      "Onderwijsinstellingen",
+      "Onderzoekers",
+      "Docenten"
+    ],
     "recurrence": null,
     "language": [
       "nl"
@@ -39090,9 +39113,9 @@
       "onderzoeksvoorstel",
       "Npuls"
     ],
-    "notes": "Npuls meldt dat er per geselecteerd onderzoek geld beschikbaar zal zijn. De programmapagina beschrijft de selectie en kondigt de publicatie van de oproeplink aan.",
+    "notes": "Het bedrag mag worden gebruikt voor uren, projectactiviteiten en bijeenkomsten; niet voor overhead, reiskosten, hardware of software. Gevraagde opbrengsten zijn onder meer een onderzoeksrapport, onepager en kennisproduct. De onderzoeksperiode loopt van maart tot en met september 2027.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De volledige AIDO-programmapagina is op 1 december opnieuw gecontroleerd. Npuls bevestigt zes beoogde praktijkonderzoeken, verdeeld over mbo, hbo en wo. De aangekondigde oproeplink, aanvraagroute, sluitingsdatum, het bedrag en de formele voorwaarden ontbreken nog; daarom blijft de status aangekondigd.",
+    "verificationNote": "De volledige officiële call- en programmapagina zijn op 7 december 2026 gecontroleerd. Deadline, bedrag, zes projecten, sectorverdeling, onderzoeksperiode, aanvraagformulier, financiële voorwaarden en gevraagde opbrengsten zijn bevestigd. De tijdzone van 23.59 uur staat niet op de officiële pagina.",
     "changeHistory": [
       {
         "date": "2026-11-22",
@@ -39103,6 +39126,11 @@
         "date": "2026-12-01",
         "type": "updated",
         "summary": "Aankondiging hercontroleerd; Npuls noemt de oproep nu in lopende tekst, maar publiceert nog geen bruikbare aanvraagroute of formele voorwaarden."
+      },
+      {
+        "date": "2026-12-07",
+        "type": "updated",
+        "summary": "Aangekondigde oproep geopend; deadline, bedrag, voorwaarden, aanvraagroute en sectorverdeling gecontroleerd."
       }
     ]
   },
@@ -40793,8 +40821,12 @@
       "Beleid en governance",
       "Praktijkvoorbeelden"
     ],
-    "availabilityText": "Open voor sessievoorstellen tot 6 december 2026 om 23.00 uur Nederlandse tijd. Start op het SURF-platform met ‘Stuur een voorstel in’.",
+    "status": "archived",
+    "callStatus": "closed",
+    "availabilityText": "Gesloten. De officiële Npuls-pagina noemde 6 december 2026 als uiterste inzenddatum voor sessievoorstellen.",
     "publicationDate": null,
+    "lastVerified": "2026-12-07",
+    "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "SURF en Npuls — sessievoorstel voorbereiden en insturen",
@@ -40831,12 +40863,18 @@
       "governance"
     ],
     "notes": "De oproep selecteert inhoudelijke bijdragen voor het programma. Het gaat om een sessievoorstel; de organisatoren kondigen hierbij geen subsidie aan.",
-    "verificationNote": "De oproep in Pretalx noemt 6 december om 23.00 uur en leidt naar het actieve formulier met titel, beschrijving, track en een accountstap. Npuls bevestigt het jaar en de doelgroep. De openbare evenementgegevens van SURF vermelden Europe/Amsterdam als tijdzone.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële Npuls-pagina is op 7 december 2026 gecontroleerd en noemt 6 december 2026 als uiterste inzenddatum. Pretalx was tijdens deze controle niet bereikbaar; de eerder geverifieerde sluitingstijd en tijdzone zijn daarom niet opnieuw bevestigd.",
     "changeHistory": [
       {
         "date": "2026-11-23",
         "type": "added",
         "summary": "De oproep, taalopties, sessievelden, datum, sluitingstijd en tijdzone gecontroleerd op de officiële Npuls- en SURF-pagina’s."
+      },
+      {
+        "date": "2026-12-07",
+        "type": "updated",
+        "summary": "Status bijgewerkt naar gesloten nadat de officiële uiterste inzenddatum was verstreken."
       }
     ]
   },
