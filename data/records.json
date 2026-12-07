@@ -43848,5 +43848,218 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "codehs-sorting-with-decision-trees",
+    "title": "Hour of AI: Sorting with Decision Trees",
+    "providerName": "CodeHS",
+    "subtype": "Les met presentatie en knipblad",
+    "description": "Kinderen knippen plaatjes van voorwerpen uit, bedenken een sorteerregel en plaatsen elk voorwerp bij ja of nee. Met voorbeelden uit de klas laat de docent zien hoe een beslisboom werkt.",
+    "purpose": "Een beslisregel formuleren en testen met voorwerpen die kinderen kennen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "beslisboom",
+      "sorteren",
+      "knipblad",
+      "ja of nee",
+      "onderbouw"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Bekijk de les en de slides bij CodeHS",
+        "url": "https://codehs.com/curriculum/elementary/sample/hour_of_ai_decision_trees",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de docentenhandleiding (PDF)",
+        "url": "https://codehs.com/uploads/05d731bb5749feaa402bccea0e3db5da",
+        "sourceType": "official"
+      },
+      {
+        "label": "Print het leerlingblad met de zeven knipplaatjes (PDF)",
+        "url": "https://codehs.com/uploads/e27097fb8140190cfc9524856d0bf3a9",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Engelstalige docentenhandleiding en presentatie. Het leerlingblad is op papier te gebruiken. De lespagina, slides en beide PDF’s openen zonder account.",
+    "notes": "CodeHS richt deze les op de eerste jaren van de basisschool. De leerlingen bedenken zelf de regel in deze papieren oefening.",
+    "verificationNote": "De handleiding, het sorteerblad met zeven afbeeldingen en de publieke presentatie zijn bij CodeHS gecontroleerd.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-07",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-07",
+        "type": "added",
+        "summary": "Opgenomen na controle van inhoud, herkomst en toegankelijkheid van het materiaal."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "npo-twijfelcheck-ai-in-programmas",
+    "title": "Twijfelcheck AI in programma's",
+    "providerName": "NPO",
+    "subtype": "Praktijkcasussen over AI in mediaproducties",
+    "description": "Aan de hand van voorbeelden uit de omroeppraktijk legt de NPO uit wanneer en hoe makers AI-gebruik zichtbaar maken voor het publiek. Elke casus bevat een vraag, het antwoord van de NPO en de reden daarvoor.",
+    "purpose": "Aankomende mediamakers laten vergelijken welke toelichting het publiek krijgt bij uiteenlopende toepassingen van AI.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [
+      "Mediavormgeving",
+      "Mediawijsheid"
+    ],
+    "keywords": [
+      "journalistiek",
+      "podcast",
+      "transparantie",
+      "reconstructie",
+      "synthetische stem",
+      "audiovisueel"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Bekijk de casussen in de twijfelcheck van de NPO",
+        "url": "https://npo.nl/overnpo/voor-makers/transparant-over-ai-in-programma-s/twijfelcheck-ai-in-programma-s",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Vrij toegankelijke Nederlandstalige casussen. De voorbeelden kunnen zonder account worden geraadpleegd.",
+    "notes": "De NPO schreef dit hulpmiddel voor programmamakers. Het is ook bruikbaar bij onderwijs in journalistiek en audiovisuele productie. De antwoorden gaan over de omroeppraktijk van de NPO.",
+    "verificationNote": "De passages over journalistieke reconstructie, een stem in een documentaire en bronanonimisering zijn gelezen. Bij elk voorbeeld staan een afweging en een uitleg voor de maker.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-07",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-07",
+        "type": "added",
+        "summary": "Opgenomen na controle van inhoud, herkomst en toegankelijkheid van het materiaal."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "tum-create-and-assess-generated-media",
+    "title": "Create and assess generated media",
+    "providerName": "AI Literacy @ TUM",
+    "subtype": "Gids met uitgewerkte voorbeelden en oefening",
+    "description": "Een gids voor studenten over de beoordeling van gegenereerde media. Aan de hand van een poster en een vermeende campusfoto laat de maker zien welke vragen je kunt stellen over herkomst, bewerkingen en de bewijskracht van een afbeelding.",
+    "purpose": "De herkomst van een beeld onderzoeken en onderbouwen welke uitspraak het beeld toelaat.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Mediawijsheid",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "beeldverificatie",
+      "broncontrole",
+      "beeldherkomst",
+      "watermerk",
+      "AI-detector"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees de gids met de voorbeelden en de oefening",
+        "url": "https://ailiteracy.aet.cit.tum.de/guides/generated-media/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk wie AI Literacy @ TUM publiceert",
+        "url": "https://ailiteracy.aet.cit.tum.de/about/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Openbare Engelstalige gids. De oefening kan ook met een bestaande afbeelding die de student mag gebruiken. Een betaalde beeldgenerator is daarvoor niet nodig.",
+    "notes": "De gids is gepubliceerd door Applied Education Technologies van de Technische Universität München. De oefening en voorbeelden staan op dezelfde pagina.",
+    "verificationNote": "De voorbeelden van de workshopposter en de campusfoto, de toelichting op detectoren en de afsluitende oefening zijn gecontroleerd op de pagina van de maker.",
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-07",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-07",
+        "type": "added",
+        "summary": "Opgenomen na controle van inhoud, herkomst en toegankelijkheid van het materiaal."
+      }
+    ],
+    "publicationDate": null
   }
 ]
