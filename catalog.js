@@ -86,7 +86,7 @@
     Meertalig: 'Meertalig (talen niet gespecificeerd)', unknown: 'Taal niet vastgesteld'
   };
   const PERSONA_KEY = 'atlas.persona';
-  const FILTER_KEYS = ['theme', 'audience', 'sector', 'vak', 'status', 'type', 'geography', 'organization', 'cost', 'language', 'access', 'source'];
+  const FILTER_KEYS = ['theme', 'audience', 'sector', 'vak', 'status', 'type', 'geography', 'organization', 'cost', 'language', 'access', 'source', 'scholingsvorm'];
   const SORT_OPTIONS = {
     relevant: 'Meest relevant',
     added: 'Nieuwste in de Atlas eerst',
@@ -117,6 +117,8 @@
     WO: ['wetenschappelijk onderwijs', 'universitair onderwijs', 'universiteit', 'universiteiten'],
     'HBO,WO': ['hoger onderwijs']
   };
+  const TRAINING_FORMATS = ['Met begeleider', 'Zelf een teamsessie geven', 'Zelfstudie'];
+  const TEAM_FORMATS = TRAINING_FORMATS.slice(0, 2).join(',');
   const PRACTICE_QUERIES = [
     { terms: ['les over ai', 'lessen over ai', 'lesgeven over ai', 'les over generatieve ai', 'lessen over generatieve ai'], type: 'materials', theme: 'AI-geletterdheid', fallback: 'les' },
     { terms: ['met ai een les voorbereiden', 'met ai lessen voorbereiden', 'les voorbereiden met ai', 'les met ai voorbereiden', 'les ontwerpen met ai'], type: 'materials,knowledge', theme: 'Lesgeven en leren met AI', keyword: 'lesontwerp' },
@@ -124,7 +126,9 @@
     { terms: ['lesmateriaal', 'lesmaterialen', 'lespakket', 'werkblad'], type: 'materials', fallback: 'les' },
     { terms: ['toets', 'toetsen', 'tentamen', 'examen'], action: /\b(?:herontwerp|herontwerpen|ontwerp|ontwerpen|herzie|herzien|aanpassen|pas)\b/, type: 'materials,knowledge', theme: 'Toetsing en examinering', keyword: 'toets' },
     { terms: ['teamafspraken', 'schoolafspraken', 'afspraken maken', 'afspraken over ai'], theme: 'Beleid en governance', keyword: 'afspraken' },
-    { terms: ['teamscholing', 'teamtraining', 'team scholen', 'training voor mijn team', 'scholing voor mijn team', 'scholing voor ons team'], type: 'Training' }
+    { terms: ['zelf een teamsessie geven', 'zelf een studiedag geven', 'zelf een studiedag organiseren', 'workshopkit', 'trainerskit'], type:'Training', scholingsvorm:'Zelf een teamsessie geven' },
+    { terms: ['studiedag', 'studiedagen', 'teamscholing', 'teamtraining', 'team scholen', 'training voor mijn team', 'training voor ons team', 'scholing voor mijn team', 'scholing voor ons team'], type: 'Training', scholingsvorm: TEAM_FORMATS },
+    { terms: ['zelfstudie'], type: 'Training', scholingsvorm: 'Zelfstudie' }
   ];
   const REQUEST_WORDS = new Set([
     'we', 'hoe', 'waar', 'wat', 'welk', 'welke', 'vind', 'vinden', 'kan', 'kunnen', 'geef', 'geven',
@@ -413,7 +417,17 @@
     });
     return [...new Set(terms)];
   };
+  function trainingFormat(record) {
+    if (record.recordType !== 'training') return '';
+    if (TRAINING_FORMATS.includes(record.trainingDetails?.format)) return record.trainingDetails.format;
+    const action = primarySource(record)?.label;
+    if (action === 'Open workshopkit') return 'Zelf een teamsessie geven';
+    if (action === 'Volg de zelfstudie' || /zelfstudie|zelfstandige online cursus|e-learning/i.test(record.subtype || '')) return 'Zelfstudie';
+    if (/workshop op school voor docenten|trainingsdag op de eigen locatie/i.test(record.description || '')) return 'Met begeleider';
+    return '';
+  }
   const facetValues = {
+    scholingsvorm: record => [trainingFormat(record)].filter(Boolean),
     theme: recordThemes,
     sector: record => record.sectors || [],
     status: record => [statusLabel(record)],
@@ -936,10 +950,15 @@
 
   function interpretNaturalQuery(rawQuery, normalized, practice) {
     let residual = ` ${normalized} `;
-    const found = { audience: [], theme: [], sector: [], type: [], cost: [] };
+    const found = { audience: [], theme: [], sector: [], type: [], cost: [], scholingsvorm: [] };
     const consume = phrase => { residual = residual.replaceAll(` ${normalize(phrase)} `, ' '); };
     if (practice) {
       if (practice.type) found.type.push(practice.type);
+      if (practice.scholingsvorm) {
+        const guided = practice.scholingsvorm === TEAM_FORMATS && phrasePresent(residual, 'met begeleider');
+        found.scholingsvorm.push(guided ? 'Met begeleider' : practice.scholingsvorm);
+        if (guided) consume('met begeleider');
+      }
       if (practice.theme) found.theme.push(practice.theme);
       practice.terms.forEach(consume);
       if (practice.keyword === 'afspraken') ['met mijn team', 'met ons team', 'met het team'].forEach(consume);
@@ -973,7 +992,7 @@
     const structured = Object.values(found).some(items => items.length);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
   }
-  const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'vak'];
+  const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'vak', 'scholingsvorm'];
   function inferredChoices(criteria) {
     return (criteria.afgeleid || '').split('|').map(pair => pair.split(':')).filter(([key, value]) =>
       inferredFilterKeys.includes(key) && value && filterValues(key, criteria[key]).includes(value));
@@ -999,7 +1018,7 @@
     const practice = PRACTICE_QUERIES.find(rule => (!rule.action || rule.action.test(normalized)) &&
       rule.terms.some(term => phrasePresent(normalized, term)));
     const isQuestion = /^(?:ik|wij|we|hoe|waar|welke?|kan ik|kunnen we)\b/.test(normalized);
-    const taskFragment = practice && (practice.action || /\b(?:vinden|zoeken|geven|maken|voorbereiden)\b/.test(normalized) ||
+    const taskFragment = practice && (practice.scholingsvorm || practice.action || /\b(?:vinden|zoeken|geven|maken|voorbereiden)\b/.test(normalized) ||
       /^(?:een )?(?:les(?:sen|geven)? (?:over|met) ai|teamafspraken|teamscholing|teamtraining)\b/.test(normalized));
     const task = teacherQuestion(normalized);
     if (!isQuestion && !taskFragment && !task) return {...base, q:query};
@@ -1010,7 +1029,7 @@
     if (task === 'ecology' && !base.vak && /\b(?:biologie|biologieles)\b/.test(normalized) && subjectNames.has('biologie')) {
       criteria.vak = subjectNames.get('biologie');
     }
-    ['audience', 'theme', 'sector', 'type', 'cost'].forEach(key => {
+    ['audience', 'theme', 'sector', 'type', 'cost', 'scholingsvorm'].forEach(key => {
       if (interpreted[key] && !base[key]) criteria[key] = interpreted[key];
     });
     const inferred = inferredFilterKeys.filter(key => criteria[key] && !base[key])
@@ -1062,7 +1081,7 @@
     if (isFunding(record)) return ' data-atlas-usage="funding-open"';
     return record.offerCategory === 'materials' ? ` data-atlas-usage="lesson-open" data-atlas-item-id="${escapeHtml(record.id)}"` : '';
   }
-  const TRAINING_ACTIONS = new Set(['Open workshopkit', 'Volg de zelfstudie', 'Bekijk de cursus bij de aanbieder']);
+  const TRAINING_ACTIONS = new Set(['Open workshopkit', 'Volg de zelfstudie', 'Bekijk de cursus bij de aanbieder', 'Bekijk de sessie en meld uw team aan']);
   function sourceActionLabel(record) {
     if (record.recordType === 'training') {
       const action = primarySource(record)?.label;
@@ -1231,7 +1250,7 @@
     const amount = typeof record.fundingAmount === 'string' ? record.fundingAmount.trim() : '';
     return amount === 'Nog niet ingevuld' ? '' : amount;
   }
-  function practicalDateRows(record, markup = true) {
+  function practicalDateRows(record, markup = true, today = todayInNetherlands()) {
     const deadline = validDate(record.applicationDeadline) || validDate(record.fundingDeadline);
     if (isFunding(record)) {
       const instant = deadlineInstant(record);
@@ -1250,6 +1269,11 @@
     const training = record.recordType === 'training' || record.legacyType === 'Training';
     if (deadline) parts.push([training ? 'Aanmelddeadline' : 'Aanvraagdeadline', time(deadline)]);
     if (training) {
+      if (record.trainingDetails?.startDates?.length) {
+        const dates = record.trainingDetails.startDates.filter(date => validDate(date) && date >= today);
+        parts.push(dates.length ? ['Startdata', dates.map(time).join(' / ')] : ['Volgende startdatum', 'Informeer bij de aanbieder']);
+        return parts;
+      }
       const start = validDate(record.startDate);
       const end = validDate(record.endDate);
       if (start && end && start < end) parts.push(['Periode', `${time(start)} – ${time(end)}`]);
@@ -1365,6 +1389,7 @@
     return `<article class="listing-row" data-record-id="${escapeHtml(record.id)}" data-offer-card>
       <div><h2><a href="#item/${escapeHtml(record.id)}">${escapeHtml(record.title)}</a></h2>
         <p class="listing-summary">${escapeHtml(cardSummary(record))}</p>
+        ${record.trainingDetails?.participation ? `<p class="listing-context">${escapeHtml(record.trainingDetails.participation)}</p>` : ''}
         ${summary ? `<p class="listing-context">${summary}</p>` : ''}${funding}</div>
       <div class="offer-links">${cardSourceLink(record)}${sheetPickMarkup(record, 'Vergelijken')}</div></article>`;
   }
@@ -1395,6 +1420,7 @@
         <p class="description">${escapeHtml(cardSummary(record))}</p>
         <dl class="offer-facts">${dateFact}
           ${cardFact('Aanbieder', escapeHtml(factValue(record.providerName)))}
+          ${record.trainingDetails?.participation ? cardFact('Deelname', escapeHtml(record.trainingDetails.participation)) : ''}
           ${material && record.status === 'available' ? '' : cardFact('Status', `<span class="status-text ${trustTone(record)}">${escapeHtml(displayStatus(record))}</span>`)}
           ${opening ? cardFact('Aanvragen vanaf', `<time datetime="${opening}">${escapeHtml(dateLabel(opening))}</time>`) : ''}
           ${practicalDateRows(record).map(([label, value]) => cardFact(label || 'Aanvraagperiode', value)).join('')}
@@ -1443,7 +1469,7 @@
       ${homeFilterGroup('sector', 'Voor welke sector?', SECTORS)}
       ${subjectInput('home-subject-search')}
       ${homeFilterGroup('type', 'Wat zoekt u?', types)}
-      ${homeFilterGroup('theme', 'Waar zoekt u hulp bij?', themes, [], false, [{ key: 'type', value: 'Training', label: 'Mijn team scholen — workshops en trainers' }, { key: 'type', value: 'Subsidie of call,Subsidie', label: 'Subsidies en calls vinden' }])}
+      ${homeFilterGroup('theme', 'Waar zoekt u hulp bij?', themes, [], false, [{ key: 'scholingsvorm', value: TEAM_FORMATS, label: 'Mijn team scholen — workshops en trainers' }, { key: 'type', value: 'Subsidie of call,Subsidie', label: 'Subsidies en calls vinden' }])}
       ${homeFilterGroup('geography', 'Waar is het aanbod beschikbaar?', ['Nederland', 'Europa', 'Internationaal'])}
       ${homeFilterGroup('audience', 'Voor wie?', PRIMARY_AUDIENCES, personas)}
       ${homeFilterGroup('status', 'Beschikbaarheid', ['Direct beschikbaar', 'Open voor aanvragen', 'Pilot', 'In ontwikkeling'])}
@@ -1461,6 +1487,7 @@
         const selected = [...form.querySelectorAll(`input[name="${key}"]:checked`)].map(input => input.value);
         if (selected.length) criteria[key] = [...new Set(selected.flatMap(value => value.split(',')))].join(',');
       });
+      if (criteria.scholingsvorm && !criteria.type) criteria.type = 'Training';
       const subject = form.querySelector('[name="vak"]').value;
       if (subject.trim()) criteria.vak = filterValues('vak', subject).join(',');
       return criteria;
@@ -1682,7 +1709,7 @@
     const defaults = {
       theme: 'Alle onderwerpen', sector: 'Alle sectoren', vak: 'Alle vakgebieden', type: 'Alle soorten aanbod',
       geography: 'Alle regio’s', audience: 'Alle doelgroepen', status: 'Alle statussen',
-      organization: 'Alle aanbieders', cost: 'Alle kosten', language: 'Alle talen', access: 'Alle toegangsopties',
+      organization: 'Alle aanbieders', cost: 'Alle kosten', scholingsvorm: 'Alle scholingsvormen', language: 'Alle talen', access: 'Alle toegangsopties',
       source: 'Alle bronnen'
     };
     return values(key).map(value => filterOptionLabel(key, value)).join(', ') || defaults[key] || 'Alle opties';
@@ -2892,12 +2919,23 @@
       ${chips ? `<div class="chips">${chips}<button class="clear-link">Wis alles</button></div>` : ''}</header>
       ${routeGuide}
       ${awaitingPapers ? '<div data-pending-papers role="status">Papers worden doorzocht…</div>' : paperResultsMarkup(papers)}
-      ${values('type').length === 1 && values('type')[0] === 'Training' ? '<section class="training-intro"><h2>Workshops en trainers</h2><p>Vind een workshop, cursus of training en de aanbieder die deze verzorgt. Verfijn op onderwerp, doelgroep of aanbieder. Trainer, locatie, kosten en beschikbaarheid staan bij het aanbod voor zover bevestigd. Bespreek maatwerk via de officiële aanbodpagina.</p></section>' : ''}
+      ${values('type').length === 1 && values('type')[0] === 'Training' ? trainingChoices() : ''}
       ${values('theme').includes('Veilige AI-omgeving') ? '<section class="selection-guidance"><h2>Beoordeel de toepassing in uw eigen situatie</h2><p>Gebruik de officiële bronnen om gegevensgebruik, beheer, menselijke controle, toegankelijkheid en overstapmogelijkheden te beoordelen. Wat passend is, hangt af van uw doel, gegevens, instellingen en afspraken. Deze selectie is geen keurmerk voor veilige of verantwoorde AI.</p></section>' : ''}
       <div class="picked-actions" data-picked-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('picked')}</div>
       <div id="action-feedback" class="action-feedback" aria-live="polite"></div>
       <div class="results-content"${unresolved ? ' hidden' : ''}>${resultRecords.length ? resultListMarkup() : guideLabel || papers.length ? '' : emptyResultsMarkup(routes, worksheetCount)}</div>
       ${related.length ? `<nav class="related" aria-label="Verwante thema's"><strong>Verwante thema's</strong>${related.map(([theme, count]) => `<a href="${escapeHtml(stateHref({ theme }))}">${escapeHtml(theme)} <span>${count} ${count === 1 ? 'resultaat' : 'resultaten'}</span></a>`).join('')}</nav>` : ''}`;
+  }
+  function trainingChoices() {
+    const links = [...TRAINING_FORMATS, ''].map(format => {
+      const criteria = {...state, scholingsvorm:format};
+      keepOrigins(criteria, inferredChoices(state).filter(([key]) => key !== 'scholingsvorm'));
+      const label = format || 'Alle scholingsvormen';
+      const count = recordsForCriteria(criteria).length;
+      if (!count) return `<span>${label} (0)</span>`;
+      return `<a href="${escapeHtml(criteriaHref(criteria))}"${(state.scholingsvorm || '') === format ? ' aria-current="true"' : ''}>${label} (${count})</a>`;
+    });
+    return `<section class="training-intro"><h2>Workshops en trainers</h2><nav aria-label="Kies een scholingsvorm">${links.join(' ')}</nav></section>`;
   }
   function filterButtonText() {
     const count = FILTER_KEYS.reduce((sum, key) => sum + values(key).length, 0);
@@ -2966,7 +3004,7 @@
     const hiddenCount = ['access', 'source'].reduce((sum, key) => sum + values(key).length, 0);
     return `<aside class="filters" id="filters" aria-label="Zoekfilters"><header><h2>Filters</h2><button class="close" aria-label="Sluit filters">×</button></header>
       <p class="filter-help">Combineer uw zoekterm met een vakgebied of andere filters.</p>
-      ${filter('sector', 'Voor welke sector?', SECTORS)}<form class="subject-filter">${subjectInput('subject-search')}<button class="btn secondary" type="submit">Toepassen</button></form>${filter('type', 'Wat zoekt u?', typeOptions)}${filter('language', 'Taal', languages)}${filter('cost', 'Kosten', ['Gratis', 'Betaald', 'Gratis en betaald', 'Kosten onbekend'])}${filter('theme', 'Onderwerp', themeOptions())}${filter('geography', 'Regio', ['Nederland', 'Europa', 'Internationaal'])}${filter('audience', 'Doelgroep', audienceOptions)}${filter('status', 'Beschikbaarheid', Object.values(STATUS_LABELS))}${filter('organization', 'Aanbieder', organizationOptions)}
+      ${filter('sector', 'Voor welke sector?', SECTORS)}<form class="subject-filter">${subjectInput('subject-search')}<button class="btn secondary" type="submit">Toepassen</button></form>${filter('type', 'Wat zoekt u?', typeOptions)}${filter('scholingsvorm', 'Scholingsvorm', TRAINING_FORMATS)}${filter('language', 'Taal', languages)}${filter('cost', 'Kosten', ['Gratis', 'Betaald', 'Gratis en betaald', 'Kosten onbekend'])}${filter('theme', 'Onderwerp', themeOptions())}${filter('geography', 'Regio', ['Nederland', 'Europa', 'Internationaal'])}${filter('audience', 'Doelgroep', audienceOptions)}${filter('status', 'Beschikbaarheid', Object.values(STATUS_LABELS))}${filter('organization', 'Aanbieder', organizationOptions)}
       <details class="more-filters"><summary>Meer filters<span data-more-count>${hiddenCount ? ` (${hiddenCount})` : ''}</span> <span aria-hidden="true">▼</span></summary>
         ${filter('access', 'Toegang', Object.values(ACCESS_LABELS))}${filter('source', 'Bron', ['Met officiële bron', 'Bron nog niet vastgelegd'])}
       </details><button class="clear btn secondary">Wis alle filters</button><footer><button class="apply btn">Toon ${escapeHtml(resultCountLabel)}</button></footer>
@@ -3006,6 +3044,8 @@
         row(label, items.map(record => record.recordType === 'book' ? factValue(bookIdentity(record)[key]) : 'Niet van toepassing'));
       }
     }
+    if (items.some(trainingFormat)) row('Scholingsvorm', items.map(record => factValue(trainingFormat(record))));
+    if (items.some(record => record.trainingDetails?.participation)) row('Deelname', items.map(record => factValue(record.trainingDetails?.participation)));
     row('Gebruik in de praktijk', items.map(record => factValue(record.availabilityText)));
     for (const label of ['Kosten', 'Toegang', 'Taal', 'Voor wie', 'Sector', 'Soort aanbod', 'Beschikbaarheid']) {
       const values = facts.map(record => record.get(label));
@@ -3368,7 +3408,7 @@
     const previousSearch = sessionGet('atlas.lastSearch');
     const backHref = picked && isResultRoute(previousSearch) ? previousSearch : stateHref();
     const labels = { theme: 'Onderwerp', audience: 'Doelgroep', sector: 'Sector', vak: 'Vakgebied', status: 'Beschikbaarheid',
-      type: 'Soort aanbod', geography: 'Regio', organization: 'Aanbieder', cost: 'Kosten', language: 'Taal', access: 'Toegang', source: 'Bron' };
+      type: 'Soort aanbod', scholingsvorm: 'Scholingsvorm', geography: 'Regio', organization: 'Aanbieder', cost: 'Kosten', language: 'Taal', access: 'Toegang', source: 'Bron' };
     const criteria = [
       ...(state.q ? [['Zoekterm', state.q]] : []),
       ...FILTER_KEYS.filter(key => values(key).length).map(key => [labels[key], values(key).map(value => filterOptionLabel(key, value)).join(' of ')]),
@@ -3384,7 +3424,7 @@
         ${record.recordType === 'book' ? `<p class="sheet-meta">${escapeHtml(bookIdentityLine(record))}</p>` : ''}
         <p>${escapeHtml(factValue(record.description))}</p>
         <p class="sheet-meta">${[escapeHtml(statusLabel(record)), practicalDates(record)].filter(Boolean).join(' · ')} · ${escapeHtml(costLabel(record))} · ${escapeHtml(accessLabel(record))}${publicationDate(record) ? ` · Verschenen op ${escapeHtml(dateLabel(publicationDate(record)))}` : ''}</p>
-        ${sheetMaterialTerms(record)}
+        ${record.trainingDetails?.participation ? `<p>${escapeHtml(record.trainingDetails.participation)}</p>` : ''}${sheetMaterialTerms(record)}
         <dl class="sheet-links">${officialSources(record).map(item => `<div><dt>${escapeHtml(item.label || 'Officiële bron')}</dt><dd><a href="${escapeHtml(item.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a></dd></div>`).join('')}<div><dt>In de Atlas</dt><dd><a href="${escapeHtml(publicItemUrl(record))}">${escapeHtml(publicItemUrl(record))}</a></dd></div></dl>
         </article></li>`).join('')}</ol>` : '<p class="empty">Deze zoekselectie heeft geen resultaten. Pas uw zoekopdracht aan.</p>'}
       <p class="sheet-credit">AI & Onderwijs Atlas Nederland · Gemaakt door E.C.M. Willems</p></section>`;
@@ -3588,6 +3628,7 @@
     }
     const end = validDate(record.endDate);
     const archived = status === 'archived';
+    if (!archived && record.trainingDetails?.startDates?.length) return `<p class="training-notice">${practicalDates(record)}</p>`;
     if (!end && !archived) return '';
     let label = 'Deze scholing is gearchiveerd.';
     if (end && (end < todayInNetherlands() || !archived)) {
@@ -3633,7 +3674,7 @@
     const materialDetail = record.offerCategory === 'materials' && effectiveStatus(record) === 'available' && sources.length;
     const summary = materialDetail && record.description ? cardSummary(record) : '';
     const keyFacts = materialDetail ? [record.subtype, (record.sectors || []).join(', '),
-      record.sourceMinutes && `${record.sourceMinutes} minuten`].filter(Boolean).join(' · ') : bookIdentityLine(record);
+      record.sourceMinutes && `${record.sourceMinutes} minuten`].filter(Boolean).join(' · ') : record.trainingDetails?.participation || bookIdentityLine(record);
     const practical = materialDetail && record.availabilityText !== record.description ? record.availabilityText : '';
     const lessonOptions = alternatives.length ? `<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal (${alternatives.length})</summary><ul>${alternatives.map(entry => `<li><a href="#item/${encodeURIComponent(entry.id)}">${escapeHtml(publicRecordsById.get(entry.id).title)}</a><p>${escapeHtml(entry.match)}</p></li>`).join('')}</ul></details>` : '';
     const description = summary ? record.description.trim().slice(summary.length).trim() : factValue(record.description);
@@ -3644,7 +3685,9 @@
     const sourceLinks = `<h3>Officiële bronnen</h3>${sources.length ? `<div class="source-actions">${sources.map((sourceItem, index) => `<a class="btn ${index ? 'secondary' : ''}" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(sourceItem.label || 'Officiële bron')} ↗</a>`).join('')}</div>` : '<p class="source-warning">Voor dit record is nog geen officiële bron vastgelegd.</p>'}`;
     const lesson = hasAvailableLesson(record) && lessonStartBody(record);
     let materialAction = '';
-    if (materialDetail || lesson) {
+    if (record.recordType === 'training' && effectiveStatus(record) === 'available' && sources.length) {
+      materialAction = `<div class="detail-maker-links">${cardSourceLink(record)}</div>`;
+    } else if (materialDetail || lesson) {
       const first = sources[0];
       const download = sources.slice(1).find(item => /\b(?:pdf|lesbrief|knipblad|werkblad|leerlingblad)\b/i.test(item.label || '') || /\.pdf(?:[?#]|$)/i.test(item.url))
         || (lesson && sources.slice(1).find(item => item.url === record.lessonStart.sourceUrl));

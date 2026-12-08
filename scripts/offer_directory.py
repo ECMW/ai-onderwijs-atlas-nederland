@@ -175,6 +175,12 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
                   f"{minutes} minuten" if minutes else ""]
         lesson_facts = " · ".join(escape(label) for label in labels if label)
         availability = record.get("availabilityText") or ""
+    training = record.get("trainingDetails") or {}
+    training_facts = escape(training.get("participation", ""))
+    dates = ", ".join(date_markup(day) for day in training.get("startDates", []))
+    training_dates = f"<p>Gepubliceerde startdata: {dates}</p>" if dates else ""
+    sources_section = f"<section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>"
+    show_training_source = bool(training) and record.get("status") == "available" and len(sources) == 1
     other_lessons = ""
     if alternatives:
         items = "".join(f'<li><a href="../{escape(other["id"])}/">{escape(other["title"])}</a>'
@@ -182,10 +188,11 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
         other_lessons = f'<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal ({len(alternatives)})</summary><ul>{items}</ul></details>'
     content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
     <header><h1>{escape(record["title"])}</h1>{availability_notice(record)}
-      {f'<p class="material-key-facts">{book_facts or lesson_facts}</p>' if book_facts or lesson_facts else ''}
+      {f'<p class="material-key-facts">{book_facts or lesson_facts or training_facts}</p>' if book_facts or lesson_facts or training_facts else ''}{training_dates}
+      {sources_section if show_training_source else ""}
       <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
-    <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>
+    {"" if show_training_source else sources_section}
     {other_lessons}
     {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
