@@ -29,8 +29,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
-  const normalize = value => String(value || '').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
 
   const THEME_RULES = {
     'AI-geletterdheid': ['ai geletterdheid', 'ai literacy', 'digitale geletterdheid'],
@@ -57,20 +56,6 @@
     implementatie: 'Implementatie en adoptie', curriculum: 'Curriculumontwikkeling',
     'ai infrastructuur': 'Data en infrastructuur', ethiek: 'Publieke waarden en ethiek'
   };
-  const SYNONYMS = [
-    ['transcriberen', 'transcriptie', 'transcripties', 'transcribing'],
-    ['dpia', 'gegevensbeschermingseffectbeoordeling', 'data protection impact assessment'],
-    ['unplugged', 'zonder computer', 'zonder computers', 'zonder leerlinglaptop', 'zonder leerlinglaptops'],
-    ['ecosysteem', 'ecosystemen'], ['beslisboom', 'beslisbomen'],
-    ['deepfake', 'deepfakes', 'nepbeeld', 'nepbeelden'],
-    ['werkblad', 'werkbladen', 'leerlingblad', 'knipblad'],
-    ['ai literacy', 'ai geletterdheid'], ['toetsen', 'toetsing', 'examinering'],
-    ['lesontwerp', 'lesvoorbereiding', 'lesplanning', 'lesplan', 'lesplannen'],
-    ['privacy', 'avg', 'persoonsgegevens'], ['ai wet', 'ai act', 'ai verordening'],
-    ['veilige ai', 'ai werkplek', 'veilige omgeving'], ['subsidie', 'subsidies', 'financiering', 'call', 'calls', 'regeling'],
-    ['beleid', 'beleidskader', 'richtlijn', 'voorbeeldbeleid'], ['training', 'trainingen', 'scholing', 'professionalisering', 'workshop', 'workshops', 'cursus', 'trainer', 'trainers'],
-    ['tool', 'hulpmiddel', 'product', 'voorziening'], ['prompting', 'prompten', 'prompt'], ['boek', 'boeken', 'leesboek', 'studieboek', 'handboek']
-  ];
   const STATUS_LABELS = {
     available: 'Direct beschikbaar', open_call: 'Open voor aanvragen', closed_call: 'Aanvraag gesloten', pilot: 'Pilot',
     in_development: 'In ontwikkeling', planned: 'Gepland', needs_verification: 'Te verifiëren',
@@ -124,7 +109,6 @@
     Hulpmiddel: ['hulpmiddel'], Organisatie: ['organisatie', 'kennisorganisatie', 'instelling'],
     'Subsidie of call,Subsidie': ['subsidie', 'subsidies', 'call', 'calls']
   };
-  const QUERY_STOPWORDS = new Set(['ik', 'ben', 'wij', 'zijn', 'zoek', 'zoeken', 'iets', 'over', 'voor', 'de', 'het', 'een', 'en', 'of', 'naar', 'graag', 'wil', 'willen', 'nodig', 'informatie', 'in']);
   const SECTOR_QUERY_NAMES = {
     PO: ['primair onderwijs', 'basisonderwijs', 'basisschool', 'basisscholen'],
     VO: ['voortgezet onderwijs', 'middelbare school', 'middelbare scholen'],
@@ -487,25 +471,13 @@
   function searchPlan(query) {
     const normalized = normalize(query);
     if (searchPlans.has(normalized)) return searchPlans.get(normalized);
-    const tokens = normalized.split(' ').filter(Boolean), groups = [];
-    const synonyms = SYNONYMS.flatMap(group => group.map(term => ({tokens: normalize(term).split(' '), group})))
-      .sort((a, b) => b.tokens.length - a.tokens.length);
-    for (let i = 0; i < tokens.length;) {
-      const synonym = synonyms.find(item => item.tokens.every((token, offset) => tokens[i + offset] === token));
-      if (synonym) { groups.push(synonym.group.map(term => normalize(term).split(' '))); i += synonym.tokens.length; }
-      else { if (!QUERY_STOPWORDS.has(tokens[i])) groups.push([[tokens[i]]]); i++; }
-    }
-    if (!groups.length && normalized) groups.push([tokens]);
+    const tokens = normalized.split(' '), groups = queryGroups(normalized);
     // An unqualified sector name is also searchable through the sector metadata.
     // Keep an institution's complete name available for a literal provider search.
     const sector = Object.entries(SECTOR_QUERY_NAMES).find(([, names]) => names.includes(normalized));
     const assignmentRules = tokens.some(token => ASSIGNMENT_RULE_TERMS.has(token)) && studentAssignmentQuestion(normalized);
     const learnerAudiences = assignmentRules ? ['Studenten', 'Leerlingen'].filter(role =>
       tokens.includes(normalize(role)) || tokens.includes(normalize(personaLabel(role)))) : [];
-    if (tokens.includes('ai') && tokens.includes('vermelden')) {
-      const group = groups.find(alternatives => alternatives.some(words => words.join(' ') === 'vermelden'));
-      if (group) group.push(['transparantie']);
-    }
     const plan = {normalized, groups, assignmentRules, learnerAudiences, sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
     if (searchPlans.size >= 50) searchPlans.delete(searchPlans.keys().next().value);
     searchPlans.set(normalized, plan);
@@ -530,18 +502,9 @@
       indexed.ruleTopic = RULE_TOPIC.test(normalize([record.title, record.description, record.purpose, record.subtype,
         ...(record.keywords || []), record.lessonStart?.question, record.lessonStart?.learningGoal].join(' ')));
     }
-    const wordMatches = (token, fuzzy) => words.some(word => {
-      if (word === token || (token.length >= 3 && word.startsWith(token))) return true;
-      if (!fuzzy || token.length < 4 || word.length < 4 || token[0] !== word[0] || /[0-9]/.test(token + word)) return false;
-      const limit = Math.min(token.length, word.length) >= 10 ? 2 : 1;
-      return Math.abs(token.length - word.length) <= limit && levenshtein(token, word) <= limit;
-    });
     const tokenMatches = (token, fuzzy) => plan.assignmentRules && ASSIGNMENT_RULE_TERMS.has(token)
-      ? indexed.ruleTopic : wordMatches(token, fuzzy);
-    const allGroupsMatch = fuzzy => plan.groups.every(group =>
-      group.some(alternative => alternative[0] === 'zonder' && alternative.length > 1
-        ? phrasePresent(text, alternative.join(' '))
-        : alternative.every(token => tokenMatches(token, fuzzy))));
+      ? indexed.ruleTopic : wordMatches(words, token, fuzzy);
+    const allGroupsMatch = fuzzy => groupsMatch(plan.groups, text, token => tokenMatches(token, fuzzy));
     const sectorMatch = plan.sectors.some(sector => (record.sectors || []).includes(sector));
     const score = phrasePresent(text, plan.normalized) ? 3 : sectorMatch || allGroupsMatch(false) ? 2 : allGroupsMatch(true) ? 1 : 0;
     plan.scores.set(record, score);
@@ -964,9 +927,6 @@
     return Boolean(state.all === '1' || state.q || FILTER_KEYS.some(key => values(key).length) || state.sort !== 'relevant');
   }
 
-  function phrasePresent(text, phrase) {
-    return (` ${text} `).includes(` ${normalize(phrase)} `);
-  }
   function interpretNaturalQuery(rawQuery, normalized, practice) {
     let residual = ` ${normalized} `;
     const found = { audience: [], theme: [], sector: [], type: [], cost: [] };
@@ -1694,19 +1654,6 @@
       .forEach(theme => counts.set(theme, (counts.get(theme) || 0) + 1)));
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4)
       .map(([theme]) => [theme, recordsForCriteria({ ...state, theme }).length]);
-  }
-  function levenshtein(left, right) {
-    const a = normalize(left), b = normalize(right);
-    const row = Array.from({ length: b.length + 1 }, (_, index) => index);
-    for (let i = 1; i <= a.length; i += 1) {
-      let previous = row[0]; row[0] = i;
-      for (let j = 1; j <= b.length; j += 1) {
-        const current = row[j];
-        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
-        previous = current;
-      }
-    }
-    return row[b.length];
   }
   function teacherQuestion(normalized) {
     const examSignal = /\b(?:ai|chatgpt|aidetector|aidetectie|detectorscore)\b/.test(normalized) &&
@@ -3499,7 +3446,7 @@
       params.delete('groep');
     }
     for (const [key, value] of params) {
-      if (!['sector', 'vak', 'q', 'language', 'cost', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
+      if (!['sector', 'vak', 'q', 'language', 'cost', 'gebruik', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
           !value.trim() || value.length > (key === 'vak' ? 512 : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
       if (key === 'minuten' && (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return '';
       if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.offerCategory === 'materials' && item.sectors?.includes(sector)))) return '';
@@ -3512,6 +3459,17 @@
       }
     }
     return 'lesmateriaal/' + (params.size ? '#selectie?' + params : '');
+  }
+  function materialReuse(record, sources) {
+    if (!sources.length || record.offerCategory !== 'materials') return '';
+    const terms = source => /gebruiksvoorwaarden|licentie/i.test(source.label || '');
+    // Item-specific terms take precedence over a general supplier statement.
+    const supplier = (record.organizationIds || []).map(id => publicRecordsById.get(id))
+      .filter(Boolean).flatMap(officialSources).find(source => source.label === 'Gebruiksvoorwaarden bij de maker');
+    const source = sources.find(item => /licentie bij de maker/i.test(item.label || '')) ||
+      sources.find(terms) || supplier || sources[0];
+    const label = record.license ? 'Bekijk de bron bij de maker' : 'Controleer de voorwaarden bij de maker';
+    return `<details class="material-reuse"><summary>Mag ik dit aanpassen of delen?</summary><p>${escapeHtml(record.license || 'De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd.')}</p><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a></details>`;
   }
   function renderDetail(id) {
     const target = source.metadata?.recordRedirects?.[id];
@@ -3544,6 +3502,8 @@
     const fundingAvailability = funding && record.availabilityText !== practicalDates(record, false)
       ? record.availabilityText : '';
     const materialDetail = record.offerCategory === 'materials' && effectiveStatus(record) === 'available' && sources.length;
+    const summary = materialDetail && record.description ? cardSummary(record) : '';
+    const description = summary ? record.description.trim().slice(summary.length).trim() : factValue(record.description);
     const factRows = offerFacts(record).filter(([label]) => !funding || label !== 'Beschikbaarheid');
     if (record.sourceMinutes) factRows.push(['Duur van het materiaal bij de maker', record.sourceMinutes + ' minuten']);
     const applicants = funding && fundingApplicants(record);
@@ -3561,7 +3521,7 @@
       if (lesson) materialAction += `<a class="atlas-sheet-link" href="${escapeHtml(learnerSheetHref(record))}">Leerlingblad van de Atlas</a>`;
     }
     main.innerHTML = `<div${materialDetail ? ` data-atlas-material-detail="${escapeHtml(record.id)}"` : ''}>
-      <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${materialAction}<p class="listing-notice">${LISTING_NOTICE}</p></header>
+      <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${summary ? `<p class="material-summary">${escapeHtml(summary)}</p>` : ''}${materialAction}${materialReuse(record, sources)}<p class="listing-notice">${LISTING_NOTICE}</p></header>
       <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
       <div class="detail-pick">${sheetPickMarkup(record)}<div class="picked-actions" data-detail-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('detail')}</div></div>
       <div class="detail-layout"><article>
@@ -3574,7 +3534,7 @@
           ${sourceLinks}</section>` : ''}
         ${lesson ? `<section class="lesson-starts lesson-detail"><h2>Lesstart voor de klas</h2>
           <p class="lesson-level">${escapeHtml(record.lessonStart.level)}</p><h3>${escapeHtml(record.lessonStart.question)}</h3>${lesson}</section>` : ''}
-        <h2>Feitelijke beschrijving</h2><p>${escapeHtml(factValue(record.description))}</p>
+        ${description ? `<h2>Feitelijke beschrijving</h2><p>${escapeHtml(description)}</p>` : ''}
         <h2>Doel en gebruik</h2><p>${escapeHtml(factValue(record.purpose))}</p>
         ${recordContextMarkup(record, funding ? '' : record.availabilityText)}
         <h2>Onderwerpen</h2>${recordThemes(record).length ? `<div class="detail-themes">${recordThemes(record).map(theme => `<a href="#zoeken?theme=${encodeURIComponent(theme)}">${escapeHtml(theme)}</a>`).join('')}</div>` : '<p>Niet vastgesteld</p>'}

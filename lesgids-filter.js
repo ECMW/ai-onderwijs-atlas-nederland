@@ -9,8 +9,7 @@
     directory.focus({preventScroll:true});
     window.scrollTo({top:0, behavior:'instant'});
   };
-  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const {normalize, queryGroups, groupsMatch, wordMatches} = window.AtlasSearch;
   const query = form.querySelector('[data-filter-query]');
   const subjects = form.querySelector('[data-filter-subject]');
   const goals = form.querySelector('[data-filter-goal]');
@@ -19,10 +18,11 @@
   const sector = form.querySelector('[data-filter-sector]');
   const language = form.querySelector('[data-filter-language]');
   const cost = form.querySelector('[data-filter-cost]');
-  const choices = [sector, language, cost];
+  const use = form.querySelector('[data-filter-use]');
+  const choices = [sector, language, cost, use];
   const choiceLabels = new Map(choices.map(field => [field, new Map([...field.querySelectorAll('option')].map(opt => [opt.value, opt.textContent]))]));
   const imported = new Map(), invalidChoices = new Set();
-  const fields = {...(query ? {q:query} : {}), sector, vak:subjects, language, cost, doel:goals, activiteit:activities, minuten:duration};
+  const fields = {...(query ? {q:query} : {}), sector, gebruik:use, vak:subjects, language, cost, doel:goals, activiteit:activities, minuten:duration};
   const advanced = form.querySelector('[data-more-filters]');
   const advancedFields = [language, cost, goals, activities, duration];
   const advancedCount = form.querySelector('[data-more-count]');
@@ -40,14 +40,16 @@
     const link = card.querySelector('.directory-card-link');
     const section = card.closest('section');
     link.hidden = false;
+    const metadata = card.querySelector('[data-directory-language]').dataset;
+    const text = normalize(card.textContent + ' ' + (metadata.searchContext || ''));
     return {
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
-      material:card.dataset.material !== undefined, text:normalize(card.textContent + ' ' + (card.dataset.keywords || '')),
+      material:card.dataset.material !== undefined, text, words:[...new Set(text.split(' '))], users:(metadata.gebruik || '').split(' '),
       languages:card.querySelector('[data-directory-language]').dataset.directoryLanguage.split(','),
       cost:card.querySelector('[data-directory-cost]').dataset.directoryCost,
       sectors:card.querySelector('[data-directory-sectors]').dataset.directorySectors.split(' '),
-      subject:content('[data-directory-subject]'), goal:content('[data-directory-goal], h3'),
-      activity:content('[data-directory-activity], [data-directory-task]'),
+      subject:content('[data-directory-subject]'), goal:content('[data-directory-goal], h3') + ' ' + normalize(card.dataset.sourceGoal),
+      activity:content('[data-directory-activity], [data-directory-task]') + ' ' + (card.dataset.material !== undefined ? content('h3') + ' ' + normalize(card.dataset.sourceGoal) : ''),
       minutes:Number(card.querySelector('[data-directory-minutes]')?.value) || null
     };
   });
@@ -98,10 +100,10 @@
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
     const chosen = field => field.value.split(',').filter(Boolean);
-    const sectorChoices = chosen(sector), languages = chosen(language), costs = chosen(cost);
+    const sectorChoices = chosen(sector), languages = chosen(language), costs = chosen(cost), users = chosen(use);
     const summary = form.querySelector('[data-directory-choices]');
-    summary.hidden = !languages.length && !costs.length;
-    summary.textContent = [sectorChoices.join(' of '), languages.map(code => choiceLabels.get(language).get(code)).join(' of '), costs.join(' of ')].filter(Boolean).join(' · ');
+    summary.hidden = !languages.length && !costs.length && !users.length;
+    summary.textContent = [sectorChoices.join(' of '), users.map(code => choiceLabels.get(use).get(code)).join(' of '), languages.map(code => choiceLabels.get(language).get(code)).join(' of '), costs.join(' of ')].filter(Boolean).join(' · ');
     const matches = (words, text) => words.every(word => text.includes(word));
     const invalid = !duration.validity.valid;
     const max = invalid || !duration.value ? null : duration.valueAsNumber;
@@ -123,13 +125,14 @@
     fallback.hidden = true;
     const visible = new Set(), sections = new Set();
     const materials = new Set(), lessons = new Set();
-    const keywords = terms(query?.value || '');
+    const keywords = queryGroups(normalize(query?.value));
     let worksheetCount = 0;
     for (const item of cards) {
       item.link.setAttribute('href', item.id + '?' + context + '&groep=' + encodeURIComponent(item.group));
       item.card.hidden = !(!invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
         (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
-        matches(keywords, item.text) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
+        (!users.length || users.some(user => item.users.includes(user))) &&
+        groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
         (max === null || (item.minutes !== null && item.minutes <= max)));
       if (!item.card.hidden) {
         if (item.worksheet && !visible.has(item.id)) worksheetCount++;
@@ -149,6 +152,7 @@
     if (materials.size) counts.push(materials.size + (materials.size === 1 ? ' materiaal van een maker' : ' materialen van makers'));
     if (lessonCount) counts.push(lessonCount + (lessonCount === 1 ? ' lesstart' : ' lesstarts'));
     status.textContent = invalidChoices.has(sector) ? 'Onbekende onderwijssector in deze link. Kies een sector of wis de filters.'
+      : invalidChoices.has(use) ? 'Onbekende doelgroep in deze link. Kies een doelgroep of wis de filters.'
       : invalidChoices.size ? 'Onbekende taal of kostenkeuze in deze link. Kies een andere waarde of wis de filters.'
       : invalid ? 'Vul bij de duur een heel aantal minuten van minimaal 1 in.'
       : counts.join(' en ') || 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.';
