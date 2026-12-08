@@ -12342,11 +12342,11 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "Eerstvolgende aangekondigde start: 20 november 2026 in Eindhoven. Aanmelden via de aanbieder; ook incompany mogelijk.",
-    "startDate": "2026-11-20",
+    "availabilityText": "Fontys publiceert edities op 19 februari en 14 mei 2027 in Eindhoven. Kijk bij Fontys voor de actuele inschrijfmogelijkheden. Een schoolteam kan ook een uitvoering op eigen locatie aanvragen.",
+    "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -12392,10 +12392,23 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Eerstvolgende start op 20 november 2026 verwerkt; doelgroepsectoren gecorrigeerd naar vo, mbo en hbo conform bron."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Cursusedities, deelnameprijs en groepsaanvraag gecontroleerd en bijgewerkt."
       }
     ],
-    "verificationNote": "Gerichte broncontrole op 9 september 2026: de officiële Fontys-pagina bevestigt de volgende start op 20 november 2026 en noemt docenten uit vo, mbo en hbo als doelgroep. De eerdere start op 4 september is verstreken.",
-    "verificationMethod": "agent_primary_source_review"
+    "verificationNote": "De officiële cursuspagina toont twee startdata met aanmeldlinks en een deelnemerstarief van € 1.575. Fontys beschrijft apart de mogelijkheden voor een groepsofferte en een cursus op eigen locatie.",
+    "verificationMethod": "agent_primary_source_review",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Drie lesdagen en een terugkomdag · € 1.575 per persoon · Groep op eigen locatie op offerte",
+      "startDates": [
+        "2027-02-19",
+        "2027-05-14"
+      ]
+    }
   },
   {
     "id": "uu-ai-e-modules",
@@ -18390,11 +18403,11 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "Eerstvolgende aangekondigde cursusdag: 20 november 2026 in Eindhoven. Aanmelden via de aanbieder; ook incompany mogelijk.",
-    "startDate": "2026-11-20",
-    "endDate": "2026-11-20",
+    "availabilityText": "Fontys publiceert edities op 19 februari en 14 mei 2027 in Eindhoven. Kijk bij Fontys voor de actuele inschrijfmogelijkheden. Een schoolteam kan ook een uitvoering op eigen locatie aanvragen.",
+    "startDate": null,
+    "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -18435,7 +18448,7 @@
       "feedback",
       "differentiatie"
     ],
-    "notes": "De cursus duurt circa 6,5 uur, kost EUR 395 en levert een bewijs van deelname op.",
+    "notes": "De studiebelasting is ongeveer 6,5 uur, exclusief lunchpauze. Fontys verstrekt een bewijs van deelname.",
     "changeHistory": [
       {
         "date": "2026-07-30",
@@ -18446,10 +18459,23 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Verstreken septembereditie vervangen door eerstvolgende bevestigde cursusdag op 20 november 2026."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Cursusedities, deelnameprijs en groepsaanvraag gecontroleerd en bijgewerkt."
       }
     ],
-    "verificationNote": "Gerichte actualiteitscontrole op 9 september 2026: de officiële Fontys-pagina bevestigt 20 november als resterende cursusdag in 2026. De eerdere editie van 4 september is verstreken. Incompany-aanbod is eveneens vermeld.",
-    "verificationMethod": "agent_primary_source_review"
+    "verificationNote": "De officiële cursuspagina toont twee startdata met aanmeldlinks en een deelnemerstarief van € 425. Fontys beschrijft apart de mogelijkheden voor een groepsofferte en een cursus op eigen locatie.",
+    "verificationMethod": "agent_primary_source_review",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Eén cursusdag van ongeveer 6,5 uur · € 425 per persoon · Groep op eigen locatie op offerte",
+      "startDates": [
+        "2027-02-19",
+        "2027-05-14"
+      ]
+    }
   },
   {
     "id": "fontys-ai-voor-onderwijs-compleet",
@@ -43835,7 +43861,7 @@
     "availabilityText": "Scholen kunnen zich via het Kennisnet-formulier aanmelden voor een gratis sessie. De actuele inschrijfoptie noemt generatieve AI in het voortgezet onderwijs; een sessiedatum en sluitingsdatum zijn niet gepubliceerd.",
     "sourceUrls": [
       {
-        "label": "Kennisnet – inhoud, doelgroep en inschrijving onderzoekssessies PPO",
+        "label": "Bekijk de sessie en meld uw team aan",
         "url": "https://www.kennisnet.nl/nieuws/onderzoekssessies-pedagogisch-perspectief-op-onderwijstechnologie-ppo-van-start/",
         "sourceType": "official"
       }
@@ -43854,14 +43880,14 @@
     ],
     "subjects": [],
     "notes": "De sessie wordt alleen als AI-aanbod voor het VO opgenomen; de afzonderlijke PO-optie gaat over adaptieve rekenmethodes. Kennisnet vermeldt dat alleen audio wordt opgenomen voor landelijk onderzoek en dat gegevens anoniem worden verwerkt. Dit is een verklaring van de aanbieder, geen onafhankelijke privacy-audit. Het formulier vraagt organisatie- en contactgegevens. Een open hergebruiklicentie is niet vermeld.",
-    "verificationNote": "De volledige Kennisnet-detailpagina en het bereikbare inschrijfformulier zijn gecontroleerd op aanbieder, doelgroep, duur, drie perspectieven, kosten, actuele AI-optie, registratie en audio-opname. Er is geen sessiedatum of inschrijfdeadline gepubliceerd en er zijn geen gegevens ingestuurd.",
+    "verificationNote": "De officiële Kennisnet-pagina bevestigt duur, kosten en deelnemers. De aanmeldlink opent een formulier met de keuze Generatieve AI in het VO. Een sessiedatum is niet gepubliceerd.",
     "recordType": "training",
     "legacyType": "Training",
     "organizationIds": [
       "kennisnet"
     ],
     "status": "available",
-    "lastVerified": "2026-12-06",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -43878,9 +43904,18 @@
         "date": "2026-12-03",
         "type": "added",
         "summary": "Toegevoegd na controle van de officiële sessiebeschrijving, de actuele VO-optie over generatieve AI en het inschrijfformulier."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Deelname aan begeleide teamscholing bij de aanbieder gecontroleerd en vastgelegd."
       }
     ],
-    "publicationDate": "2026-11-12"
+    "publicationDate": "2026-11-12",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 3 uur · Voor een VO-onderwijsteam met de schoolleider en een onderzoeker"
+    }
   },
   {
     "id": "york-ai-assisted-marking-feedback-human-oversight",
