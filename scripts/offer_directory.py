@@ -3,10 +3,11 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 from string import Template
+from urllib.parse import urlencode
 from xml.etree import ElementTree
 
 from catalogue_feed import CATALOGUE_URL, FUNDING_TYPES, official_sources, record_description, write_catalogue_feed
@@ -94,7 +95,30 @@ def funding_section(record):
     return f'<section><h2>Aanvraag en voorwaarden</h2><dl class="offer-application">{facts}</dl></section>'
 
 
-def offer_content(record, description, provider_terms=None):
+def availability_notice(record):
+    if record.get("recordType") != "training" and record.get("legacyType") != "Training":
+        if record.get("status") in {"closed_call", "archived"}:
+            label = "Aanvraag gesloten" if record.get("status") == "closed_call" else "Gearchiveerd"
+            deadline = date_markup(record.get("applicationDeadlineAt") or record.get("applicationDeadline") or record.get("fundingDeadline"))
+            return f'<p><strong>{label}</strong>{f" · Uiterste indiening {deadline}" if deadline else ""}</p>'
+        return ""
+    end = record.get("endDate") or ""
+    last = date_markup(end)
+    if last and end < datetime.now(timezone.utc).date().isoformat():
+        label = f"Afgelopen op {last}"
+    elif record.get("status") == "archived":
+        label = "Deze scholing is gearchiveerd."
+    elif last:
+        label = f'{"Bijeenkomst" if record.get("startDate") == end else "Laatste bijeenkomst"} op {last}'
+    else:
+        return ""
+    search = {"type": "Training", "status": "Direct beschikbaar"}
+    if record.get("sectors"):
+        search["sector"] = ",".join(record["sectors"])
+    return f'<p class="training-notice"><strong>{label}</strong> · <a href="../../#zoeken?{escape(urlencode(search))}">Bekijk actuele scholing</a></p>'
+
+
+def offer_content(record, description, provider_terms=None, alternatives=()):
     sources = official_sources(record)
     if not sources:
         raise ValueError(f'Geen openbare officiële bron voor {record["id"]}')
@@ -137,13 +161,29 @@ def offer_content(record, description, provider_terms=None):
     conditions = record.get("eligibility")
     access_details = (f"<details><summary>Bekijk de deelnamevoorwaarden</summary><p>{escape(conditions)}</p></details>"
                       if not funding and conditions and conditions != "Nog niet ingevuld" else "")
+    lesson_facts = ""
+    availability = ""
+    if record.get("offerCategory") == "materials":
+        minutes = record.get("sourceMinutes")
+        labels = [record.get("subtype"), ", ".join(record.get("sectors") or []),
+                  f"{minutes} minuten" if minutes else ""]
+        lesson_facts = " · ".join(escape(label) for label in labels if label)
+        availability = record.get("availabilityText") or ""
+    other_lessons = ""
+    if alternatives:
+        items = "".join(f'<li><a href="../{escape(other["id"])}/">{escape(other["title"])}</a>'
+                        f'<p>{escape(reason)}</p></li>' for other, reason in alternatives)
+        other_lessons = f'<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal ({len(alternatives)})</summary><ul>{items}</ul></details>'
     content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
-    <header><h1>{escape(record["title"])}</h1><p>{escape(description)}</p></header>
+    <header><h1>{escape(record["title"])}</h1>{availability_notice(record)}
+      {f'<p class="material-key-facts">{lesson_facts}</p>' if lesson_facts else ''}
+      <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
     <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>
+    {other_lessons}
     {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
-    <nav aria-label="Naar de interactieve Atlas"><a href="../../#item/{record["id"]}">Open deze kaart in de interactieve Atlas</a> · <a href="../../#item/{record["id"]}?actie=vergelijken">Kies voor vergelijking of overleg</a></nav>"""
+    <nav aria-label="Naar de interactieve Atlas"><a href="../../#item/{record["id"]}">Open deze kaart in de interactieve Atlas</a> · <a href="../../#item/{record["id"]}?actie=vergelijken">Kies voor vergelijking of overleg</a> · <a href="../../#bijdragen?item={record["id"]}">Geef een correctie door over deze vermelding</a></nav>"""
     return content, [source["url"] for source in sources]
 
 
@@ -191,9 +231,12 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     (directory / "index.html").write_text(index, encoding="utf-8")
     provider_terms = {record["id"]: source for record in records for source in official_sources(record)
                       if source.get("label") == "Gebruiksvoorwaarden bij de maker"}
+    by_id = {record["id"]: record for record in records}
+    alternatives = projection.get("materialAlternatives", {})
     for record in records:
         description = record_description(record)
-        content, sources = offer_content(record, description, provider_terms)
+        suggestions = [(by_id[item["id"]], item["match"]) for item in alternatives.get(record["id"], [])]
+        content, sources = offer_content(record, description, provider_terms, suggestions)
         path = directory / record["id"]
         path.mkdir(exist_ok=True)
         page = render_page(detail_template, record["title"], description, f'{CATALOGUE_URL}{record["id"]}/',

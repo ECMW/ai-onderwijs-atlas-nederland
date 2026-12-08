@@ -32,6 +32,7 @@ TEAM_AUDIENCES = {
     "IT-professionals", "ICT-professionals", "ICT-coördinatoren", "Privacyprofessionals",
     "Examencommissies", "Onderwijsinstellingen", "HR-professionals", "Inkoop",
 }
+LEARNER_AUDIENCES = {"Leerlingen", "Studenten", "MBO-studenten", "Promovendi"}
 
 
 def filter_attributes(record, *, classroom=False):
@@ -39,7 +40,7 @@ def filter_attributes(record, *, classroom=False):
     cost = COST_LABELS.get(record.get("costType"), "Kosten onbekend")
     roles = set(record.get("audiences") or [])
     users = []
-    if classroom or roles.intersection({"Leerlingen", "Studenten", "MBO-studenten", "Promovendi"}):
+    if classroom or roles.intersection(LEARNER_AUDIENCES):
         users.append("klas")
     if roles.intersection(TEAM_AUDIENCES):
         users.append("team")

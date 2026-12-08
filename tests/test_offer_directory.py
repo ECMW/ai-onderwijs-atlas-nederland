@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from offer_directory import BASE_URL, generate_offer_directory, offer_content, read_public_projection
+from material_alternatives import classroom_alternatives
 
 
 class Page(HTMLParser):
@@ -45,6 +46,31 @@ class Page(HTMLParser):
 
 
 class OfferDirectoryTests(unittest.TestCase):
+    def test_closed_training_shows_last_session_and_current_search(self):
+        training = {"id": "cursus", "title": "Cursus", "providerName": "Maker", "recordType": "training",
+                    "sectors": ["MBO", "HBO"], "status": "available", "startDate": "2020-06-02", "endDate": "2020-06-10",
+                    "sourceUrls": [{"url": "https://example.org/cursus", "sourceType": "official"}]}
+        page, _ = offer_content(training, "Bijeenkomsten")
+        self.assertIn('Afgelopen op <time datetime="2020-06-10">10 juni 2020', page)
+        self.assertIn('type=Training&amp;status=Direct+beschikbaar&amp;sector=MBO%2CHBO', page)
+        self.assertIn('../../#bijdragen?item=cursus', page)
+        self.assertNotIn('Afgelopen op', offer_content(dict(training, endDate="2099-06-10"), "")[0])
+
+    def test_alternatives_require_a_shared_task_and_compatible_learners(self):
+        lesson = {"id": "eerste", "offerCategory": "materials", "status": "available", "title": "Nepbeeld",
+                  "sectors": ["PO"], "audiences": ["Leerlingen"], "keywords": ["nepbeeld", "groep 7-8", "10–12 jaar"],
+                  "subjects": ["Mediawijsheid"], "language": ["nl"]}
+        other = dict(lesson, id="tweede", title="Een beeld controleren", keywords=["nepbeeld", "groep 8", "11–13 jaar"])
+        variants = [dict(other, id="onderbouw", keywords=["nepbeeld", "groep 1-2"]),
+                    dict(other, id="andere-leeftijd", keywords=["nepbeeld", "6-8 jaar"]),
+                    dict(other, id="andere-taak", keywords=["groep 7-8", "10–12 jaar"]), dict(other, id="andere-sector", sectors=["MBO"]),
+                    dict(other, id="team", audiences=["Schoolteams"]), dict(other, id="oud", status="archived"),
+                    dict(other, id="andere-taal", language=["en"])]
+        subject_only = [dict(lesson, id=name, keywords=["mediawijsheid", "werkblad"]) for name in ("a", "b")]
+        self.assertEqual(classroom_alternatives(subject_only), {})
+        matches = classroom_alternatives([lesson, other, *variants])
+        self.assertEqual(matches["eerste"], [{"id": "tweede", "match": "nepbeeld · groep 8"}])
+
     def test_funding_conditions_and_deadlines_on_a_shared_page(self):
         record = {"id": "ronde", "title": "Een ronde", "legacyType": "Call", "providerName": "Fonds",
                   "audiences": ["Studenten"], "applicantTypes": ["Hogescholen"],
@@ -109,6 +135,7 @@ class OfferDirectoryTests(unittest.TestCase):
                     self.assertEqual(page.canonical, canonical)
                     self.assertEqual(page.headings, [record["title"]])
                     self.assertIn("../../#item/" + record["id"], page.links)
+                    self.assertIn("../../#bijdragen?item=" + record["id"], page.links)
                     sources = {s["url"] for s in record["sourceUrls"] if s.get("sourceType") == "official"}
                     schema = json.loads(page.schemas[0])
                     self.assertEqual(schema["url"], canonical)

@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 from contribution_quality import application_deadline_errors, subject_field_errors
 from lesson_directory import generate_lesson_directory
+from material_alternatives import classroom_alternatives
 from offer_directory import generate_offer_directory
 from public_assets import versioned_html
 from promote_contribution import dutch_date
@@ -48,6 +49,9 @@ def generate(root: Path = R, generated_on: date | None = None) -> None:
         json.dumps(public_meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
     projection = {'metadata': public_meta, 'records': published}
+    alternatives = classroom_alternatives(published)
+    if alternatives:
+        projection['materialAlternatives'] = alternatives
     worksheets = load_worksheets(root)
     if worksheets:
         projection['worksheets'] = worksheets

@@ -3492,6 +3492,24 @@
     if (!terms) return '';
     return `<details class="material-reuse"><summary>Mag ik dit aanpassen of delen?</summary><p>${escapeHtml(terms.text)}</p>${materialTermsLink(terms)}</details>`;
   }
+  function availabilityNotice(record) {
+    const status = effectiveStatus(record);
+    if (record.recordType !== 'training' && record.legacyType !== 'Training') {
+      if (!['archived', 'closed_call'].includes(status)) return '';
+      return `<p><strong>${status === 'closed_call' ? 'Aanvraag gesloten' : 'Gearchiveerd'}</strong>${isFunding(record) ? ' · ' + practicalDates(record) : ''}</p>`;
+    }
+    const end = validDate(record.endDate);
+    const archived = status === 'archived';
+    if (!end && !archived) return '';
+    let label = 'Deze scholing is gearchiveerd.';
+    if (end && (end < todayInNetherlands() || !archived)) {
+      const prefix = end < todayInNetherlands() ? 'Afgelopen op' : record.startDate === end ? 'Bijeenkomst op' : 'Laatste bijeenkomst op';
+      const day = new Intl.DateTimeFormat('nl-NL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(end));
+      label = `${prefix} <time datetime="${end}">${escapeHtml(day)}</time>`;
+    }
+    const href = criteriaHref({type:'Training', status:STATUS_LABELS.available, sector:(record.sectors || []).join(',')});
+    return `<p class="training-notice"><strong>${label}</strong> · <a href="${escapeHtml(href)}">Bekijk actuele scholing</a></p>`;
+  }
   function renderDetail(id) {
     const target = source.metadata?.recordRedirects?.[id];
     if (typeof target === 'string' && records.some(item => item.id === target)) {
@@ -3513,7 +3531,9 @@
       : fromNewOffers ? '← Terug naar Nieuw aanbod'
       : lastSearch === '#praktijkgids' ? '← Terug naar de praktijkgids'
       : lastSearch.startsWith('#vergelijken?') ? 'Terug naar vergelijking' : '← Terug naar resultaten';
-    const related = records.filter(item => item.id !== record.id)
+    const alternatives = (source.materialAlternatives?.[record.id] || []).filter(entry => publicRecordsById.has(entry.id));
+    const alternativeIds = new Set(alternatives.map(entry => entry.id));
+    const related = records.filter(item => item.id !== record.id && !alternativeIds.has(item.id))
       .map(item => ({ item, score: relationScore(record, item) }))
       .filter(candidate => candidate.score > 0)
       .sort((a, b) => b.score - a.score || relevance(b.item) - relevance(a.item))
@@ -3524,6 +3544,10 @@
       ? record.availabilityText : '';
     const materialDetail = record.offerCategory === 'materials' && effectiveStatus(record) === 'available' && sources.length;
     const summary = materialDetail && record.description ? cardSummary(record) : '';
+    const keyFacts = materialDetail ? [record.subtype, (record.sectors || []).join(', '),
+      record.sourceMinutes && `${record.sourceMinutes} minuten`].filter(Boolean).join(' · ') : '';
+    const practical = materialDetail && record.availabilityText !== record.description ? record.availabilityText : '';
+    const lessonOptions = alternatives.length ? `<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal (${alternatives.length})</summary><ul>${alternatives.map(entry => `<li><a href="#item/${encodeURIComponent(entry.id)}">${escapeHtml(publicRecordsById.get(entry.id).title)}</a><p>${escapeHtml(entry.match)}</p></li>`).join('')}</ul></details>` : '';
     const description = summary ? record.description.trim().slice(summary.length).trim() : factValue(record.description);
     const factRows = offerFacts(record).filter(([label]) => !funding || label !== 'Beschikbaarheid');
     if (record.sourceMinutes) factRows.push(['Duur van het materiaal bij de maker', record.sourceMinutes + ' minuten']);
@@ -3542,7 +3566,9 @@
       if (lesson) materialAction += `<a class="atlas-sheet-link" href="${escapeHtml(learnerSheetHref(record))}">Leerlingblad van de Atlas</a>`;
     }
     main.innerHTML = `<div${materialDetail ? ` data-atlas-material-detail="${escapeHtml(record.id)}"` : ''}>
-      <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${summary ? `<p class="material-summary">${escapeHtml(summary)}</p>` : ''}${materialAction}${materialReuse(record, sources)}<p class="listing-notice">${LISTING_NOTICE}</p></header>
+      <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${availabilityNotice(record)}
+        ${keyFacts ? `<p class="material-key-facts">${escapeHtml(keyFacts)}</p>` : ''}${summary ? `<p class="material-summary">${escapeHtml(summary)}</p>` : ''}${materialAction}
+        ${practical ? `<p class="material-summary">${escapeHtml(practical)}</p>` : ''}${materialReuse(record, sources)}${lessonOptions}<p class="listing-notice">${LISTING_NOTICE}</p></header>
       <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
       <div class="detail-pick">${sheetPickMarkup(record)}<div class="picked-actions" data-detail-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('detail')}</div></div>
       <div class="detail-layout"><article>
@@ -3557,7 +3583,7 @@
           <p class="lesson-level">${escapeHtml(record.lessonStart.level)}</p><h3>${escapeHtml(record.lessonStart.question)}</h3>${lesson}</section>` : ''}
         ${description ? `<h2>Feitelijke beschrijving</h2><p>${escapeHtml(description)}</p>` : ''}
         <h2>Doel en gebruik</h2><p>${escapeHtml(factValue(record.purpose))}</p>
-        ${recordContextMarkup(record, funding ? '' : record.availabilityText)}
+        ${recordContextMarkup(record, funding || materialDetail ? '' : record.availabilityText)}
         <h2>Onderwerpen</h2>${recordThemes(record).length ? `<div class="detail-themes">${recordThemes(record).map(theme => `<a href="#zoeken?theme=${encodeURIComponent(theme)}">${escapeHtml(theme)}</a>`).join('')}</div>` : '<p>Niet vastgesteld</p>'}
         ${!funding ? `<h2>Voorwaarden</h2><p>${escapeHtml(factValue(record.eligibility))}</p>` : ''}
         ${commercialDetails(record)}
@@ -3587,7 +3613,7 @@
     back.onclick = () => { if (!fromDirectory) sessionSet('atlas.restoreResults', lastSearch); };
     if (directoryReturn) main.querySelectorAll('a[href^="#leerlingblad?"]').forEach(link =>
       link.addEventListener('click', () => sessionSet('atlas.lastSearch', directoryReturn)));
-    document.querySelectorAll('.related-cards a[href^="#item/"]').forEach(link => link.onclick = () => sessionSet('atlas.lastSearch', lastSearch));
+    document.querySelectorAll('.related-cards a[href^="#item/"], .lesson-options a[href^="#item/"]').forEach(link => link.onclick = () => sessionSet('atlas.lastSearch', lastSearch));
     const copy = document.querySelector('[data-copy-citation]');
     if (copy) copy.onclick = () => copySourceCitation(record);
     document.querySelector('[data-share-item]').onclick = async () => {
