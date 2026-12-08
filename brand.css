@@ -16,6 +16,11 @@
   --brand-ink:#28383f;
   --brand-focus:#b7662f;
   --brand-font:"Aptos","Aptos Display","Segoe UI",system-ui,-apple-system,sans-serif;
+.material-key-facts { font-weight: 650; }
+.lesson-options { max-width: 62ch; }
+.lesson-options summary { cursor: pointer; padding: .65rem 0; font-weight: 650; }
+.lesson-options li { margin-block: .6rem; }
+.lesson-options li p { margin: .15rem 0; }
 
   /* Compatibility tokens used by the existing Atlas styles. */
   --navy:var(--brand-bluegray-deep);

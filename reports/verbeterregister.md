@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Via een rechtstreekse link materiaal kiezen
+
+Een docent die op de vaste pagina van het detectivewerkblad binnenkwam, zag PO en VO en het type handreiking. De tijd en de aanpassing voor de brugklas ontbraken daar. Op de interactieve kaart begon de praktische toelichting bij een scherm van 390 bij 844 pixels op 2944 pixels. Bij de Npuls-workshop van 25 september toonde de vaste pagina de prijs en toegankelijkheid zonder de verstreken datum. Op vijf vaste pagina’s moest de bezoeker eerst de interactieve kaart openen voor een correctie.
+
+De twee ingangen tonen nu de vorm, sector, vastgelegde bronduur en praktische toelichting bij de titel. Verstreken scholing toont de laatste bijeenkomst en geeft toegang tot beschikbare scholing in dezelfde sectoren. Elke vaste pagina verwijst naar de bestaande correctieroute voor die vermelding. De voorwaarden en formulieren worden op één plek beheerd.
+
+Beschikbare klasmaterialen kunnen maximaal drie andere lessen tonen met een gedeeld vakgebied, trefwoord, materiaaltaal en sector. Expliciete groeps- en leeftijdsaanduidingen wegen mee. De toelichting bij iedere suggestie benoemt de overeenkomst en waar beschikbaar de vorm van het andere materiaal. Bij het [detectivewerkblad](https://aionderwijsatlas.nl/aanbod/veiligonline-werkblad-echt-of-nep/) staat de [videoles van Summa voor nieuwkomers](https://aionderwijsatlas.nl/aanbod/summa-ai-nep-of-echt-isk/) vooraan. De algemene inhoudelijke relaties blijven op de interactieve kaart bereikbaar. Deze selectie gebruikt de bestaande publieke beschrijvingen en vraagt geen bezoekersprofiel.
+
+In de browser begon de praktische toelichting bij 390 pixels breed op de vaste kaart op 418 pixels en op de interactieve kaart op 608 pixels. Bij de [workshop van Npuls](https://npuls.nl/agenda/publieke-waarden-academie-ai-act-workshop) stemde de getoonde datum overeen met de agenda van de maker. De oorspronkelijke afdrukknop, het kopiëren van de bronvermelding, de woorduitleg bij Summa en vijf vooraf ingevulde correctieroutes zijn gecontroleerd. De vaste materiaalroute was ook zonder JavaScript leesbaar. De huidige en vorige spotlight openden op telefoon en desktop. De bestaande keuze voor de volgende editie blijft gelden.
+
+De volgende praktijkproef is een docent op de telefoon laten kiezen tussen het werkblad en de videoles en laten aangeven welke daarvan bij de taalvaardigheid van de klas past. Overlap in beschrijvingen toont de verwantschap van de materialen. De uitvoering in een specifieke klas en het leereffect zijn onbekend.
+
 ## 8 december 2026 · Een korte activiteit vinden en met een collega kiezen
 
 Een docent zocht in de lesgids op Nederlands, eigen klas en maximaal 15 minuten. Op de publieke editie `454d694` leverde dit in PO, VO en mbo nul resultaten op. Een lege selectie gaf ook bij het mbo het advies alle filters te wissen. Een collega die een vergelijking van twee materialen opende en een derde koos, hield één titel over. De voorwaarden voor bewerken en delen waren op beide detailkaarten te lezen en ontbraken bij het vergelijken en afdrukken. Deze drie knelpunten zijn op 390 en 1280 pixels in de browser gereproduceerd.

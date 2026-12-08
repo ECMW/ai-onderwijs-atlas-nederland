@@ -13,6 +13,7 @@ import re
 from datetime import date
 from pathlib import Path
 from public_assets import versioned_html
+from material_alternatives import classroom_alternatives
 from contribution_quality import application_deadline_errors, commercial_field_errors, subject_field_errors
 from offer_categories import offer_category_errors
 from publication_scope import publication_exclusion_errors, duplicate_redirects, duplicate_title_errors
@@ -109,6 +110,8 @@ def main() -> int:
         errors.append("Public catalogue must not be empty")
     if public_records != expected:
         errors.append("Public record contents differ from the canonical projection")
+    if (root / "scripts/material_alternatives.py").is_file() and public_data.get("materialAlternatives", {}) != classroom_alternatives(expected):
+        errors.append("Material alternatives differ from the public classroom materials")
     if public_data.get("metadata") != metadata:
         errors.append("Public metadata differs from canonical metadata")
     errors.extend(encoding_errors(records, "records"))

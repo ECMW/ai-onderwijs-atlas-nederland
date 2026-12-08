@@ -905,7 +905,7 @@ test('materials without a pupil sheet link to their first official source direct
     const header = main.innerHTML.split('</header>')[0];
     assert.equal(header.includes('Bekijk materiaal'), available);
     if (available) {
-      assert.match(header, /<\/h1><p class="material-summary">Uitleg over privacy<\/p><div class="detail-maker-links"><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
+      assert.match(header, /<\/h1>\s*<p class="material-key-facts">HBO<\/p><p class="material-summary">Uitleg over privacy<\/p><div class="detail-maker-links"><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
       assert.match(header, /data-atlas-material-detail="materiaal">\s*<header/);
     }
   }
