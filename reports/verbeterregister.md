@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Een studiedag vinden voor een schoolteam
+
+Een VO-schoolleider zoekt vanaf de startpagina gratis begeleiding voor een team. Op de publieke editie leverden ‘studiedag’ en ‘gratis teamscholing’ nul resultaten op. ‘Teamscholing’ opende alle 64 scholingsvermeldingen. Van de acht gratis, beschikbare VO-trainingen stond de begeleide Kennisnet-sessie als achtste. De bronlink op de interactieve kaart begon bij 1822 pixels op telefoon en 1784 op desktop. Bij Fontys gaf de kaart de novembereditie van een doorlopende cursus als afgelopen weer.
+
+Dezelfde zoekopdrachten leveren in de kandidaat zes respectievelijk één resultaat op. Een bezoeker kan kiezen tussen begeleiding, zelf een teamsessie geven en zelfstudie, met behoud van sector en kosten. De [Kennisnet-sessie](https://aionderwijsatlas.nl/aanbod/kennisnet-ppo-onderzoekssessie-generatieve-ai-vo/) vermeldt bij de titel dat de gratis sessie drie uur duurt en dat de schoolleider en een onderzoeker deelnemen. De bronactie begint op dezelfde schermbreedtes van 390 en 1280 pixels bij 516 en 462 pixels. De aanmeldroute is met het toetsenbord tot de VO-keuze bij Kennisnet doorlopen. Ook 320 pixels, 200% inzoomen, de gekopieerde selectie en het afdrukbare overlegblad zijn beproefd. [Broncorrectie voor Kennisnet en twee Fontys-cursussen](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/279)
+
+De scholingsvormen gebruiken bestaande aanbiederinformatie. Bij terugkerende cursussen met open inschrijving en een groepsaanbod verstrekt de aanbieder de beschikbare plaatsen en groepsprijs. Sessie- en prijsgegevens worden bijgewerkt bij de bestaande broncontrole. Aparte overzichten per sector zouden dezelfde gegevens opnieuw laten onderhouden.
+
+De zoekcombinatie gratis, direct beschikbaar en met begeleider levert voor VO één bevestigde treffer op. Voor PO, mbo, hbo en wo gaf dezelfde selectie nul. Dit meet de dekking van de Atlas. De volgende materiaalproef is een gratis begeleide teamsessie voor een van die sectoren bij de aanbieder verifiëren. Laat daarna een schoolleider zonder aanwijzingen een sessie kiezen en aangeven wie meegaat en wat deelname kost. Werkelijk gebruik, beschikbare plaatsen en onderwijseffect zijn onbekend.
+
+De uitgelichte lesgids leidde via het hbo-filter naar de Eurostat-oefening bij de maker. Ook de vorige editie met de eigen toetsvraag opende op telefoon en desktop. Deze proef levert geen nieuwe aanwijzing op om de vastgelegde toolkeuze voor 21 december te wijzigen.
+
 ## 8 december 2026 · Een studieboek vinden en meenemen naar het overleg
 
 Een hbo-docent zoekt *Leven en leren met AI* op een literatuurlijst. De hoofdzoeker gaf één treffer op de aaneengeschreven ISBN en nul met spaties of streepjes. Terugkeren uit een studieboek bracht de bezoeker boven de 19 leesboeken. De vaste pagina, de gekopieerde bronvermelding en het overlegblad misten gegevens die wel op de boekkaart stonden.

@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 R=Path(__file__).parents[1]; D=json.loads((R/'data/records.json').read_text(encoding='utf-8'))
 sys.path.insert(0,str(R/'scripts'))
-from validate_data import isbn13_is_valid, valid_lesson_start
+from validate_data import isbn13_is_valid, valid_lesson_start, valid_training_details
 class DataTests(unittest.TestCase):
  def test_unique_ids(self): self.assertEqual(len(D),len({x['id'] for x in D}))
  def test_titles(self): self.assertTrue(all(x.get('title') for x in D))
@@ -41,6 +41,14 @@ class DataTests(unittest.TestCase):
    with self.subTest(patch=patch):
     self.assertFalse(valid_lesson_start({**item,'lessonStart':{**lesson,**patch}}))
   self.assertFalse(valid_lesson_start({**item,'sourceUrls':[{'url':lesson['sourceUrl'],'sourceType':'secondary'}]}))
+ def test_course_editions_do_not_expire_the_whole_course(self):
+  details = {'format': 'Met begeleider', 'participation': 'Per persoon', 'startDates': ['2027-02-19', '2027-05-14']}
+  course = {'recordType': 'training', 'trainingDetails': details}
+  self.assertTrue(valid_training_details(course))
+  self.assertFalse(valid_training_details(dict(course, endDate='2027-02-19')))
+  for dates in [['2027-02-30'], ['2027-05-14', '2027-02-19'], ['2027-05-14'] * 2, [], '2027-05-14']:
+   with self.subTest(dates=dates):
+    self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(details, startDates=dates))))
  def test_book_isbns_are_valid_and_unique(self):
   books=[x for x in D if x.get('recordType')=='book']; isbns=[x.get('isbn') for x in books]
   self.assertTrue(all(x.get('legacyType')=='Boek' for x in books))

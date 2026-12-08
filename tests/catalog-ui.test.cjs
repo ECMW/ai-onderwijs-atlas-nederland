@@ -15,7 +15,7 @@ const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
     recordContextMarkup, queryMatchQuality, queryMatches, sortRecords,
     homeFilterPanel, catalogFilterPanel, recordsForCriteria, renderDetail, researchPage, renderAssessment, readAssessmentDraft, assessmentParts, renderTeamTrial,
     suggestionData, criteriaForQuery, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
-    effectiveStatus, statusLabel, trustTone, filterValues, serializeFilterValues,
+    effectiveStatus, statusLabel, practicalDateRows, trustTone, filterValues, serializeFilterValues,
     accessLabel, accessOptions: Object.values(ACCESS_LABELS), recordThemes, themeOptions, route, syncFactDisclosure,
     searchForm, bindResultsControls, bindFilterDrawer, bindLessonCopy, sourceActionLabel, sourceCitation, copySourceCitation, meetingSheetMarkup, renderComparison, renderToolChoice,
     options: SORT_OPTIONS, getState: () => state, setState: value => { state = value; }
@@ -382,7 +382,7 @@ test('education practice questions lead to applicable public records and retain 
     {...record('lesson-design'), title:'Lesontwerp met AI', themes:['Lesgeven en leren met AI'], sectors:['MBO'], offerCategory:'materials'},
     {...record('assessment'), title:'Een toets aanpassen', themes:['Toetsing en examinering'], sectors:['HBO'], offerCategory:'knowledge'},
     {...record('agreements'), title:'Afspraken voor het schoolteam', themes:['Beleid en governance'], sectors:['VO']},
-    {...record('workshop'), title:'Workshop voor het onderwijsteam', sectors:['WO'], recordType:'training', legacyType:'Training'}
+    {...record('workshop'), title:'Workshop voor het onderwijsteam', trainingDetails:{format:'Met begeleider', participation:'Op locatie'}, sectors:['WO'], recordType:'training', legacyType:'Training'}
   ]);
   const examples = [
     ['Waar vind ik gratis lesmateriaal voor het basisonderwijs?', {sector:'PO', type:'materials', cost:'Gratis'}, 'lesson'],
@@ -2047,6 +2047,36 @@ test('the mobile filter opener survives a results update and restores focus on c
   assert.equal(focused, 'facet');
   assert.equal(attributes['aria-expanded'], 'false');
   assert.ok(!document.body.classList.contains('locked'));
+});
+
+test('team queries distinguish a facilitated session, a workshop kit and individual study', () => {
+  const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/records.json'), 'utf8'));
+  const api = load(fixtures);
+  const session = 'kennisnet-ppo-onderzoekssessie-generatieve-ai-vo';
+  for (const q of ['gratis teamscholing voor het VO', 'studiedag VO', 'teamtraining in het voortgezet onderwijs']) {
+    const criteria = api.criteriaForQuery(q);
+    assert.equal(criteria.q, '');
+    assert.equal(criteria.sector, 'VO');
+    if (q.includes('gratis')) assert.equal(criteria.cost, 'Gratis');
+    assert.ok(api.recordsForCriteria(criteria).some(item => item.id === session));
+    assert.ok(!api.recordsForCriteria(criteria).some(item => item.id === 'tintara-ai-cursus-13-plus'));
+  }
+  assert.equal(api.criteriaForQuery('gratis studiedag met begeleider').scholingsvorm, 'Met begeleider');
+  assert.equal(api.criteriaForQuery('zelf een teamsessie geven').scholingsvorm, 'Zelf een teamsessie geven');
+  const criteria = api.criteriaForQuery('gratis teamscholing', {sector:'HBO', cost:'Betaald'});
+  assert.equal(criteria.cost, 'Betaald');
+  assert.equal(criteria.sector, 'HBO');
+  assert.equal(api.criteriaForQuery('privacy', criteria).scholingsvorm, '');
+  for (const [mode, id] of [['Met begeleider', session], ['Zelf een teamsessie geven','kit-workshop-ai-assistenten-in-het-onderwijs'], ['Zelfstudie','tintara-ai-cursus-13-plus']]) {
+    const ids = api.recordsForCriteria({scholingsvorm:mode}).map(record => record.id);
+    assert.ok(ids.includes(id));
+    assert.equal(ids.includes(session), mode === 'Met begeleider');
+  }
+  const recurring = fixtures.find(item => item.id === 'fontys-ai-voor-onderwijs-basis');
+  assert.equal(api.statusLabel(recurring, '2027-06-01'), 'Direct beschikbaar');
+  assert.match(api.practicalDateRows(recurring, false, '2027-02-19')[0][1], /19 feb.*14 mei/);
+  assert.match(api.practicalDateRows(recurring, false, '2027-04-01')[0][1], /^14 mei/);
+  assert.equal(api.practicalDateRows(recurring, false, '2027-06-01')[0][1], 'Informeer bij de aanbieder');
 });
 
 test('ordinary training searches preserve visible words and find named trainers', () => {

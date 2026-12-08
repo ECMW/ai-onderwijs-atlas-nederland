@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import re
 from pathlib import Path
@@ -41,6 +42,24 @@ def isbn13_is_valid(value: object) -> bool:
     return digits[-1] == expected
 
 
+def valid_training_details(record: dict) -> bool:
+    details = record["trainingDetails"]
+    if (record.get("recordType") != "training" or not isinstance(details, dict)
+            or details.get("format") not in ("Met begeleider", "Zelf een teamsessie geven", "Zelfstudie")
+            or not isinstance(details.get("participation"), str) or not details["participation"].strip()):
+        return False
+    if "startDates" not in details:
+        return True
+    dates = details["startDates"]
+    if (not isinstance(dates, list) or not dates or record.get("startDate") or record.get("endDate")
+            or not all(isinstance(day, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) for day in dates)):
+        return False
+    try:
+        return dates == sorted(set(dates)) and all(date.fromisoformat(day) for day in dates)
+    except ValueError:
+        return False
+
+
 def valid_lesson_start(record: dict) -> bool:
     lesson = record["lessonStart"]
     fields = ("level", "question", "preparation", "task", "reflection", "sourceUrl")
@@ -72,6 +91,8 @@ def validation_errors(root: Path) -> tuple[list[str], int]:
         errors.extend(offer_category_errors(record))
         errors.extend(publication_exclusion_errors(record))
         identifier = record.get("id")
+        if "trainingDetails" in record and not valid_training_details(record):
+            errors.append(f"{identifier}: ongeldige scholingsvorm, deelname-informatie of reeks startdata")
         if "sourceMinutes" in record and (record.get("offerCategory") != "materials"
                                           or type(record["sourceMinutes"]) is not int or record["sourceMinutes"] < 1):
             errors.append(f"{identifier}: sourceMinutes vereist lesmateriaal met een positieve hele bronduur")
