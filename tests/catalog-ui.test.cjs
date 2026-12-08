@@ -37,6 +37,7 @@ function load(records = [], hash = '#zoeken', overrides = {}) {
     localStorage: { getItem: () => null }, location: { hash }, matchMedia: media,
     URLSearchParams, Intl, ...overrides
   });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'atlas-search.js'), 'utf8'), context);
   vm.runInContext(instrumented, context);
   context.window.testCatalogue.parseState();
   return context.window.testCatalogue;
@@ -883,7 +884,7 @@ test('item details show only available lessons backed by a known official materi
     assert.equal(header.includes('href="#leerlingblad?item=' + item.id + '"'), available);
     if (available) assert.ok(header.indexOf('class="detail-maker-links"') < header.indexOf('Leerlingblad van de Atlas'));
     assert.equal(main.innerHTML.includes('href="#leerlingblad?item=' + item.id + '"'), available);
-    assert.ok(main.innerHTML.includes('Feitelijke beschrijving'));
+    assert.ok(main.innerHTML.includes(item.description.split('. ')[0]));
     assert.equal(load([item], lessonRoute).resultsMarkup().includes('class="lesson-choice"'), available);
   }
 });
@@ -904,7 +905,7 @@ test('materials without a pupil sheet link to their first official source direct
     const header = main.innerHTML.split('</header>')[0];
     assert.equal(header.includes('Bekijk materiaal'), available);
     if (available) {
-      assert.match(header, /<\/h1><div class="detail-maker-links"><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
+      assert.match(header, /<\/h1><p class="material-summary">Uitleg over privacy<\/p><div class="detail-maker-links"><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
       assert.match(header, /data-atlas-material-detail="materiaal">\s*<header/);
     }
   }

@@ -12,6 +12,7 @@
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../platform.css">
   <link rel="stylesheet" href="../brand.css">
+  <script defer src="../atlas-search.js"></script>
   <script defer src="../lesgids-filter.js"></script>
   <script defer src="../analytics.js"></script>
 </head>
@@ -29,6 +30,7 @@
         <p data-directory-choices hidden></p>
         <div class="directory-fields">
           <label>Onderwijssector<select data-filter-sector><option value="">Alle sectoren</option>$sector_options</select></label>
+          <label>Wie gaat ermee werken?<select data-filter-use><option value="">Alle materialen</option><option value="klas">Mijn klas (leerlingen of studenten)</option><option value="team">Mijn team of organisatie</option></select></label>
           <label>Titel, maker of trefwoord<input type="search" maxlength="160" data-filter-query placeholder="Bijvoorbeeld beslisboom"></label>
           <label>Vakgebied<input type="search" maxlength="512" data-filter-subject placeholder="Bijvoorbeeld biologie"></label>
         </div>

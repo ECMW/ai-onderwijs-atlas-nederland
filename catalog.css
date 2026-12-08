@@ -411,3 +411,9 @@ footer a{color:#fff}.site-header nav a[href="#mijn-atlas"]::before{content:'☆'
 .profile-actions, .results .persona-indicator { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .profile-actions a, .persona-indicator a { display: inline-flex; align-items: center; min-height: 44px; }
 .results .persona-indicator { margin: .75rem 0; overflow-wrap: anywhere; }
+
+
+.detail-hero .material-summary { max-width: 62ch; margin: .5rem 0 1rem; line-height: 1.5; }
+.detail-hero .material-reuse { max-width: 62ch; margin: .9rem 0; }
+.material-reuse summary { cursor: pointer; font-weight: 600; }
+.material-reuse p { line-height: 1.5; margin: .5rem 0; }

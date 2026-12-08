@@ -94,7 +94,7 @@ def funding_section(record):
     return f'<section><h2>Aanvraag en voorwaarden</h2><dl class="offer-application">{facts}</dl></section>'
 
 
-def offer_content(record, description):
+def offer_content(record, description, provider_terms=None):
     sources = official_sources(record)
     if not sources:
         raise ValueError(f'Geen openbare officiële bron voor {record["id"]}')
@@ -120,12 +120,26 @@ def offer_content(record, description):
         practical = f"""<section><h2>Opdracht voor de klas</h2><p>{escape(lesson['question'])}</p>
           <nav aria-label="Klasopdracht"><a href="../../#leerlingblad?item={record['id']}">Open leerlingblad</a></nav>
           <details><summary>Lees de opdracht</summary><p>{escape(lesson['task'])}</p></details></section>"""
+    reuse = ""
+    if record.get("offerCategory") == "materials":
+        source = next((s for s in sources if "licentie bij de maker" in s.get("label", "").lower()), None)
+        if not source:
+            source = next((s for s in sources if any(
+                term in s.get("label", "").lower() for term in ("licentie", "gebruiksvoorwaarden")
+            )), None)
+        if not source and provider_terms:
+            source = next((provider_terms[org] for org in record.get("organizationIds", [])
+                           if org in provider_terms), None)
+        url = (source or sources[0])["url"]
+        license_text = record.get("license") or "De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd."
+        reuse = (f'<details><summary>Mag ik dit aanpassen of delen?</summary><p>{escape(license_text)}</p>'
+                f'<a href="{escape(url)}">Bekijk de bron bij de maker</a></details>')
     conditions = record.get("eligibility")
     access_details = (f"<details><summary>Bekijk de deelnamevoorwaarden</summary><p>{escape(conditions)}</p></details>"
                       if not funding and conditions and conditions != "Nog niet ingevuld" else "")
     content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
     <header><h1>{escape(record["title"])}</h1><p>{escape(description)}</p></header>
-    {practical if funding else ""}
+    {reuse}{practical if funding else ""}
     <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>
     {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
@@ -175,9 +189,11 @@ def generate_offer_directory(root: Path, site: Path) -> None:
                         "Vind materialen, hulpmiddelen, onderzoeken en financieringsmogelijkheden over AI in het Nederlandse onderwijs.",
                         CATALOGUE_URL, directory_content(records), "CollectionPage")
     (directory / "index.html").write_text(index, encoding="utf-8")
+    provider_terms = {record["id"]: source for record in records for source in official_sources(record)
+                      if source.get("label") == "Gebruiksvoorwaarden bij de maker"}
     for record in records:
         description = record_description(record)
-        content, sources = offer_content(record, description)
+        content, sources = offer_content(record, description, provider_terms)
         path = directory / record["id"]
         path.mkdir(exist_ok=True)
         page = render_page(detail_template, record["title"], description, f'{CATALOGUE_URL}{record["id"]}/',

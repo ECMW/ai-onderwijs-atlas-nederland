@@ -2007,6 +2007,31 @@
       "atlas_record_ids": [
         "summa-ai-nep-of-echt-isk"
       ]
+    },
+    {
+      "source_id": "mbomediawijs-ai-ethiek-open-licentie",
+      "title": "AI & ethiek 2 | Verantwoord gebruik",
+      "author_or_organisation": "Practoraat Mediawijsheid & Burgerschap",
+      "publication_date": "2025-07-09",
+      "url_or_doi": "https://mbomediawijs.nl/openleermaterialen/ai-ethiek-verantwoord-gebruik/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "Het Practoraat Mediawijsheid & Burgerschap stelt zijn open leermaterialen, waaronder de les AI & ethiek 2, beschikbaar onder CC BY-NC-SA 4.0."
+      ],
+      "reliability_notes": "De les en het lessenoverzicht verwijzen naar de Nederlandse licentietekst. De publicatiedatum is bevestigd in de openbare publicatiemetadata van de maker.",
+      "limitations": "De verklaring betreft de eigen open leermaterialen van het practoraat.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "mbo-mediawijs-open-ai-leermaterialen"
+      ]
     }
   ]
 }

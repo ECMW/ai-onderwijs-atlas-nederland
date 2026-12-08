@@ -27,10 +27,28 @@ LANGUAGES = {"nl": "Nederlands", "en": "Engels", "de": "Duits", "fr": "Frans", "
 COST_LABELS = {"free": "Gratis", "paid": "Betaald", "freemium": "Gratis en betaald"}
 
 
-def filter_attributes(record):
+TEAM_AUDIENCES = {
+    "Schoolteams", "Schoolleiders", "Bestuurders", "Beleidsmakers", "Informatiemanagers",
+    "IT-professionals", "ICT-professionals", "ICT-coördinatoren", "Privacyprofessionals",
+    "Examencommissies", "Onderwijsinstellingen", "HR-professionals", "Inkoop",
+}
+
+
+def filter_attributes(record, *, classroom=False):
     languages = ",".join(record.get("language") or ["unknown"])
     cost = COST_LABELS.get(record.get("costType"), "Kosten onbekend")
-    return f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"'
+    roles = set(record.get("audiences") or [])
+    users = []
+    if classroom or roles.intersection({"Leerlingen", "Studenten", "MBO-studenten", "Promovendi"}):
+        users.append("klas")
+    if roles.intersection(TEAM_AUDIENCES):
+        users.append("team")
+    terms = [record.get("title"), record.get("description"), record.get("purpose"),
+             record.get("availabilityText"), record.get("subtype"), *sorted(roles),
+             *(record.get("keywords") or []), *(record.get("themes") or [])]
+    search_text = escape(" ".join(term for term in terms if term))
+    return (f'data-gebruik="{" ".join(users)}" data-search-context="{search_text}" '
+            f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"')
 
 
 def duration_fact(minutes):
@@ -71,7 +89,7 @@ def lesson_card(record, sector_group=None):
     attribution = f' van {provider}' if provider else ''
     return f"""<article>
   <h3>{escape(lesson['question'])}</h3>
-  <dl {filter_attributes(record)}>{''.join(facts)}</dl>
+  <dl {filter_attributes(record, classroom=True)}>{''.join(facts)}</dl>
   <p data-directory-task>{escape(lesson['task'])}</p>
   <details><summary>Voorbereiding en nabespreking</summary>
     <p><strong>Voorbereiding</strong> {escape(lesson['preparation'])}</p>
@@ -88,11 +106,11 @@ def material_card(record, sectors, sources):
     subjects = escape(", ".join(record.get("subjects", [])))
     languages = escape(", ".join(LANGUAGES.get(code, code) for code in record.get("language", [])))
     maker = escape(record.get("providerName", ""))
-    keywords = escape(" ".join(record.get("keywords", [])))
+    goal = escape(record.get("purpose") or "")
     links = [f'<a href="{escape(source["url"])}">{escape(source.get("label") or "Open de bron")}</a>' for source in sources]
-    return f"""<article data-material data-keywords="{keywords}">
+    return f"""<article data-material data-source-goal="{goal}">
   <h3>{title}</h3>
-  <p>{escape(record.get("description", ""))}</p>
+  <p data-directory-activity>{escape(record.get("description", ""))}</p>
   <dl {filter_attributes(record)}><div><dt>Maker</dt><dd>{maker}</dd></div>
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
@@ -107,7 +125,7 @@ def worksheet_card(identifier, sheet):
     title = escape(sheet["title"])
     return f"""<article data-worksheet>
   <h3>{title}</h3>
-  <dl data-directory-language="nl" data-directory-cost="Gratis">
+  <dl data-gebruik="klas" data-directory-language="nl" data-directory-cost="Gratis">
     <div><dt>Niveau</dt><dd data-directory-sectors="{escape(' '.join(sheet['sectors']))}">{escape(sheet['level'])}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{escape(', '.join(sheet['subjects']))}</dd></div>
     <div><dt>Leerdoel</dt><dd data-directory-goal>{escape(sheet['goal'])}</dd></div>

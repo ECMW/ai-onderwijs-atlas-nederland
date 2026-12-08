@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Van lesvraag naar materiaal voor de klas of het team
+
+Vanuit de uitgelichte lesgids kreeg een PO-docent bij ‘zonder computer’ nul resultaten, hoewel de hoofdzoeker vier passende materialen vond. Ook ‘interview transcriberen’ miste daar de Utrechtse oefenopname. Voor mbo gaf ‘dagbesteding’ een casus als trefwoord en geen resultaat als activiteit. Een docent moest tussen lesopdrachten, teamspellen en bestuurlijke hulpmiddelen zoeken. Bij het AI-Zonespel begon op een telefoon van 390 bij 844 pixels de sectie met de beschrijving op 2060 pixels.
+
+Beide zoekroutes gebruiken nu één woordenlijst en dezelfde regels voor zoekwoorden. De lesgids doorzoekt bij makers ook de omschrijving en het doel van de opdracht. De keuze voor klas of team gebruikt de vermelde deelnemers en bestaande lesstarts of leerlingbladen. Een vermelding kan bij beide groepen passen. Zonder doelgroepkeuze blijft ook materiaal zonder specifieke vermelding beschikbaar. De materiaalkaart toont de eerste zin van de beschrijving onder de titel en ontsluit de vastgelegde gebruiksvoorwaarden. Bij ontbrekende voorwaarden verwijst de kaart naar de maker. [Gegevenscontrole #271](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/271) bevestigt de voorwaarden bij MBO Mediawijs en Tintara.
+
+Bij de telefoon- en desktopproef verschenen in de lesgids dezelfde vier PO-materialen en dezelfde Utrechtse bron als in de hoofdzoeker. Bij de mbo-klaskeuze bleef de dagbestedingscasus vindbaar op activiteit. De teamkeuze vond de FG-gesprekskaart. Een gekopieerde link en de terugweg vanuit de leskaart herstelden de selectie. Op 390 pixels begon de uitleg van het AI-Zonespel op 233 pixels. De bronknoppen en gebruiksvoorwaarden waren op 320, 390 en 1280 pixels en bij 200% zoom bereikbaar. De startpagina blijft de lesgids uitlichten, met de toetsvraag als vorige editie. Voor de volgende wissel blijft de bestaande keuze voor dicteren en transcriberen staan.
+
+Eén woordenlijst en één verwijzing naar de algemene voorwaarden van de aanbieder beperken het onderhoud. De praktijktest met docenten staat nog open. Laat een mbo-docent een activiteit kiezen voor de klas en nagaan onder welke voorwaarden die in een eigen lespakket mag worden gedeeld. Controleer of de doelgroepindeling aansluit bij het beoogde gebruik.
+
 ## 8 december 2026 · Zoeken in eigen woorden en door naar de maker
 
 Een onderzoeker vond met ‘interview transcriberen’ in het wo geen resultaat, terwijl de Utrechtse proefopname bij ‘transcriptie’ verscheen. Een privacyprofessional kreeg in het hbo bij ‘DPIA’ drie resultaten en bij het uitgeschreven Nederlandse begrip geen. Op de PO-lesroute gaf ‘zonder computer’ twee treffers en ontbrak DigiDuck. De zoekfunctie koppelt deze formuleringen nu aan bestaande termen. Een tekst die afzonderlijk een computer en werken zonder account vermeldt, voldoet daarmee nog niet aan ‘zonder computer’.

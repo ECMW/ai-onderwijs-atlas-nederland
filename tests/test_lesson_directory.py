@@ -104,7 +104,7 @@ class LessonDirectoryTests(unittest.TestCase):
             (root / 'data').mkdir()
             (root / 'scripts').mkdir()
             shutil.copyfile(ROOT / 'scripts/lesson_directory.html', root / 'scripts/lesson_directory.html')
-            for asset in ('platform.css', 'brand.css', 'analytics.js', 'lesgids-filter.js'):
+            for asset in ('platform.css', 'brand.css', 'analytics.js', 'atlas-search.js', 'lesgids-filter.js'):
                 shutil.copyfile(ROOT / asset, root / asset)
             (root / 'index.html').write_text('<title>Atlas</title>', encoding='utf-8')
             (root / 'data/metadata.json').write_text('{}', encoding='utf-8')

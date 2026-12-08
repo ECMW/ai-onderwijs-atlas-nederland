@@ -106,7 +106,7 @@ function checkSkipLink(document, location, window) {
 }
 
 test('a shared lesson directory selection reopens with the same sector, subject and goal, and reset restores all lessons', async () => {
-  const script = fs.readFileSync(path.join(root, 'lesgids-filter.js'), 'utf8');
+  const script = ['atlas-search.js', 'lesgids-filter.js'].map(name => fs.readFileSync(path.join(root, name), 'utf8')).join('\n');
   const template = fs.readFileSync(path.join(__dirname, '../scripts/lesson_directory.html'), 'utf8');
   const cases = [
     ['doelles', 'VO', 'Biologie', 'Voedselweb tekenen'], ['ander-niveau', 'HBO', 'Biologie', 'Voedselweb tekenen'],
@@ -139,6 +139,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       card.querySelector('[data-directory-goal]').textContent = cases[i][3];
       card.querySelector('h3').scrollIntoView = () => { document.scrolledCard = card.dataset.id; };
     });
+    for (const card of document.querySelectorAll('article')) {
+      const metadata = card.querySelector('[data-directory-language]');
+      metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
+      if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged';
+    }
     const fields = form.querySelectorAll('input,select');
     for (const field of fields) field.validity = {valid:true};
     form.addEventListener = events.addEventListener.bind(events);
@@ -154,6 +159,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const classroom = open(base + '#selectie?sector=VO&gebruik=klas&q=zonder+computer');
+  assert.deepEqual(classroom.visible(), ['doelles']);
+  assert.deepEqual(open(await classroom.share()).visible(), ['doelles']);
+  assert.deepEqual(open(base + '#selectie?gebruik=team').visible(), ['ander-doel']);
+  assert.deepEqual(open(base + '#selectie?gebruik=onbekend').visible(), []);
   const empty = open(base + '#selectie?sector=MBO&vak=Kunst+%26+cultuur&doel=tekenen');
   const catalog = empty.form.querySelector('[data-catalog-search]');
   assert.equal(catalog.hidden, false);
