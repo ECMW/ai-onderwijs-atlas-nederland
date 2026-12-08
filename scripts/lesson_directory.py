@@ -107,6 +107,9 @@ def material_card(record, sectors, sources):
     languages = escape(", ".join(LANGUAGES.get(code, code) for code in record.get("language", [])))
     maker = escape(record.get("providerName", ""))
     goal = escape(record.get("purpose") or "")
+    practical = record.get("availabilityText")
+    practical_note = (f'<details><summary>Praktische informatie</summary><p>{escape(practical)}</p></details>'
+                      if practical and practical != record.get("description") else "")
     links = [f'<a href="{escape(source["url"])}">{escape(source.get("label") or "Open de bron")}</a>' for source in sources]
     return f"""<article data-material data-source-goal="{goal}">
   <h3>{title}</h3>
@@ -115,6 +118,7 @@ def material_card(record, sectors, sources):
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
     <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div>{duration_fact(record.get("sourceMinutes"))}</dl>
+  {practical_note}
   <p>{' · '.join(links)}</p>
   <a class="directory-card-link" href="../#item/{record_id}">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>
 </article>"""

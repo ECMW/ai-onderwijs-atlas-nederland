@@ -2912,11 +2912,11 @@
   function comparisonRows(items) {
     const facts = items.map(record => new Map(offerFacts(record)));
     const rows = [];
-    const unknown = new Set(['Niet vastgesteld', 'Kosten onbekend', ACCESS_LABELS.unknown,
+    const unknown = new Set(['Niet vastgesteld', UNKNOWN_REUSE, 'Kosten onbekend', ACCESS_LABELS.unknown,
       LANGUAGE_LABELS.unknown, 'Te verifiëren', 'Datum niet vastgelegd']);
-    function row(label, values, keys = values) {
+    function row(label, values, keys = values, sources = []) {
       const equal = values.every(value => !unknown.has(value)) && keys.every(key => key === keys[0]);
-      rows.push({ label, values, equal });
+      rows.push({ label, values, equal, sources });
     }
     row('Wat biedt het?', items.map(record => factValue(record.description)));
     row('Gebruik in de praktijk', items.map(record => factValue(record.availabilityText)));
@@ -2930,6 +2930,11 @@
     const dates = items.map(record => practicalDates(record, false));
     if (dates.some(Boolean)) row('Datum of deadline', dates.map(factValue));
     row('Voorwaarden en benodigdheden', items.map(record => factValue(record.eligibility)));
+    const reuse = items.map(record => materialTerms(record));
+    if (reuse.some(Boolean)) {
+      const values = reuse.map(terms => terms?.text || 'Niet van toepassing');
+      row('Mag ik dit aanpassen of delen?', values, values, reuse);
+    }
     row('Bron gecontroleerd op', facts.map(record => record.get('Broncontrole')));
     return rows;
   }
@@ -3237,24 +3242,23 @@
         ${hasExample ? `<a href="${escapeHtml(selectedHref('vergelijken', example))}">Bekijk een voorbeeld met twee VO-lessen</a>` : ''}</div>` : `
       <div class="compare-tools"><label><input id="compare-differences" type="checkbox" ${differences ? 'checked' : ''}> Verberg gelijke kenmerken</label>
         <div><button type="button" class="btn" data-share-comparison>Deel vergelijking</button>
-        <a class="btn secondary" data-comparison-sheet href="${escapeHtml(selectedHref('overlegblad', ids, differences))}">Open als overlegblad</a></div></div>
+        <a class="btn secondary" data-comparison-sheet href="${escapeHtml(selectedHref('overlegblad', ids, differences))}">Open als overlegblad</a>
+        <a class="btn secondary" data-comparison-choose href="${escapeHtml(backHref)}">${ids.every(id => sheetPicks.has(id)) ? 'Kies meer vermeldingen' : `Voeg deze ${items.length} toe aan mijn selectie en kies verder`}</a></div></div>
       <p id="action-feedback" role="status"></p>
       ${items.length > 2 ? '<p class="compare-scroll-hint">Bij een brede tabel kunt u binnen het overzicht opzij scrollen.</p>' : ''}
       <div class="compare-scroll" ${items.length > 2 ? 'role="region" aria-label="Vergelijkingstabel, horizontaal verschuifbaar" tabindex="0"' : ''}>
       <table class="compare-table ${items.length === 2 ? 'compare-pair' : 'compare-many'}" style="--compare-count:${items.length}">
         <caption>Kenmerken van de gekozen vermeldingen</caption>
         <thead><tr><th scope="col">Kenmerk</th>${items.map(record => `<th scope="col"><a data-comparison-item href="#item/${encodeURIComponent(record.id)}" aria-label="${escapeHtml(record.title)}">${comparisonTitle(record, items)}</a><small>${escapeHtml(factValue(record.providerName))}</small></th>`).join('')}</tr></thead>
-        <tbody>${comparisonRows(items).map(row => `<tr${row.equal ? ' data-compare-equal' : ''}${differences && row.equal ? ' hidden' : ''}><th scope="row">${escapeHtml(row.label)}</th>${row.values.map(value => `<td>${escapeHtml(value)}</td>`).join('')}</tr>`).join('')}
+        <tbody>${comparisonRows(items).map(row => `<tr${row.equal ? ' data-compare-equal' : ''}${differences && row.equal ? ' hidden' : ''}><th scope="row">${escapeHtml(row.label)}</th>${row.values.map((value, i) => `<td>${escapeHtml(value)}${row.sources[i]?.source ? '<br>' + materialTermsLink(row.sources[i]) : ''}</td>`).join('')}</tr>`).join('')}
         <tr><th scope="row">Officiële bron</th>${items.map(record => `<td>${sourceLink(record)}</td>`).join('')}</tr></tbody>
       </table></div>`}</section>`;
     main.querySelector('.back-results').onclick = () => sessionSet('atlas.restoreResults', backHref);
-    if (incomplete) {
-      main.querySelector('[data-comparison-choose]').onclick = () => {
-        ids.forEach(id => sheetPicks.add(id));
-        persistSheetPicks();
-      };
-      return;
-    }
+    main.querySelector('[data-comparison-choose]').onclick = () => {
+      ids.forEach(id => sheetPicks.add(id));
+      persistSheetPicks();
+    };
+    if (incomplete) return;
     const toggle = main.querySelector('#compare-differences');
     const currentHref = () => selectedHref('vergelijken', ids, toggle.checked);
     if (!params.has('item')) history.replaceState(null, '', currentHref());
@@ -3292,6 +3296,7 @@
         <p class="sheet-meta">Aanbieder: ${escapeHtml(factValue(record.providerName))} · ${escapeHtml(offerLabel(record))}</p>
         <p>${escapeHtml(factValue(record.description))}</p>
         <p class="sheet-meta">${[escapeHtml(statusLabel(record)), practicalDates(record)].filter(Boolean).join(' · ')} · ${escapeHtml(costLabel(record))} · ${escapeHtml(accessLabel(record))}${publicationDate(record) ? ` · Verschenen op ${escapeHtml(dateLabel(publicationDate(record)))}` : ''}</p>
+        ${sheetMaterialTerms(record)}
         <dl class="sheet-links">${officialSources(record).map(item => `<div><dt>${escapeHtml(item.label || 'Officiële bron')}</dt><dd><a href="${escapeHtml(item.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a></dd></div>`).join('')}<div><dt>In de Atlas</dt><dd><a href="${escapeHtml(publicItemUrl(record))}">${escapeHtml(publicItemUrl(record))}</a></dd></div></dl>
         </article></li>`).join('')}</ol>` : '<p class="empty">Deze zoekselectie heeft geen resultaten. Pas uw zoekopdracht aan.</p>'}
       <p class="sheet-credit">AI & Onderwijs Atlas Nederland · Gemaakt door E.C.M. Willems</p></section>`;
@@ -3460,16 +3465,32 @@
     }
     return 'lesmateriaal/' + (params.size ? '#selectie?' + params : '');
   }
-  function materialReuse(record, sources) {
-    if (!sources.length || record.offerCategory !== 'materials') return '';
+  const UNKNOWN_REUSE = 'De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd.';
+  function materialTerms(record, sources = officialSources(record)) {
+    if (record.offerCategory !== 'materials') return null;
     const terms = source => /gebruiksvoorwaarden|licentie/i.test(source.label || '');
     // Item-specific terms take precedence over a general supplier statement.
     const supplier = (record.organizationIds || []).map(id => publicRecordsById.get(id))
       .filter(Boolean).flatMap(officialSources).find(source => source.label === 'Gebruiksvoorwaarden bij de maker');
     const source = sources.find(item => /licentie bij de maker/i.test(item.label || '')) ||
       sources.find(terms) || supplier || sources[0];
-    const label = record.license ? 'Bekijk de bron bij de maker' : 'Controleer de voorwaarden bij de maker';
-    return `<details class="material-reuse"><summary>Mag ik dit aanpassen of delen?</summary><p>${escapeHtml(record.license || 'De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd.')}</p><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a></details>`;
+    return {text:record.license || UNKNOWN_REUSE, source,
+      label:record.license ? 'Bekijk de bron bij de maker' : 'Controleer de voorwaarden bij de maker'};
+  }
+  function materialTermsLink(terms, printUrl = false) {
+    if (!terms.source) return '';
+    const url = escapeHtml(terms.source.url);
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${printUrl ? url : terms.label + ' ↗'}</a>`;
+  }
+  function sheetMaterialTerms(record) {
+    const terms = materialTerms(record);
+    if (!terms) return '';
+    return `<p><strong>Mag ik dit aanpassen of delen?</strong> ${escapeHtml(terms.text)}${terms.source ? '<br>' + materialTermsLink(terms, true) : ''}</p>`;
+  }
+  function materialReuse(record, sources) {
+    const terms = materialTerms(record, sources);
+    if (!terms) return '';
+    return `<details class="material-reuse"><summary>Mag ik dit aanpassen of delen?</summary><p>${escapeHtml(terms.text)}</p>${materialTermsLink(terms)}</details>`;
   }
   function renderDetail(id) {
     const target = source.metadata?.recordRedirects?.[id];

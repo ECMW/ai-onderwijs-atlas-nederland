@@ -15,6 +15,7 @@
   const goals = form.querySelector('[data-filter-goal]');
   const activities = form.querySelector('[data-filter-activity]');
   const duration = form.querySelector('[data-filter-minutes]');
+  const clearDuration = form.querySelector('[data-clear-duration]');
   const sector = form.querySelector('[data-filter-sector]');
   const language = form.querySelector('[data-filter-language]');
   const cost = form.querySelector('[data-filter-cost]');
@@ -124,16 +125,18 @@
     feedback.textContent = '';
     fallback.hidden = true;
     const visible = new Set(), sections = new Set();
+    const withoutDuration = new Set();
     const materials = new Set(), lessons = new Set();
     const keywords = queryGroups(normalize(query?.value));
     let worksheetCount = 0;
     for (const item of cards) {
       item.link.setAttribute('href', item.id + '?' + context + '&groep=' + encodeURIComponent(item.group));
-      item.card.hidden = !(!invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
+      const matchesOtherFilters = !invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
         (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
         (!users.length || users.some(user => item.users.includes(user))) &&
-        groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
-        (max === null || (item.minutes !== null && item.minutes <= max)));
+        groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity);
+      if (max !== null && matchesOtherFilters) withoutDuration.add(item.id);
+      item.card.hidden = !matchesOtherFilters || (max !== null && (item.minutes === null || item.minutes > max));
       if (!item.card.hidden) {
         if (item.worksheet && !visible.has(item.id)) worksheetCount++;
         if (!item.worksheet) (item.material ? materials : lessons).add(item.id);
@@ -155,7 +158,12 @@
       : invalidChoices.has(use) ? 'Onbekende doelgroep in deze link. Kies een doelgroep of wis de filters.'
       : invalidChoices.size ? 'Onbekende taal of kostenkeuze in deze link. Kies een andere waarde of wis de filters.'
       : invalid ? 'Vul bij de duur een heel aantal minuten van minimaal 1 in.'
-      : counts.join(' en ') || 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.';
+      : counts.join(' en ') || (withoutDuration.size
+        ? 'Geen resultaat met een opgegeven duur binnen deze tijdslimiet.'
+        : 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.');
+    clearDuration.hidden = visible.size > 0 || !withoutDuration.size;
+    if (!clearDuration.hidden) clearDuration.textContent = 'Bekijk ' + withoutDuration.size +
+      (withoutDuration.size === 1 ? ' resultaat' : ' resultaten') + ' zonder tijdslimiet';
     const catalogFilters = ['sector', 'vak', 'q', 'language', 'cost'].filter(key => params.has(key));
     catalogSearch.hidden = visible.size > 0 || invalidChoices.size > 0 || invalid || !catalogFilters.length;
     if (!catalogSearch.hidden) {
@@ -187,9 +195,15 @@
     element.focus({preventScroll:true});
     element.scrollIntoView({block:'start', behavior:'instant'});
   }
-  jump.onclick = () => {
+  function goToResults() {
     const card = cards.find(item => !item.card.hidden);
     if (card) focusHeading(card.card.querySelector('h3'));
+  }
+  jump.onclick = goToResults;
+  clearDuration.onclick = () => {
+    duration.value = '';
+    update(true);
+    goToResults();
   };
   for (const {section, link} of groups) link?.addEventListener('click', event => {
     if (!selection().size || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
