@@ -1957,6 +1957,56 @@
       "atlas_record_ids": [
         "hr-stc-future-skills-digital-port-logistics"
       ]
+    },
+    {
+      "source_id": "summa-isk-digitale-vaardigheden",
+      "title": "Lessen digitale vaardigheden",
+      "author_or_organisation": "Summa Plus Eindhoven",
+      "publication_date": "2026",
+      "url_or_doi": "https://diva.summacollege.nl/lessen/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "Het onderdeel Nep of echt? bevat een videoles met vragen en een docentenhandleiding."
+      ],
+      "reliability_notes": "De tegel in het lessenoverzicht opent de originele les in Xerte. Het leerdoel vermeldt een filmpje en meerkeuzevragen.",
+      "limitations": "Het lessenoverzicht is gedateerd. De afzonderlijke les vermeldt geen publicatiedag.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "summa-ai-nep-of-echt-isk"
+      ]
+    },
+    {
+      "source_id": "lowan-digitale-vaardigheden-isk",
+      "title": "Digitale Vaardigheden voor de ISK, ook in het po inzetbaar",
+      "author_or_organisation": "LOWAN",
+      "publication_date": "2026",
+      "url_or_doi": "https://www.lowan.nl/po/lesmateriaal/digitale-vaardigheden-voor-de-isk-ook-in-het-po-inzetbaar/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "De door Summa ontwikkelde reeks voor nieuwkomers is ook inzetbaar in het primair onderwijs."
+      ],
+      "reliability_notes": "LOWAN noemt de makers, de internationale schakelklas en inzet in het primair onderwijs.",
+      "limitations": "De taalniveaus A1 tot en met B1 betreffen de reeks. Het taalniveau van deze afzonderlijke les is onbekend.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "summa-ai-nep-of-echt-isk"
+      ]
     }
   ]
 }

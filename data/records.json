@@ -5794,11 +5794,11 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2024-08-29",
-    "lastVerified": "2026-07-12",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële bron",
+        "label": "Open workshopkit",
         "url": "https://npuls.nl/kennisbank/kit-workshop-ai-assistenten-in-het-onderwijs",
         "sourceType": "official"
       }
@@ -5838,6 +5838,11 @@
         "date": "2026-07-12",
         "type": "added",
         "summary": "Toegevoegd in officiële inhoudstranche Nederlandse AI-onderwijsbronnen, batch 1."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Bestemming bij de aanbieder gecontroleerd. De bronknop geeft de scholingsvorm aan."
       }
     ]
   },
@@ -12192,11 +12197,11 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële bron",
+        "label": "Bekijk de cursus bij de aanbieder",
         "url": "https://vu.nl/nl/onderwijs/professionals/cursussen-opleidingen/workshop-ai-in-het-onderwijs/inhoud",
         "sourceType": "official"
       }
@@ -12233,6 +12238,11 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 3."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Bestemming bij de aanbieder gecontroleerd. De bronknop geeft de scholingsvorm aan."
       }
     ]
   },
@@ -28917,11 +28927,11 @@
     "availabilityText": "Vrij online te volgen zonder account; voortgang wordt volgens de aanbieder lokaal in de browser opgeslagen.",
     "eligibility": "De cursus is bedoeld voor deelnemers vanaf 13 jaar. Een certificaat is gekoppeld aan de eerste vier modules en een door de aanbieder ingestelde toetsdrempel.",
     "publicationDate": null,
-    "lastVerified": "2026-09-19",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële cursuspagina",
+        "label": "Volg de zelfstudie",
         "url": "https://www.tintara.nl/ai-cursus",
         "sourceType": "official"
       }
@@ -28954,6 +28964,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Open AI-cursus toegevoegd na controle van modules, doelgroep, toegang en certificaatvoorwaarden."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Bestemming bij de aanbieder gecontroleerd. De bronknop geeft de scholingsvorm aan."
       }
     ],
     "offerCategory": "materials",
@@ -44244,6 +44259,88 @@
         "date": "2026-12-08",
         "type": "added",
         "summary": "Opgenomen na controle van de opdracht, doelgroep en toegang bij de maker."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "summa-ai-nep-of-echt-isk",
+    "title": "Kunstmatige intelligentie: Nep of echt?",
+    "providerName": "Summa Plus Eindhoven",
+    "authors": [
+      "Rik Santegoets",
+      "Waldo van Hemert"
+    ],
+    "subtype": "Interactieve videoles voor nieuwkomers",
+    "description": "Leerlingen bekijken een filmpje en beantwoorden vragen over wat echt is en wat een computer kan hebben gemaakt. De les geeft uitleg bij moeilijke woorden.",
+    "purpose": "Met nieuwkomers oefenen hoe je beelden kritisch bekijkt en er in het Nederlands over praat.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Nederlands als tweede taal"
+    ],
+    "keywords": [
+      "NT2",
+      "ISK",
+      "internationale schakelklas",
+      "nieuwkomers",
+      "echt of nep",
+      "AI-beelden",
+      "mediawijsheid"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de videoles bij Summa",
+        "url": "https://xerte.summacollege.nl/play.php?template_id=17490",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vind de docentenhandleiding in het lessenoverzicht van Summa",
+        "url": "https://diva.summacollege.nl/lessen/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting voor het nieuwkomersonderwijs bij LOWAN",
+        "url": "https://www.lowan.nl/po/lesmateriaal/digitale-vaardigheden-voor-de-isk-ook-in-het-po-inzetbaar/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De les opent rechtstreeks in de browser. In het lessenoverzicht van Summa staat bij dit onderdeel ook een docentenhandleiding.",
+    "notes": "LOWAN beschrijft de lessenreeks voor de internationale schakelklas als ook inzetbaar in het primair onderwijs. De niveaus A1 tot en met B1 horen bij de reeks.",
+    "verificationNote": "De route vanuit het lessenoverzicht naar de originele Xerte-les, de instructie en de doelgroepbeschrijving bij LOWAN zijn gecontroleerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-08",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-08",
+        "type": "added",
+        "summary": "Originele videoles van Summa voor het nieuwkomersonderwijs opgenomen."
       }
     ],
     "publicationDate": null

@@ -936,6 +936,40 @@
       "assessment": "De PDF-versie uit 2023 bevat de twee opdrachten in §4.1 en §4.2 en de gezamenlijke aanpak in §4.3.",
       "last_reviewed": "2026-12-08",
       "time_sensitive": false
+    },
+    {
+      "claim_id": "summa-isk-digitale-vaardigheden-videoles",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "summa-ai-nep-of-echt-isk",
+        "field": "description"
+      },
+      "claim": "Het onderdeel Nep of echt? bevat een videoles met vragen en een docentenhandleiding.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "summa-isk-digitale-vaardigheden"
+      ],
+      "assessment": "De tegel in het lessenoverzicht opent de originele les in Xerte. Het leerdoel vermeldt een filmpje en meerkeuzevragen.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "lowan-digitale-vaardigheden-isk-videoles",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "summa-ai-nep-of-echt-isk",
+        "field": "sectors"
+      },
+      "claim": "De door Summa ontwikkelde reeks voor nieuwkomers is ook inzetbaar in het primair onderwijs.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "lowan-digitale-vaardigheden-isk"
+      ],
+      "assessment": "LOWAN noemt de makers, de internationale schakelklas en inzet in het primair onderwijs.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
     }
   ]
 }

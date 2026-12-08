@@ -1,5 +1,9 @@
 # Onderzoekslog bronbasis
 
+## 8 december 2026 · Videoles voor nieuwkomers en drie scholingsvormen
+
+Vanuit het lessenoverzicht van Summa opent *Nep of echt?* in Xerte met een leerdoel, woorduitleg en een video-opdracht. LOWAN beschrijft de ISK-doelgroep, de makers en inzet in het po. Een precies taalniveau en leereffect van deze les zijn onbekend. Bij Npuls zijn de workshopbestanden voor begeleiders gecontroleerd, bij Tintara de rechtstreeks te starten zelfstudiemodules en bij de VU de cursusinhoud en praktische informatie voor deelnemers.
+
 ## 8 december 2026 · Vakgebied, lesduur en mbo-beroepsopdrachten
 
 De duur van de dierenclassificatieles staat op pagina 1 van het lesplan van The Tech Interactive. De verpleegkundeopdracht noemt de beroepsrol en geeft gespreksscenario’s. Bij AI Zorg Academy zijn de casus dagbesteding en de beschrijving van de mbo-doelgroep gecontroleerd. In de havenlogistiekmodule zijn de mbo- en hbo-opdrachten en de benodigde samenwerking met het stagebedrijf gecontroleerd. De Atlas verwijst naar het oorspronkelijke materiaal. De bronnen beschrijven opdrachten en bieden geen meting van leereffect.
