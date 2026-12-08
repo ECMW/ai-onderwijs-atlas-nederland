@@ -44375,5 +44375,77 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "veiligonline-werkblad-echt-of-nep",
+    "title": "Echt of nep? Werkblad de detective",
+    "providerName": "VeiligOnline.nl",
+    "subtype": "Werkblad met antwoorden voor de leerkracht",
+    "description": "Leerlingen beoordelen een filmpje over gratis skins, een foto van een haai in een straat en een spraakbericht met een geldvraag. Ze kiezen per situatie een controle en bespreken wat ze bij een nepfoto van een klasgenoot kunnen doen.",
+    "purpose": "De afzender en herkomst van een online bericht controleren en een passende vervolgstap kiezen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "groep 7",
+      "groep 8",
+      "brugklas",
+      "nepbeeld",
+      "nepstem",
+      "broncontrole",
+      "mediawijsheid"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open het werkblad bij VeiligOnline.nl",
+        "url": "https://veiligonline.nl/lespakketten/echt-of-nep/#werkblad",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de tijdsindeling en de antwoorden in de lesbrief",
+        "url": "https://veiligonline.nl/lespakketten/echt-of-nep/#lesbrief",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het werkblad is direct te openen en af te drukken. De maker reserveert 15 minuten voor deze opdracht binnen een les van 45 minuten. De les is voor groep 7 en 8. Voor de brugklas noemt de maker kleine aanpassingen.",
+    "sourceMinutes": 15,
+    "verificationNote": "Het werkblad, de vier antwoorden en de tijd voor deze afzonderlijke opdracht zijn op de lespagina gecontroleerd. De bron vermeldt geen publicatiedatum.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-08",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-08",
+        "type": "added",
+        "summary": "De afdrukbare opdracht voor groep 7 en 8 en de inzet met aanpassing voor de brugklas gecontroleerd bij de maker."
+      }
+    ],
+    "publicationDate": null
   }
 ]

@@ -1,5 +1,11 @@
 # Onderzoekslog bronbasis
 
+## 8 december 2026 · Nederlandstalige opdrachten binnen een kwartier
+
+Bij VeiligOnline.nl is het [oorspronkelijke leerlingwerkblad](https://veiligonline.nl/lespakketten/echt-of-nep/#werkblad) afzonderlijk te openen en af te drukken. De [lesbrief met antwoorden](https://veiligonline.nl/lespakketten/echt-of-nep/#lesbrief) trekt 15 minuten uit voor de detectiveopdracht en 45 minuten voor de volledige les. De maker noemt groep 7 en 8 als doelgroep en beschrijft inzet met kleine aanpassingen voor de brugklas. De ongedateerde aanbodpagina staat in de bronlinks van het record.
+
+Voor het mbo noemt [AI Zorg Academy](https://aizorgacademy.nl/ai-in-de-praktijk/activiteit-bedenken/) ongeveer tien minuten voor de bestaande module. Voor hbo en wo vermeldt [European AI Tools](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/) een werkwijze van 15 minuten bij de vier Eurostat-zinnen. De tijd van de maker zegt niets over de feitelijke lestijd van een individuele klas.
+
 ## 8 december 2026 · Hergebruik van materiaal
 
 MBO Mediawijs noemt op de les over verantwoord gebruik en in zijn lessenoverzicht CC BY-NC-SA 4.0 voor het eigen open leermateriaal. De gekoppelde licentievoorwaarden en de publicatiemetadata van de les zijn gecontroleerd. De homepage van Tintara vermeldt de voorwaarden voor de eigen materialen. De bron staat eenmaal bij de aanbieder, zodat materiaalkaarten naar dezelfde verklaring kunnen verwijzen. Bij het AI-Zonespel is de formulering ook aan die bron getoetst.
