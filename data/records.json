@@ -9071,7 +9071,7 @@
     "subtype": null,
     "organizationIds": [],
     "providerName": "Europese Commissie – Marie Skłodowska-Curie Actions",
-    "description": "Internationale Horizon Europe-call voor gepromoveerde onderzoekers die via mobiliteit nieuwe vaardigheden en onderzoekservaring willen opbouwen; AI-onderwijsonderzoek is mogelijk binnen de open thematiek.",
+    "description": "Horizon Europe-call uit 2026 voor gepromoveerde onderzoekers die via mobiliteit nieuwe vaardigheden en onderzoekservaring willen opbouwen; AI-onderwijsonderzoek was mogelijk binnen de open thematiek.",
     "purpose": "Individuele postdoctorale onderzoekers en gastorganisaties ondersteunen bij internationale en intersectorale ontwikkeling.",
     "audiences": [
       "Onderzoekers",
@@ -9087,12 +9087,12 @@
       "Onderzoek",
       "Professionalisering"
     ],
-    "status": "open_call",
-    "availabilityText": "Open tot 9 september 2026",
+    "status": "closed_call",
+    "availabilityText": "Gesloten: de deadline was 9 september 2026 om 17.00 CEST.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-12",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -9113,13 +9113,13 @@
     "applicationDeadline": "2026-09-09",
     "fundingMin": null,
     "fundingMax": null,
-    "totalBudget": "€399,05 miljoen indicatief",
+    "totalBudget": "€434 miljoen indicatief",
     "eligibility": null,
     "applicantTypes": [
       "Gepromoveerde onderzoekers",
       "Academische en niet-academische gastorganisaties"
     ],
-    "callStatus": "open",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "en"
@@ -9135,8 +9135,15 @@
         "date": "2026-07-12",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 2: Europese en internationale AI-onderwijsbronnen."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Na controle van de officiële MSCA-call gesloten gemarkeerd; exacte sluitingstijd en geactualiseerd indicatief budget vastgelegd."
       }
-    ]
+    ],
+    "verificationNote": "De officiële MSCA-callpagina vermeldt status gesloten, een deadline op 9 september 2026 om 17.00 CEST en een indicatief budget van EUR 434 miljoen.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "ec-ethical-ai-data-guidelines-2026",
@@ -14725,7 +14732,7 @@
     "subtype": null,
     "organizationIds": [],
     "providerName": "Regieorgaan SIA",
-    "description": "Open regeling voor praktijkgericht onderzoek van hogescholen met minimaal zes mkb-bedrijven. Niet uitsluitend voor AI; AI- en EdTech-vraagstukken zijn mogelijk wanneer ze aantoonbaar uit de praktijk komen.",
+    "description": "Regeling uit 2026 voor praktijkgericht onderzoek van hogescholen met het mkb. Niet uitsluitend voor AI; AI- en EdTech-vraagstukken konden passen wanneer ze aantoonbaar uit de praktijk kwamen.",
     "purpose": "Nieuwe kennis ontwikkelen en toepassen voor concrete innovatievragen van het mkb.",
     "audiences": [
       "Hogescholen",
@@ -14742,17 +14749,17 @@
       "Onderzoek",
       "Implementatie en adoptie"
     ],
-    "status": "open_call",
-    "availabilityText": "Open; deadline uiterlijk 22 september 2026",
+    "status": "closed_call",
+    "availabilityText": "Gesloten: de deadline was 22 september 2026 om 14.00 CEST.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële bron",
-        "url": "https://regieorgaan-sia.nl/financiering/raak-mkb/",
+        "url": "https://regieorgaan-sia.nl/calls/raak-mkb-september-2026-0",
         "sourceType": "official"
       }
     ],
@@ -14775,7 +14782,7 @@
       "Mkb-bedrijven",
       "Consortia"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed_call",
     "recurrence": "Periodiek",
     "language": [
       "nl"
@@ -14792,8 +14799,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Na controle van de officiële SIA-call gesloten gemarkeerd en de canonieke ronde-URL en sluitingstijd vastgelegd."
       }
-    ]
+    ],
+    "verificationNote": "De officiële SIA-callpagina vermeldt status gesloten en 22 september 2026 om 14.00 CEST als sluitingsmoment van deze ronde.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "kiem-maatschappelijk-verdienvermogen-september-2026",
@@ -14803,7 +14817,7 @@
     "subtype": null,
     "organizationIds": [],
     "providerName": "Regieorgaan SIA",
-    "description": "Open KIEM-ronde voor kortlopend praktijkgericht onderzoek naar maatschappelijke verdiencapaciteit. Niet AI-exclusief; bruikbaar voor verantwoorde AI-vraagstukken met een concrete praktijkpartner.",
+    "description": "KIEM-ronde uit 2026 voor kortlopend praktijkgericht onderzoek naar maatschappelijke verdiencapaciteit. Niet AI-exclusief; bruikbaar voor verantwoorde AI-vraagstukken met een concrete praktijkpartner.",
     "purpose": "Nieuwe samenwerkingen en eerste onderzoeksactiviteiten rond maatschappelijke transities mogelijk maken.",
     "audiences": [
       "Hogescholen",
@@ -14821,17 +14835,17 @@
       "Publieke waarden en ethiek",
       "Onderzoek"
     ],
-    "status": "open_call",
-    "availabilityText": "Open; tweede ophaalmoment 15 september 2026",
+    "status": "closed_call",
+    "availabilityText": "Gesloten: de tweede en laatste deadline was 15 september 2026 om 14.00 CEST.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële bron",
-        "url": "https://regieorgaan-sia.nl/financiering/kiem/kiem-mv/",
+        "url": "https://regieorgaan-sia.nl/calls/kiem-mv",
         "sourceType": "official"
       }
     ],
@@ -14854,7 +14868,7 @@
       "Praktijkpartners",
       "Consortia"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed_call",
     "recurrence": null,
     "language": [
       "nl"
@@ -14870,8 +14884,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Na controle van de officiële SIA-call gesloten gemarkeerd en de actuele canonieke bron-URL en sluitingstijd vastgelegd."
       }
-    ]
+    ],
+    "verificationNote": "De officiële SIA-callpagina vermeldt status gesloten en 15 september 2026 om 14.00 CEST als tweede ophaalmoment en definitieve sluiting.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "kiem-hightech-september-2026",
@@ -14881,7 +14902,7 @@
     "subtype": null,
     "organizationIds": [],
     "providerName": "Regieorgaan SIA",
-    "description": "Open KIEM-ronde voor verkennend praktijkgericht onderzoek naar sleuteltechnologieën en digitalisering. Niet uitsluitend voor onderwijs of AI.",
+    "description": "KIEM-ronde uit 2026 voor verkennend praktijkgericht onderzoek naar sleuteltechnologieën en digitalisering. Niet uitsluitend voor onderwijs of AI.",
     "purpose": "Nieuwe samenwerkingen rond hightech- en digitaliseringsvraagstukken starten.",
     "audiences": [
       "Hogescholen",
@@ -14898,17 +14919,17 @@
       "Data en infrastructuur",
       "Onderzoek"
     ],
-    "status": "open_call",
-    "availabilityText": "Open; tweede ophaalmoment 15 september 2026",
+    "status": "closed_call",
+    "availabilityText": "Gesloten sinds 15 september 2026 om 14.00 uur CEST.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële bron",
-        "url": "https://regieorgaan-sia.nl/financiering/kiem/kiem-hightech/",
+        "url": "https://regieorgaan-sia.nl/calls/kiem-hightech",
         "sourceType": "official"
       }
     ],
@@ -14924,14 +14945,16 @@
     "applicationDeadline": "2026-09-15",
     "fundingMin": null,
     "fundingMax": 40000,
-    "totalBudget": null,
-    "eligibility": "Hogeschool met praktijkpartners; regeling is breder dan AI en onderwijs.",
+    "totalBudget": "€2.121.262",
+    "eligibility": "Penvoerder is een hogeschool, universiteit of andere in de regeling genoemde onderzoeksorganisatie. Het consortium telt ten minste twee praktijkpartners, waaronder ten minste één in Nederland gevestigde mkb-onderneming, en draagt minimaal 25% cofinanciering bij.",
     "applicantTypes": [
       "Hogescholen",
+      "Universiteiten",
+      "Onderzoeksinstellingen",
       "Bedrijven",
       "Consortia"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed_call",
     "recurrence": null,
     "language": [
       "nl"
@@ -14948,8 +14971,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Na controle van de officiële SIA-call gesloten gemarkeerd; bron-URL, budget en voorwaarden zijn bijgewerkt."
       }
-    ]
+    ],
+    "verificationNote": "De officiële SIA-callpagina vermeldt status gesloten, 15 september 2026 om 14.00 CEST als sluiting, een budget van €2.121.262 en de consortium- en cofinancieringseisen.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "professional-doctorate-technologie-digitalisering-2026",
@@ -15288,7 +15318,7 @@
   },
   {
     "id": "eu-code-week-tender-2027-2030",
-    "title": "Europese aanbesteding EU Code Week 2027–2030",
+    "title": "EU Code Week 2027-2030 - Europese aanbesteding",
     "recordType": "funding_call",
     "legacyType": "Call",
     "subtype": null,
@@ -15313,12 +15343,12 @@
       "AI-geletterdheid",
       "Professionalisering"
     ],
-    "status": "open_call",
-    "availabilityText": "Aanbesteding open; deadline 15 september 2026 om 16.00 uur CET",
+    "status": "closed_call",
+    "availabilityText": "Gesloten sinds 15 september 2026 om 16.00 uur CET.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -15346,7 +15376,7 @@
       "Bedrijven",
       "Onderwijsorganisaties"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed_call",
     "recurrence": null,
     "language": [
       "en"
@@ -15363,8 +15393,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Na controle van de officiële Commissiepagina gesloten gemarkeerd en het exacte sluitingstijdstip vastgelegd."
       }
-    ]
+    ],
+    "verificationNote": "De officiële Commissiepagina vermeldt 15 september 2026 om 16.00 CET als uiterste indieningstijd; die datum is verstreken.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "spencer-vision-grants-2026",

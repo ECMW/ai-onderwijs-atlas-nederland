@@ -1182,6 +1182,55 @@
       "decision": "rejected",
       "decidedAt": "2026-12-07T21:15:00+01:00",
       "reason": "De verdwenen generieke CPB-contactlink wijst op rotatie van een navigatietoken en niet op wijziging van de canonieke publicatie."
+    },
+    {
+      "proposalId": "proposal-b83116ec8afbb9e7",
+      "evidenceHash": "3d03a5b0c99870cdd8f4a5e220fc412b5616d03d43eef4f6db7e7ef07bddc7de",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "Het Fontys-praktijkverhaal is een artikel en geen zelfstandig Atlas-aanbod; één verdwijning van de SURF-homepage bewijst bovendien geen intrekking."
+    },
+    {
+      "proposalId": "proposal-e260d8501f36c459",
+      "evidenceHash": "48ce0825ee208e84d5ccc4593f2c126819267762a0002e844ca31243e0bac154",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "Het verdwenen SURF-item is een terugblik op de Onderwijsdagen 2026 en geen zelfstandig, actueel aanbod of Atlas-record."
+    },
+    {
+      "proposalId": "proposal-1dfba481deec3c3b",
+      "evidenceHash": "234d033f8b379ecfa990dd18b89965078914a3da1c2c8283d6feb42461fedd1d",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "Het ECIO-artikel gaat over inclusie zonder aangetoonde AI-component en vormt geen zelfstandig Atlas-aanbod."
+    },
+    {
+      "proposalId": "proposal-3e884918245d6c76",
+      "evidenceHash": "117a4416c08e7b17600c2cd779e83bde8a8f51f0e822071282fa832a3ac23a45",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "Het MBO Digitaal-item is een artikel met sessietips bij een verstreken evenement en geen zelfstandig Atlas-aanbod."
+    },
+    {
+      "proposalId": "proposal-5e11e365a0b7e932",
+      "evidenceHash": "dcd5d6276c069b7b34054f4cac9c6b62d793e89a7baf98baabb22ad17b411215",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "De verdwenen Kennisnet-link is een sociale deelknop en geen inhoudelijke bron of aanbodwijziging."
+    },
+    {
+      "proposalId": "proposal-61cd5375f2d72631",
+      "evidenceHash": "0f257a65257c9d9bec36942716544d84157b896618aa7105a772279dc6d94f19",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "De verdwenen Kennisnet-link is een sociale deelknop en geen inhoudelijke bron of aanbodwijziging."
+    },
+    {
+      "proposalId": "proposal-72d5c454a512eda0",
+      "evidenceHash": "137b36f93af44fc27ee93544ef141800e45691aaa6d9c0813c4f3e5c120533a1",
+      "decision": "rejected",
+      "decidedAt": "2026-12-08T08:42:00+01:00",
+      "reason": "De verdwenen Kennisnet-link is een sociale deelknop en geen inhoudelijke bron of aanbodwijziging."
     }
   ]
 }
