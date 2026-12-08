@@ -986,6 +986,24 @@
       "last_reviewed": "2026-12-08",
       "review_by": "2027-03-08",
       "time_sensitive": true
+    },
+    {
+      "claim_id": "mbomediawijs-ai-ethiek-open-licentie-hergebruik",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "mbo-mediawijs-open-ai-leermaterialen",
+        "field": "license"
+      },
+      "claim": "Het Practoraat Mediawijsheid & Burgerschap stelt zijn open leermaterialen, waaronder de les AI & ethiek 2, beschikbaar onder CC BY-NC-SA 4.0.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "mbomediawijs-ai-ethiek-open-licentie"
+      ],
+      "assessment": "De licentie is op de concrete les en in het lessenoverzicht gecontroleerd, evenals de gelinkte licentievoorwaarden.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": true,
+      "review_by": "2027-03-08"
     }
   ]
 }

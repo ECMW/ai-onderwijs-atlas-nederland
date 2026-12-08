@@ -1,5 +1,9 @@
 # Onderzoekslog bronbasis
 
+## 8 december 2026 · Hergebruik van materiaal
+
+MBO Mediawijs noemt op de les over verantwoord gebruik en in zijn lessenoverzicht CC BY-NC-SA 4.0 voor het eigen open leermateriaal. De gekoppelde licentievoorwaarden en de publicatiemetadata van de les zijn gecontroleerd. De homepage van Tintara vermeldt de voorwaarden voor de eigen materialen. De tien bestaande materiaalvermeldingen met een licentietekst verwijzen nu naar die verklaring. De controle bij Tintara betrof de gebruiksvoorwaarden.
+
 ## 8 december 2026 · Videoles voor nieuwkomers en drie scholingsvormen
 
 Vanuit de leerlingles openden de woordenset met vertalingen en het startformulier van de videoquiz in aparte tabbladen. Het formulier vraagt naam, klas en niveau. De docentenknop bij dezelfde tegel vroeg een wachtwoord. Beide voorwaarden zijn nu in de materiaalvermelding opgenomen.

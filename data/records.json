@@ -24031,7 +24031,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-09-08",
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -24040,7 +24040,7 @@
         "sourceType": "official"
       },
       {
-        "label": "AI en ethiek: verantwoord gebruik",
+        "label": "Les over verantwoord gebruik en licentie bij de maker",
         "url": "https://mbomediawijs.nl/openleermaterialen/ai-ethiek-verantwoord-gebruik/",
         "sourceType": "official"
       },
@@ -24112,6 +24112,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "Leerdoel en werkvorm bij de redactionele lesstart vastgelegd. Vakgebied aan de hand van de gekoppelde lesbron vastgelegd. De aanbieder noemt 90 minuten voor de volledige bronles. De vrije themanamen zijn ondergebracht bij de bestaande Atlas-thema’s en blijven als trefwoord terug te vinden."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Licentie op de concrete les en in het lessenoverzicht van de maker gecontroleerd."
       }
     ],
     "offerCategory": "materials",
@@ -24134,7 +24139,8 @@
       "Burgerschap",
       "Mediavormgeving",
       "Mediawijsheid"
-    ]
+    ],
+    "license": "CC BY-NC-SA 4.0 voor de open leermaterialen van het Practoraat Mediawijsheid & Burgerschap. Bewerken en delen kan met naamsvermelding, voor niet-commercieel gebruik en bij verspreiding van een bewerking onder dezelfde licentie."
   },
   {
     "id": "vista-ai-in-onderwijs-kennissite",
@@ -28934,6 +28940,11 @@
         "label": "Volg de zelfstudie",
         "url": "https://www.tintara.nl/ai-cursus",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -28947,7 +28958,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-cursus",
       "AI-geletterdheid",
@@ -28969,6 +28980,11 @@
         "date": "2026-12-08",
         "type": "updated",
         "summary": "Bestemming bij de aanbieder gecontroleerd. De bronknop geeft de scholingsvorm aan."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29011,6 +29027,11 @@
         "label": "Officiële cursuspagina",
         "url": "https://www.tintara.nl/ai-cursus-kinderen",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29024,7 +29045,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI voor kinderen",
       "groep 7",
@@ -29042,6 +29063,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Lessenreeks voor leerlingen toegevoegd met expliciete vastlegging van doelgroep, thema's en telverschillen op de bronpagina's."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29104,6 +29130,11 @@
         "label": "Stap 4: AI-Koerskaarten",
         "url": "https://www.tintara.nl/ai-koerskaarten",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29117,7 +29148,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-Schoolscan",
       "AI-Beleidscasussen",
@@ -29134,6 +29165,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Vier samenhangende beleidsinstrumenten als één route toegevoegd na controle van de afzonderlijke officiële detailpagina's."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29176,6 +29212,11 @@
         "label": "Officiële toolpagina",
         "url": "https://www.tintara.nl/ai-spiegel",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29189,7 +29230,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-Spiegel",
       "houding",
@@ -29205,6 +29246,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Reflectie-instrument toegevoegd na controle van vraagvorm, uitkomst en groepsgebruik."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29247,6 +29293,11 @@
         "label": "Officiële toolpagina",
         "url": "https://www.tintara.nl/ai-groeiportret",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29261,7 +29312,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-Groeiportret",
       "zelfscan",
@@ -29278,6 +29329,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Zelfscan toegevoegd met expliciete begrenzing als reflectie-instrument en niet als officiële beoordeling."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29322,6 +29378,11 @@
         "label": "Officiële spelpagina",
         "url": "https://www.tintara.nl/ai-zonespel",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29335,7 +29396,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-Zonespel",
       "teamspel",
@@ -29351,6 +29412,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Teamspel toegevoegd na controle van werkwijze, duur, groepsgrootte en beschikbare speelmodi."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29423,6 +29489,11 @@
         "label": "Materiaal voor het voortgezet onderwijs",
         "url": "https://www.tintara.nl/vo",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29436,7 +29507,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "digitale geletterdheid",
       "lessenbibliotheek",
@@ -29453,6 +29524,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Complete Tintara-methode als collectie toegevoegd na controle van lessen, leerlijn, kerndoelen, werkbladen en sectorbereik."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29528,6 +29604,11 @@
         "label": "Doelenzoeker",
         "url": "https://www.tintara.nl/doelenzoeker",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29542,7 +29623,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "schoolroutekaart",
       "nulmeting",
@@ -29559,6 +29640,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "School- en teammaterialen als collectie toegevoegd na controle van centrale overzichten en afzonderlijke instrumentpagina's."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29624,6 +29710,11 @@
         "label": "Horizonspel",
         "url": "https://www.tintara.nl/horizonspel",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29638,7 +29729,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "spellen",
       "beeldspel",
@@ -29655,6 +29746,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Tintara-spelcollectie toegevoegd na controle van het officiële overzicht en onderliggende spelpagina's."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
@@ -29730,6 +29826,11 @@
         "label": "De Onderstroom",
         "url": "https://www.tintara.nl/de-onderstroom",
         "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
+        "sourceType": "official"
       }
     ],
     "relatedIds": [
@@ -29743,7 +29844,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "online gedrag",
       "digitale opvoeding",
@@ -29760,6 +29861,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Collectie Grip op online gedrag toegevoegd na controle van materialen voor klas, team, ouders en groepsdynamiek."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "De openbare gebruiksvoorwaarden van Tintara opnieuw gecontroleerd en rechtstreeks gekoppeld."
       }
     ],
     "offerCategory": "materials",
