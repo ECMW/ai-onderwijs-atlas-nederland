@@ -398,6 +398,7 @@ test('open access changes the visible papers and RIS together, including an olde
   let data = {papers:[other, base, {...base, title:'Invalid', published:'unknown'}]};
   const app = boot({href:'https://example.org/atlas/#papers', fetch:async () => ({ok:Boolean(data), json:async () => data})});
   await new Promise(setImmediate);
+  app.context.history = {replaceState: (_, __, url) => { app.context.location.hash = url; }};
   const blobs = [], clicked = [], revoked = [], scheduled = [];
   app.context.URL = class extends URL {
     static createObjectURL(blob) { blobs.push(blob); return 'blob:test/' + blobs.length; }
@@ -419,6 +420,7 @@ test('open access changes the visible papers and RIS together, including an olde
   download().onclick();
   assert.equal(visibleCards().length, 2);
   toggle(true);
+  assert.equal(app.context.location.hash, '#papers?toegang=open');
   assert.equal(count(), '1 van 2 papers');
   assert.equal(visibleCards().length, 1);
   download().onclick();
@@ -429,13 +431,14 @@ test('open access changes the visible papers and RIS together, including an olde
   scheduled.splice(0).forEach(fn => fn());
   assert.deepEqual(revoked, ['blob:test/1','blob:test/2']);
   toggle(false);
+  assert.equal(app.context.location.hash, '#papers');
   assert.equal(visibleCards().length, 2);
 
-  const reload = async () => { app.navigate('#onderzoek'); app.navigate('#papers'); await new Promise(setImmediate); };
+  const reload = async (hash = '#papers') => { app.navigate('#onderzoek'); app.navigate(hash); await new Promise(setImmediate); };
   data = null;
-  await reload();
+  await reload('#papers?toegang=open');
   assert.match(panel().innerHTML, /eerder geladen editie/);
-  toggle(true);
+  assert.equal(panel().querySelector('[data-open-papers]').checked, true);
   assert.equal(visibleCards().length, 1);
   download().onclick();
   assert.equal(await blobs[2].text(), await blobs[1].text());
