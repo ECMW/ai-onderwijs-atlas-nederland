@@ -970,6 +970,22 @@
       "assessment": "LOWAN noemt de makers, de internationale schakelklas en inzet in het primair onderwijs.",
       "last_reviewed": "2026-12-08",
       "time_sensitive": false
+    },
+    {
+      "claim_id": "summa-isk-toegang-per-onderdeel",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "summa-ai-nep-of-echt-isk",
+        "field": "availabilityText"
+      },
+      "claim": "De woorduitleg en instructie openen rechtstreeks. De videoquiz vraagt naam, klas en niveau. De docentenhandleiding vraagt een wachtwoord.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": ["summa-isk-digitale-vaardigheden"],
+      "assessment": "De drie publieksknoppen in de originele les en de knop voor de docentenhandleiding in het lessenoverzicht zijn geopend in de browser.",
+      "last_reviewed": "2026-12-08",
+      "review_by": "2027-03-08",
+      "time_sensitive": true
     }
   ]
 }

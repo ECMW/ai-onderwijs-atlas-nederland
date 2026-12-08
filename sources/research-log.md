@@ -2,6 +2,8 @@
 
 ## 8 december 2026 · Videoles voor nieuwkomers en drie scholingsvormen
 
+Vanuit de leerlingles openden de woordenset met vertalingen en het startformulier van de videoquiz in aparte tabbladen. Het formulier vraagt naam, klas en niveau. De docentenknop bij dezelfde tegel vroeg een wachtwoord. Beide voorwaarden zijn nu in de materiaalvermelding opgenomen.
+
 Vanuit het lessenoverzicht van Summa opent *Nep of echt?* in Xerte met een leerdoel, woorduitleg en een video-opdracht. LOWAN beschrijft de ISK-doelgroep, de makers en inzet in het po. Een precies taalniveau en leereffect van deze les zijn onbekend. Bij Npuls zijn de workshopbestanden voor begeleiders gecontroleerd, bij Tintara de rechtstreeks te starten zelfstudiemodules en bij de VU de cursusinhoud en praktische informatie voor deelnemers.
 
 ## 8 december 2026 · Vakgebied, lesduur en mbo-beroepsopdrachten
