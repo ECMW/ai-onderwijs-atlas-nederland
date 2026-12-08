@@ -161,6 +161,12 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
     conditions = record.get("eligibility")
     access_details = (f"<details><summary>Bekijk de deelnamevoorwaarden</summary><p>{escape(conditions)}</p></details>"
                       if not funding and conditions and conditions != "Nog niet ingevuld" else "")
+    book_facts = ""
+    if record.get("recordType") == "book":
+        year = record.get("publicationYear") or (record.get("publicationDate") or "")[:4]
+        fields = [", ".join(record.get("authors") or []), str(year or ""),
+                  f'ISBN {record["isbn"]}' if record.get("isbn") else ""]
+        book_facts = " · ".join(escape(field) for field in fields if field)
     lesson_facts = ""
     availability = ""
     if record.get("offerCategory") == "materials":
@@ -176,7 +182,7 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
         other_lessons = f'<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal ({len(alternatives)})</summary><ul>{items}</ul></details>'
     content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
     <header><h1>{escape(record["title"])}</h1>{availability_notice(record)}
-      {f'<p class="material-key-facts">{lesson_facts}</p>' if lesson_facts else ''}
+      {f'<p class="material-key-facts">{book_facts or lesson_facts}</p>' if book_facts or lesson_facts else ''}
       <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
     <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>

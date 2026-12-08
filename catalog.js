@@ -176,7 +176,7 @@
     return view?.route === (location.hash || '#home') ? view : {};
   }
   function isResultRoute(route) {
-    return /^#(?:home|zoeken|organisaties)(?:\?|$)/.test(route);
+    return /^#(?:home|zoeken|organisaties|boeken)(?:\?|$)/.test(route);
   }
   function resultFocusTarget(container, focusId, focusControl) {
     if (!focusId) return null;
@@ -468,9 +468,15 @@
   const searchPlans = new Map();
   const ASSIGNMENT_RULE_TERMS = new Set(['regels', 'afspraken', 'richtlijnen']);
   const RULE_TOPIC = /\b(?:(?:school|klas|gebruiks|toets|spel|gedrags)?regels|(?:school|klas|gebruiks|toets)?afspraken|richtlijnen)\b/;
+  function isbnKey(query) {
+    const digits = String(query || '').trim().replace(/^ISBN(?:[ -]?(?:10|13))?[:\s]+/i, '').replace(/[\s\p{Pd}\u00ad]/gu, '').toUpperCase();
+    return /^(?:97[89]\d{10}|\d{9}[0-9X])$/.test(digits) ? digits : '';
+  }
   function searchPlan(query) {
-    const normalized = normalize(query);
-    if (searchPlans.has(normalized)) return searchPlans.get(normalized);
+    const isbn = isbnKey(query);
+    const normalized = isbn || normalize(query);
+    const cacheKey = isbn ? 'isbn:' + isbn : normalized;
+    if (searchPlans.has(cacheKey)) return searchPlans.get(cacheKey);
     const tokens = normalized.split(' '), groups = queryGroups(normalized);
     // An unqualified sector name is also searchable through the sector metadata.
     // Keep an institution's complete name available for a literal provider search.
@@ -478,14 +484,15 @@
     const assignmentRules = tokens.some(token => ASSIGNMENT_RULE_TERMS.has(token)) && studentAssignmentQuestion(normalized);
     const learnerAudiences = assignmentRules ? ['Studenten', 'Leerlingen'].filter(role =>
       tokens.includes(normalize(role)) || tokens.includes(normalize(personaLabel(role)))) : [];
-    const plan = {normalized, groups, assignmentRules, learnerAudiences, sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
+    const plan = {normalized, isbn, groups, assignmentRules, learnerAudiences, sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
     if (searchPlans.size >= 50) searchPlans.delete(searchPlans.keys().next().value);
-    searchPlans.set(normalized, plan);
+    searchPlans.set(cacheKey, plan);
     return plan;
   }
   function queryMatchQuality(record, query) {
     const plan = searchPlan(query);
     if (!plan.normalized) return 3;
+    if (plan.isbn) return isbnKey(record.isbn) === plan.isbn ? 3 : 0;
     if (plan.scores.has(record)) return plan.scores.get(record);
     if (plan.learnerAudiences.length && !plan.learnerAudiences.some(role => record.audiences?.includes(role))) {
       plan.scores.set(record, 0);
@@ -1083,6 +1090,12 @@
     return `${PUBLIC_ATLAS}#item/${encodeURIComponent(record.id)}`;
   }
   function sourceCitation(record) {
+    if (record.recordType === 'book') {
+      const {authors, year, isbn} = bookIdentity(record);
+      return [[authors, year && `(${year})`].filter(Boolean).join(' '), record.title, record.providerName,
+        isbn && `ISBN ${isbn}`, ...officialSources(record).map(item => item.url),
+        `${PUBLIC_ATLAS}aanbod/${encodeURIComponent(record.id)}/`].filter(Boolean).join('\n');
+    }
     return [record.title,
       ...(record.providerName ? [`Aanbieder: ${record.providerName}`] : []),
       ...(publicationDate(record) ? [`Publicatiedatum: ${dateLabel(publicationDate(record))}`] : []),
@@ -1489,21 +1502,30 @@
       (record.offerCategory === 'materials' && BOOKS_MATERIAL_IDS.has(record.id))
     ));
   }
+  function bookIdentity(record) {
+    return {authors:(record.authors || []).join(', '), year:String(record.publicationYear || (publicationDate(record) || '').slice(0, 4)), isbn:record.isbn || ''};
+  }
+  function bookIdentityLine(record) {
+    if (record.recordType !== 'book') return '';
+    const {authors, year, isbn} = bookIdentity(record);
+    return [authors, year, isbn && 'ISBN ' + isbn].filter(Boolean).join(' · ');
+  }
   function bookCard(record) {
     const sourceItem = primarySource(record);
+    const {authors, year, isbn} = bookIdentity(record);
     const details = [
-      ['Auteur(s)', (record.authors || []).join(', ')],
-      ['Jaar', record.publicationYear || (publicationDate(record) || '').slice(0, 4)],
-      ['ISBN', record.isbn], ['Omvang', record.pageCount ? `${record.pageCount} pagina's` : ''],
+      ['Auteur(s)', authors], ['Jaar', year],
+      ['ISBN', isbn], ['Omvang', record.pageCount ? `${record.pageCount} pagina's` : ''],
       ['Uitgever', factValue(record.providerName)], ['Voor wie', factValue((record.audiences || []).join(', '))],
+      ['Sector', (record.sectors || []).join(', ') || 'Niet vermeld'],
       ['Kosten', costLabel(record)]
     ];
     return `<article class="result-card book-card" data-record-id="${escapeHtml(record.id)}"><div class="card-body">
-      <div class="card-top"><span class="type-label">${escapeHtml(bookCategoryLabel(record.bookCategory))}</span></div>
+      <div class="card-top"><span class="type-label">${escapeHtml(bookCategoryLabel(record.bookCategory))}</span>${record.status === 'archived' ? '<span>Gearchiveerd</span>' : ''}</div>
       <h2><a href="#item/${escapeHtml(record.id)}">${escapeHtml(record.title)}</a></h2>
       <dl class="offer-facts">${details.filter(([, value]) => value).map(([label, value]) => cardFact(label, escapeHtml(value))).join('')}</dl>
       <p class="description">${escapeHtml(factValue(record.description))}</p>
-    </div><div class="card-actions offer-links"><a class="card-cta primary" href="#item/${escapeHtml(record.id)}">Bekijk details</a>${sourceItem ? `<a class="card-cta" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">Uitgevers- of auteursbron ↗</a>` : ''}</div></article>`;
+    </div><div class="card-actions offer-links">${sheetPickMarkup(record)}<a class="card-cta primary" href="#item/${escapeHtml(record.id)}">Bekijk details</a>${sourceItem ? `<a class="card-cta" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">Uitgevers- of auteursbron ↗</a>` : ''}</div></article>`;
   }
   function bookContextMarkup(record) {
     if (record.recordType !== 'book') return '';
@@ -1515,18 +1537,45 @@
       ${record.verificationNote ? `<details class="source-review"><summary>Wat is bij de broncontrole vastgesteld?</summary><p>${escapeHtml(record.verificationNote)}</p></details>` : ''}`;
   }
 
-  function booksMarkup() {
-    const selection = booksPageRecords();
+  function booksHref(query = '', sector = '', group = '') {
+    const params = new URLSearchParams();
+    if (group) params.set('groep', group);
+    if (query) params.set('q', query);
+    if (sector) params.set('sector', sector);
+    return '#boeken' + (params.size ? '?' + params : '');
+  }
+  function booksMarkup(params = new URLSearchParams()) {
+    const query = (params.get('q') || '').trim();
+    const sector = params.get('sector') || '';
+    const group = params.get('groep') || '';
+    const all = booksPageRecords();
+    const isbn = isbnKey(query);
+    const terms = normalize(query).split(' ').filter(Boolean);
+    const selection = all.filter(record => {
+      if (sector === 'onbekend' ? record.sectors?.length : sector && !record.sectors?.includes(sector)) return false;
+      if (isbn) return isbnKey(record.isbn) === isbn;
+      const description = normalize([record.title, ...(record.authors || [])].join(' '));
+      return terms.every(term => description.includes(term));
+    });
     const books = selection.filter(record => record.recordType === 'book');
     const materials = selection.filter(record => record.recordType !== 'book').sort((a, b) => a.title.localeCompare(b.title, 'nl'));
     const categories = ['reading', 'study', 'practice'];
-    return `<section class="new-offers books"><header class="page-intro"><span class="eyebrow">Nederlandstalige verdieping en toepassing</span><h1>Boeken en materialen</h1><p>Leesboeken en essays over AI, data, macht, publieke waarden en menselijke oordeelsvorming; studieboeken om mee te leren; en praktische handboeken voor toepassing in het onderwijs. Daarnaast vindt u een selectie lessen, handvatten en werkmaterialen om zelf of met uw team te gebruiken.</p><p class="listing-notice">${LISTING_NOTICE} Een boekvermelding is geen aanbeveling of effectbewijs. Prijzen, toegang en leverbaarheid kunnen wijzigen; controleer die altijd bij de officiële bron.</p></header>
-      <nav class="book-kinds" aria-label="Ga naar boeken of materialen">${categories.filter(category => books.some(book => book.bookCategory === category)).map(category => `<a href="#boeken?groep=${category}">${escapeHtml(bookCategoryLabel(category))}</a>`).join('')}${materials.length ? '<a href="#boeken?groep=materials">Les- en werkmaterialen</a>' : ''}</nav>
+    const activeGroup = [...categories, 'materials'].includes(group) ? group : '';
+    const link = (label, category) => `<a href="${escapeHtml(booksHref(query, sector, category))}"${activeGroup === category ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`;
+    const visible = activeGroup === 'materials' ? materials : activeGroup ? books.filter(book => book.bookCategory === activeGroup) : selection;
+    return `<section class="new-offers books"><header class="page-intro"><h1>Boeken en materialen</h1>
+      <form class="book-search" role="search" aria-label="Zoek in boeken en materialen"><label>Titel, auteur of ISBN<input name="q" type="search" value="${escapeHtml(query)}"></label>
+      <label>Sector<select name="sector"><option value="">Alle sectoren</option>${[...SECTORS, 'onbekend'].map(value => `<option value="${value}"${value === sector ? ' selected' : ''}>${value === 'onbekend' ? 'Sector niet vermeld' : value}</option>`).join('')}</select></label>
+      <button class="btn" type="submit">Zoek</button></form></header>
+      <nav class="book-kinds" aria-label="Kies boeken of materialen">${activeGroup ? link('Alle soorten', '') : ''}${categories.filter(category => all.some(book => book.bookCategory === category)).map(category => link(bookCategoryLabel(category), category)).join('')}${all.some(r => r.recordType !== 'book') ? link('Les- en werkmaterialen', 'materials') : ''}</nav>
+      <div class="picked-actions" data-book-actions${sheetPicks.size ? '' : ' hidden'}>${pickedActionLinks('books')}</div>
+      ${query || sector ? `<p>${visible.length} ${visible.length === 1 ? 'resultaat' : 'resultaten'} · <a href="${escapeHtml(booksHref('', '', activeGroup))}">Wis zoekterm en sector</a></p>` : ''}
       ${categories.map(category => {
+        if (activeGroup && category !== activeGroup) return '';
         const items = books.filter(book => book.bookCategory === category).sort((a, b) => a.title.localeCompare(b.title, 'nl'));
         return items.length ? `<section id="boeken-${category}" class="book-group"><div class="section-title"><div><h2 tabindex="-1">${escapeHtml(bookCategoryLabel(category))}</h2><p>${items.length} ${items.length === 1 ? 'titel' : 'titels'}</p></div></div><div class="result-list">${items.map(bookCard).join('')}</div></section>` : '';
       }).join('')}
-      ${materials.length ? `<section id="boeken-materialen" class="book-group"><div class="section-title"><div><h2 tabindex="-1">Les- en werkmaterialen</h2><p>${materials.length} Nederlandstalige materialen voor lessen, AI-geletterdheid en toetsing.</p></div><a href="#zoeken?type=materials">Bekijk alle les- en werkmaterialen →</a></div><div class="result-list">${materials.map(record => simpleCard(record)).join('')}</div></section>` : ''}</section>`;
+      ${materials.length && (!activeGroup || activeGroup === 'materials') ? `<section id="boeken-materialen" class="book-group"><div class="section-title"><div><h2 tabindex="-1">Les- en werkmaterialen</h2><p>${materials.length} Nederlandstalige materialen voor lessen, AI-geletterdheid en toetsing.</p></div><a href="#zoeken?type=materials">Bekijk alle les- en werkmaterialen →</a></div><div class="result-list">${materials.map(record => simpleCard(record)).join('')}</div></section>` : ''}<p class="listing-notice">${LISTING_NOTICE}</p></section>`;
   }
   function renderPracticeGuide() {
     const routes = [
@@ -1574,9 +1623,42 @@
   }
 
   function renderBooks() {
-    sessionSet('atlas.lastSearch', '#boeken');
-    main.innerHTML = booksMarkup();
-    const group = new URLSearchParams(location.hash.split('?')[1] || '').get('groep');
+    // Both popstate and hashchange can arrive for the same fragment navigation.
+    if (document.querySelector('.books')?.dataset.booksRoute === location.hash) return true;
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    const group = params.get('groep');
+    sessionSet('atlas.lastSearch', location.hash);
+    main.innerHTML = booksMarkup(params);
+    const form = document.querySelector('.book-search');
+    if (form) form.onsubmit = event => {
+      event.preventDefault();
+      location.hash = booksHref(form.elements.q.value.trim(), form.elements.sector.value, group);
+    };
+    const bookList = document.querySelector('.books');
+    if (bookList) {
+      bookList.dataset.booksRoute = location.hash;
+      const actions = bookList.querySelector('[data-book-actions]');
+      bookList.querySelectorAll('[data-sheet-pick]').forEach(input => input.onchange = () => {
+        updateSheetPick(input);
+        actions.hidden = !sheetPicks.size;
+        actions.innerHTML = pickedActionLinks('books');
+        bookList.querySelector('[data-inline-picks]')?.remove();
+        if (sheetPicks.size) input.closest('.offer-links').insertAdjacentHTML('beforeend', `<div class="picked-actions" data-inline-picks>${pickedActionLinks('inline')}</div>`);
+      });
+      bookList.onclick = event => {
+        const anchor = event.target.closest('a');
+        if (!anchor || !/^#(?:item\/|vergelijken\?|overlegblad\?)/.test(anchor.getAttribute('href'))) return;
+        const card = anchor.closest('[data-record-id]');
+        saveReturnView({y:scrollY, focusId:card?.dataset.recordId, focusControl:anchor.closest('[data-inline-picks]') ? 'pick' : 'title'});
+        sessionSet('atlas.compareSearch', location.hash);
+      };
+      const restoring = restoreReturnView();
+      const view = resultView();
+      if (restoring || view.focusId) {
+        restoreCardFocus(resultFocusTarget(bookList, view.focusId, view.focusControl), view.y);
+        return true;
+      }
+    }
     if (!['reading', 'study', 'practice', 'materials'].includes(group)) return false;
     const section = document.querySelector(`#boeken-${group === 'materials' ? 'materialen' : group}`);
     const heading = section?.querySelector('h2');
@@ -2919,6 +3001,11 @@
       rows.push({ label, values, equal, sources });
     }
     row('Wat biedt het?', items.map(record => factValue(record.description)));
+    if (items.some(record => record.recordType === 'book')) {
+      for (const [label, key] of [['Auteur(s)', 'authors'], ['Jaar', 'year'], ['ISBN', 'isbn']]) {
+        row(label, items.map(record => record.recordType === 'book' ? factValue(bookIdentity(record)[key]) : 'Niet van toepassing'));
+      }
+    }
     row('Gebruik in de praktijk', items.map(record => factValue(record.availabilityText)));
     for (const label of ['Kosten', 'Toegang', 'Taal', 'Voor wie', 'Sector', 'Soort aanbod', 'Beschikbaarheid']) {
       const values = facts.map(record => record.get(label));
@@ -3294,6 +3381,7 @@
       <p class="listing-notice">${LISTING_NOTICE}</p></header>
       ${items.length ? `<ol class="sheet-list">${items.map(record => `<li class="sheet-entry"><article><h2>${escapeHtml(record.title)}</h2>
         <p class="sheet-meta">Aanbieder: ${escapeHtml(factValue(record.providerName))} · ${escapeHtml(offerLabel(record))}</p>
+        ${record.recordType === 'book' ? `<p class="sheet-meta">${escapeHtml(bookIdentityLine(record))}</p>` : ''}
         <p>${escapeHtml(factValue(record.description))}</p>
         <p class="sheet-meta">${[escapeHtml(statusLabel(record)), practicalDates(record)].filter(Boolean).join(' · ')} · ${escapeHtml(costLabel(record))} · ${escapeHtml(accessLabel(record))}${publicationDate(record) ? ` · Verschenen op ${escapeHtml(dateLabel(publicationDate(record)))}` : ''}</p>
         ${sheetMaterialTerms(record)}
@@ -3528,7 +3616,7 @@
     const fromDirectory = lastSearch.startsWith('lesmateriaal/');
     const fromNewOffers = lastSearch.split('?')[0] === '#nieuw';
     const backLabel = fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
-      : fromNewOffers ? '← Terug naar Nieuw aanbod'
+      : lastSearch.split('?')[0] === '#boeken' ? '← Terug naar uw boekenlijst' : fromNewOffers ? '← Terug naar Nieuw aanbod'
       : lastSearch === '#praktijkgids' ? '← Terug naar de praktijkgids'
       : lastSearch.startsWith('#vergelijken?') ? 'Terug naar vergelijking' : '← Terug naar resultaten';
     const alternatives = (source.materialAlternatives?.[record.id] || []).filter(entry => publicRecordsById.has(entry.id));
@@ -3545,7 +3633,7 @@
     const materialDetail = record.offerCategory === 'materials' && effectiveStatus(record) === 'available' && sources.length;
     const summary = materialDetail && record.description ? cardSummary(record) : '';
     const keyFacts = materialDetail ? [record.subtype, (record.sectors || []).join(', '),
-      record.sourceMinutes && `${record.sourceMinutes} minuten`].filter(Boolean).join(' · ') : '';
+      record.sourceMinutes && `${record.sourceMinutes} minuten`].filter(Boolean).join(' · ') : bookIdentityLine(record);
     const practical = materialDetail && record.availabilityText !== record.description ? record.availabilityText : '';
     const lessonOptions = alternatives.length ? `<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal (${alternatives.length})</summary><ul>${alternatives.map(entry => `<li><a href="#item/${encodeURIComponent(entry.id)}">${escapeHtml(publicRecordsById.get(entry.id).title)}</a><p>${escapeHtml(entry.match)}</p></li>`).join('')}</ul></details>` : '';
     const description = summary ? record.description.trim().slice(summary.length).trim() : factValue(record.description);
@@ -3659,6 +3747,10 @@
       .map(name => collection(name, { ...criteria, organization: name }, 'organization'))
       .filter(item => item.count > 0).slice(0, 4);
     const sections = [];
+    const bookGroups = {boek:'', boeken:'', boekenlijst:'', studieboeken:'study', leesboeken:'reading', handboeken:'practice', praktijkboeken:'practice'};
+    if (Object.hasOwn(bookGroups, normalized) && activeFilters(explicitQueryBase(criteria)).every(([key, choices]) => key === 'sector' && choices.length === 1)) {
+      sections.push({label:'Boeken', items:[{label:'Boeken en materialen', meta:'Zoek op titel, auteur of ISBN', href:booksHref('', criteria.sector, bookGroups[normalized])}]});
+    }
     if (!activeFilters(explicitQueryBase(criteria)).length) {
       const papers = matchingPapers(query).slice(0, 4);
       if (papers.length) sections.push({label:'Papers', items:papers.map(paper => ({

@@ -46,6 +46,13 @@ class Page(HTMLParser):
 
 
 class OfferDirectoryTests(unittest.TestCase):
+    def test_book_identity_remains_readable_on_its_permanent_page(self):
+        book = {"id": "boek", "title": "Boek", "recordType": "book", "providerName": "Uitgever",
+                "authors": ["A & B"], "isbn": "9789001053420", "publicationYear": 2024,
+                "sourceUrls": [{"url": "https://example.org/boek", "sourceType": "official"}]}
+        page, _ = offer_content(book, "Studieboek")
+        self.assertIn("A &amp; B · 2024 · ISBN 9789001053420", page.split("</header>")[0])
+
     def test_closed_training_shows_last_session_and_current_search(self):
         training = {"id": "cursus", "title": "Cursus", "providerName": "Maker", "recordType": "training",
                     "sectors": ["MBO", "HBO"], "status": "available", "startDate": "2020-06-02", "endDate": "2020-06-10",
