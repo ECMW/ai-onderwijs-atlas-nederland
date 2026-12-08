@@ -35761,7 +35761,7 @@
     "status": "available",
     "availabilityText": "De lesgids en de printbare kaarten met antwoordsleutel zijn zonder account te openen bij The Tech Interactive en via LabXchange. Leerlingen werken op papier.",
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -35827,6 +35827,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "Leerdoel en werkvorm bij de redactionele lesstart vastgelegd."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Duur van de oorspronkelijke les bevestigd op pagina 1 van het lesplan. De lesstart verwijst naar de activiteit en downloads bij de maker."
       }
     ],
     "lessonStart": {
@@ -35838,14 +35843,15 @@
       "preparation": "Print de twee kaartensets en houd de antwoordsleutel apart. Geef elk groepje eerst de kaarten uit deel 1.",
       "task": "Sorteer de dieren met de eerste regel. Schrijf op welk kenmerk de doorslag geeft. Pas de regel aan zodra een kaart verkeerd terechtkomt. Test de aangepaste regel met de ongeziene kaarten uit deel 2 en tel de fouten.",
       "reflection": "Welke kaart bracht een zwakte in jullie regel aan het licht? Leg uit waarom het helpt om aparte testkaarten te bewaren.",
-      "sourceUrl": "https://www.labxchange.org/library/items/lb:LabXchange:647a5050:lx_teaching_guide:1",
+      "sourceUrl": "https://www.thetech.org/education/education-resources/lessons/machine-learning-unplugged/",
       "learningGoal": "Een classificatieregel met ongeziene dierenkaarten testen en een fout met een voorbeeld verklaren.",
       "activityType": "Kaarten sorteren"
     },
     "subjects": [
       "Biologie",
       "Informatica"
-    ]
+    ],
+    "sourceMinutes": 45
   },
   {
     "id": "barefoot-ai-explorers-lesreeksen",
@@ -42882,7 +42888,10 @@
     "themes": [
       "Lesgeven en leren met AI"
     ],
-    "subjects": [],
+    "subjects": [
+      "Verpleegkunde",
+      "Zorg en gezondheid"
+    ],
     "keywords": [
       "verpleegkunde",
       "palliatieve zorg",
@@ -42909,7 +42918,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -42923,6 +42932,11 @@
         "date": "2026-11-28",
         "type": "added",
         "summary": "Opgenomen na controle van het oorspronkelijke materiaal en de uitvoering van de opdracht."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Verpleegkunde en Zorg en gezondheid vastgelegd als vakgebied van de oorspronkelijke communicatieopdracht."
       }
     ],
     "publicationDate": null,
@@ -44095,6 +44109,141 @@
         "date": "2026-12-07",
         "type": "added",
         "summary": "Opgenomen na controle van inhoud, herkomst en toegankelijkheid van het materiaal."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "ai-zorg-academy-activiteit-bedenken",
+    "title": "Activiteit bedenken met AI voor de dagbesteding",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "subtype": "Casus met uitgewerkt voorbeeld",
+    "description": "Mbo-studenten zorg en welzijn bekijken drie voorgestelde groepsactiviteiten voor de dagbesteding. Ze wegen af welke activiteit past bij de mogelijkheden van de fictieve groep en wat ze zouden aanpassen.",
+    "purpose": "AI-suggesties beoordelen op uitvoerbaarheid en deelname van de hele groep.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Zorg en gezondheid"
+    ],
+    "keywords": [
+      "zorg en welzijn",
+      "ouderenzorg",
+      "activiteitenbegeleiding",
+      "dagbesteding"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de casus bij AI Zorg Academy",
+        "url": "https://aizorgacademy.nl/ai-in-de-praktijk/activiteit-bedenken/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Achtergrond voor mbo-zorgopleidingen",
+        "url": "https://aizorgacademy.nl/ai-geletterdheid-in-het-mbo/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De Nederlandstalige casus, voorbeeldprompt en uitwerkingen zijn vrij te lezen. De maker noemt ongeveer tien minuten voor deze module.",
+    "notes": "Gebruik de fictieve groep uit de casus. De module beschrijft ook oefeningen met een AI-tool.",
+    "verificationNote": "Casus 5 van leerroute 4, voorbeeldantwoorden en afwegingen bij de groepsactiviteiten gecontroleerd. De maker beschrijft de mbo-doelgroep afzonderlijk.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-08",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-08",
+        "type": "added",
+        "summary": "Opgenomen na controle van de opdracht, doelgroep en toegang bij de maker."
+      }
+    ],
+    "publicationDate": "2026-03-05"
+  },
+  {
+    "id": "hr-stc-future-skills-digital-port-logistics",
+    "title": "Future Skills in Digital Port Logistics",
+    "providerName": "Hogeschool Rotterdam en Scheepvaart & Transport College",
+    "subtype": "Onderzoeksopdracht voor stage en samenwerking tussen mbo en hbo",
+    "description": "Een mbo-student beschrijft werksituaties bij een expediteur of transportbedrijf. Samen met hbo-studenten onderzoekt de student waar AI een logistieke taak kan ondersteunen en bespreekt met het bedrijf of de voorgestelde werkwijze haalbaar is.",
+    "purpose": "Een toepassing van AI beoordelen aan de hand van de werkzaamheden in een logistiek bedrijf.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Logistiek"
+    ],
+    "keywords": [
+      "havenlogistiek",
+      "beroepspraktijkvorming",
+      "stage",
+      "planning",
+      "expeditie"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de onderwijsmodule bij de mbo-opdracht (PDF, p. 21)",
+        "url": "https://topsectorlogistiek.nl/wp-content/uploads/2024/02/TSL52.61.013-Onderwijsmodule-Future-Skills-in-Digital-Port-Logistics.pdf#page=21",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Vrij toegankelijke Nederlandstalige PDF. De opdracht vraagt contact met een stagebedrijf en samenwerking tussen studenten.",
+    "notes": "Paragraaf 4.1 beschrijft de hbo-opdracht, 4.2 de mbo-opdracht en 4.3 de samenwerking. Hoofdstuk 5 geeft een planning voor het traject.",
+    "verificationNote": "De opdrachten, vereiste bedrijfscontext, rolverdeling en planning zijn in de onderwijsmodule gecontroleerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-08",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-08",
+        "type": "added",
+        "summary": "Opgenomen na controle van de opdracht, doelgroep en toegang bij de maker."
       }
     ],
     "publicationDate": null

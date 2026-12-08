@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-28",
+  "last_reviewed": "2026-12-08",
   "claims": [
     {
       "claim_id": "vo-lichtbreking-ai-uitleg-controleren",
@@ -851,6 +851,91 @@
       "last_reviewed": "2026-11-28",
       "time_sensitive": true,
       "review_by": "2026-12-28"
+    },
+    {
+      "claim_id": "the-tech-machine-learning-unplugged-lesplan-materiaal",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "thetech-machine-learning-unplugged",
+        "field": "sourceMinutes"
+      },
+      "claim": "De oorspronkelijke les over dieren classificeren duurt 45 minuten.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "the-tech-machine-learning-unplugged-lesplan"
+      ],
+      "assessment": "Pagina 1 van de in maart 2024 herziene les verdeelt de activiteit in twee delen van 20 en 25 minuten.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "st-ambrose-hoffman-communication-lab-materiaal",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "st-ambrose-end-of-life-communication-lab",
+        "field": "subjects"
+      },
+      "claim": "De opdracht laat verpleegkundestudenten therapeutische communicatie oefenen met gesimuleerde patiënten.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "st-ambrose-hoffman-communication-lab"
+      ],
+      "assessment": "De auteur noemt de verpleegkundeopleiding, geeft vijf scenario’s en vraagt studenten hun gespreksreacties te beoordelen.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "ai-zorg-academy-dagbesteding-materiaal",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "ai-zorg-academy-activiteit-bedenken",
+        "field": "description"
+      },
+      "claim": "Deelnemers wegen AI-suggesties voor een groepsactiviteit af tegen de mogelijkheden van een fictieve groep ouderen.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "ai-zorg-academy-dagbesteding"
+      ],
+      "assessment": "De module geeft de casus, voorbeeldprompt, drie uitgewerkte opties en reflectievragen.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "ai-zorg-academy-mbo-doelgroep-materiaal",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "ai-zorg-academy-activiteit-bedenken",
+        "field": "sectors"
+      },
+      "claim": "De ontwikkelaars richten hun onderwijsaanbod onder meer op mbo-opleidingen zorg en welzijn.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "ai-zorg-academy-mbo-doelgroep"
+      ],
+      "assessment": "De ontwikkelaars beschrijven de mbo-doelgroep en het gebruik van de leerroutes in het onderwijs.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "hr-stc-future-skills-digital-port-materiaal",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "hr-stc-future-skills-digital-port-logistics",
+        "field": "description"
+      },
+      "claim": "Mbo-stagiairs en hbo-studenten onderzoeken samen met een bedrijf de inzet van AI in logistieke werkprocessen.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "hr-stc-future-skills-digital-port"
+      ],
+      "assessment": "De PDF-versie uit 2023 bevat de twee opdrachten in §4.1 en §4.2 en de gezamenlijke aanpak in §4.3.",
+      "last_reviewed": "2026-12-08",
+      "time_sensitive": false
     }
   ]
 }
