@@ -44305,7 +44305,12 @@
         "sourceType": "official"
       },
       {
-        "label": "Vind de docentenhandleiding in het lessenoverzicht van Summa",
+        "label": "Open de woorduitleg met vertalingen",
+        "url": "https://diva.summacollege.nl/woordenschatsets/#set/da4a0393-2d4a-4710-abd2-c29cd435c971",
+        "sourceType": "official"
+      },
+      {
+        "label": "Zoek de docentenhandleiding bij Summa (wachtwoord nodig)",
         "url": "https://diva.summacollege.nl/lessen/",
         "sourceType": "official"
       },
@@ -44315,9 +44320,9 @@
         "sourceType": "official"
       }
     ],
-    "availabilityText": "De les opent rechtstreeks in de browser. In het lessenoverzicht van Summa staat bij dit onderdeel ook een docentenhandleiding.",
+    "availabilityText": "De instructie en de woorduitleg met vertalingen zijn vrij te openen. De videoquiz vraagt bij de start om naam, klas en niveau. De aparte docentenhandleiding is met een wachtwoord beveiligd.",
     "notes": "LOWAN beschrijft de lessenreeks voor de internationale schakelklas als ook inzetbaar in het primair onderwijs. De niveaus A1 tot en met B1 horen bij de reeks.",
-    "verificationNote": "De route vanuit het lessenoverzicht naar de originele Xerte-les, de instructie en de doelgroepbeschrijving bij LOWAN zijn gecontroleerd.",
+    "verificationNote": "De instructie, de woorduitleg, het startformulier van de videoquiz en de wachtwoordvraag bij de handleiding zijn bekeken. Het vervolg van de quiz en de inhoud van de handleiding zijn niet beoordeeld.",
     "geographicScope": "Nederland",
     "language": [
       "nl"
@@ -44332,7 +44337,7 @@
     "parentIds": [],
     "childIds": [],
     "relatedIds": [],
-    "accessType": "public",
+    "accessType": "restricted",
     "costType": "free",
     "commercialStatus": "unknown",
     "verificationMethod": "agent_primary_source_review",
@@ -44341,6 +44346,11 @@
         "date": "2026-12-08",
         "type": "added",
         "summary": "Originele videoles van Summa voor het nieuwkomersonderwijs opgenomen."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Toegangsvoorwaarden per onderdeel zichtbaar gemaakt en de vrij te openen woorduitleg rechtstreeks gekoppeld."
       }
     ],
     "publicationDate": null
