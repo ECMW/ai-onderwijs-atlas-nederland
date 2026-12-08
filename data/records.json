@@ -26801,15 +26801,15 @@
       "Lesgeven en leren met AI",
       "Publieke waarden en ethiek"
     ],
-    "status": "available",
-    "availabilityText": "Na aanschaf geeft de licentie drie schooljaren toegang tot het digitale boek op Digiplein.",
+    "status": "archived",
+    "availabilityText": "De oorspronkelijke bestelpagina voor dit ISBN is vervallen. Bij de uitgever kan een docent licentiecodes voor de geactualiseerde gratis module AI-geletterdheid op Digiplein aanvragen.",
     "publicationDate": null,
-    "lastVerified": "2026-09-11",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële uitgeverspagina",
-        "url": "https://www.uitgeversgroep.nl/9789400241947-e-licentie-ai-geletterdheid",
+        "url": "https://www.uitgeversgroep.nl/nieuws/ai-geletterdheid",
+        "label": "Geactualiseerde module en aanvraag licentiecodes bij de uitgever",
         "sourceType": "official"
       }
     ],
@@ -26817,8 +26817,8 @@
     "parentIds": [],
     "childIds": [],
     "geographicScope": "Nederland",
-    "accessType": "paid",
-    "costType": "paid",
+    "accessType": "unknown",
+    "costType": "unknown",
     "language": [
       "nl"
     ],
@@ -26829,12 +26829,17 @@
       "docentenhandleiding",
       "digitale vaardigheden"
     ],
-    "notes": "De uitgever positioneert het materiaal voor vmbo, mbo en praktijkonderwijs; de Atlas gebruikt de beschikbare VO- en MBO-sectorlabels.",
+    "notes": "Deze archiefvermelding beschrijft de eerdere digitale editie voor vmbo, mbo en praktijkonderwijs. De uitgever vermeldt op de aanvraagpagina van de geactualiseerde module geen ISBN. De toegang en prijs van de eerdere editie zijn onbekend.",
     "changeHistory": [
       {
         "date": "2026-09-11",
         "type": "added",
         "summary": "Nederlandstalig digitaal studieboek toegevoegd na controle van de officiële uitgeverspagina."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Oude bestelpagina voor ISBN 9789400241947 (https://www.uitgeversgroep.nl/9789400241947-e-licentie-ai-geletterdheid) geeft 404. Archiefvermelding verwijst naar de huidige module bij de uitgever."
       }
     ],
     "commercialStatus": "unknown"
@@ -27001,7 +27006,9 @@
     "audiences": [
       "Studenten"
     ],
-    "sectors": [],
+    "sectors": [
+      "WO"
+    ],
     "themes": [
       "AI-geletterdheid",
       "Lesgeven en leren met AI",
@@ -27010,12 +27017,17 @@
     "status": "available",
     "availabilityText": "Als paperback verkrijgbaar via de uitgever.",
     "publicationDate": "2024-09-04",
-    "lastVerified": "2026-09-11",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële uitgeverspagina",
         "url": "https://www.borgerhoff-lamberigts.be/owl-press/shop/boeken/wetenschappelijk-schrijven-in-tijden-van-ai",
+        "sourceType": "official"
+      },
+      {
+        "label": "KU Leuven · handboek bij Academisch Nederlands",
+        "url": "https://onderwijsaanbod.kuleuven.be/syllabi/n/F0WB7AN.htm",
         "sourceType": "official"
       }
     ],
@@ -27035,12 +27047,17 @@
       "tekststructuur",
       "taalvaardigheid"
     ],
-    "notes": "Bibliografische gegevens volgen de uitgever. De bron noemt studenten, maar specificeert geen afzonderlijke Nederlandse onderwijssector.",
+    "notes": "Owl Press richt het boek op studenten. De studiegids van KU Leuven vermeldt het als handboek bij Academisch Nederlands, onder meer in universitaire bacheloropleidingen.",
     "changeHistory": [
       {
         "date": "2026-09-11",
         "type": "added",
         "summary": "Nederlandstalig studieboek toegevoegd na controle van de officiële uitgeverspagina."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Universitair gebruik als handboek bevestigd in de studiegids van KU Leuven."
       }
     ],
     "commercialStatus": "unknown"
