@@ -3,6 +3,7 @@
 
   const source = window.ATLAS_RECORDS;
   const main = document.querySelector('main');
+  const atlasTitle = document.title;
   if (window.ATLAS_STARTUP && (window.ATLAS_STARTUP.status === 'failed' || !window.ATLAS_STARTUP.validData())) {
     window.ATLAS_STARTUP.fail();
     return;
@@ -1848,6 +1849,17 @@
   }
   function teacherRoutes(query, criteria) {
     const topic = normalize(query);
+    if (/^(?:subsidies?|subsidierondes?|calls?|subsidies en calls)$/.test(topic)) {
+      const explicit = explicitQueryBase(criteria);
+      const types = filterValues('type', explicit.type);
+      const statuses = filterValues('status', explicit.status);
+      const fundingTypes = types.length ? types.filter(type => FUNDING_TYPES.includes(type)) : FUNDING_TYPES;
+      if (fundingTypes.length && (!statuses.length || statuses.includes(STATUS_LABELS.open_call))) {
+        const open = {...explicit, q:'', type:fundingTypes.join(','), status:STATUS_LABELS.open_call};
+        const count = recordsForCriteria(open).length;
+        if (count) return [{label:'Bekijk open rondes', count, meta:count + (count === 1 ? ' ronde staat' : ' rondes staan') + ' open voor aanvragen.', href:criteriaHref(open)}];
+      }
+    }
     const question = teacherQuestion(topic);
     const guide = sectorGuide(TASK_GUIDES[question], criteria);
     if (guide) {
@@ -3497,9 +3509,11 @@
     }
     const record = records.find(item => item.id === id);
     if (!record) {
+      document.title = atlasTitle;
       main.innerHTML = `<section class="detail-missing"><h1>Niet gevonden</h1><p>Dit item staat niet in de huidige dataset.</p><a class="btn" href="#zoeken">Terug naar zoeken</a></section>`;
       return;
     }
+    document.title = record.title + ' | ' + atlasTitle;
     const directoryReturn = lessonDirectoryReturn();
     const lastSearch = directoryReturn || sessionGet('atlas.lastSearch') || '#zoeken';
     const fromDirectory = lastSearch.startsWith('lesmateriaal/');
@@ -3519,6 +3533,7 @@
       ? record.availabilityText : '';
     const materialDetail = record.offerCategory === 'materials' && effectiveStatus(record) === 'available' && sources.length;
     const factRows = offerFacts(record).filter(([label]) => !funding || label !== 'Beschikbaarheid');
+    if (record.sourceMinutes) factRows.push(['Duur van het materiaal bij de maker', record.sourceMinutes + ' minuten']);
     const applicants = funding && fundingApplicants(record);
     const amount = funding && fundingAmount(record);
     const sourceLinks = `<h3>Officiële bronnen</h3>${sources.length ? `<div class="source-actions">${sources.map((sourceItem, index) => `<a class="btn ${index ? 'secondary' : ''}" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(sourceItem.label || 'Officiële bron')} ↗</a>`).join('')}</div>` : '<p class="source-warning">Voor dit record is nog geen officiële bron vastgelegd.</p>'}`;
@@ -4084,6 +4099,7 @@
     clearTimeout(debounceTimer);
     if (window.ATLAS_STARTUP?.status === 'failed') { window.ATLAS_STARTUP.fail(); return; }
     const path = (location.hash.slice(1) || 'home').split('?')[0];
+    if (!path.startsWith('item/')) document.title = atlasTitle;
     // A fragment link can fire both popstate and hashchange. Keep an open sheet and its keyboard focus.
     if (path === 'pilotbesluit' && main.querySelector('.pilot-page')) return;
     document.querySelector('.site-header')?.classList.remove('open');

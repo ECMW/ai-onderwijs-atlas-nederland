@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Van een lesvoorwaarde of subsidievraag naar het oorspronkelijke aanbod
+
+Een PO-docent vond *Machine Learning Unplugged* op titel, maar met een maximum van 45 minuten verdween de les. Een hbo-docent kreeg bij het vak verpleegkunde nul treffers, terwijl hetzelfde trefwoord een verpleegkundige gespreksopdracht opleverde. De algemene zoekterm ‘subsidie’ gaf 55 resultaten, waaronder organisaties en doorlopende informatiebronnen. Geopende interactieve kaarten hadden in de browser allemaal dezelfde tabtitel.
+
+[Gegevensvoorstel #265](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/265) legt de 45 minuten van de oorspronkelijke les en het vakgebied van de verpleegkundeopdracht vast. Het voegt twee beroepsopdrachten bij de maker toe, voor dagbesteding in de zorg en AI in havenlogistiek. De lesgids kan ook een vastgelegde bronduur gebruiken voor een materiaalkaart zonder eigen lesstart. De gekoppelde lesstart krijgt die tijd uitsluitend mee als ze dezelfde bron gebruikt. Vanuit een algemene subsidiezoekvraag is er een directe ingang naar de nog openstaande rondes binnen de gekozen filters. Elke interactieve aanbodkaart krijgt de eigen titel in het browsertabblad.
+
+Dezelfde bezoekerstaken zijn vóór en na de wijziging met het toetsenbord uitgevoerd in Edge op 320, 390 en 1280 pixels breed. De PO-les kwam terug bij 45 minuten en verdween bij 44. De hbo-vakselectie gaf de verpleegkundeopdracht en bleef bij terugkeer behouden. Beide mbo-opdrachten waren op vakgebied vindbaar. De link naar de logistiekmodule opent bij de mbo-opdracht op pagina 21. Bij ‘subsidie’ opende de snelkoppeling de elf op dat moment nog openstaande rondes. De materiaalkaart was ook bij 200% browserzoom bereikbaar.
+
+De extra velden vragen alleen onderhoud wanneer de maker de oorspronkelijke les wijzigt. De subsidieroute gebruikt de bestaande status- en datumcontrole. De bronproef stelt de bruikbaarheid van de opdrachten vast. Of een mbo-docent zelfstandig de juiste stageopdracht vindt en inzet, blijft open. Laat een docent logistiek de mbo-opdracht opzoeken en aanwijzen wat de student en het stagebedrijf elk moeten doen.
+
 ## 8 december 2026 · Een paper terugvinden en twee materialen bespreken
 
 Een onderzoeker die de volledige titel of DOI van *Beyond AI alone* uit de paperlijst in de hoofdzoekbalk plakte, kreeg in de publieke editie nul resultaten. Een VO-schoolleider moest een geopende kaart verlaten om die vermelding voor overleg te kiezen. Bij de voorwaarden op een telefoon van 390 pixels breed waren beide kolomkoppen al meer dan 600 pixels uit beeld. Bij het delen van een paperselectie en bij de terugweg vanaf het overlegblad gingen respectievelijk de keuzes ‘Alleen open access’ en ‘Verberg gelijke kenmerken’ verloren. Deze problemen zijn in de browser vastgesteld.

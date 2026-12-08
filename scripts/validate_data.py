@@ -72,6 +72,9 @@ def validation_errors(root: Path) -> tuple[list[str], int]:
         errors.extend(offer_category_errors(record))
         errors.extend(publication_exclusion_errors(record))
         identifier = record.get("id")
+        if "sourceMinutes" in record and (record.get("offerCategory") != "materials"
+                                          or type(record["sourceMinutes"]) is not int or record["sourceMinutes"] < 1):
+            errors.append(f"{identifier}: sourceMinutes vereist lesmateriaal met een positieve hele bronduur")
         if "lessonStart" in record and not valid_lesson_start(record):
             errors.append(f"{identifier}: onvolledige lesstart, afwijkende sector of ontbrekende officiële lesbron")
         if not isinstance(identifier, str) or not identifier.strip():
