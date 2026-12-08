@@ -643,6 +643,9 @@
       return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
     } catch { return ''; }
   }
+  function paperUsage(url) {
+    return /^https?:\/\/(?:dx\.)?doi\.org\/10\.\d{4,9}\//i.test(url) ? ' data-atlas-usage="paper-doi-open"' : '';
+  }
   function paperDate(value) {
     return `<time datetime="${value}">${escapeHtml(dateLabel(value))}</time>`;
   }
@@ -656,19 +659,34 @@
   function paperAuthors(paper) {
     return Array.isArray(paper.authors) ? paper.authors.filter(name => typeof name === 'string' && name.trim()) : [];
   }
+  function paperDoi(paper) {
+    const url = new URL(paper.url);
+    const doiPath = /^(dx\.)?doi\.org$/.test(url.hostname) ? url.pathname.slice(1) : '';
+    return [paper.id, doiPath].find(value => typeof value === 'string' && /^10\.\d{4,9}\/[^\s\x00-\x1f\x7f]+$/i.test(value));
+  }
+  function paperQuery(query) {
+    return normalize(query).length >= 5;
+  }
+  function matchingPapers(query) {
+    if (!lastPaperEdition || !paperQuery(query)) return [];
+    const key = query.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '').toLowerCase();
+    const title = normalize(query);
+    const byDoi = /^10\.\d{4,9}\//.test(key);
+    return listedPapers(lastPaperEdition).filter(paper => byDoi
+      ? paperDoi(paper)?.toLowerCase() === key
+      : (' ' + normalize(paper.title) + ' ').includes(' ' + title + ' '));
+  }
   function paperRis(papers) {
     const types = {preprint:'UNPB', 'peer-reviewed':'JOUR', 'journal-article':'JOUR'};
     return papers.map(paper => {
-      const url = new URL(paper.url);
-      const doiPath = /^(dx\.)?doi\.org$/.test(url.hostname) ? url.pathname.slice(1) : '';
-      const doi = [paper.id, doiPath].find(value => typeof value === 'string' && /^10\.\d{4,9}\/[^\s\x00-\x1f\x7f]+$/i.test(value));
+      const doi = paperDoi(paper);
       const type = Object.hasOwn(types, paper.publicationType) ? types[paper.publicationType] : 'GEN';
       const names = paperAuthors(paper);
       const authors = Array.isArray(paper.risAuthors) && paper.risAuthors.length === paper.authors?.length &&
         paper.risAuthors.every(name => typeof name === 'string' && name.trim()) ? paper.risAuthors : names;
       const fields = [['TY', type], ...authors.map(name => ['AU', name]), ['TI', paper.title],
         ['PY', paper.published.slice(0, 4)], ['DA', paper.published.replaceAll('-', '/')],
-        ['T2', paper.source], ['DO', doi], ['UR', url.href]];
+        ['T2', paper.source], ['DO', doi], ['UR', paperUrl(paper.url)]];
       return fields.filter(([,value]) => typeof value === 'string' && value.trim())
         .map(([tag,value]) => `${tag}  - ${value.replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]+/g, ' ').trim()}`)
         .concat('ER  -', '').join('\r\n');
@@ -699,7 +717,7 @@
       const url = paperUrl(paper.url);
       const citation = [`${authors || 'Auteurs niet vermeld'} (${paper.published.slice(0, 4)}).`, paper.title, paper.source, url].filter(Boolean).join('\n');
       return `<li><article><p class="paper-meta">${paperDate(paper.published)} <span>· ${publicationType}</span>${paper.access === 'open' ? ' <span>· Open access</span>' : ''}</p>
-        <h2><a href="${escapeHtml(url)}"${/^https?:\/\/(?:dx\.)?doi\.org\/10\.\d{4,9}\//i.test(url) ? ' data-atlas-usage="paper-doi-open"' : ''} target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)} <span aria-hidden="true">↗</span></a></h2>
+        <h2><a href="${escapeHtml(url)}"${paperUsage(url)} target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)} <span aria-hidden="true">↗</span></a></h2>
         <p class="paper-byline">${escapeHtml(authors || 'Auteurs niet vermeld')}${paper.source ? ` · <cite>${escapeHtml(paper.source)}</cite>` : ''}</p>
         ${typeof paper.summary === 'string' && paper.summary.trim() ? `<p class="paper-summary">${escapeHtml(paper.summary)}</p>` : ''}
         <div class="paper-citation"><button class="btn secondary" type="button" data-copy-paper="${escapeHtml(citation)}" aria-label="Kopieer bronvermelding: ${escapeHtml(paper.title)}">Kopieer bronvermelding</button>
@@ -708,7 +726,8 @@
     const checked = validDate(data.checkedAt) ? `Laatste geslaagde controle op ${paperDate(data.checkedAt)}.` : 'Datum van de laatste geslaagde controle onbekend.';
     const partial = sources.some(item => !validDate(item.checkedAt) || item.checkedAt < data.checkedAt);
     const controls = papers.length ? `<div class="paper-actions"><label><input type="checkbox" data-open-papers> Alleen open access (${papers.filter(paper => paper.access === 'open').length})</label>
-        <button type="button" class="btn secondary" data-download-ris>Download voor Zotero / EndNote (.ris)</button></div>
+        <button type="button" class="btn secondary" data-download-ris>Download voor Zotero / EndNote (.ris)</button>
+        <button type="button" class="btn secondary" data-share-papers>Deel deze paperselectie</button></div><p id="action-feedback" aria-live="polite"></p>
         <p class="paper-count" role="status" data-paper-count>${papers.length} ${papers.length === 1 ? 'paper' : 'papers'}</p>
         <div data-no-open-papers hidden><p>Bij geen van deze papers is open access bevestigd.</p><button type="button" class="btn secondary" data-show-all-papers>Toon alle papers</button></div>` : '';
     return `${controls}<p class="papers-checked">${checked}${partial ? ' De laatste geslaagde controle verschilt per bron.' : ''} Publicaties na de laatste broncontrole kunnen ontbreken.</p>
@@ -732,8 +751,18 @@
       panel.querySelector('[data-no-open-papers]').hidden = shown.length > 0;
       download.disabled = !shown.length;
     }
-    toggle.onchange = update;
-    panel.querySelector('[data-show-all-papers]').onclick = () => { toggle.checked = false; update(); toggle.focus(); };
+    toggle.checked = new URLSearchParams(location.hash.split('?')[1]).get('toegang') === 'open';
+    function changeAccess() {
+      const params = new URLSearchParams(location.hash.split('?')[1]);
+      if (toggle.checked) params.set('toegang', 'open');
+      else params.delete('toegang');
+      history.replaceState(null, '', '#papers' + (params.size ? '?' + params : ''));
+      update();
+    }
+    update();
+    toggle.onchange = changeAccess;
+    panel.querySelector('[data-share-papers]').onclick = () => shareCurrentSelection('Bekijk deze selectie van papers over AI en onderwijs.', PUBLIC_ATLAS + location.hash, 'de paperselectie');
+    panel.querySelector('[data-show-all-papers]').onclick = () => { toggle.checked = false; changeAccess(); toggle.focus(); };
     download.onclick = event => {
       if (!shown.length) return;
       downloadPaperRis(shown);
@@ -741,16 +770,23 @@
     };
   }
   let lastPaperEdition;
+  let paperRequest;
+  function requestPaperEdition() {
+    if (!paperRequest) {
+      paperRequest = fetch('data/papers.json', {cache:'no-cache'}).then(async response => {
+        if (!response.ok) throw new Error('Paperlijst niet beschikbaar');
+        const data = await response.json();
+        listedPapers(data);
+        lastPaperEdition = data;
+      }).finally(() => { paperRequest = undefined; });
+    }
+    return paperRequest;
+  }
   async function loadPapers(panel) {
     panel.innerHTML = '<p role="status">Papers worden geladen…</p>';
     try {
-      const response = await fetch('data/papers.json', {cache:'no-cache'});
-      if (!response.ok) throw new Error('Paperlijst niet beschikbaar');
-      const data = await response.json();
-      if (main.querySelector('[data-papers]') === panel) {
-        showPaperEdition(panel, data);
-        lastPaperEdition = data;
-      }
+      await requestPaperEdition();
+      if (main.querySelector('[data-papers]') === panel) showPaperEdition(panel, lastPaperEdition);
     } catch {
       if (main.querySelector('[data-papers]') !== panel) return;
       const notice = `<p role="status">${lastPaperEdition ? 'Verversen is niet gelukt. Hieronder staat de eerder geladen editie.' : 'De paperlijst kon niet worden geladen.'}</p><button class="btn secondary" type="button">Probeer opnieuw</button>`;
@@ -1304,6 +1340,12 @@
     });
   }
   document.fonts?.addEventListener('loadingdone', observeCardFacts);
+  function updateSheetPick(input) {
+    const id = input.dataset.sheetPick;
+    if (input.checked) sheetPicks.add(id);
+    else sheetPicks.delete(id);
+    persistSheetPicks();
+  }
   function sheetPickMarkup(record, label = 'Kies voor vergelijking of overleg') {
     return `<label class="sheet-pick"><input type="checkbox" data-sheet-pick="${escapeHtml(record.id)}" aria-label="${label}: ${escapeHtml(record.title)}" ${sheetPicks.has(record.id) ? 'checked' : ''}> ${label}</label>`;
   }
@@ -2748,6 +2790,14 @@
     if (guideLabel) labels.push(guideLabel);
     return labels.join(' en ');
   }
+  function withPaperCount(count, previous = '') {
+    return (previous ? previous + ' en ' : '') + count + (count === 1 ? ' paper' : ' papers');
+  }
+  function paperResultsMarkup(papers) {
+    if (!papers.length) return '';
+    return `<section class="selection-guidance teacher-routes" aria-label="Papers"><h2>Papers</h2><ul>${papers.map(paper =>
+      `<li><a href="${escapeHtml(paperUrl(paper.url))}"${paperUsage(paper.url)} target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)} ↗</a><span>${escapeHtml(paper.source)} · ${paperDate(paper.published)}</span></li>`).join('')}</ul></section>`;
+  }
   function resultsMarkup() {
     resultRecords = sortRecords(recordsForCriteria(state));
     const chips = [
@@ -2762,7 +2812,12 @@
     const routeGuide = routes.length ? `<section class="selection-guidance teacher-routes" aria-label="Verder met uw vraag">${onlyAtlas ? '' : '<h2>Verder met uw vraag</h2>'}
       <ul>${routes.map(item => `<li><a data-question-route href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a><span>${escapeHtml(item.meta)}</span></li>`).join('')}</ul></section>` : '';
     resultCountLabel = matchesLabel(resultRecords.length, worksheetCount, guideLabel);
-    const heading = resultCountLabel + (state.q ? ` voor ‘${state.q}’` : '');
+    const searchPapers = paperQuery(state.q) && !activeFilters(explicitQueryBase(state)).length;
+    const papers = searchPapers ? matchingPapers(state.q) : [];
+    const awaitingPapers = searchPapers && !lastPaperEdition;
+    if (papers.length) resultCountLabel = withPaperCount(papers.length, resultRecords.length || onlyAtlas ? resultCountLabel : '');
+    const unresolved = awaitingPapers && !resultRecords.length && !onlyAtlas;
+    const heading = unresolved ? `Zoeken naar ‘${state.q}’…` : resultCountLabel + (state.q ? ` voor ‘${state.q}’` : '');
     const knownDates = isPublicationSort() && resultRecords.filter(record => publicationDate(record)).length;
     const sortSummary = state.sort === 'added'
       ? 'Nieuwste toevoegingen aan de Atlas eerst; onbekende toevoegdatums staan onderaan. Een broncontrole verandert de toevoegdatum niet.'
@@ -2771,7 +2826,7 @@
       : state.sort === 'az' ? 'Gesorteerd op titel, van A tot Z.' : isFundingSelection()
       ? 'Open oproepen eerst, op volgorde van bekende deadline. Daarna volgen aangekondigde rondes, overige regelingen en gesloten oproepen.' : state.type === 'materials' && isLessonSelection(state) ? 'Lesstarts en materialen met een leerling- of studentopdracht staan vooraan.' : 'Gesorteerd op relevantie en directe bruikbaarheid.';
     const selectedSearch = location.hash.split('?')[0] === '#zoeken' && (state.q?.trim() || FILTER_KEYS.some(key => values(key).length));
-    const outcome = selectedSearch ? (resultRecords.length || onlyAtlas ? ' data-atlas-search-hits' : ' data-atlas-empty-search') : '';
+    const outcome = selectedSearch ? (resultRecords.length || onlyAtlas || papers.length ? ' data-atlas-search-hits' : awaitingPapers ? '' : ' data-atlas-empty-search') : '';
     const home = !location.hash || location.hash.split('?')[0] === '#home';
     const spotlight = home ? homeSpotlightMarkup() : '';
     return `${practiceNavigation()}${spotlight}${profileNavigation(home)}<header class="result-head"${outcome}><h2 tabindex="-1">${escapeHtml(heading)}</h2>
@@ -2783,11 +2838,12 @@
       </details>
       ${chips ? `<div class="chips">${chips}<button class="clear-link">Wis alles</button></div>` : ''}</header>
       ${routeGuide}
+      ${awaitingPapers ? '<div data-pending-papers role="status">Papers worden doorzocht…</div>' : paperResultsMarkup(papers)}
       ${values('type').length === 1 && values('type')[0] === 'Training' ? '<section class="training-intro"><h2>Workshops en trainers</h2><p>Vind een workshop, cursus of training en de aanbieder die deze verzorgt. Verfijn op onderwerp, doelgroep of aanbieder. Trainer, locatie, kosten en beschikbaarheid staan bij het aanbod voor zover bevestigd. Bespreek maatwerk via de officiële aanbodpagina.</p></section>' : ''}
       ${values('theme').includes('Veilige AI-omgeving') ? '<section class="selection-guidance"><h2>Beoordeel de toepassing in uw eigen situatie</h2><p>Gebruik de officiële bronnen om gegevensgebruik, beheer, menselijke controle, toegankelijkheid en overstapmogelijkheden te beoordelen. Wat passend is, hangt af van uw doel, gegevens, instellingen en afspraken. Deze selectie is geen keurmerk voor veilige of verantwoorde AI.</p></section>' : ''}
       <div class="picked-actions" data-picked-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('picked')}</div>
       <div id="action-feedback" class="action-feedback" aria-live="polite"></div>
-      <div class="results-content">${resultRecords.length ? resultListMarkup() : guideLabel ? '' : emptyResultsMarkup(routes, worksheetCount)}</div>
+      <div class="results-content"${unresolved ? ' hidden' : ''}>${resultRecords.length ? resultListMarkup() : guideLabel || papers.length ? '' : emptyResultsMarkup(routes, worksheetCount)}</div>
       ${related.length ? `<nav class="related" aria-label="Verwante thema's"><strong>Verwante thema's</strong>${related.map(([theme, count]) => `<a href="${escapeHtml(stateHref({ theme }))}">${escapeHtml(theme)} <span>${count} ${count === 1 ? 'resultaat' : 'resultaten'}</span></a>`).join('')}</nav>` : ''}`;
   }
   function filterButtonText() {
@@ -3176,6 +3232,15 @@
     };
   }
 
+  function comparisonTitle(record, items) {
+    if (items.length !== 2) return escapeHtml(record.title);
+    const words = record.title.split(/\s+/);
+    const other = items.find(item => item !== record).title.split(/\s+/);
+    let common = 0;
+    while (common < words.length && words[common].toLowerCase() === other[common]?.toLowerCase()) common++;
+    if (!common || words.slice(0, common).join(' ').length < 12 || common === words.length) return escapeHtml(record.title);
+    return `<span class="compare-full-title">${escapeHtml(record.title)}</span><span class="compare-short-title" aria-hidden="true">… ${escapeHtml(words.slice(common).join(' '))}</span>`;
+  }
   function renderComparison() {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const requested = params.has('item') ? params.getAll('item') : [...sheetPicks];
@@ -3201,13 +3266,13 @@
         ${hasExample ? `<a href="${escapeHtml(selectedHref('vergelijken', example))}">Bekijk een voorbeeld met twee VO-lessen</a>` : ''}</div>` : `
       <div class="compare-tools"><label><input id="compare-differences" type="checkbox" ${differences ? 'checked' : ''}> Verberg gelijke kenmerken</label>
         <div><button type="button" class="btn" data-share-comparison>Deel vergelijking</button>
-        <a class="btn secondary" data-comparison-sheet href="${escapeHtml(selectedHref('overlegblad', ids))}">Open als overlegblad</a></div></div>
+        <a class="btn secondary" data-comparison-sheet href="${escapeHtml(selectedHref('overlegblad', ids, differences))}">Open als overlegblad</a></div></div>
       <p id="action-feedback" role="status"></p>
       ${items.length > 2 ? '<p class="compare-scroll-hint">Bij een brede tabel kunt u binnen het overzicht opzij scrollen.</p>' : ''}
       <div class="compare-scroll" ${items.length > 2 ? 'role="region" aria-label="Vergelijkingstabel, horizontaal verschuifbaar" tabindex="0"' : ''}>
       <table class="compare-table ${items.length === 2 ? 'compare-pair' : 'compare-many'}" style="--compare-count:${items.length}">
         <caption>Kenmerken van de gekozen vermeldingen</caption>
-        <thead><tr><th scope="col">Kenmerk</th>${items.map(record => `<th scope="col"><a data-comparison-item href="#item/${encodeURIComponent(record.id)}">${escapeHtml(record.title)}</a><small>${escapeHtml(factValue(record.providerName))}</small></th>`).join('')}</tr></thead>
+        <thead><tr><th scope="col">Kenmerk</th>${items.map(record => `<th scope="col"><a data-comparison-item href="#item/${encodeURIComponent(record.id)}" aria-label="${escapeHtml(record.title)}">${comparisonTitle(record, items)}</a><small>${escapeHtml(factValue(record.providerName))}</small></th>`).join('')}</tr></thead>
         <tbody>${comparisonRows(items).map(row => `<tr${row.equal ? ' data-compare-equal' : ''}${differences && row.equal ? ' hidden' : ''}><th scope="row">${escapeHtml(row.label)}</th>${row.values.map(value => `<td>${escapeHtml(value)}</td>`).join('')}</tr>`).join('')}
         <tr><th scope="row">Officiële bron</th>${items.map(record => `<td>${sourceLink(record)}</td>`).join('')}</tr></tbody>
       </table></div>`}</section>`;
@@ -3225,6 +3290,7 @@
     toggle.onchange = () => {
       main.querySelectorAll('[data-compare-equal]').forEach(row => { row.hidden = toggle.checked; });
       history.replaceState(null, '', currentHref());
+      main.querySelector('[data-comparison-sheet]').href = selectedHref('overlegblad', ids, toggle.checked);
     };
     main.querySelector('[data-share-comparison]').onclick = () =>
       shareCurrentSelection('Bekijk deze vermeldingen naast elkaar in de Atlas.', PUBLIC_ATLAS + currentHref(), 'de vergelijking');
@@ -3246,7 +3312,7 @@
       ...FILTER_KEYS.filter(key => values(key).length).map(key => [labels[key], values(key).map(value => filterOptionLabel(key, value)).join(' of ')]),
       ['Sortering', SORT_OPTIONS[state.sort] || SORT_OPTIONS.relevant]
     ];
-    return `<section class="meeting-sheet"><nav class="sheet-controls" aria-label="Overlegblad"><a class="back-results" href="${escapeHtml(backHref)}">← Terug naar resultaten</a>${picked && items.length >= 2 ? `<a class="btn secondary" data-sheet-compare href="${escapeHtml(selectedHref('vergelijken', items.map(record => record.id)))}">Vergelijk deze vermeldingen</a>` : ''}${items.length ? '<button class="btn" type="button" data-print-sheet>Afdrukken / opslaan als PDF</button>' : ''}${picked && items.length ? '<button class="btn secondary" type="button" data-share-sheet>Deel overlegblad</button>' : ''}</nav><p id="action-feedback" aria-live="polite"></p>
+    return `<section class="meeting-sheet"><nav class="sheet-controls" aria-label="Overlegblad"><a class="back-results" href="${escapeHtml(backHref)}">← Terug naar resultaten</a>${picked && items.length >= 2 ? `<a class="btn secondary" data-sheet-compare href="${escapeHtml(selectedHref('vergelijken', items.map(record => record.id), params.get('verschillen') === '1'))}">Vergelijk deze vermeldingen</a>` : ''}${items.length ? '<button class="btn" type="button" data-print-sheet>Afdrukken / opslaan als PDF</button>' : ''}${picked && items.length ? '<button class="btn secondary" type="button" data-share-sheet>Deel overlegblad</button>' : ''}</nav><p id="action-feedback" aria-live="polite"></p>
       <header><span class="eyebrow">AI & Onderwijs Atlas Nederland</span><h1>${picked ? 'Gekozen voor het overleg' : 'Overlegblad'}</h1><p>${items.length} ${items.length === 1 ? 'resultaat' : 'resultaten'} · Samengesteld op ${escapeHtml(dateLabel(todayInNetherlands()))}</p>
       <p class="sheet-help">${picked ? 'Dit blad bevat de gekozen vermeldingen. Deel de link met een collega of sla het blad op als PDF.' : 'Dit overzicht bevat alle resultaten van uw zoekselectie. Verfijn uw zoekopdracht als u een korter overzicht wilt.'}</p>
       ${picked ? '' : `<dl class="meeting-criteria">${criteria.map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`}
@@ -3470,6 +3536,7 @@
     main.innerHTML = `<div${materialDetail ? ` data-atlas-material-detail="${escapeHtml(record.id)}"` : ''}>
       <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${materialAction}<p class="listing-notice">${LISTING_NOTICE}</p></header>
       <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
+      <div class="detail-pick">${sheetPickMarkup(record)}<div class="picked-actions" data-detail-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('detail')}</div></div>
       <div class="detail-layout"><article>
         ${funding ? `<section class="funding-conditions"><h2>Aanvraag en voorwaarden</h2><dl>
           <div><dt>Aanvragers</dt><dd>${escapeHtml(applicants)}</dd></div>
@@ -3494,6 +3561,18 @@
         <p id="detail-feedback" class="action-feedback" aria-live="polite"></p>
         <aside class="item-contribution"><h3>Klopt deze informatie nog?</h3><p>Help mee met een correctie of aanvulling.</p><a class="btn secondary" href="#bijdragen?item=${encodeURIComponent(record.id)}">Fout of aanvulling doorgeven</a></aside>
       </aside></div></section></div>`;
+    const pick = document.querySelector('.detail-pick input');
+    if (pick) {
+      const actions = document.querySelector('[data-detail-actions]');
+      pick.onchange = () => {
+        updateSheetPick(pick);
+        actions.hidden = !sheetPicks.size;
+        actions.innerHTML = pickedActionLinks('detail');
+      };
+      actions.onclick = event => {
+        if (event.target.closest('a') && isResultRoute(lastSearch)) sessionSet('atlas.compareSearch', lastSearch);
+      };
+    }
     if (lesson) bindLessonCopy(main);
     if (materialDetail) window.dispatchEvent?.(new Event('atlas-material-detail'));
     const back = document.querySelector('.back-results');
@@ -3546,6 +3625,12 @@
       .map(name => collection(name, { ...criteria, organization: name }, 'organization'))
       .filter(item => item.count > 0).slice(0, 4);
     const sections = [];
+    if (!activeFilters(explicitQueryBase(criteria)).length) {
+      const papers = matchingPapers(query).slice(0, 4);
+      if (papers.length) sections.push({label:'Papers', items:papers.map(paper => ({
+        label:paper.title, meta:paper.source, href:paperUrl(paper.url), external:true
+      }))});
+    }
     const guidance = teacherRoutes(query, criteria);
     if (guidance.length) sections.push({label:'Verder met uw vraag', items:guidance});
     if (papersQuery(query)) sections.push({label:'Onderzoek', items:[{label:'Papers over AI en onderwijs', meta:'Nieuwste publicaties uit de gevolgde bronnen', href:'#papers'}]});
@@ -3593,14 +3678,25 @@
       input.value = state.q || '';
       document.querySelector('.result-head h2')?.focus();
     };
+    let suggestionRevision = 0;
     input.oninput = () => {
       clearTimeout(debounceTimer);
+      const revision = ++suggestionRevision;
+      const query = input.value;
       debounceTimer = setTimeout(() => {
-        const sections = suggestionData(input.value);
-        suggestions.hidden = !sections.length;
-        input.setAttribute('aria-expanded', String(!suggestions.hidden));
-        suggestions.innerHTML = sections.map(section => `<section><h2>${escapeHtml(section.label)}</h2>${section.items.map(item => `<a href="${escapeHtml(item.href)}"><span>${escapeHtml(item.label)}</span>${item.meta ? `<small>${escapeHtml(item.meta)}</small>` : ''}</a>`).join('')}</section>`).join('');
-        keepSearchVisible();
+        function draw() {
+          const sections = suggestionData(input.value);
+          suggestions.hidden = !sections.length;
+          input.setAttribute('aria-expanded', String(!suggestions.hidden));
+          suggestions.innerHTML = sections.map(section => `<section><h2>${escapeHtml(section.label)}</h2>${section.items.map(item => `<a href="${escapeHtml(item.href)}"${item.external ? paperUsage(item.href) + ' target="_blank" rel="noopener noreferrer"' : ''}><span>${escapeHtml(item.label)}</span>${item.meta ? `<small>${escapeHtml(item.meta)}</small>` : ''}</a>`).join('')}</section>`).join('');
+          keepSearchVisible();
+        }
+        draw();
+        if (!lastPaperEdition && paperQuery(query) && !activeFilters(explicitQueryBase(state)).length) {
+          requestPaperEdition().then(() => {
+            if (document.activeElement === input && revision === suggestionRevision && matchingPapers(query).length) draw();
+          }).catch(() => { /* Keep the catalogue suggestions. */ });
+        }
       }, 150);
     };
     suggestions.onclick = event => {
@@ -3608,7 +3704,7 @@
         sessionSet('atlas.lastSearch', criteriaHref(criteriaForQuery(input.value)));
       }
     };
-    const closeSuggestions = () => { clearTimeout(debounceTimer); suggestions.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+    const closeSuggestions = () => { suggestionRevision++; clearTimeout(debounceTimer); suggestions.hidden = true; input.setAttribute('aria-expanded', 'false'); };
     input.onkeydown = event => {
       if (event.key === 'Escape') closeSuggestions();
       if (event.key === 'ArrowDown' && !suggestions.hidden) {
@@ -3726,9 +3822,48 @@
       if (error?.name !== 'AbortError') setActionFeedback('Delen lukte niet. Kopieer de URL uit de adresbalk.');
     }
   }
+  function completePaperSearch(panel, announceSearch) {
+    const pending = panel.querySelector('[data-pending-papers]');
+    if (!pending) return;
+    const heading = panel.querySelector('.result-head');
+    const hadHits = heading.hasAttribute('data-atlas-search-hits');
+    const content = panel.querySelector('.results-content');
+    const updateHeading = () => {
+      heading.querySelector('h2').textContent = resultCountLabel + ` voor ‘${state.q}’`;
+    };
+    requestPaperEdition().then(() => {
+      if (!pending.isConnected) return;
+      const papers = matchingPapers(state.q);
+      if (!papers.length) {
+        pending.remove();
+        if (!hadHits) {
+          content.hidden = false;
+          updateHeading();
+          heading.setAttribute('data-atlas-empty-search', '');
+          if (announceSearch) window.dispatchEvent?.(new Event('atlas-empty-search'));
+        }
+        return;
+      }
+      resultCountLabel = withPaperCount(papers.length, hadHits ? resultCountLabel : '');
+      updateHeading();
+      heading.setAttribute('data-atlas-search-hits', '');
+      if (!hadHits && announceSearch) window.dispatchEvent?.(new Event('atlas-search-results'));
+      const apply = document.querySelector('.apply');
+      if (apply) apply.textContent = 'Toon ' + resultCountLabel;
+      pending.outerHTML = paperResultsMarkup(papers);
+    }).catch(() => {
+      if (!pending.isConnected) return;
+      if (!hadHits) {
+        content.hidden = false;
+        updateHeading();
+      }
+      pending.innerHTML = 'De papers konden niet worden doorzocht. <a href="#papers">Open de paperlijst om opnieuw te proberen.</a>';
+    });
+  }
   function bindResultsControls(announceSearch = true) {
     const panel = document.querySelector('#results-panel');
     if (!panel) return;
+    completePaperSearch(panel, announceSearch);
     const clearProfileButton = panel.querySelector('.persona-clear');
     if (clearProfileButton) clearProfileButton.onclick = clearProfile;
     observeCardFacts();
@@ -3781,10 +3916,7 @@
       showPickedActions(resultFocusTarget(panel, view.focusId, 'pick'));
     }
     panel.querySelectorAll('[data-sheet-pick]').forEach(input => input.onchange = () => {
-      const id = input.dataset.sheetPick;
-      if (input.checked) sheetPicks.add(id);
-      else sheetPicks.delete(id);
-      persistSheetPicks();
+      updateSheetPick(input);
       pickedActions.hidden = !sheetPicks.size;
       pickedActions.innerHTML = pickedActionLinks('picked');
       showPickedActions(input);
@@ -3984,6 +4116,10 @@
     document.querySelector(`.site-header nav a[href="#${CSS.escape(path)}"]`)?.setAttribute('aria-current', 'page');
     const updated = document.querySelector('[data-updated]'); if (updated) updated.textContent = source.metadata.updated || '';
     if (!['zoeken', 'organisaties'].includes(path) && !focusedBookGroup && !focusedNewOffer) {
+      if (path.startsWith('item/') && new URLSearchParams(location.hash.split('?')[1]).get('actie') === 'vergelijken') {
+        const pick = main.querySelector('.detail-pick input');
+        if (pick) { pick.focus(); return; }
+      }
       if (path === 'toetsafspraak' && new URLSearchParams(location.hash.split('?')[1]).get('vergelijk') === '1') {
         const summary = main.querySelector('.assessment-compare > summary');
         summary.scrollIntoView({block: 'center', behavior: 'instant'});

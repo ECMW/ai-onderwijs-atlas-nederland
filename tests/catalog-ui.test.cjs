@@ -10,7 +10,7 @@ assert.equal(catalogue.split(boot).length, 2, 'Test hook must replace exactly th
 const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
     pilotSheetText, renderPilotDecision, renderWorksheet, renderMinutesCheck, renderStudentAssignment, renderExamCases,
     renderLearningEvidence, renderPracticeGuide, practiceCasesMarkup,
-    commercialLabel, commercialBadge, commercialDetails, offerFacts, costLabel, publicationDate, addedDate, datedOffers, newOffersMarkup, papersMarkup, paperRis, sortRecords, stateHref, parseState, hasIntent, resultsMarkup, simpleCard,
+    commercialLabel, commercialBadge, commercialDetails, offerFacts, costLabel, publicationDate, addedDate, datedOffers, newOffersMarkup, papersMarkup, paperRis, requestPaperEdition, matchingPapers, comparisonTitle, sortRecords, stateHref, parseState, hasIntent, resultsMarkup, simpleCard,
     facet, bindFacetLists, facetSelectionLabel, contributionFormUrl, contributionPrompt, teaserCard, booksMarkup, bookContextMarkup,
     recordContextMarkup, queryMatchQuality, queryMatches, sortRecords,
     homeFilterPanel, catalogFilterPanel, recordsForCriteria, renderDetail, researchPage, renderAssessment, readAssessmentDraft, assessmentParts, renderTeamTrial,
@@ -321,10 +321,46 @@ test('usage markers distinguish real catalogue outcomes and official actions', (
   api.setState({all:'1',q:'',sort:'az'});
   assert.doesNotMatch(api.resultsMarkup(), /data-atlas-empty-search/);
   api.setState({q:'missing',sort:'relevant'});
+  assert.match(api.resultsMarkup(), /data-pending-papers/);
+  assert.doesNotMatch(api.resultsMarkup(), /data-atlas-empty-search/);
+  api.setState({q:'xyz',sort:'relevant'});
   assert.match(api.resultsMarkup(), /data-atlas-empty-search/);
   const paper = {title:'Article',published:'2026-11-22',url:'https://doi.org/10.1234/test'};
   assert.match(api.papersMarkup({papers:[paper]}), /data-atlas-usage="paper-doi-open"/);
   assert.doesNotMatch(api.papersMarkup({papers:[{...paper,url:'https://example.org/paper'}]}), /data-atlas-usage/);
+});
+
+test('a current paper is searchable by distinctive title words and exact DOI without cataloguing it as an offer', async () => {
+  const title = 'Beyond AI alone: a three-level meta-analysis';
+  const url = 'https://doi.org/10.1000/example.A.1';
+  const paper = {title, url, published:'2026-11-22', source:'Journal'};
+  let requests = 0;
+  const api = load([], '#zoeken', {URL, fetch:async () => {
+    requests++;
+    return {ok:true, json:async () => ({papers:[paper,{...paper,url:'javascript:bad()'}]})};
+  }});
+  await Promise.all([api.requestPaperEdition(), api.requestPaperEdition()]);
+  assert.equal(requests, 1);
+  for (const q of [title, 'Beyond AI alone', '10.1000/example.a.1', url, 'doi: 10.1000/example.A.1']) {
+    assert.equal(api.matchingPapers(q).length, 1);
+    api.setState({q});
+    const html = api.resultsMarkup();
+    assert.match(html, /1 paper voor/);
+    assert.ok(html.includes('href="' + url + '"'));
+    assert.doesNotMatch(html, /data-atlas-empty-search|Geen exacte match/);
+    assert.equal(api.suggestionData(q).find(section => section.label === 'Papers').items[0].href, url);
+  }
+  assert.equal(api.matchingPapers('10.1000/example.A').length, 0);
+  api.setState({q:title, sector:'VO'});
+  assert.doesNotMatch(api.resultsMarkup(), /aria-label="Papers"/);
+});
+
+test('phone comparison labels distinguish materials whose titles begin with the same long phrase', () => {
+  const api = load();
+  const items = [{title:'Kunstmatige intelligentie in de klas – taal'}, {title:'Kunstmatige intelligentie in de klas – rekenen'}];
+  assert.match(api.comparisonTitle(items[0],items), /… taal<\/span>/);
+  assert.match(api.comparisonTitle(items[1],items), /… rekenen<\/span>/);
+  assert.equal(api.comparisonTitle(items[0], [...items,{title:'Derde'}]), items[0].title);
 });
 
 test('specific paper searches offer the papers page and keep regular matching records', () => {

@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Een paper terugvinden en twee materialen bespreken
+
+Een onderzoeker die de volledige titel of DOI van *Beyond AI alone* uit de paperlijst in de hoofdzoekbalk plakte, kreeg in de publieke editie nul resultaten. Een VO-schoolleider moest een geopende kaart verlaten om die vermelding voor overleg te kiezen. Bij de voorwaarden op een telefoon van 390 pixels breed waren beide kolomkoppen al meer dan 600 pixels uit beeld. Bij het delen van een paperselectie en bij de terugweg vanaf het overlegblad gingen respectievelijk de keuzes ‘Alleen open access’ en ‘Verberg gelijke kenmerken’ verloren. Deze problemen zijn in de browser vastgesteld.
+
+De hoofdzoekbalk doorzoekt nu ook de bestaande papereditie op titelwoorden en exacte DOI. Een treffer onder ‘Papers’ opent de oorspronkelijke publicatie. Een expliciete catalogusfilter blijft gelden voor het aanbod. Een docent kan vanuit de aanbodkaart kiezen voor vergelijking of overleg. Bij twee materialen blijven op een smal scherm titel en aanbieder boven de bijbehorende kolom staan. De paperselectie en de vergelijkingsweergave zijn overdraagbaar via de link. Deze ingreep hergebruikt de daglijst en de bestaande selectie en vraagt geen tweede collectie of extra redactionele controle.
+
+In Edge op 320, 390 en 1280 pixels gaven de titel, een herkenbaar titelfragment, de DOI en de DOI-link dezelfde publicatie. Van de 17 papers uit de gecontroleerde editie verschenen dezelfde zes open-accesspublicaties na herladen, bij een tweede bezoeker en in het RIS-bestand. De twee VO-materialen zijn met het toetsenbord gekozen, als overlegblad in afdrukweergave bekeken en opnieuw met alleen de verschillen geopend. Bij de voorwaarden op 390 pixels stonden beide titels nu op 7 tot 58 pixels van de bovenrand. Twee gelijk beginnende UNESCO-titels bleven van elkaar te onderscheiden. De taak is ook bij 200% browserzoom gecontroleerd.
+
+Het blijft onbekend hoe vaak onderzoekers een titel of DOI in de hoofdzoekbalk plakken en of teams de voorwaarden van twee materialen zelfstandig juist toeschrijven. Laat bij een volgende proef een schoolleider op de telefoon aanwijzen bij welk materiaal een genoemde gebruiksvoorwaarde hoort.
+
 ## 8 december 2026 · Van een leskeuze naar het materiaal bij de maker
 
 Een mbo-docent die in de catalogus gratis Nederlandstalig lesmateriaal koos, kreeg in de lesgids opnieuw zes uitsluitend Engelstalige titels. Op telefoon en desktop gaf ‘deepfake’ na ‘privacy leerlingwerk’ nul treffers, terwijl een verse zoekopdracht zeven treffers gaf. De Atlas had het onderwerp van de vorige zoekvraag vastgehouden.

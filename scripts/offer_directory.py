@@ -129,7 +129,7 @@ def offer_content(record, description):
     <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>
     {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
-    <nav aria-label="Naar de interactieve Atlas"><a href="../../#item/{record["id"]}">Open deze kaart in de interactieve Atlas</a></nav>"""
+    <nav aria-label="Naar de interactieve Atlas"><a href="../../#item/{record["id"]}">Open deze kaart in de interactieve Atlas</a> · <a href="../../#item/{record["id"]}?actie=vergelijken">Kies voor vergelijking of overleg</a></nav>"""
     return content, [source["url"] for source in sources]
 
 
