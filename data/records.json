@@ -24031,7 +24031,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-09-08",
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -24040,7 +24040,7 @@
         "sourceType": "official"
       },
       {
-        "label": "AI en ethiek: verantwoord gebruik",
+        "label": "Les over verantwoord gebruik en licentie bij de maker",
         "url": "https://mbomediawijs.nl/openleermaterialen/ai-ethiek-verantwoord-gebruik/",
         "sourceType": "official"
       },
@@ -24112,6 +24112,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "Leerdoel en werkvorm bij de redactionele lesstart vastgelegd. Vakgebied aan de hand van de gekoppelde lesbron vastgelegd. De aanbieder noemt 90 minuten voor de volledige bronles. De vrije themanamen zijn ondergebracht bij de bestaande Atlas-thema’s en blijven als trefwoord terug te vinden."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Licentie op de concrete les en in het lessenoverzicht van de maker gecontroleerd."
       }
     ],
     "offerCategory": "materials",
@@ -24134,7 +24139,8 @@
       "Burgerschap",
       "Mediavormgeving",
       "Mediawijsheid"
-    ]
+    ],
+    "license": "CC BY-NC-SA 4.0 voor de open leermaterialen van het Practoraat Mediawijsheid & Burgerschap. Bewerken en delen kan met naamsvermelding, voor niet-commercieel gebruik en bij verspreiding van een bewerking onder dezelfde licentie."
   },
   {
     "id": "vista-ai-in-onderwijs-kennissite",
@@ -28836,7 +28842,7 @@
     "status": "available",
     "availabilityText": "De website en geselecteerde materialen zijn zonder account en kosteloos toegankelijk.",
     "publicationDate": null,
-    "lastVerified": "2026-09-19",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -28847,6 +28853,11 @@
       {
         "label": "Overzicht AI-materialen",
         "url": "https://www.tintara.nl/overzicht/ai",
+        "sourceType": "official"
+      },
+      {
+        "label": "Gebruiksvoorwaarden bij de maker",
+        "url": "https://www.tintara.nl/",
         "sourceType": "official"
       }
     ],
@@ -28870,7 +28881,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "Tintara",
       "digitale geletterdheid",
@@ -28891,6 +28902,11 @@
         "date": "2026-09-19",
         "type": "updated",
         "summary": "Relaties toegevoegd naar de complete methode, school- en teammaterialen, spelcollectie en materialen over online gedrag."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Gebruiksvoorwaarden bij de maker gecontroleerd."
       }
     ],
     "commercialStatus": "unknown"
@@ -29315,7 +29331,7 @@
     "status": "available",
     "availabilityText": "Vrij online beschikbaar voor vier tot zestien deelnemers, in een live modus met telefoons of klassiek op één scherm.",
     "publicationDate": null,
-    "lastVerified": "2026-09-19",
+    "lastVerified": "2026-12-08",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -29335,7 +29351,7 @@
     "language": [
       "nl"
     ],
-    "license": "Gratis gebruik in de eigen klas of school volgens de Tintara-voorwaarden; commercieel gebruik, herdistributie en publicatie zonder toestemming zijn niet toegestaan.",
+    "license": "Tintara staat gratis gebruik in de eigen klas toe. Voor commercieel gebruik, herdistributie of publicatie is schriftelijke toestemming van de maker nodig.",
     "keywords": [
       "AI-Zonespel",
       "teamspel",
@@ -29351,6 +29367,11 @@
         "date": "2026-09-19",
         "type": "added",
         "summary": "Teamspel toegevoegd na controle van werkwijze, duur, groepsgrootte en beschikbare speelmodi."
+      },
+      {
+        "date": "2026-12-08",
+        "type": "updated",
+        "summary": "Gebruiksvoorwaarden bij de maker gecontroleerd."
       }
     ],
     "offerCategory": "materials",
