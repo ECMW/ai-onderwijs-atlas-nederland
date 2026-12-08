@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-28",
+  "last_reviewed": "2026-12-08",
   "verification_window_days": 90,
   "sources": [
     {
@@ -1831,6 +1831,131 @@
       "status": "active",
       "atlas_record_ids": [
         "tuebingen-ai-center-innovation-phd"
+      ]
+    },
+    {
+      "source_id": "the-tech-machine-learning-unplugged-lesplan",
+      "title": "Machine Learning Unplugged",
+      "author_or_organisation": "The Tech Interactive",
+      "publication_date": "2024-03",
+      "url_or_doi": "https://www.thetech.org/media/x5bgn0mj/lesson-machinelearningunplugged.pdf",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Verenigde Staten",
+      "claims_supported": [
+        "De oorspronkelijke les over dieren classificeren duurt 45 minuten."
+      ],
+      "reliability_notes": "Pagina 1 van de in maart 2024 herziene les verdeelt de activiteit in twee delen van 20 en 25 minuten.",
+      "limitations": "De tijd betreft de volledige bronles.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "thetech-machine-learning-unplugged"
+      ]
+    },
+    {
+      "source_id": "st-ambrose-hoffman-communication-lab",
+      "title": "End-of-Life Communication Lab: Across the Lifespan",
+      "author_or_organisation": "Danielle Hoffman, St. Ambrose University",
+      "publication_date": "2026",
+      "url_or_doi": "https://www.aacnnursing.org/Portals/0/PDFs/ELNEC/End-of-Life-Communication-Lab-Across-the-Lifespan.pdf",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Verenigde Staten",
+      "claims_supported": [
+        "De opdracht laat verpleegkundestudenten therapeutische communicatie oefenen met gesimuleerde patiënten."
+      ],
+      "reliability_notes": "De auteur noemt de verpleegkundeopleiding, geeft vijf scenario’s en vraagt studenten hun gespreksreacties te beoordelen.",
+      "limitations": "De bron beschrijft een opdracht en geeft geen effectmeting.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "st-ambrose-end-of-life-communication-lab"
+      ]
+    },
+    {
+      "source_id": "ai-zorg-academy-dagbesteding",
+      "title": "Casus 5: Activiteit bedenken",
+      "author_or_organisation": "AI Zorg Academy · Practoraat Zorg en Technologie",
+      "publication_date": "2026-03-05",
+      "url_or_doi": "https://aizorgacademy.nl/ai-in-de-praktijk/activiteit-bedenken/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "Deelnemers wegen AI-suggesties voor een groepsactiviteit af tegen de mogelijkheden van een fictieve groep ouderen."
+      ],
+      "reliability_notes": "De module geeft de casus, voorbeeldprompt, drie uitgewerkte opties en reflectievragen.",
+      "limitations": "De maker geeft een geschatte duur van ongeveer tien minuten.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "ai-zorg-academy-activiteit-bedenken"
+      ]
+    },
+    {
+      "source_id": "ai-zorg-academy-mbo-doelgroep",
+      "title": "AI-geletterdheid in het mbo",
+      "author_or_organisation": "AI Zorg Academy",
+      "publication_date": "2026-08-24",
+      "url_or_doi": "https://aizorgacademy.nl/ai-geletterdheid-in-het-mbo/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "De ontwikkelaars richten hun onderwijsaanbod onder meer op mbo-opleidingen zorg en welzijn."
+      ],
+      "reliability_notes": "De ontwikkelaars beschrijven de mbo-doelgroep en het gebruik van de leerroutes in het onderwijs.",
+      "limitations": "De pagina betreft de doelgroep van de Academy.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "ai-zorg-academy-activiteit-bedenken"
+      ]
+    },
+    {
+      "source_id": "hr-stc-future-skills-digital-port",
+      "title": "Future Skills in Digital Port Logistics",
+      "author_or_organisation": "Hogeschool Rotterdam en Scheepvaart & Transport College",
+      "publication_date": "2023",
+      "url_or_doi": "https://topsectorlogistiek.nl/wp-content/uploads/2024/02/TSL52.61.013-Onderwijsmodule-Future-Skills-in-Digital-Port-Logistics.pdf",
+      "source_type": "technical_report",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "Mbo-stagiairs en hbo-studenten onderzoeken samen met een bedrijf de inzet van AI in logistieke werkprocessen."
+      ],
+      "reliability_notes": "De PDF-versie uit 2023 bevat de twee opdrachten in §4.1 en §4.2 en de gezamenlijke aanpak in §4.3.",
+      "limitations": "Dit is een uitgebreid stagetraject met een bedrijfspartner. De publicatiedag is onbekend.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-08",
+      "status": "active",
+      "atlas_record_ids": [
+        "hr-stc-future-skills-digital-port-logistics"
       ]
     }
   ]
