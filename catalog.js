@@ -58,6 +58,9 @@
     'ai infrastructuur': 'Data en infrastructuur', ethiek: 'Publieke waarden en ethiek'
   };
   const SYNONYMS = [
+    ['transcriberen', 'transcriptie', 'transcripties', 'transcribing'],
+    ['dpia', 'gegevensbeschermingseffectbeoordeling', 'data protection impact assessment'],
+    ['unplugged', 'zonder computer', 'zonder computers', 'zonder leerlinglaptop', 'zonder leerlinglaptops'],
     ['ecosysteem', 'ecosystemen'], ['beslisboom', 'beslisbomen'],
     ['deepfake', 'deepfakes', 'nepbeeld', 'nepbeelden'],
     ['werkblad', 'werkbladen', 'leerlingblad', 'knipblad'],
@@ -536,7 +539,9 @@
     const tokenMatches = (token, fuzzy) => plan.assignmentRules && ASSIGNMENT_RULE_TERMS.has(token)
       ? indexed.ruleTopic : wordMatches(token, fuzzy);
     const allGroupsMatch = fuzzy => plan.groups.every(group =>
-      group.some(alternative => alternative.every(token => tokenMatches(token, fuzzy))));
+      group.some(alternative => alternative[0] === 'zonder' && alternative.length > 1
+        ? phrasePresent(text, alternative.join(' '))
+        : alternative.every(token => tokenMatches(token, fuzzy))));
     const sectorMatch = plan.sectors.some(sector => (record.sectors || []).includes(sector));
     const score = phrasePresent(text, plan.normalized) ? 3 : sectorMatch || allGroupsMatch(false) ? 2 : allGroupsMatch(true) ? 1 : 0;
     plan.scores.set(record, score);
@@ -1090,7 +1095,12 @@
     if (isFunding(record)) return ' data-atlas-usage="funding-open"';
     return record.offerCategory === 'materials' ? ` data-atlas-usage="lesson-open" data-atlas-item-id="${escapeHtml(record.id)}"` : '';
   }
+  const TRAINING_ACTIONS = new Set(['Open workshopkit', 'Volg de zelfstudie', 'Bekijk de cursus bij de aanbieder']);
   function sourceActionLabel(record) {
+    if (record.recordType === 'training') {
+      const action = primarySource(record)?.label;
+      if (TRAINING_ACTIONS.has(action)) return action;
+    }
     if (isFunding(record)) return record.recordType === 'funding_call' ? 'Officiële oproep en voorwaarden' : 'Officiële regeling en voorwaarden';
     if (record.offerCategory === 'materials') return 'Bekijk materiaal';
     if (record.legacyType === 'Raamwerk') return 'Bekijk raamwerk';
@@ -1101,7 +1111,7 @@
         'PDF-handreiking': 'Bekijk handreiking', 'Methodologische handreiking': 'Bekijk handreiking'
       })[record.subtype] || 'Bekijk informatie';
     }
-    return ({ organization: 'Naar organisatie', training: 'Bekijk training', funding_call: 'Bekijk call',
+    return ({ organization: 'Naar organisatie', training: 'Bekijk scholingsinformatie', funding_call: 'Bekijk call',
       subsidy: 'Bekijk subsidie', guidance: 'Bekijk handreiking', legislation: 'Lees wetgeving',
       standard: 'Bekijk standaard', practice_example: 'Bekijk voorbeeld', research_project: 'Bekijk onderzoek',
       pilot: 'Bekijk pilot', programme: 'Bekijk programma', community: 'Naar community',
@@ -2632,7 +2642,9 @@
       let work = '';
       if (isLessonSelection(state)) {
         const materials = stateHref({ q: '', type: 'materials', language: 'nl', cost: 'Gratis' });
-        work = `<p class="lesson-shortcut"><a class="btn secondary" href="${escapeHtml(materials)}">Gratis Nederlandstalig lesmateriaal</a> ${lessonDirectoryLink()}</p>` + lessonStartSection();
+        const count = resultRecords.length;
+        const jump = count ? `<button class="btn secondary" type="button" data-jump-results>${count === 1 ? 'Naar het resultaat' : 'Naar de ' + count + ' resultaten'}</button> ` : '';
+        work = `<p class="lesson-shortcut">${jump}<a class="btn secondary" href="${escapeHtml(materials)}">Gratis Nederlandstalig lesmateriaal</a> ${lessonDirectoryLink()}</p>` + lessonStartSection();
       }
       else if (researchQuery(state.q)) {
         work = `<p><a class="btn secondary" href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Onderzoek doen of promoveren</a></p>`;
@@ -3939,10 +3951,16 @@
     });
     const sector = panel.querySelector('#practice-sector');
     panel.querySelectorAll('a.practice-link,.practice-back a').forEach(link => {
-      const target = link.classList.contains('practice-link') ? '#lesson-heading, #trial-entry-heading, #assessment-entry-heading, #funding-heading, #research-heading, .result-head h2' : '#practice-title';
+      const target = link.classList.contains('practice-link') ? '[data-jump-results], #lesson-heading, #trial-entry-heading, #assessment-entry-heading, #funding-heading, #research-heading, .result-head h2' : '#practice-title';
       focusAfterNavigation(link, target);
     });
-    focusAfterNavigation(panel.querySelector('.lesson-shortcut .btn'), '.result-head h2');
+    const jump = panel.querySelector('[data-jump-results]');
+    if (jump) jump.onclick = () => {
+      const heading = panel.querySelector('.result-head h2');
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      restoreCardFocus(heading, scrollY + heading.getBoundingClientRect().top - headerBottom - 12);
+    };
+    focusAfterNavigation(panel.querySelector('.lesson-shortcut a.btn'), '.result-head h2');
     panel.querySelectorAll('.empty a[href^="#zoeken"]').forEach(link => focusAfterNavigation(link, '.result-head h2'));
     if (sector) sector.onchange = () => {
       keepOrigins(state, inferredChoices(state).filter(([key]) => key !== 'sector'));

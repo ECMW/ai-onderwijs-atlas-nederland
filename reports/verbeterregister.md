@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Zoeken in eigen woorden en door naar de maker
+
+Een onderzoeker vond met ‘interview transcriberen’ in het wo geen resultaat, terwijl de Utrechtse proefopname bij ‘transcriptie’ verscheen. Een privacyprofessional kreeg in het hbo bij ‘DPIA’ drie resultaten en bij het uitgeschreven Nederlandse begrip geen. Op de PO-lesroute gaf ‘zonder computer’ twee treffers en ontbrak DigiDuck. De zoekfunctie koppelt deze formuleringen nu aan bestaande termen. Een tekst die afzonderlijk een computer en werken zonder account vermeldt, voldoet daarmee nog niet aan ‘zonder computer’.
+
+Op de telefoon stond de eerste materiaalkaart na de keuze voor ‘Een les voorbereiden’ aanvankelijk onder de schermrand. Een knop vóór de lesstarts brengt de bezoeker rechtstreeks bij de resultaten. Het aantal volgt de selectie. Op 390 bij 844 pixels begon de eerste kaart eerder op 1030 pixels en na activering van de knop op 279 pixels. De bestaande lesstarts en de terugweg naar andere taken zijn bereikbaar.
+
+[Gegevensvoorstel #267](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/267) ontsluit de videoles *Nep of echt?* van Summa voor docenten in het nieuwkomersonderwijs. ISK en NT2 vinden de les in de PO-lesroute. In de VO-route opent ‘nieuwkomers’ de oorspronkelijke opdracht. Bij scholing kan de bezoeker op kaart en lijst zien dat Npuls een workshopkit, Tintara een zelfstudie en de VU cursusinformatie biedt. De bronknoppen gebruiken dezelfde geverifieerde bestemming in de vergelijking en op de detailpagina.
+
+De zoek- en keuzeroutes zijn in Edge op 320, 390 en 1280 pixels met het toetsenbord beproefd. Bij 200% zoom bleef de resultaatkop na de sprong zichtbaar en in focus. ‘Interview transcriberen’ gaf de proefopname, het uitgeschreven DPIA-begrip drie treffers en beide PO-zoektermen voor een les zonder computer dezelfde vier materialen. De uitgelichte lesgids en de vorige editie openden. Voor de volgende editie blijft de eerder onderbouwde keuze voor dicteren en transcriberen gelden.
+
+De verbeteringen gebruiken de bestaande zoekindex, resultaatkop en brongegevens. Ze vragen geen nieuwe lessen of aparte scholingscatalogus. Of een docent de les zelfstandig passend vindt voor het taalniveau van de klas blijft onbekend. Laat bij de volgende proef een ISK-docent vanaf de telefoon de videoles en bijbehorende handleiding bij Summa vinden en benoemen voor welke leerlingen ze bruikbaar zijn.
+
 ## 8 december 2026 · Van een lesvoorwaarde of subsidievraag naar het oorspronkelijke aanbod
 
 Een PO-docent vond *Machine Learning Unplugged* op titel, maar met een maximum van 45 minuten verdween de les. Een hbo-docent kreeg bij het vak verpleegkunde nul treffers, terwijl hetzelfde trefwoord een verpleegkundige gespreksopdracht opleverde. De algemene zoekterm ‘subsidie’ gaf 55 resultaten, waaronder organisaties en doorlopende informatiebronnen. Geopende interactieve kaarten hadden in de browser allemaal dezelfde tabtitel.
