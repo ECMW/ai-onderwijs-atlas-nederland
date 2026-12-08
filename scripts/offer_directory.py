@@ -10,7 +10,7 @@ from string import Template
 from xml.etree import ElementTree
 
 from catalogue_feed import CATALOGUE_URL, FUNDING_TYPES, official_sources, record_description, write_catalogue_feed
-from lesson_directory import LANGUAGES
+from lesson_directory import COST_LABELS, LANGUAGES
 from public_assets import versioned_html
 from validate_data import valid_lesson_start
 
@@ -20,7 +20,6 @@ GENERATED_MARKER = '<meta name="generator" content="Atlas aanbodcatalogus">'
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ACCESS_LABELS = {"public": "Publiek toegankelijk", "registration_required": "Registratie nodig",
                  "paid": "Betaalde toegang", "restricted": "Beperkte toegang"}
-COST_LABELS = {"free": "Gratis", "paid": "Betaald", "freemium": "Gratis en betaald"}
 MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split()
 
 
@@ -126,8 +125,9 @@ def offer_content(record, description):
                       if not funding and conditions and conditions != "Nog niet ingevuld" else "")
     content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
     <header><h1>{escape(record["title"])}</h1><p>{escape(description)}</p></header>
-    {practical}
+    {practical if funding else ""}
     <section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>
+    {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
     <nav aria-label="Naar de interactieve Atlas"><a href="../../#item/{record["id"]}">Open deze kaart in de interactieve Atlas</a></nav>"""
     return content, [source["url"] for source in sources]

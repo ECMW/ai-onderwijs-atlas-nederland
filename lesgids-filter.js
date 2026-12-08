@@ -17,12 +17,14 @@
   const activities = form.querySelector('[data-filter-activity]');
   const duration = form.querySelector('[data-filter-minutes]');
   const sector = form.querySelector('[data-filter-sector]');
-  const sectorOptions = new Set([...sector.querySelectorAll('option')].map(option => option.value));
-  const knownSectors = new Set([...sectorOptions, 'Onderzoek', 'Overheid']);
-  let importedSector, unknownSector = false;
-  const fields = {...(query ? {q:query} : {}), sector, vak:subjects, doel:goals, activiteit:activities, minuten:duration};
+  const language = form.querySelector('[data-filter-language]');
+  const cost = form.querySelector('[data-filter-cost]');
+  const choices = [sector, language, cost];
+  const choiceLabels = new Map(choices.map(field => [field, new Map([...field.querySelectorAll('option')].map(opt => [opt.value, opt.textContent]))]));
+  const imported = new Map(), invalidChoices = new Set();
+  const fields = {...(query ? {q:query} : {}), sector, vak:subjects, language, cost, doel:goals, activiteit:activities, minuten:duration};
   const advanced = form.querySelector('[data-more-filters]');
-  const advancedFields = [goals, activities, duration];
+  const advancedFields = [language, cost, goals, activities, duration];
   const advancedCount = form.querySelector('[data-more-count]');
   const selectionActions = form.querySelector('[data-selection-actions]');
   const reset = selectionActions.querySelector('[type="reset"]');
@@ -41,6 +43,8 @@
     return {
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
       material:card.dataset.material !== undefined, text:normalize(card.textContent + ' ' + (card.dataset.keywords || '')),
+      languages:card.querySelector('[data-directory-language]').dataset.directoryLanguage.split(','),
+      cost:card.querySelector('[data-directory-cost]').dataset.directoryCost,
       sectors:card.querySelector('[data-directory-sectors]').dataset.directorySectors.split(' '),
       subject:content('[data-directory-subject]'), goal:content('[data-directory-goal], h3'),
       activity:content('[data-directory-activity], [data-directory-task]'),
@@ -64,23 +68,27 @@
     return params;
   }
   const selectionHash = params => params.size ? '#selectie?' + params : '';
-  function readSector(value) {
-    importedSector?.remove();
-    importedSector = null;
-    unknownSector = false;
-    if (!sectorOptions.has(value)) {
-      const choices = value.split(',');
-      if (choices.some(choice => !choice || !knownSectors.has(choice)) || new Set(choices).size !== choices.length) {
-        unknownSector = true;
-        sector.value = '';
+  function readChoice(field, value) {
+    imported.get(field)?.remove();
+    imported.delete(field);
+    invalidChoices.delete(field);
+    const labels = choiceLabels.get(field);
+    if (!labels.has(value)) {
+      const values = value.split(',');
+      if (values.every(key => key && (labels.has(key) || (field === sector && ['Overheid', 'Onderzoek'].includes(key)))) &&
+          new Set(values).size === values.length) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = values.map(key => field === sector ? key : labels.get(key) || key).join(' of ');
+        field.append(option);
+        imported.set(field, option);
+      } else {
+        invalidChoices.add(field);
+        field.value = '';
         return;
       }
-      importedSector = document.createElement('option');
-      importedSector.value = value;
-      importedSector.textContent = choices.join(' of ');
-      sector.append(importedSector);
     }
-    sector.value = value;
+    field.value = value;
   }
   function showActions() {
     selectionActions.hidden = reset.hidden && !advanced.open;
@@ -89,7 +97,11 @@
     const terms = value => normalize(value).split(' ').filter(Boolean);
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
-    const sectorChoices = sector.value ? sector.value.split(',') : [];
+    const chosen = field => field.value.split(',').filter(Boolean);
+    const sectorChoices = chosen(sector), languages = chosen(language), costs = chosen(cost);
+    const summary = form.querySelector('[data-directory-choices]');
+    summary.hidden = !languages.length && !costs.length;
+    summary.textContent = [sectorChoices.join(' of '), languages.map(code => choiceLabels.get(language).get(code)).join(' of '), costs.join(' of ')].filter(Boolean).join(' · ');
     const matches = (words, text) => words.every(word => text.includes(word));
     const invalid = !duration.validity.valid;
     const max = invalid || !duration.value ? null : duration.valueAsNumber;
@@ -98,14 +110,12 @@
     const count = advancedFields.filter(field => field.value.trim() || !field.validity.valid).length;
     advancedCount.textContent = count ? ' (' + count + ' actief)' : '';
     if (save) {
-      unknownSector = false;
-      if (importedSector && importedSector.value !== sector.value) {
-        importedSector.remove();
-        importedSector = null;
+      for (const [field, option] of imported) {
+        if (option.value !== field.value) { option.remove(); imported.delete(field); }
       }
     }
-    reset.hidden = !params.size && !invalid && !unknownSector;
-    share.disabled = invalid || unknownSector;
+    reset.hidden = !params.size && !invalid && !invalidChoices.size;
+    share.disabled = invalid || Boolean(invalidChoices.size);
     showActions();
     const context = new URLSearchParams([['van', 'lesgids'], ...params]);
     if (save) history.replaceState(history.state, '', location.pathname + location.search + selectionHash(params));
@@ -117,7 +127,8 @@
     let worksheetCount = 0;
     for (const item of cards) {
       item.link.setAttribute('href', item.id + '?' + context + '&groep=' + encodeURIComponent(item.group));
-      item.card.hidden = !(!unknownSector && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
+      item.card.hidden = !(!invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
+        (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
         matches(keywords, item.text) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity) &&
         (max === null || (item.minutes !== null && item.minutes <= max)));
       if (!item.card.hidden) {
@@ -137,16 +148,17 @@
     if (worksheetCount) counts.push(worksheetCount + (worksheetCount === 1 ? ' werkblad' : ' werkbladen'));
     if (materials.size) counts.push(materials.size + (materials.size === 1 ? ' materiaal van een maker' : ' materialen van makers'));
     if (lessonCount) counts.push(lessonCount + (lessonCount === 1 ? ' lesstart' : ' lesstarts'));
-    status.textContent = unknownSector ? 'Onbekende onderwijssector in deze link. Kies een sector of wis de filters.'
+    status.textContent = invalidChoices.has(sector) ? 'Onbekende onderwijssector in deze link. Kies een sector of wis de filters.'
+      : invalidChoices.size ? 'Onbekende taal of kostenkeuze in deze link. Kies een andere waarde of wis de filters.'
       : invalid ? 'Vul bij de duur een heel aantal minuten van minimaal 1 in.'
       : counts.join(' en ') || 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.';
-    const catalogFilters = ['sector', 'vak', 'q'].filter(key => params.has(key));
-    catalogSearch.hidden = visible.size > 0 || unknownSector || invalid || !catalogFilters.length;
+    const catalogFilters = ['sector', 'vak', 'q', 'language', 'cost'].filter(key => params.has(key));
+    catalogSearch.hidden = visible.size > 0 || invalidChoices.size > 0 || invalid || !catalogFilters.length;
     if (!catalogSearch.hidden) {
       const catalog = new URLSearchParams({type:'materials'});
       for (const key of catalogFilters) catalog.set(key, params.get(key));
       catalogSearch.setAttribute('href', '../#zoeken?' + catalog);
-      catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.map(key => key === 'q' ? 'trefwoord' : key).join(' en ');
+      catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.map(key => ({q:'trefwoord', language:'taal', cost:'kosten'})[key] || key).join(' en ');
     }
     jump.disabled = !visible.size;
     if (jumps) jumps.hidden = !visible.size;
@@ -154,9 +166,9 @@
   function readLocation() {
     const raw = location.hash.startsWith('#selectie?') ? location.hash.slice('#selectie?'.length) : '';
     const params = new URLSearchParams(raw);
-    readSector(params.get('sector') || '');
     for (const [key, field] of Object.entries(fields)) {
-      if (field !== sector) field.value = (params.get(key) || '').slice(0, field === subjects ? 512 : 160);
+      if (choices.includes(field)) readChoice(field, params.get(key) || '');
+      else field.value = (params.get(key) || '').slice(0, field === subjects ? 512 : 160);
     }
     if (advancedFields.some(field => field.value.trim())) advanced.open = true;
     update();
@@ -195,9 +207,9 @@
       input.select();
     }
   };
-  form.addEventListener('input', () => update(true));
+  form.addEventListener('input', event => { invalidChoices.delete(event.target); update(true); });
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('reset', () => requestAnimationFrame(() => update(true)));
+  form.addEventListener('reset', () => requestAnimationFrame(() => { invalidChoices.clear(); update(true); }));
   window.addEventListener('hashchange', readLocation);
   window.addEventListener('pageshow', readLocation);
   form.hidden = false;

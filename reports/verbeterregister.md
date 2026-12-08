@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 8 december 2026 · Van een leskeuze naar het materiaal bij de maker
+
+Een mbo-docent die in de catalogus gratis Nederlandstalig lesmateriaal koos, kreeg in de lesgids opnieuw zes uitsluitend Engelstalige titels. Op telefoon en desktop gaf ‘deepfake’ na ‘privacy leerlingwerk’ nul treffers, terwijl een verse zoekopdracht zeven treffers gaf. De Atlas had het onderwerp van de vorige zoekvraag vastgehouden.
+
+De lesgids neemt sector, vak, taal en kosten mee. Een gedeelde selectie en de terugweg uit een leskaart bewaren die keuzes. Een nieuwe zoektekst herberekent de automatisch gekozen filters. Handmatig gekozen filters blijven gelden. Bij de sortering op relevantie voor lesvoorbereiding krijgen beschikbare lesstarts voor de gekozen sector voorrang, gevolgd door materiaal dat een leerling- of studentdoelgroep en een concrete oefenvorm vermeldt. Een expliciete datum- of titelsortering blijft leidend.
+
+Op de Schooltv-kaart staan de oorspronkelijke aflevering en lesbrief direct onder de titel. Het leerlingblad van de Atlas houdt een eigen link. Op 390 × 844 begon de knop naar de aflevering bij y=287 en die naar de PDF bij y=372. In de eerdere browserproef was dat 1688 en 1772. Beide bronnen zijn geopend en de PDF is gecontroleerd. De mbo-lesroute begon in de proef met ‘Open AI-leermaterialen voor het mbo’. De precieze rangorde kan met de collectie veranderen.
+
+De proeven omvatten toetsenbordbediening, een verse gedeelde link, enkel- en meervoudige keuzes, telefoon- en desktopbreedte en de terugweg naar het eerder geopende resultaat. De aanpassing hergebruikt de bestaande bronlinks, kenmerken en lesstarts. Hoe goed de volgorde aansluit op een eigen opdracht van een mbo-docent blijft open. Volgende proef is een docent vanuit een eigen vakvraag zelfstandig materiaal laten kiezen en de keuze laten toelichten.
+
 ## 7 december 2026 · Van lesvraag naar het oorspronkelijke materiaal
 
 Een PO-docent die een papieren les over beslisbomen zocht, kon het CodeHS-knipblad vanuit de lesgids niet vinden. Het stond al in de catalogus. Een mbo- of hbo-docent vond de NPO-casussen met ‘podcast’, maar kreeg bij ‘AI in een podcast vermelden’ geen resultaat. Beide routes zijn vooraf in de browser geprobeerd.

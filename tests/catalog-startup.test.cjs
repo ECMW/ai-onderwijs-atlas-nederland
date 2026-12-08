@@ -119,10 +119,12 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
       const pupil = worksheet ? '<a class="pupil" href="./leerling/' + id + '/"></a>' : '';
       return '<article data-id="' + id + '"' + (worksheet ? ' data-worksheet' : '') + '><span data-directory-sectors="' + sector +
-        '"></span><h3></h3><span data-directory-subject></span><span data-directory-goal></span>' + pupil +
+        '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><span data-directory-subject></span><span data-directory-goal></span>' + pupil +
         '<a class="directory-card-link" href="../#' + (worksheet ? 'werkblad-' : 'item/') + id + '"></a></article>';
     });
     document.innerHTML = template.replace('$sector_options', ['VO', 'MBO', 'HBO'].map(id => '<option value="' + id + '"></option>').join(''))
+      .replace('$language_options', '<option value="nl">Nederlands</option><option value="en">Engels</option>')
+      .replace('$cost_options', '<option value="Gratis">Gratis</option><option value="Betaald">Betaald</option>')
       .replace('$sections', '<section aria-labelledby="vo">' + cards.slice(0, 4).join('') +
       '</section><section aria-labelledby="werkbladen">' + cards.slice(4).join('') + '</section>');
     const form = document.querySelector('[data-directory-filter]');
@@ -201,6 +203,10 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     assert.equal(direct.document.scrolledCard, undefined);
     assert.deepEqual(direct.visible(), selected.visible());
   }
+  const affordable = open(base + '#selectie?sector=VO&language=nl&cost=Gratis');
+  assert.deepEqual(affordable.visible(), ['doelles','kiemproef']);
+  assert.equal(await affordable.share(), affordable.location.href);
+  assert.match(affordable.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'), /language=nl&cost=Gratis/);
   const duration = selected.form.querySelector('[data-filter-minutes]');
   duration.value = '90';
   duration.valueAsNumber = 90;
