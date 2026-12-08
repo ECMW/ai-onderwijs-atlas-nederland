@@ -3187,3 +3187,27 @@ test('classroom activity takes priority within lesson preparation while explicit
   assert.equal(load(items, '#zoeken?type=materials&sector=MBO').sortRecords([...items])[0].id, lesson.id);
   assert.equal(load(items, '#zoeken?type=materials&sector=MBO&sort=az').sortRecords([...items])[0].id, governance.id);
 });
+
+test('everyday research and device terms keep the task and its other search words', () => {
+  const api = load([]);
+  const document = (description, keywords = []) => ({description, keywords});
+  const audio = document('Interview uitwerken met transcripties');
+  assert.ok(api.queryMatches(audio, 'interview transcriberen'));
+  assert.ok(!api.queryMatches(audio, 'raadvergadering transcriberen'));
+  const assessment = document('DPIA voor een onderwijsinstelling');
+  assert.ok(api.queryMatches(assessment, 'gegevensbeschermingseffectbeoordeling'));
+  const paper = document('Les voor groep 8', ['unplugged']);
+  assert.ok(api.queryMatches(paper, 'zonder computer'));
+  assert.ok(!api.queryMatches(document('Lees op de computer zonder leerlingaccount'), 'zonder computer'));
+  assert.ok(!api.queryMatches(paper, 'zonder computer biologie'));
+});
+
+test('training links name verified destinations and use a neutral fallback', () => {
+  const api = load([]);
+  const training = {...record('scholing'), recordType: 'training', legacyType: 'Training'};
+  for (const label of ['Open workshopkit', 'Volg de zelfstudie', 'Bekijk de cursus bij de aanbieder']) {
+    assert.equal(api.sourceActionLabel({...training, sourceUrls:[{...training.sourceUrls[0], label}]}), label);
+  }
+  assert.equal(api.sourceActionLabel(training), 'Bekijk scholingsinformatie');
+  assert.equal(api.sourceActionLabel({...training, offerCategory:'materials'}), 'Bekijk materiaal');
+});
