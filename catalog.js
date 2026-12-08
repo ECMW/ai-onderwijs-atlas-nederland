@@ -450,6 +450,7 @@
     FILTER_KEYS
       .forEach(key => state[key] = params.get(key) || '');
     state.vak = filterValues('vak', state.vak).join(',');
+    if (params.get('afgeleid')) state.afgeleid = params.get('afgeleid');
     if (!state.audience && params.get('aud')) state.audience = params.get('aud');
     // Earlier dashboard links used the record type under either parameter name.
     const types = params.get('cat') || state.type;
@@ -468,6 +469,7 @@
   }
   function stateHref(overrides = {}) {
     const next = { ...state, ...overrides };
+    keepOrigins(next, inferredChoices(state).filter(([key]) => !Object.hasOwn(overrides, key)));
     const params = new URLSearchParams();
     Object.entries(next).forEach(([key, value]) => {
       if (value && !(key === 'sort' && value === 'relevant')) params.set(key, value);
@@ -880,8 +882,20 @@
       return Number(Boolean(second)) - Number(Boolean(first));
     });
   }
+  function classroomPriority(record, sectors) {
+    if (record.offerCategory !== 'materials' || effectiveStatus(record) !== 'available' || !primarySource(record)) return 0;
+    if (lessonForSectors(record, sectors)) return 2;
+    const forLearners = (record.audiences || []).some(role => /(?:^|[- ])(?:leerlingen|studenten)$/i.test(role));
+    const format = normalize([record.subtype, ...(record.keywords || [])].join(' '));
+    return Number(forLearners && /\b(?:werkblad|knipblad|leerlingblad|lespakket|oefening|practicum|lessenreeks)\b/.test(format));
+  }
   function sortByRelevance(list, criteria) {
     const scores = new Map(list.map(record => [record, relevance(record, criteria)]));
+    if (criteria.type === 'materials' && isLessonSelection(criteria)) {
+      const sectors = filterValues('sector', criteria.sector);
+      const priorities = new Map(list.map(record => [record, classroomPriority(record, sectors)]));
+      return list.sort((a, b) => priorities.get(b) - priorities.get(a) || scores.get(b) - scores.get(a));
+    }
     return list.sort((a, b) => scores.get(b) - scores.get(a));
   }
   function facetCounts() {
@@ -950,9 +964,28 @@
     const structured = Object.values(found).some(items => items.length);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
   }
-  function criteriaForQuery(rawQuery, base = state) {
+  const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'vak'];
+  function inferredChoices(criteria) {
+    return (criteria.afgeleid || '').split('|').map(pair => pair.split(':')).filter(([key, value]) =>
+      inferredFilterKeys.includes(key) && value && filterValues(key, criteria[key]).includes(value));
+  }
+  function keepOrigins(criteria, choices) {
+    if (choices.length) criteria.afgeleid = choices.map(pair => pair.join(':')).join('|');
+    else delete criteria.afgeleid;
+  }
+  function explicitQueryBase(criteria) {
+    const base = {...criteria};
+    for (const [key, value] of inferredChoices(criteria)) {
+      base[key] = serializeFilterValues(key, filterValues(key, base[key]).filter(item => item !== value));
+    }
+    delete base.afgeleid;
+    return base;
+  }
+  function criteriaForQuery(rawQuery, previous = state) {
     // Keep ordinary searches visible and combine them with explicit filters.
     const query = rawQuery.trim();
+    if (query && query === previous.q) return {...previous};
+    const base = explicitQueryBase(previous);
     const normalized = normalize(query);
     const practice = PRACTICE_QUERIES.find(rule => (!rule.action || rule.action.test(normalized)) &&
       rule.terms.some(term => phrasePresent(normalized, term)));
@@ -971,6 +1004,9 @@
     ['audience', 'theme', 'sector', 'type', 'cost'].forEach(key => {
       if (interpreted[key] && !base[key]) criteria[key] = interpreted[key];
     });
+    const inferred = inferredFilterKeys.filter(key => criteria[key] && !base[key])
+      .flatMap(key => filterValues(key, criteria[key]).map(value => [key, value]));
+    keepOrigins(criteria, inferred);
     return criteria;
   }
   function applyNaturalQuery(rawQuery) { state = criteriaForQuery(rawQuery); }
@@ -1576,7 +1612,9 @@
     const choices = filterValues('vak', input.value);
     input.value = choices.join(', ');
     const subject = serializeFilterValues('vak', choices);
-    if (subject !== (state.vak || '')) {
+    const origins = inferredChoices(state);
+    if (subject !== (state.vak || '') || origins.some(([key]) => key === 'vak')) {
+      keepOrigins(state, origins.filter(([key]) => key !== 'vak'));
       state.vak = subject;
       setUrl();
     }
@@ -2524,7 +2562,11 @@
     const params = new URLSearchParams();
     if (sectors.length) params.set('sector', sectors.join(','));
     if (subjects.length) params.set('vak', subjects.join(','));
-    const label = params.size ? 'Open de lesgids voor ' + [sectors.join(' of '), subjects.join(' of ')].filter(Boolean).join(' · ') : 'Open de lesgids';
+    const languages = values('language'), costs = values('cost');
+    if (languages.length) params.set('language', languages.join(','));
+    if (costs.length) params.set('cost', costs.join(','));
+    const labels = [sectors, subjects, languages.map(languageLabel), costs].filter(items => items.length);
+    const label = labels.length ? 'Open de lesgids voor ' + labels.map(items => items.join(' of ')).join(' · ') : 'Open de lesgids';
     return `<a href="lesmateriaal/${params.size ? '#selectie?' + escapeHtml(params.toString()) : ''}">${escapeHtml(label)}</a>`;
   }
   function practiceNavigation() {
@@ -2727,7 +2769,7 @@
       : isPublicationSort()
       ? `${state.sort === 'published' ? 'Nieuwste' : 'Oudste'} publicaties eerst. Publicatiedatum bekend bij ${knownDates} van ${resultRecords.length} resultaten; onbekende datums staan onderaan.`
       : state.sort === 'az' ? 'Gesorteerd op titel, van A tot Z.' : isFundingSelection()
-      ? 'Open oproepen eerst, op volgorde van bekende deadline. Daarna volgen aangekondigde rondes, overige regelingen en gesloten oproepen.' : 'Gesorteerd op relevantie en directe bruikbaarheid.';
+      ? 'Open oproepen eerst, op volgorde van bekende deadline. Daarna volgen aangekondigde rondes, overige regelingen en gesloten oproepen.' : state.type === 'materials' && isLessonSelection(state) ? 'Lesstarts en materialen met een leerling- of studentopdracht staan vooraan.' : 'Gesorteerd op relevantie en directe bruikbaarheid.';
     const selectedSearch = location.hash.split('?')[0] === '#zoeken' && (state.q?.trim() || FILTER_KEYS.some(key => values(key).length));
     const outcome = selectedSearch ? (resultRecords.length || onlyAtlas ? ' data-atlas-search-hits' : ' data-atlas-empty-search') : '';
     const home = !location.hash || location.hash.split('?')[0] === '#home';
@@ -3367,7 +3409,7 @@
       params.delete('groep');
     }
     for (const [key, value] of params) {
-      if (!['sector', 'vak', 'q', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
+      if (!['sector', 'vak', 'q', 'language', 'cost', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
           !value.trim() || value.length > (key === 'vak' ? 512 : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
       if (key === 'minuten' && (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return '';
       if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.offerCategory === 'materials' && item.sectors?.includes(sector)))) return '';
@@ -3416,10 +3458,14 @@
     const sourceLinks = `<h3>Officiële bronnen</h3>${sources.length ? `<div class="source-actions">${sources.map((sourceItem, index) => `<a class="btn ${index ? 'secondary' : ''}" href="${escapeHtml(sourceItem.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(sourceItem.label || 'Officiële bron')} ↗</a>`).join('')}</div>` : '<p class="source-warning">Voor dit record is nog geen officiële bron vastgelegd.</p>'}`;
     const lesson = hasAvailableLesson(record) && lessonStartBody(record);
     let materialAction = '';
-    if (lesson) {
-      materialAction = `<a class="btn" href="${escapeHtml(learnerSheetHref(record))}" aria-label="Open leerlingblad: ${escapeHtml(record.lessonStart.question)}">Open leerlingblad</a>`;
-    } else if (materialDetail) {
-      materialAction = `<a class="btn" href="${escapeHtml(sources[0].url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(sourceActionLabel(record))} ↗</a>`;
+    if (materialDetail || lesson) {
+      const first = sources[0];
+      const download = sources.slice(1).find(item => /\b(?:pdf|lesbrief|knipblad|werkblad|leerlingblad)\b/i.test(item.label || '') || /\.pdf(?:[?#]|$)/i.test(item.url))
+        || (lesson && sources.slice(1).find(item => item.url === record.lessonStart.sourceUrl));
+      const actions = [first, download].filter(Boolean).map((item, index) =>
+        `<a class="btn${index ? ' secondary' : ''}" href="${escapeHtml(item.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${escapeHtml(item.label || sourceActionLabel(record))} ↗</a>`).join(' ');
+      materialAction = `<div class="detail-maker-links">${actions}</div>`;
+      if (lesson) materialAction += `<a class="atlas-sheet-link" href="${escapeHtml(learnerSheetHref(record))}">Leerlingblad van de Atlas</a>`;
     }
     main.innerHTML = `<div${materialDetail ? ` data-atlas-material-detail="${escapeHtml(record.id)}"` : ''}>
       <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${materialAction}<p class="listing-notice">${LISTING_NOTICE}</p></header>
@@ -3486,17 +3532,18 @@
     if (normalized.length < 2) return [];
     const criteria = criteriaForQuery(query);
     const matching = sortByRelevance(recordsForCriteria(criteria), criteria);
-    const collection = (label, next) => {
+    const collection = (label, next, selectedKey) => {
+      keepOrigins(next, inferredChoices(next).filter(([key]) => key !== selectedKey));
       const count = recordsForCriteria(next).length;
       return { label, count, meta: `${count} ${count === 1 ? 'resultaat' : 'resultaten'}`, href: criteriaHref(next) };
     };
     const themes = themeOptions()
       .filter(theme => normalize(theme).includes(normalized) || (THEME_RULES[theme] || []).some(term => normalize(term).includes(normalized) || phrasePresent(normalized, term)))
-      .map(theme => collection(theme, { ...criteria, theme }))
+      .map(theme => collection(theme, { ...criteria, theme }, 'theme'))
       .filter(item => item.count > 0).sort((a, b) => b.count - a.count).slice(0, 3);
     const organizations = [...new Set(matching.map(record => record.providerName).filter(Boolean))]
       .filter(name => normalize(name).includes(normalized) || matching.filter(record => record.providerName === name).length > 1)
-      .map(name => collection(name, { ...criteria, organization: name }))
+      .map(name => collection(name, { ...criteria, organization: name }, 'organization'))
       .filter(item => item.count > 0).slice(0, 4);
     const sections = [];
     const guidance = teacherRoutes(query, criteria);
@@ -3751,6 +3798,7 @@
     focusAfterNavigation(panel.querySelector('.lesson-shortcut .btn'), '.result-head h2');
     panel.querySelectorAll('.empty a[href^="#zoeken"]').forEach(link => focusAfterNavigation(link, '.result-head h2'));
     if (sector) sector.onchange = () => {
+      keepOrigins(state, inferredChoices(state).filter(([key]) => key !== 'sector'));
       state.sector = sector.value;
       if (['#home', ''].includes(location.hash)) state.sort = 'relevant';
       setUrl();
@@ -3760,12 +3808,13 @@
       const raw = button.dataset.remove;
       const separator = raw.indexOf('|');
       const key = raw.slice(0, separator), value = raw.slice(separator + 1);
+      keepOrigins(state, inferredChoices(state).filter(([field, choice]) => field !== key || choice !== value));
       state[key] = serializeFilterValues(key, values(key).filter(item => item !== value));
       setUrl();
       panel.querySelector('.result-head h2')?.focus();
     });
     panel.querySelectorAll('[data-clear-query]').forEach(button => button.onclick = () => {
-      state.q = '';
+      state = {...explicitQueryBase(state), q:''};
       setUrl();
       panel.querySelector('.result-head h2')?.focus();
     });
@@ -3838,6 +3887,7 @@
       const selected = new Set(values(key));
       if (input.checked) selected.add(input.value);
       else selected.delete(input.value);
+      keepOrigins(state, inferredChoices(state).filter(([field, value]) => field !== key || value !== input.value));
       state[key] = serializeFilterValues(key, [...selected]); setUrl();
     };
     const subjectForm = panel.querySelector('.subject-filter');

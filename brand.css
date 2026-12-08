@@ -679,3 +679,7 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
   .catalog-home .catalog-sidebar > .mobile-filter { display: inline-flex; width: auto; margin: 0 .4rem .3rem .8rem; }
   .catalog-home .home-submit { margin: 0 .4rem .3rem; font-size: .88rem; }
 }
+
+.detail-maker-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .75rem; }
+.detail-maker-links .btn { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.detail-hero .atlas-sheet-link { display: inline-flex; align-items: center; min-height: 44px; }

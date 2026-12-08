@@ -845,6 +845,8 @@ test('item details show only available lessons backed by a known official materi
     assert.equal(main.innerHTML.includes('Lesstart voor de klas'), available);
     const header = main.innerHTML.split('</header>')[0];
     assert.equal(header.includes('href="#leerlingblad?item=' + item.id + '"'), available);
+    if (available) assert.ok(header.indexOf('class="detail-maker-links"') < header.indexOf('Leerlingblad van de Atlas'));
+    assert.equal(main.innerHTML.includes('href="#leerlingblad?item=' + item.id + '"'), available);
     assert.ok(main.innerHTML.includes('Feitelijke beschrijving'));
     assert.equal(load([item], lessonRoute).resultsMarkup().includes('class="lesson-choice"'), available);
   }
@@ -866,7 +868,7 @@ test('materials without a pupil sheet link to their first official source direct
     const header = main.innerHTML.split('</header>')[0];
     assert.equal(header.includes('Bekijk materiaal'), available);
     if (available) {
-      assert.match(header, /<\/h1><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
+      assert.match(header, /<\/h1><div class="detail-maker-links"><a class="btn" href="https:\/\/example\.org\/les" data-atlas-usage="lesson-open" data-atlas-item-id="materiaal" target="_blank" rel="noopener noreferrer">/);
       assert.match(header, /data-atlas-material-detail="materiaal">\s*<header/);
     }
   }
@@ -3113,4 +3115,24 @@ test('ordinary Dutch material queries find the maker and preserve sector when br
   assert.ok(api.recordsForCriteria({q:'AI in een podcast vermelden'}).some(row => row.providerName === 'NPO'));
   const html = load(materials, '#zoeken?sector=PO&q=beslisboom+groep+4').resultsMarkup();
   assert.match(html, /href="(?=[^"]*sector=PO)(?=[^"]*q=beslisboom(?:&amp;|"))[^"]*">Zoek alleen op/);
+});
+
+test('a replacement query drops inferred choices and keeps manually selected values', () => {
+  const api = load([]);
+  const first = api.criteriaForQuery('privacy leerlingwerk', {sector:'VO'});
+  assert.equal(first.theme, 'Privacy en AVG');
+  assert.equal(first.sector, 'VO');
+  const next = api.criteriaForQuery('deepfake', {...first, theme:'Privacy en AVG,Toetsing en examinering'});
+  assert.equal(next.theme, 'Toetsing en examinering');
+  assert.equal(next.sector, 'VO');
+  assert.ok(!next.afgeleid);
+  assert.equal(api.criteriaForQuery('deepfake', {theme:'Privacy en AVG'}).theme, 'Privacy en AVG');
+});
+
+test('classroom activity takes priority within lesson preparation while explicit sorts still work', () => {
+  const governance = {...record('governance'), offerCategory:'materials', title:'A - Teambeleid'};
+  const lesson = classroomLessons.find(row => row.id === 'mbo-mediawijs-open-ai-leermaterialen');
+  const items = [governance, lesson];
+  assert.equal(load(items, '#zoeken?type=materials&sector=MBO').sortRecords([...items])[0].id, lesson.id);
+  assert.equal(load(items, '#zoeken?type=materials&sector=MBO&sort=az').sortRecords([...items])[0].id, governance.id);
 });

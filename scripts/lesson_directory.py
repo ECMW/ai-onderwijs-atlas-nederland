@@ -24,6 +24,15 @@ LANGUAGES = {"nl": "Nederlands", "en": "Engels", "de": "Duits", "fr": "Frans", "
              "Meertalig": "Meertalig (talen niet gespecificeerd)", "unknown": "Taal niet vastgesteld"}
 
 
+COST_LABELS = {"free": "Gratis", "paid": "Betaald", "freemium": "Gratis en betaald"}
+
+
+def filter_attributes(record):
+    languages = ",".join(record.get("language") or ["unknown"])
+    cost = COST_LABELS.get(record.get("costType"), "Kosten onbekend")
+    return f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"'
+
+
 def lesson_card(record, sector_group=None):
     lesson = record["lessonStart"]
     level = escape(lesson["level"])
@@ -53,7 +62,7 @@ def lesson_card(record, sector_group=None):
     attribution = f' van {provider}' if provider else ''
     return f"""<article>
   <h3>{escape(lesson['question'])}</h3>
-  <dl>{''.join(facts)}</dl>
+  <dl {filter_attributes(record)}>{''.join(facts)}</dl>
   <p data-directory-task>{escape(lesson['task'])}</p>
   <details><summary>Voorbereiding en nabespreking</summary>
     <p><strong>Voorbereiding</strong> {escape(lesson['preparation'])}</p>
@@ -75,7 +84,7 @@ def material_card(record, sectors, sources):
     return f"""<article data-material data-keywords="{keywords}">
   <h3>{title}</h3>
   <p>{escape(record.get("description", ""))}</p>
-  <dl><div><dt>Maker</dt><dd>{maker}</dd></div>
+  <dl {filter_attributes(record)}><div><dt>Maker</dt><dd>{maker}</dd></div>
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
     <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div></dl>
@@ -89,7 +98,7 @@ def worksheet_card(identifier, sheet):
     title = escape(sheet["title"])
     return f"""<article data-worksheet>
   <h3>{title}</h3>
-  <dl>
+  <dl data-directory-language="nl" data-directory-cost="Gratis">
     <div><dt>Niveau</dt><dd data-directory-sectors="{escape(' '.join(sheet['sectors']))}">{escape(sheet['level'])}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{escape(', '.join(sheet['subjects']))}</dd></div>
     <div><dt>Leerdoel</dt><dd data-directory-goal>{escape(sheet['goal'])}</dd></div>
@@ -145,8 +154,15 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
         links.append(f'<a href="#{key}">{title}</a>')
         cards = [lesson_card(row, group) for row in sorted(grouped[key], key=lambda row: row["title"].casefold())]
         sections.append(f'<section aria-labelledby="{key}"><h2 id="{key}">{title}</h2>{"".join(cards)}</section>')
+    languages = dict(LANGUAGES)
+    for record in published:
+        if record.get("offerCategory") == "materials":
+            for code in record.get("language") or []:
+                languages.setdefault(code, code)
     template = Template((root / "scripts/lesson_directory.html").read_text(encoding="utf-8"))
     page = template.substitute(
+        language_options="".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in languages.items()),
+        cost_options="".join(f'<option>{label}</option>' for label in [*COST_LABELS.values(), "Kosten onbekend"]),
         sector_options="".join(f'<option value="{escape(key)}">{escape(title)}</option>' for key, title in sector_labels.items()),
         navigation=(f'<details class="directory-jumps"><summary>Spring naar een onderdeel</summary>'
                     f'<nav aria-label="Onderdelen van de lesgids">{"".join(links)}</nav></details>') if links else "",

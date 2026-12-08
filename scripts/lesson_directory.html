@@ -26,6 +26,7 @@
       <p>Vind beschikbaar lesmateriaal bij de maker, een lesstart of een werkblad voor uw klas.</p>
       <a class="material-proposal-link" href="../#bijdragen">Lesmateriaal voorstellen</a>
       <form data-directory-filter role="search" aria-label="Lesmateriaal filteren" autocomplete="off" hidden>
+        <p data-directory-choices hidden></p>
         <div class="directory-fields">
           <label>Onderwijssector<select data-filter-sector><option value="">Alle sectoren</option>$sector_options</select></label>
           <label>Titel, maker of trefwoord<input type="search" maxlength="160" data-filter-query placeholder="Bijvoorbeeld beslisboom"></label>
@@ -33,6 +34,8 @@
         </div>
         <details data-more-filters><summary>Meer filters<span data-more-count></span></summary>
           <div class="directory-fields">
+            <label>Materiaaltaal<select data-filter-language><option value="">Alle talen</option>$language_options</select></label>
+            <label>Kosten<select data-filter-cost><option value="">Alle kosten</option>$cost_options</select></label>
             <label>Leerdoel of leerlingvraag<input type="search" maxlength="160" data-filter-goal></label>
             <label>Activiteit of opdracht<input type="search" maxlength="160" data-filter-activity></label>
             <label data-duration-field hidden>Maximale duur bronles (minuten)<input type="number" min="1" step="1" inputmode="numeric" data-filter-minutes aria-describedby="source-duration-hint"></label>
