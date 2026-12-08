@@ -2631,6 +2631,26 @@ test('a personal comparison becomes shareable on fresh load and preserves the ch
   assert.ok(!view.location.hash.includes('verschillen=1'));
 });
 
+test('a recipient can add shared public items to their own picks and read reuse terms on the comparison and sheet', () => {
+  const first = {...record('a'), offerCategory:'materials', license:'Naamsvermelding & delen',
+    sourceUrls:[{url:'https://example.org/licentie', label:'Licentie bij de maker', sourceType:'official'}]};
+  const second = {...record('b'), offerCategory:'materials'};
+  const data = {records:[first, second, record('local')], metadata:{}};
+  const href = '#vergelijken?item=a&item=b&verschillen=1';
+  const view = compareAt(data, href, {'atlas.sheetPicks':'item=local&item=b'});
+  const rights = view.main.innerHTML.match(/<tr><th scope="row">Mag ik dit aanpassen of delen\?<\/th>(.*?)<\/tr>/)[1];
+  const sheet = load(data.records, href.replace('vergelijken', 'overlegblad')).meetingSheetMarkup();
+  for (const html of [rights, sheet]) {
+    assert.ok(html.includes('Naamsvermelding &amp; delen'));
+    assert.ok(html.includes('https://example.org/licentie'));
+    assert.ok(html.includes('geen gebruiksvoorwaarden vastgelegd'));
+  }
+  assert.equal(view.stored.get('atlas.sheetPicks'), 'item=local&item=b');
+  view.control('[data-comparison-choose]').onclick();
+  assert.equal(view.stored.get('atlas.sheetPicks'), 'item=local&item=b&item=a');
+  assert.equal(view.location.hash, href);
+});
+
 test('incomplete and outdated links let visitors continue choosing without silently changing their own selection', () => {
   const data = {records:[record('local'), record('a')], metadata:{}};
   const view = compareAt(data, '#vergelijken?item=removed&item=a', {'atlas.sheetPicks':'item=local'});

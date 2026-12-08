@@ -159,6 +159,21 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const limited = open(base + '#selectie?sector=VO&gebruik=klas&q=zonder+computer');
+  const minutes = limited.form.querySelector('[data-filter-minutes]');
+  minutes.value = '15';
+  minutes.valueAsNumber = 15;
+  limited.events.dispatchEvent(new Event('input'));
+  const clearDuration = limited.form.querySelector('[data-clear-duration]');
+  assert.equal(clearDuration.hidden, false);
+  assert.equal(clearDuration.textContent, 'Bekijk 1 resultaat zonder tijdslimiet');
+  clearDuration.onclick();
+  assert.equal(clearDuration.hidden, true);
+  assert.deepEqual(limited.visible(), ['doelles']);
+  assert.equal(limited.document.scrolledCard, 'doelles');
+  const restored = new URLSearchParams(limited.location.hash.split('?')[1]);
+  assert.deepEqual([restored.get('sector'), restored.get('gebruik'), restored.get('q'), restored.has('minuten')],
+    ['VO','klas','zonder computer',false]);
   const classroom = open(base + '#selectie?sector=VO&gebruik=klas&q=zonder+computer');
   assert.deepEqual(classroom.visible(), ['doelles']);
   assert.deepEqual(open(await classroom.share()).visible(), ['doelles']);
