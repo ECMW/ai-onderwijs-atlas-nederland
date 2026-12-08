@@ -151,6 +151,15 @@ Een vermelding is geen goedkeuring, kwaliteitsbeoordeling of aanbeveling door de
 
 Relaties staan los in `data/relations.json` met `sourceId`, `relationType`, `targetId`, `sourceUrl` en `verificationStatus`. Toegestane relatietypen zijn `offered_by`, `part_of`, `funded_by`, `relevant_for`, `related_to`, `replaces`, `successor_of`, `based_on`, `implements`, `governed_by`.
 
+## Duur van oorspronkelijk lesmateriaal
+
+Een record met `offerCategory: materials` kan `sourceMinutes` bevatten als de maker
+de duur van het volledige gelinkte materiaal expliciet in hele minuten opgeeft.
+Laat het veld weg bij een schatting, bandbreedte of duur van alleen een onderdeel.
+De materiaalkaart in de lesgids gebruikt deze duur. Een lesstart kan dezelfde duur
+gebruiken als die naar dezelfde primaire bron verwijst. Voor een afzonderlijk
+onderdeel telt alleen de duur die voor dat onderdeel is vastgelegd.
+
 ## Lesstart van de Atlas
 
 Een vermelding kan één redactionele werkvorm bevatten in `lessonStart`. De

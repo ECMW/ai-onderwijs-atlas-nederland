@@ -33,6 +33,12 @@ def filter_attributes(record):
     return f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"'
 
 
+def duration_fact(minutes):
+    if type(minutes) is not int or minutes < 1:
+        return ""
+    return f'<div><dt>Duur bronles</dt><dd><data value="{minutes}" data-directory-minutes>{minutes} minuten</data></dd></div>'
+
+
 def lesson_card(record, sector_group=None):
     lesson = record["lessonStart"]
     level = escape(lesson["level"])
@@ -49,8 +55,11 @@ def lesson_card(record, sector_group=None):
     if lesson.get("activityType"):
         facts.append(f'<div><dt>Activiteit</dt><dd data-directory-activity>{escape(lesson["activityType"])}</dd></div>')
     minutes = lesson.get("sourceMinutes")
-    if type(minutes) is int and minutes > 0:
-        facts.append(f'<div><dt>Duur bronles</dt><dd><data value="{minutes}" data-directory-minutes>{minutes} minuten</data></dd></div>')
+    if minutes is None and record.get("sourceMinutes"):
+        sources = official_sources(record)
+        if sources and sources[0]["url"] == lesson["sourceUrl"]:
+            minutes = record["sourceMinutes"]
+    facts.append(duration_fact(minutes))
     public_id = record["id"]
     record_id = quote(public_id, safe="")
     title = record["title"]
@@ -87,7 +96,7 @@ def material_card(record, sectors, sources):
   <dl {filter_attributes(record)}><div><dt>Maker</dt><dd>{maker}</dd></div>
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
-    <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div></dl>
+    <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div>{duration_fact(record.get("sourceMinutes"))}</dl>
   <p>{' · '.join(links)}</p>
   <a class="directory-card-link" href="../#item/{record_id}">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>
 </article>"""

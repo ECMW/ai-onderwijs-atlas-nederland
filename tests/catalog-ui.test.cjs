@@ -1477,6 +1477,21 @@ test('funding entry shows open and announced rounds, with matching status links 
   assert.match(api.simpleCard({...grant, availabilityText:''}), /Geen uiterste datum bevestigd/);
 });
 
+test('a subsidy query offers current calls in the selected sector and respects explicit status and type', () => {
+  const grant = {...record('enige-ronde', null, 'Een ronde'), recordType:'funding_call', legacyType:'Call', status:'open_call'};
+  const data = [grant, {...grant, id:'afgelopen', fundingDeadline:'2000-01-01'}, {...grant, id:'elders', sectors:['PO']}];
+  const api = load(data, '#zoeken?sector=HBO');
+  const shortcut = api.suggestionData('subsidie').flatMap(section => section.items).find(item => item.label === 'Bekijk open rondes');
+  assert.equal(shortcut.count, 1);
+  const target = Object.fromEntries(new URLSearchParams(shortcut.href.split('?')[1]));
+  assert.equal(target.sector, 'HBO');
+  assert.equal(target.status, 'Open voor aanvragen');
+  assert.deepEqual(Array.from(api.recordsForCriteria(target), r => r.id), ['enige-ronde']);
+  for (const hash of ['#zoeken?type=Training', '#zoeken?status=Gesloten', '#zoeken?sector=VO']) {
+    assert.ok(!load(data, hash).suggestionData('subsidie').flatMap(section => section.items).some(item => item.label === 'Bekijk open rondes'));
+  }
+});
+
 test('funding tile and status links update when an open call closes while an announced round remains', () => {
   let now = Date.parse('2026-11-23T12:59:59.999Z');
   const clock = {Date:class extends Date { static now() { return now; } }};

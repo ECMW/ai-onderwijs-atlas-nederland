@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from generate_data import generate
-from lesson_directory import generate_lesson_directory, lesson_card, worksheet_card
+from lesson_directory import generate_lesson_directory, lesson_card, material_card, worksheet_card
 from offer_directory import write_sitemap
 
 
@@ -160,6 +160,19 @@ class LessonDirectoryTests(unittest.TestCase):
             with self.subTest(fields=fields):
                 primary = Links(lesson_card({**record, **fields})).links[0]
                 self.assertEqual(primary, {'href': record['lessonStart']['sourceUrl'], 'data-atlas-usage': 'lesson-open'})
+
+    def test_duration_belongs_to_the_linked_lesson(self):
+        record = next(r for r in json.loads((ROOT / "data/records.json").read_text(encoding="utf-8"))
+                      if r["id"] == "thetech-machine-learning-unplugged")
+        source = record["sourceUrls"][0]
+        record = {**record, "sourceMinutes": 45, "lessonStart": {**record["lessonStart"], "sourceUrl": source["url"]}}
+        record["lessonStart"].pop("sourceMinutes", None)
+        self.assertIn('value="45" data-directory-minutes', material_card(record, ["PO"], [source]))
+        self.assertIn('value="45" data-directory-minutes', lesson_card(record))
+        record["lessonStart"]["sourceUrl"] = "https://example.org/ander-onderdeel"
+        self.assertNotIn("data-directory-minutes", lesson_card(record))
+        record["lessonStart"]["sourceMinutes"] = 20
+        self.assertIn('value="20" data-directory-minutes', lesson_card(record))
 
     def test_cards_omit_unknown_durations_and_do_not_infer_goals_or_activities(self):
         record = next(row for row in json.loads((ROOT / 'data/records.json').read_text(encoding='utf-8')) if row.get('lessonStart'))
