@@ -1026,6 +1026,23 @@ test('books page separates Dutch reading, study and practice books with metadata
   assert.ok(!html.includes('English book'));
 });
 
+test('book searches preserve edition, sector and bibliographic identity', () => {
+  const book = {...record('handboek'), recordType:'book', bookCategory:'study', language:['nl'], isbn:'9789001053420',
+    authors:['A. Auteur'], publicationYear:2024};
+  const api = load([book]);
+  for (const isbn of ['9789001053420', 'ISBN-13: 978-90-01-05342-0', '978 90 01 05342 0']) {
+    assert.ok(api.queryMatches(book, isbn));
+    const params = new URLSearchParams({q:isbn, sector:'HBO', groep:'study'});
+    assert.ok(api.booksMarkup(params).includes('data-record-id="handboek"'));
+    params.set('sector', 'onbekend');
+    assert.ok(!api.booksMarkup(params).includes('data-record-id="handboek"'));
+  }
+  assert.ok(!api.queryMatches(book, '9789001053421'));
+  assert.ok(api.sourceCitation(book).includes('A. Auteur (2024)'));
+  assert.ok(api.sourceCitation(book).includes('ISBN 9789001053420'));
+  assert.ok(api.sourceCitation(book).includes('/aanbod/handboek/'));
+});
+
 test('book details expose availability and the record-specific evidence limit', () => {
   const html = load().bookContextMarkup({
     recordType: 'book',
