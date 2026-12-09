@@ -1231,6 +1231,48 @@
       "decision": "rejected",
       "decidedAt": "2026-12-08T08:42:00+01:00",
       "reason": "De verdwenen Kennisnet-link is een sociale deelknop en geen inhoudelijke bron of aanbodwijziging."
+    },
+    {
+      "proposalId": "proposal-4abe63334580f38c",
+      "evidenceHash": "22a954ec4f6f155e30a83e9d939b1eac7448d5cf9a9ef12a684e5f6ae7cb918b",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "De nieuwe tekst is communitynavigatie en een volgersaantal; zij verandert het canonieke aanbod van SURF Community AI in Education niet."
+    },
+    {
+      "proposalId": "proposal-ec1f747002c1249a",
+      "evidenceHash": "969ca8bfdf2ca92537ccb14dd8bf776b8aa786f897e1198a998b645ad9d3a001",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "Dit is een SURF-artikel over een hybride AI-aanpak en geen zelfstandig onderwijsaanbod of noodzakelijke recordwijziging."
+    },
+    {
+      "proposalId": "proposal-fea4416104ead85e",
+      "evidenceHash": "3a0ba96c81fb3f01170799517250a0d7235a241e3addb1ba08040e55356efe5b",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "Dit is een reflectieartikel over leren met AI en geen zelfstandig, direct bruikbaar aanbod voor de Atlas."
+    },
+    {
+      "proposalId": "proposal-857d8330b8a202bd",
+      "evidenceHash": "bf1bd79611aa72070e68dc3e96e8645e66fea86e341882ff35fc806138cf72b4",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "De officiële detailpagina bevestigt dat de Professional Doctorate-ronde doorlopend open is; het archiefsignaal komt door rotatie van een overzichtspagina."
+    },
+    {
+      "proposalId": "proposal-b7a4ba1bd5df6cc3",
+      "evidenceHash": "f809ebefb11f1075db89c3ce7e7433dcb5a8a45e00228c59b49a225d89ca1baf",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "Voedsel en Groen thematische vraagstukken is een brede domeincall; de officiële pagina toont geen specifieke AI-onderwijscomponent."
+    },
+    {
+      "proposalId": "proposal-f8dd9d472c41d694",
+      "evidenceHash": "139fdbbb8649146b62c631474f3cf93cade370ded1717fec3ffbec604fe993e7",
+      "decision": "rejected",
+      "decidedAt": "2026-12-09T08:35:00+01:00",
+      "reason": "THCS 2027 richt zich op transformatie van zorgsystemen en bevat op de officiële callpagina geen specifieke AI-onderwijscomponent."
     }
   ]
 }

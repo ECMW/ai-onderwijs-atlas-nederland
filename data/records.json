@@ -8728,12 +8728,12 @@
       "Subsidies en financiering",
       "Onderzoek"
     ],
-    "status": "open_call",
-    "availabilityText": "Indienen is mogelijk van 31 juli 2026 om 12.00 CEST tot 28 oktober 2026 om 12.00 CET.",
+    "status": "archived",
+    "availabilityText": "Gesloten op 28 oktober 2026 om 12.00 CET.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-09",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8762,7 +8762,7 @@
       "Onderzoeksinstellingen",
       "Publieke organisaties"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed",
     "recurrence": "Jaarlijks",
     "language": [
       "en"
@@ -8784,9 +8784,14 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Status gewijzigd naar open op basis van de officiële aanvraagperiode; exacte sluitingstijd toegevoegd."
+      },
+      {
+        "date": "2026-12-09",
+        "type": "updated",
+        "summary": "Na controle van de officiële COST-pagina gesloten gemarkeerd; de sluiting was 28 oktober 2026 om 12.00 CET."
       }
     ],
-    "verificationNote": "Gerichte actualiteitscontrole op 9 september 2026: de officiële COST-pagina bevestigt de geopende aanvraagperiode en sluiting op 28 oktober 2026 om 12.00 CET. Andere financiële voorwaarden zijn in deze controle niet opnieuw beoordeeld.",
+    "verificationNote": "De officiële COST-pagina is op 9 december 2026 gecontroleerd en vermeldt voor de Open Call 2026 de aanvraagperiode van 31 juli 2026 om 12.00 CEST tot 28 oktober 2026 om 12.00 CET. De ronde is daarom gesloten.",
     "verificationMethod": "agent_primary_source_review"
   },
   {
@@ -14692,17 +14697,17 @@
       "Professionalisering",
       "Onderzoek"
     ],
-    "status": "open_call",
-    "availabilityText": "Open; deadline 3 november 2026 om 14.00 uur",
+    "status": "archived",
+    "availabilityText": "Gesloten op 3 november 2026 om 14.00 uur Nederlandse tijd.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-09",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële bron",
-        "url": "https://regieorgaan-sia.nl/financiering/ciiic-learning-communities/indieningsronde-november-2026/",
+        "url": "https://regieorgaan-sia.nl/calls/ciiic-learning-communities-for-ix-talent-and-skills",
         "sourceType": "official"
       }
     ],
@@ -14727,7 +14732,7 @@
       "Bedrijven",
       "Publieke organisaties"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "nl"
@@ -14744,8 +14749,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-09",
+        "type": "updated",
+        "summary": "Na controle van de officiële SIA-call gesloten gemarkeerd; bron-URL, budget, deadline en cofinanciering zijn gecontroleerd."
       }
-    ]
+    ],
+    "verificationNote": "De officiële SIA-callpagina is op 9 december 2026 gecontroleerd en toont status gesloten, 3 november 2026 om 14.00 uur als deadline, €10,8 miljoen totaalbudget en minimaal 20% financiering door de deelnemende organisaties.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "raak-mkb-september-2026",
@@ -15033,7 +15045,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-09",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -15085,9 +15097,16 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "De gewijzigde regeling voegt twee ophaalmomenten in 2027 toe. De uiterste indieningstijd, doelgroep en het rondebudget zijn gecontroleerd."
+      },
+      {
+        "date": "2026-12-09",
+        "type": "verified",
+        "summary": "De officiële SIA-pagina bevestigt dat de ronde doorlopend open is; een automatisch archiefsignaal is als overzichtsrotatie verworpen."
       }
     ],
-    "applicationDeadlineAt": "2027-06-17T14:00:00+02:00"
+    "applicationDeadlineAt": "2027-06-17T14:00:00+02:00",
+    "verificationNote": "De officiële SIA-callpagina is op 9 december 2026 gecontroleerd en vermeldt status doorlopend, 4 maart 2027 om 14.00 uur als volgend ophaalmoment en 17 juni 2027 om 14.00 uur als uiterste sluiting. De aanvrager is een bekostigde hogeschool; maximaal €271.400 per traject en €16.284.000 voor alle zeven domeinen samen.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "take-off-hbo-najaar-2026",
@@ -15205,12 +15224,12 @@
       "Implementatie en adoptie",
       "Curriculumontwikkeling"
     ],
-    "status": "open_call",
-    "availabilityText": "Intentieverklaring 10 september; volledige aanvraag 29 oktober 2026",
+    "status": "archived",
+    "availabilityText": "Gesloten. De intentieverklaring sloot op 10 september 2026 om 14.00 CEST en de volledige aanvraag op 29 oktober 2026 om 14.00 CET.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-09",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -15225,11 +15244,11 @@
     "geographicScope": "Nederland",
     "accessType": "public",
     "costType": "free",
-    "fundingAmount": null,
+    "fundingAmount": "€450.000 tot €500.000 per project; totaal budget €2.000.000",
     "fundingDeadline": "2026-10-29",
     "applicationOpenDate": "2026-06-04",
     "applicationDeadline": "2026-10-29",
-    "fundingMin": null,
+    "fundingMin": 450000,
     "fundingMax": 500000,
     "totalBudget": 2000000,
     "eligibility": "Onderwijsprofessionals in het bekostigd hoger onderwijs; regeling is breder dan AI.",
@@ -15238,7 +15257,7 @@
       "Universiteiten",
       "Onderwijsprofessionals"
     ],
-    "callStatus": "open_call",
+    "callStatus": "closed",
     "recurrence": "Jaarlijks",
     "language": [
       "nl"
@@ -15255,8 +15274,15 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-09",
+        "type": "updated",
+        "summary": "Na controle van de Staatscourant gesloten gemarkeerd; indienmomenten en subsidiebedragen zijn aangevuld."
       }
-    ]
+    ],
+    "verificationNote": "De officiële Staatscourantregeling is op 9 december 2026 gecontroleerd en vermeldt 10 september 2026 om 14.00 CEST voor de intentieverklaring en 29 oktober 2026 om 14.00 CET voor de volledige aanvraag. Per Leadership Fellow is €450.000 tot €500.000 beschikbaar; het subsidieplafond is €2.000.000.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "open-journals-onderwijsonderzoek-2026",
