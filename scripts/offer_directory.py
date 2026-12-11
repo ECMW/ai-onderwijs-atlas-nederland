@@ -188,7 +188,8 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
         items = "".join(f'<li><a href="../{escape(other["id"])}/">{escape(other["title"])}</a>'
                         f'<p>{escape(reason)}</p></li>' for other, reason in alternatives)
         other_lessons = f'<details class="lesson-options"><summary>Vergelijkbaar lesmateriaal ({len(alternatives)})</summary><ul>{items}</ul></details>'
-    content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a></nav>
+    guide_link = ' · <a href="../../lesmateriaal/" data-lesson-directory-link>Lesgids</a>' if material else ""
+    content = f"""<nav aria-label="Broodkruimel"><a href="../">Aanbod van A tot Z</a>{guide_link}</nav>
     <header><h1>{escape(record["title"])}</h1>{availability_notice(record)}
       {f'<p class="material-key-facts">{book_facts or lesson_facts or training_facts}</p>' if book_facts or lesson_facts or training_facts else ''}{training_dates}
       {sources_section if show_training_source else ""}

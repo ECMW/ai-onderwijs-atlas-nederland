@@ -58,7 +58,7 @@ class LessonDirectoryTests(unittest.TestCase):
             page = Path(directory) / 'lesmateriaal/index.html'
             generate_lesson_directory(ROOT, page)
             html = page.read_text(encoding='utf-8')
-            card = next(block for block in html.split('<article data-material') if 'href="../#item/codehs-sorting-with-decision-trees"' in block.split('</article>')[0])
+            card = next(block for block in html.split('<article data-material') if 'href="../aanbod/codehs-sorting-with-decision-trees/"' in block.split('</article>')[0])
             card = card.split('</article>')[0]
             self.assertIn('data-directory-sectors="PO"', card)
             self.assertIn('>CodeHS<', card)
@@ -123,7 +123,7 @@ class LessonDirectoryTests(unittest.TestCase):
             marked = [link for link in Links(local).links if 'data-atlas-item-id' in link or 'data-atlas-item-title' in link]
             self.assertEqual(marked, [{'href': public['lessonStart']['sourceUrl'], 'data-atlas-usage': 'lesson-open',
                                        'data-atlas-item-id': public['id'], 'data-atlas-item-title': public['title']}])
-            self.assertIn('href="../#item/les-een"', local)
+            self.assertIn('href="../aanbod/les-een/"', local)
             self.assertIn('href="../#zoeken?type=materials"', local)
             self.assertIn('href="../#bijdragen">Lesmateriaal voorstellen</a>', local)
             self.assertIn('data-atlas-lesson-directory', local)

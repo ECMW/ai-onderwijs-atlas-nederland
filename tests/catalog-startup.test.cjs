@@ -105,6 +105,25 @@ function checkSkipLink(document, location, window) {
   assert.equal(scrolledTo, 0);
 }
 
+test('a material keeps the guide selection on reload and leaves a clean address for sharing', () => {
+  const script = fs.readFileSync(path.join(root, 'material-share.js'), 'utf8');
+  const href = 'https://aionderwijsatlas.nl/aanbod/les-een/?via=linkedin';
+  const location = new URL(href + '#selectie?sector=VO&q=voorbeeld&groep=vo');
+  const history = {state:{}, replaceState(state, _, url) { this.state = state; location.href = new URL(url, location).href; }};
+  function open() {
+    const guide = {closest:() => ({dataset:{atlasPublicMaterial:'les-een'}})};
+    const panel = {querySelectorAll:() => []};
+    const document = {querySelector:s => s === '.material-share' ? panel : guide, querySelectorAll:() => []};
+    vm.runInNewContext(script, {document, location, history, URLSearchParams});
+    return guide;
+  }
+  assert.equal(open().hash, 'selectie?sector=VO&q=voorbeeld&groep=vo&kaart=les-een');
+  assert.equal(location.href, href);
+  assert.equal(open().textContent, 'Terug naar uw lesselectie');
+  history.state = null;
+  assert.equal(open().hash, undefined);
+});
+
 test('a shared lesson directory selection reopens with the same sector, subject and goal, and reset restores all lessons', async () => {
   const script = ['atlas-search.js', 'lesgids-filter.js'].map(name => fs.readFileSync(path.join(root, name), 'utf8')).join('\n');
   const template = fs.readFileSync(path.join(__dirname, '../scripts/lesson_directory.html'), 'utf8');
@@ -120,7 +139,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const pupil = worksheet ? '<a class="pupil" href="./leerling/' + id + '/"></a>' : '';
       return '<article data-id="' + id + '"' + (worksheet ? ' data-worksheet' : '') + '><span data-directory-sectors="' + sector +
         '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><span data-directory-subject></span><span data-directory-goal></span>' + pupil +
-        '<a class="directory-card-link" href="../#' + (worksheet ? 'werkblad-' : 'item/') + id + '"></a></article>';
+        '<a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
     });
     document.innerHTML = template.replace('$sector_options', ['VO', 'MBO', 'HBO'].map(id => '<option value="' + id + '"></option>').join(''))
       .replace('$language_options', '<option value="nl">Nederlands</option><option value="en">Engels</option>')
@@ -208,6 +227,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   reopened.reset();
   assert.deepEqual(reopened.visible(), cases.map(row => row[0]));
   assert.equal(reopened.location.href, base);
+  assert.equal(reopened.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'), '../aanbod/doelles/');
   assert.equal(reopened.form.querySelector('[role="status"]').textContent, '2 werkbladen en 4 lesstarts');
   const selected = open(base + '#selectie?sector=VO&vak=biologie');
   assert.equal(selected.form.querySelector('[role="status"]').textContent, '1 werkblad en 2 lesstarts');
@@ -231,7 +251,8 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const affordable = open(base + '#selectie?sector=VO&language=nl&cost=Gratis');
   assert.deepEqual(affordable.visible(), ['doelles','kiemproef']);
   assert.equal(await affordable.share(), affordable.location.href);
-  assert.match(affordable.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'), /language=nl&cost=Gratis/);
+  assert.equal(affordable.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'),
+    '../aanbod/doelles/#selectie?sector=VO&language=nl&cost=Gratis&groep=vo');
   const duration = selected.form.querySelector('[data-filter-minutes]');
   duration.value = '90';
   duration.valueAsNumber = 90;
