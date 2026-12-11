@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Zien wat een gedeeld materiaal oplevert
+
+De drie materiaallinks in een LinkedIn-post landden op vaste aanbodpagina’s. De Atlas telde op die pagina’s geen bezoek of bronkeuze. Ook een docent die een materiaal in WhatsApp aanbeval, had geen herkenbare deellink. Dit is op de publieke editie in de browser vastgesteld. Eerdere aankomsten op die pagina’s zijn niet te reconstrueren.
+
+De permanente pagina van een openbaar les- of werkmateriaal gebruikt nu de bestaande bezoekenteller. Onder **Deel dit materiaal** staan kopieerbare links voor LinkedIn en WhatsApp. Elke link geeft hetzelfde materiaal weer. Het privédashboard onderscheidt per materiaal een opening en een eerste klik op een bron bij de maker. Bij een gewone link kan de browser soms de verwijzende dienst herkennen. De gedeelde pagina heeft ook een eigen titel en omschrijving voor het berichtvoorbeeld. De telwijze, privacygrenzen en filters staan in de [beheeruitleg](../docs/visitor-statistics.md).
+
+Op 320, 390 en 1280 pixels bleef de eerste officiële bron op dezelfde hoogte als voor de wijziging. Beide kanaallinks zijn vanuit de interactieve kaart via het toetsenbord gevonden. Kopiëren, handmatig selecteren bij geweigerde klembordtoegang, 200% zoom, afdrukweergave en doorklikken naar de maker zijn beproefd. De meetverzoeken zijn in de browser onderschept. Er staan geen proefbezoeken of privéaantallen in het register.
+
+De oplossing gebruikt één bestaande dienst en de openbare materiaalcodes. Hoe vaak docenten de links delen en of de voorbeelden meer publiek trekken, blijkt pas uit echt gebruik. Vergelijk bij een volgende concrete docentvraag de openingen en bronkeuzes per kanaal gedurende zeven dagen. Houd rekening met doorgestuurde links en de ruimere dekking vanaf deze editie.
+
 ## 11 december 2026 · Een werksessie vinden voor het eigen hbo-opleidingsteam
 
 Een hbo-team zoekt een begeleider om met eigen casussen over AI en toetsing te werken. De [HAN](https://www.han.nl/onderwijsondersteuning/leren-werken-met-ict/artificial-intelligence/professionaliseren-in-ai/) beschrijft zo’n werksessie. De eerdere broncontrole kreeg HTTP 200 maar las alleen een kort artikel over een andere workshop. Daardoor ontbrak de werksessie in de Atlas. Dit is gereproduceerd met de broncontrole. De bezoekersroute is op 320, 390 en 1280 pixels beproefd.

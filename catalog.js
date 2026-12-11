@@ -3744,6 +3744,7 @@
         ${funding ? '' : sourceLinks}
         ${sources.length ? '<button class="btn secondary copy-citation" type="button" data-copy-citation>Kopieer bronvermelding</button><div id="citation-fallback" hidden><label for="source-citation">Bronvermelding om te kopiëren</label><textarea id="source-citation" rows="8" readonly></textarea></div>' : ''}
         <button class="btn secondary share-item" type="button" data-share-item>Deel dit item</button>
+        ${record.offerCategory === 'materials' ? `<a href="aanbod/${encodeURIComponent(record.id)}/#delen">Deellinks voor LinkedIn en WhatsApp</a>` : ''}
         <p id="detail-feedback" class="action-feedback" aria-live="polite"></p>
         <aside class="item-contribution"><h3>Klopt deze informatie nog?</h3><p>Help mee met een correctie of aanvulling.</p><a class="btn secondary" href="#bijdragen?item=${encodeURIComponent(record.id)}">Fout of aanvulling doorgeven</a></aside>
       </aside></div></section></div>`;
@@ -3770,9 +3771,10 @@
     if (copy) copy.onclick = () => copySourceCitation(record);
     document.querySelector('[data-share-item]').onclick = async () => {
       const feedback = document.querySelector('#detail-feedback');
+      const url = record.offerCategory === 'materials' ? PUBLIC_ATLAS + 'aanbod/' + encodeURIComponent(record.id) + '/' : location.href;
       try {
-        if (navigator.share) await navigator.share({ title: record.title, text: record.description || record.title, url: location.href });
-        else if (navigator.clipboard) { await navigator.clipboard.writeText(location.href); feedback.textContent = 'Link gekopieerd.'; }
+        if (navigator.share) await navigator.share({ title: record.title, text: record.description || record.title, url });
+        else if (navigator.clipboard) { await navigator.clipboard.writeText(url); feedback.textContent = 'Link gekopieerd.'; }
         else feedback.textContent = 'Kopieer de URL uit de adresbalk om dit item te delen.';
       } catch (error) { if (error?.name !== 'AbortError') feedback.textContent = 'Delen lukte niet. Kopieer de URL uit de adresbalk.'; }
     };

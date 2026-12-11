@@ -82,6 +82,20 @@ Bij een filter zonder treffers kan GoatCounter de gewone pagina's tonen. Lees
 uitsluitend gebeurtenisrijen waarvan de code met de gekozen groep begint. Ontbreken
 die, dan is er voor die groep in die periode geen waargenomen signaal.
 
+## Bezoek aan materiaalpagina’s en delen via LinkedIn en WhatsApp
+
+Vanaf de publicatie van 11 december 2026 tellen ook de vaste pagina’s van openbaar les- en werkmateriaal onder `/aanbod/<id>/` mee op het vertrouwde Atlas-pad. Ook eerder gedeelde links tellen vanaf deze publicatie mee. Een stijging over de invoeringsdatum kan deels door de ruimere meting komen.
+
+Open op een materiaalpagina **Deel dit materiaal** en kopieer de link voor LinkedIn of WhatsApp. Vanaf een interactieve materiaalkaart staat de keuze bij **Deellinks voor LinkedIn en WhatsApp**. De parameter is steeds `?via=linkedin` of `?via=whatsapp`. De pagina blijft bereikbaar op het gewone adres. De meting en deellinks voor deze materiaalpagina’s lopen door na de pilot.
+
+In het privédashboard vindt de beheerder drie overzichten:
+
+- [Openingen van materiaalpagina’s](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20materiaalbezoek-). `materiaalbezoek-<id>` telt een nieuwe zichtbare navigatie, ook bij een gewone link.
+- [LinkedIn](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20deel-linkedin-) en [WhatsApp](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20deel-whatsapp-). `deel-<kanaal>-open-<id>` telt een opening. De kanaalnaam in de gedeelde link is leidend. Ontbreekt deze, dan kan de browser het kanaal soms herkennen aan de verwijzende website. Een doorgestuurde link houdt zijn oorspronkelijke kanaalnaam.
+- In dezelfde kanaaloverzichten telt `deel-<kanaal>-bron-<id>` de eerste bewuste klik op een officiële bron van dat materiaal vanuit hetzelfde geopende document. Herladen, teruggaan en een voorbeeldkaart in een bericht leveren geen extra kanaalopening op. Het dashboard toont bronkeuzes. Lezen, downloaden bij de maker of gebruik in een les vraagt ander bewijs.
+
+Elke gebeurtenis gebruikt alleen een vaste categorie en de al openbare materiaalcode. Tel de kanaalrijen en de materiaalopeningen niet op bij het vaste pad voor de bezoektrend. Een opening kan in alle drie terugkomen. Voor leerlingbladen die aan leerlingen worden uitgedeeld is geen meting toegevoegd.
+
 ## De vaste link voor een LinkedIn-update
 
 Deel [de Atlas-updatelink](https://aionderwijsatlas.nl/?via=linkedin-update)
@@ -140,12 +154,13 @@ omschrijving te passen; de voorwaarden van de aanbieder blijven van toepassing.
 ## Technische afbakening
 
 `analytics.js` gebruikt de gedocumenteerde browser-GET naar `/count`. Het vaste
-pad `/ai-onderwijs-atlas-nederland/` bundelt de Atlas en de lesmaterialenpagina.
+pad `/ai-onderwijs-atlas-nederland/` bundelt de Atlas, de lesgids en de vaste materiaalpagina’s.
 Het gewone bezoek stuurt `p`, de vaste Atlas-titel in `t`, een lege `r` en
 `rnd`. Pilotgebeurtenissen gebruiken `e=1`, een lege `r` en `rnd`. Bij
-algemene signalen zijn `p` en `t` vaste Nederlandse categorieën. Alleen bij
-een gekozen lesmateriaalbron bevat `p` de openbare materiaalcode met
+algemene signalen zijn `p` en `t` vaste Nederlandse categorieën. Bij een
+gekozen lesmateriaalbron bevat `p` de openbare materiaalcode met
 `materiaal-` ervoor en `t` de bijbehorende openbare titel uit de catalogus.
+De permanente materiaal- en kanaaltellers gebruiken eveneens de openbare materiaalcode.
 Andere record-ID's en titels, echte URL's, zoektermen, filterwaarden, exacte
 tijdmetingen en schermformaten worden nooit meegestuurd. De verwijzer wordt alleen lokaal
 omgezet in een categorie. De integratie gebruikt geen cookies of browseropslag;
@@ -164,10 +179,8 @@ De controles vóór publicatie blijven ook dit JavaScriptbestand strikt validere
 Tests simuleren de verzoeken lokaal;
 er worden geen fictieve bezoeken naar een echte teller gestuurd.
 
-Alleen de startdocumenten en `lesmateriaal/` (ook beide `index.html`-varianten)
-op het eigen domein en het oorspronkelijke GitHub Pages-projectpad mogen tellen.
-Het startdocument vereist een werkende Atlas, de statische lesmaterialenpagina
-haar eigen directorymarkering. Do Not Track, Global Privacy Control,
+De startdocumenten, `lesmateriaal/` en vaste materiaalpagina’s mogen op het eigen domein en het oorspronkelijke GitHub Pages-projectpad tellen, ook met `index.html`.
+Het startdocument vereist een werkende Atlas, de lesgids zijn directorymarkering en een materiaalpagina een gepubliceerde materiaalcode die bij het pad past. Do Not Track, Global Privacy Control,
 `navigator.webdriver`, verborgen documenten, prerendering en iframes zijn uitgesloten. Eigen bezoeken
 kunnen per opening worden overgeslagen met `?atlas-no-count=1` vóór de hash.
 Blokkering van alle bots is niet gegarandeerd.

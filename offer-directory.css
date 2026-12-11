@@ -5,6 +5,12 @@
 .offer-directory section > ul { padding-inline-start: 1.3rem; }
 .offer-directory section > ul li { padding-block: .28rem; }
 .offer-directory .offer-provider { color: var(--muted); }
+.material-share { max-width: 40rem; }
+.material-share > div { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin-block: .7rem; }
+.material-share label { display: grid; flex: 1 1 13rem; min-width: 0; gap: .25rem; }
+.material-share input { width: 100%; min-width: 0; box-sizing: border-box; }
+.material-share [role="status"]:empty { display: none; }
+@media print { .material-share, footer:has([data-footer-notes]) { display: none; } }
 .offer-directory .offer-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); padding-block: .65rem; gap: .8rem; max-width: 48rem; }
 .offer-directory .offer-facts div { display: block; }
 .offer-directory .offer-application { display: grid; gap: .6rem; max-width: 70ch; font-size: 1rem; }

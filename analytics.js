@@ -7,7 +7,12 @@
   const root = location.origin === 'https://aionderwijsatlas.nl' ? '/' :
     location.origin === 'https://ecmw.github.io' ? atlasPath : null;
   const directory = root && [root + 'lesmateriaal/', root + 'lesmateriaal/index.html'].includes(location.pathname);
-  if (!root || (!directory && ![root, root + 'index.html'].includes(location.pathname))) return;
+  const material = document.querySelector('main[data-atlas-public-material]');
+  const materialId = material?.dataset.atlasPublicMaterial;
+  const materialPath = root + 'aanbod/' + materialId + '/';
+  const materialPage = root && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(materialId || '') &&
+    [materialPath, materialPath + 'index.html'].includes(location.pathname);
+  if (!root || (!materialPage && !directory && ![root, root + 'index.html'].includes(location.pathname))) return;
 
   const pilotStart = Date.parse('2026-11-22T00:00:00+01:00');
   const pilotEnd = Date.parse('2026-12-20T00:00:00+01:00');
@@ -37,8 +42,8 @@
     'ris-download': ['gebruik-literatuurlijst', 'Gebruik · download literatuurlijst gestart'],
     'search-empty': ['gebruik-zoeken-zonder-resultaat', 'Gebruik · zoeken zonder resultaat']
   };
-  const ready = () => directory ? Boolean(document.querySelector('main[data-atlas-lesson-directory]')) :
-    window.ATLAS_STARTUP?.status === 'ready';
+  const ready = () => materialPage || (directory ? Boolean(document.querySelector('main[data-atlas-lesson-directory]')) :
+    window.ATLAS_STARTUP?.status === 'ready');
   const allowed = () => ready() && document.visibilityState === 'visible' && !document.prerendering &&
     window.self === window.top && typeof window.fetch === 'function' && !navigator.webdriver &&
     navigator.doNotTrack !== '1' && window.doNotTrack !== '1' && navigator.globalPrivacyControl !== true &&
@@ -64,12 +69,56 @@
       return 'entry-other';
     } catch { return 'entry-unknown'; }
   }
+  function materialChannel() {
+    if (via.length) return via.length === 1 && ['linkedin', 'whatsapp'].includes(via[0]) ? via[0] : null;
+    try {
+      const ref = new URL(document.referrer);
+      if (!['https:', 'http:'].includes(ref.protocol)) return null;
+      if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(ref.hostname)) return 'linkedin';
+      if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(ref.hostname)) return 'whatsapp';
+    } catch { /* A shared link may arrive without a referrer. */ }
+    return null;
+  }
+  function countMaterial(freshNavigation) {
+    const channel = freshNavigation ? materialChannel() : null;
+    const title = material.dataset.atlasMaterialTitle;
+    const event = (prefix, label) => send({p:prefix + materialId, t:label, e:'1'});
+    if (freshNavigation) {
+      event('materiaalbezoek-', 'Materiaalpagina geopend');
+      if (channel) event('deel-' + channel + '-open-', 'Gedeeld materiaal geopend');
+    }
+    // Keep only the maker links rendered for this public record at load time.
+    const sources = new Map(Array.from(material.querySelectorAll('a[data-material-source]'), a => [a, a.href]));
+    let activeChannel = channel;
+    let sourceCounted = false;
+    window.addEventListener('pagehide', () => { activeChannel = null; }, {once:true});
+    function chooseSource(action) {
+      if (sourceCounted || !action.isTrusted || action.defaultPrevented || !allowed() ||
+          (action.type === 'auxclick' ? action.button !== 1 : action.button !== 0)) return;
+      const link = action.target.closest?.('a');
+      if (!link || !sources.has(link) || sources.get(link) !== link.href) return;
+      sourceCounted = true;
+      if (activeChannel) event('deel-' + activeChannel + '-bron-', 'Bron bij de maker geopend');
+      if (withinPilot()) {
+        send({p:'gebruik-lesmateriaal-open', t:'Gebruik · lesmateriaalbron geopend', e:'1'});
+        if (validMaterialTitle(title)) event('materiaal-', title);
+      }
+    }
+    window.addEventListener('click', chooseSource);
+    window.addEventListener('auxclick', chooseSource);
+  }
+  function validMaterialTitle(title) {
+    return typeof title === 'string' && title.trim().length >= 2 && title.length <= 160 &&
+      !/[\x00-\x1f\x7f-\x9f\u2028\u2029]|https?:\/\/|www\./i.test(title);
+  }
   function count() {
     if (!ready()) return;
     const notice = document.createElement('p');
     notice.textContent = 'Deze Atlas telt bezoeken met GoatCounter, zonder cookies. ' +
+      (materialPage ? 'Bij materiaalpagina’s tellen de openbare materiaalcode en, als die herkenbaar is, LinkedIn of WhatsApp mee. Ook tellen we of vanuit zo’n deellink een bron bij de maker wordt geopend. ' : '') +
       (updateLink ? 'Bij de gedeelde LinkedIn-updatelink tellen we ook een opening en hoogstens één bronkeuze, bezoek aan de lesgids of gestarte bibliografiedownload binnen dit document. ' : '') +
-      (withinPilot() ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
+      (withinPilot() && materialPage ? 'Tot en met 19 december 2026 tellen ook de globale herkomst en de titel van het gekozen materiaal mee. ' : '') +
+      (withinPilot() && !materialPage ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
       'Zoektermen, filterwaarden, bronadressen en verwijzende websites worden niet meegestuurd. GoatCounter verwerkt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen.';
     const link = document.createElement('a');
     link.href = 'https://www.goatcounter.com/help/privacy';
@@ -80,9 +129,17 @@
     notes?.append(notice);
     if (!allowed()) return;
     send({p:atlasPath, t:'AI & Onderwijs Atlas Nederland'});
-    if (!withinPilot() && !updateLink) return;
     const navigation = window.performance?.getEntriesByType?.('navigation')?.[0];
     const freshNavigation = navigation?.type === 'navigate' && !navigation.activationStart;
+    if (materialPage) {
+      countMaterial(freshNavigation);
+      if (withinPilot() && freshNavigation) {
+        const category = events[entryChannel()];
+        if (category) send({p:category[0], t:category[1], e:'1'});
+      }
+      return;
+    }
+    if (!withinPilot() && !updateLink) return;
     let campaign = updateLink && freshNavigation;
     if (campaign) {
       send({p:'linkedin-update-bezoek', t:'LinkedIn-update · link geopend', e:'1'});
@@ -154,8 +211,7 @@
       } else if (campaign && link?.href === 'https://aionderwijsatlas.nl/lesmateriaal/') campaignStep();
       if (kind === 'lesson-open' && withinPilot() && allowed()) {
         const item = selectedMaterial(link);
-        if (item && typeof item.id === 'string' && /^[a-z0-9][a-z0-9-]{1,99}$/.test(item.id) && typeof item.title === 'string' &&
-            item.title.trim().length >= 2 && item.title.length <= 160 && !/[\x00-\x1f\x7f-\x9f\u2028\u2029]|https?:\/\/|www\./i.test(item.title)) {
+        if (item && typeof item.id === 'string' && /^[a-z0-9][a-z0-9-]{1,99}$/.test(item.id) && validMaterialTitle(item.title)) {
           sendOnce('materiaal-' + item.id, item.title);
         }
       }
@@ -210,6 +266,17 @@
     window.addEventListener('atlas-empty-search', emptySearch);
     emptySearch();
   }
-  if (document.readyState === 'complete') count();
-  else window.addEventListener('load', count, {once:true});
+  function start() {
+    if (materialPage && document.visibilityState === 'hidden') {
+      // A shared page can finish loading in a background tab.
+      const onVisible = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', onVisible);
+        count();
+      };
+      document.addEventListener('visibilitychange', onVisible);
+    } else count();
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, {once:true});
 })();
