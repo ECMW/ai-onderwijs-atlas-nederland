@@ -27,6 +27,24 @@ class Links(HTMLParser):
 
 
 class LessonDirectoryTests(unittest.TestCase):
+    def test_shared_guide_identifies_itself_and_serves_a_matching_preview_image(self):
+        with tempfile.TemporaryDirectory() as build:
+            path = Path(build) / 'lesmateriaal/index.html'
+            generate_lesson_directory(ROOT, path)
+            html = path.read_text(encoding='utf-8')
+        head = html.split('</head>')[0]
+        self.assertIn('property="og:title" content="Lesmateriaal over AI voor in de klas"', head)
+        self.assertIn('property="og:url" content="https://aionderwijsatlas.nl/lesmateriaal/"', head)
+        description = head.split('name="description" content="', 1)[1].split('"', 1)[0]
+        self.assertIn(f'property="og:description" content="{description}"', head)
+        image = 'assets/lesgids-preview.png'
+        self.assertIn(f'property="og:image" content="https://aionderwijsatlas.nl/{image}"', head)
+        png = (ROOT / image).read_bytes()
+        self.assertEqual(png[:8], b'\x89PNG\r\n\x1a\n')
+        for offset, dimension in [(16, 'width'), (20, 'height')]:
+            pixels = int.from_bytes(png[offset:offset + 4], 'big')
+            self.assertIn(f'property="og:image:{dimension}" content="{pixels}"', head)
+
     def test_staged_directory_links_to_each_generated_classroom_copy(self):
         sheets = json.loads((ROOT / 'data/worksheets.json').read_text(encoding='utf-8'))
         with tempfile.TemporaryDirectory() as build:

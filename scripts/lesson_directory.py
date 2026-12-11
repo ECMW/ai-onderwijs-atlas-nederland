@@ -206,6 +206,8 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
     sector_links = [f'<a href="./{code.lower()}/">{label}</a>'
                     for code, (label, _) in SECTOR_GUIDES.items() if code in sectors_present]
     page = template.substitute(
+        guide_title="Lesmateriaal over AI voor in de klas",
+        guide_description="Zoek AI-lesmateriaal voor po, vo, mbo, hbo en wo. Filter op vak, onderwijssector of lestijd en open de les of het werkblad bij de maker.",
         sector_guides=(f'<nav aria-label="Lesmateriaal per onderwijssector">{" ".join(sector_links)}</nav>'
                        if sector_links else ""),
         language_options="".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in languages.items()),

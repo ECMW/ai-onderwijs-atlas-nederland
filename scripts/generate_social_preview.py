@@ -3,20 +3,11 @@
 from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, HEIGHT = 1200, 630
-TEXT_LINES = [
-    "AI & ONDERWIJS",
-    "ATLAS NEDERLAND",
-    "Lesmateriaal, subsidies",
-    "en onderzoek over AI.",
-    "Zoek op vakgebied en onderwijssector.",
-    "Vind lesstarts, open oproepen en recente papers.",
-    "aionderwijsatlas.nl",
-    "E.C.M. Willems",
-]
 
 
-def generate(output: Path) -> None:
-    if any("?" in line for line in TEXT_LINES):
+def generate(output: Path, headline=("Lesmateriaal, subsidies", "en onderzoek over AI."),
+             description=("Zoek op vakgebied en onderwijssector.", "Vind lesstarts, open oproepen en recente papers.")) -> None:
+    if any("?" in line for line in (*headline, *description)):
         raise ValueError("Een onverwacht vraagteken staat in de social-previewtekst.")
     image = Image.new("RGB", (WIDTH, HEIGHT), "#fcfaf6")
     draw = ImageDraw.Draw(image)
@@ -35,15 +26,15 @@ def generate(output: Path) -> None:
     draw.ellipse((74, 70, 158, 154), fill="#344f5d")
     draw.polygon([(74, 127), (158, 106), (158, 154), (74, 154)], fill="#6f7651")
     draw.text((101, 83), "A", font=bold44, fill="#ffffff")
-    draw.text((182, 78), TEXT_LINES[0], font=semibold24, fill="#4f583d")
-    draw.text((182, 111), TEXT_LINES[1], font=bold28, fill="#344f5d")
-    draw.text((74, 215), TEXT_LINES[2], font=bold66, fill="#28383f")
-    draw.text((74, 300), TEXT_LINES[3], font=bold66, fill="#344f5d")
-    draw.text((78, 398), TEXT_LINES[4], font=regular, fill="#52656d")
-    draw.text((78, 438), TEXT_LINES[5], font=regular, fill="#52656d")
+    draw.text((182, 78), "AI & ONDERWIJS", font=semibold24, fill="#4f583d")
+    draw.text((182, 111), "ATLAS NEDERLAND", font=bold28, fill="#344f5d")
+    draw.text((74, 215), headline[0], font=bold66, fill="#28383f")
+    draw.text((74, 300), headline[1], font=bold66, fill="#344f5d")
+    draw.text((78, 398), description[0], font=regular, fill="#52656d")
+    draw.text((78, 438), description[1], font=regular, fill="#52656d")
     draw.rounded_rectangle((75, 505, 290, 555), radius=25, fill="#fcfaf6", outline="#b8b6aa", width=2)
-    draw.text((98, 516), TEXT_LINES[6], font=semibold20, fill="#4f583d")
-    draw.text((894, 588), TEXT_LINES[7], font=semibold20, fill="#fcfaf6")
+    draw.text((98, 516), "aionderwijsatlas.nl", font=semibold20, fill="#4f583d")
+    draw.text((894, 588), "E.C.M. Willems", font=semibold20, fill="#fcfaf6")
     image.save(output, optimize=True)
     check = Image.open(output)
     if check.size != (WIDTH, HEIGHT) or check.mode != "RGB":
@@ -51,4 +42,7 @@ def generate(output: Path) -> None:
 
 
 if __name__ == "__main__":
-    generate(Path(__file__).parents[1] / "assets" / "social-preview.png")
+    assets = Path(__file__).parents[1] / "assets"
+    generate(assets / "social-preview.png")
+    generate(assets / "lesgids-preview.png", headline=("AI-lesmateriaal", "voor in de klas"),
+             description=("Zoek een les of werkblad bij de maker.", "Voor po, vo, mbo, hbo en wo."))

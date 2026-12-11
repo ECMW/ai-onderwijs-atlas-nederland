@@ -1,5 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · De lesgids herkennen in een gedeelde link
+
+Een leerkracht krijgt de link naar de lesgids en zoekt een werkblad over nepbeelden voor groep 7 en 8. De gids had een gewone paginatitel en beschrijving, maar gaf apps bij het delen geen Open Graph-titel, omschrijving of afbeelding mee. De vijf sectorpagina’s gaven al linkinformatie mee. De algemene gids krijgt één vaste kaart in de bestaande huisstijl, met de onderwijssectoren en de route naar de maker. Dezelfde beschrijving wordt gebruikt in de HTML en in de deelgegevens. Een wijziging van het aanbod vraagt geen nieuw beeld.
+
+Vóór en na zijn de gewone link en de lesgids zonder JavaScript gecontroleerd op 390 en 1280 pixels. De kaart verwijst naar de lesgids en de PNG van 1200 bij 630 pixels is afzonderlijk opgehaald. Vanuit de startpagina zijn met toetsenbord en bij dubbele vergroting de lesgids, het basisonderwijs, ‘Echt of nep?’ en de werkbladlink van VeiligOnline gecontroleerd. De huidige en vorige uitlichting waren bereikbaar.
+
+Hoe een afzonderlijke app de kaart weergeeft en of meer ontvangers doorklikken, blijkt pas bij daadwerkelijk delen. Beoordeel bij de eerstvolgende gedeelde verwijzing het bezoek aan de gids en de bronkeuzes in een vergelijkbare onderwijsweek. De oorspronkelijke les van 45 minuten voor groep 7 en 8 biedt een concreet voorbeeld rond Safer Internet Day op 9 februari 2027. [Les van VeiligOnline](https://veiligonline.nl/lespakketten/echt-of-nep/) · [Nederlandse campagnekalender](https://veiliginternetten.nl/safer-internet-day/)
+
 ## 11 december 2026 · Een materiaal doorgeven aan een collega
 
 Een hbo-docent zoekt op ‘Eurostat’ en wil de gevonden oefening per e-mail aan een collega aanraden. De e-mail uit de zoekresultaten verwees naar de interactieve startpagina met een fragment. Een ontvanger kon de oefening met JavaScript openen. Bij het uitlezen van de gedeelde link was alleen de algemene titel van de Atlas zichtbaar.
