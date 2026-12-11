@@ -2109,6 +2109,28 @@ test('team workshops respect the requested guidance, sector, cost and search ter
   assert.equal(api.criteriaForQuery('teamworkshop met trainersopleiding').q, 'trainersopleiding');
 });
 
+test('an explicit workshop format works without the word team and keeps other search terms', () => {
+  const api = load(JSON.parse(fs.readFileSync(path.join(__dirname, '../data/records.json'), 'utf8')));
+  for (const q of ['workshop met begeleider wo', 'begeleide AI-workshops wo', 'training onder begeleiding wo']) {
+    const criteria = api.criteriaForQuery(q);
+    assert.equal(criteria.type, 'Training', q);
+    assert.equal(criteria.scholingsvorm, 'Met begeleider');
+    assert.equal(criteria.sector, 'WO');
+    assert.equal(criteria.q, '');
+    const ids = api.recordsForCriteria(criteria).map(item => item.id);
+    assert.ok(ids.includes('radboud-onderwijs-ai-workshops') && ids.includes('uu-drieluik-ai-workshops'));
+    assert.ok(!ids.includes('jisc-ai-literacy-module-understanding-ai'));
+  }
+  const free = api.criteriaForQuery('gratis training met een trainer wo Radboud');
+  assert.equal(free.cost, 'Gratis');
+  assert.equal(free.q, 'radboud');
+  assert.equal(api.criteriaForQuery('workshop zonder begeleiding mbo').scholingsvorm, 'Zelf een teamsessie geven');
+  assert.equal(api.criteriaForQuery('privacy', free).scholingsvorm, '');
+  for (const q of ['training voor leerlingen met begeleiding', 'workshop met trainersopleiding', 'workshop over begeleiding']) {
+    assert.equal(api.criteriaForQuery(q).q, q);
+  }
+});
+
 test('ordinary training searches preserve visible words and find named trainers', () => {
   const api = load();
   for (const q of ['workshops', 'trainers', 'trainingen', 'workshop', 'trainer']) {
