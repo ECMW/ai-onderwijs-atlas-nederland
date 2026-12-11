@@ -18333,12 +18333,12 @@
     "title": "NOLAI-webinars en workshops over educatieve AI 2026-2027",
     "recordType": "training",
     "legacyType": "Training",
-    "subtype": null,
+    "subtype": "Begeleide workshops voor scholen en online webinars",
     "organizationIds": [
       "org-nolai"
     ],
     "providerName": "NOLAI",
-    "description": "Gratis professionaliseringsaanbod voor leraren in het primair, voortgezet en speciaal onderwijs: online webinars over algemene en educatieve AI en fysieke workshops waarin schoolteams een praktijkprobleem vertalen naar een mogelijke educatieve-AI-projectvraag.",
+    "description": "In een workshop van NOLAI onderzoeken leraren samen of educatieve AI kan helpen bij een probleem op hun school. Ze werken hun vraag uit met een begeleider. De aparte online webinars van een uur gaan over het verschil tussen algemene en educatieve AI.",
     "purpose": "Leraren handelingskennis geven over educatieve AI en menselijke regie bij het formuleren van AI-vraagstukken vanuit de onderwijspraktijk.",
     "audiences": [
       "Docenten",
@@ -18355,15 +18355,15 @@
       "Implementatie en adoptie"
     ],
     "status": "available",
-    "availabilityText": "Inschrijving geopend; webinars en workshops van 17 september 2026 tot en met 10 juni 2027",
+    "availabilityText": "De workshops duren van 14.30 tot 16.30 uur. Kies op de kalender onder ‘Gratis workshops’ een plaats en een datum en meld u per bijeenkomst aan.",
     "startDate": "2026-09-17",
     "endDate": "2027-06-10",
     "publicationDate": "2026-07-02",
-    "lastVerified": "2026-07-29",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële kalender en inschrijving",
+        "label": "Bekijk de workshops en meld u aan bij NOLAI",
         "url": "https://www.ru.nl/over-ons/nieuws/nolai-kalender-2026-2027-voor-leraren-en-andere-onderwijsprofessionals",
         "sourceType": "official"
       }
@@ -18384,7 +18384,7 @@
     "fundingMin": null,
     "fundingMax": null,
     "totalBudget": null,
-    "eligibility": "Leraren en schoolteams in het primair, voortgezet en speciaal onderwijs in Nederland.",
+    "eligibility": "Voor leraren in het basis-, voortgezet en speciaal onderwijs in Nederland. Deelname aan een vervolgproject is vrijwillig.",
     "applicantTypes": [],
     "callStatus": null,
     "recurrence": "Meerdere webinars en workshops in schooljaar 2026-2027",
@@ -18406,8 +18406,17 @@
         "date": "2026-07-29",
         "type": "added",
         "summary": "Toegevoegd na controle van de officiële NOLAI-kalender en inschrijflinks."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "De begeleide workshops en de afzonderlijke webinars op de kalender onderscheiden. De inschrijving voor Dordrecht is bij NOLAI gecontroleerd."
       }
-    ]
+    ],
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis workshop van 2 uur op locatie · NOLAI adviseert om met minstens twee collega’s te komen"
+    }
   },
   {
     "id": "fontys-ai-voor-onderwijs-basis",
@@ -26253,7 +26262,7 @@
     "title": "Open-source lesmateriaal Ai-coachopleiding",
     "recordType": "training",
     "legacyType": "Training",
-    "subtype": null,
+    "subtype": "Trainingspakket voor interne AI-coaches",
     "organizationIds": [],
     "providerName": "Eerlijk over Ai en ROC Mondriaan",
     "description": "Vrij toegankelijk driedaags train-de-trainerprogramma met handleidingen, presentaties en werkvormen over AI-geletterdheid, didactiek, pedagogiek, ethiek, wetgeving, toetsing en verandermanagement.",
@@ -26279,11 +26288,11 @@
       "Beleid en governance"
     ],
     "status": "available",
-    "availabilityText": "Het volledige trainingsmateriaal is vrij online beschikbaar onder CC BY-SA 4.0.",
+    "availabilityText": "U kunt de opleiding van drie dagen of losse blokken zelf geven. Het materiaal is gratis beschikbaar onder CC BY-SA 4.0. Voor begeleiding door de aanbieder betaalt u apart.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-09-11",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -26332,6 +26341,11 @@
         "date": "2026-09-11",
         "type": "added",
         "summary": "Open-source trainingsmateriaal toegevoegd na controle van de leeromgeving, licentie en officiële aanbodbeschrijving."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "De trainershandleiding en de vrije inzet van losse blokken gecontroleerd. Betaalde begeleiding staat los van het gratis materiaal."
       }
     ],
     "offerCategory": "materials",
@@ -26339,7 +26353,11 @@
     "commercialEvidence": {
       "url": "https://eerlijkoverai.nl/aanbod/ai-coach-opleiding/",
       "note": "De aanbieder beschrijft het lesmateriaal als vrij beschikbaar en noemt daarnaast betaalde aanvullende diensten, waaronder uitvoering, maatwerk, ontwikkeling en ondersteuning.",
-      "checkedOn": "2026-09-11"
+      "checkedOn": "2026-12-11"
+    },
+    "trainingDetails": {
+      "format": "Zelf een teamsessie geven",
+      "participation": "Gratis trainersmateriaal · Drie dagen of losse blokken · Begeleiding door de aanbieder kost extra"
     }
   },
   {
@@ -38417,7 +38435,7 @@
     "status": "available",
     "availabilityText": "De collectie, presentaties, videoplaylists en transcripties zijn gratis en zonder account toegankelijk via GOV.UK en YouTube.",
     "publicationDate": "2025-06-10",
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -38490,8 +38508,17 @@
         "date": "2026-11-23",
         "type": "updated",
         "summary": "De administratieve oefening over een oudermail rechtstreeks gekoppeld, met Nederlandse zoektermen, de exacte dia’s en de Engelse gebruikscontext."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "De maker bevestigt gebruik in groepen. De modules, het werkboek en de informatie voor schoolleiders zijn bereikbaar."
       }
-    ]
+    ],
+    "trainingDetails": {
+      "format": "Zelf een teamsessie geven",
+      "participation": "Gratis Engelstalig materiaal voor een eigen teamsessie · Vier modules voor medewerkers en een deel voor schoolleiders"
+    }
   },
   {
     "id": "digiduck-ai-lespakket-groep-7-8",
@@ -44785,6 +44812,73 @@
         "date": "2026-12-11",
         "type": "added",
         "summary": "Voorwaardelijk passende onderwijsbeurs toegevoegd na volledige controle van de canonieke NKO-call."
+      }
+    ]
+  },
+  {
+    "id": "siems-world-mag-ai-deze-bestelling-doorzetten",
+    "title": "Mag AI deze bestelling doorzetten?",
+    "providerName": "Siem’s World",
+    "subtype": "Praktijkoefening met feedback en afdrukbare werkkaart",
+    "description": "Deelnemers controleren een AI-bericht aan een klant. Een onderdeel is afgekeurd en het ordernummer in de mail wijkt af. Bij drie keuzes krijgen ze feedback. Daarna bepalen ze zelf wat er moet gebeuren als er twee klantadressen bij één bestelling staan.",
+    "purpose": "Beoordelen welke ordergegevens betrouwbaar zijn, wie een klantbericht mag vrijgeven en wanneer een proef moet stoppen.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Logistiek",
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "ordercontrole",
+      "klantcontact",
+      "ordernummer",
+      "werkplaats",
+      "klantbericht",
+      "bestelling",
+      "werkkaart"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de oefening en de werkkaart bij Siem’s World",
+        "url": "https://siemsworld.nl/ai-leren/ai-werkplaats",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Gratis, zonder account of chatbot. De begeleidersinstructie rekent op 15 minuten voor de oefening en 10 minuten extra voor het gesprek. De werkkaart is apart af te drukken.",
+    "notes": "De Atlas koppelt de fictieve ordercasus aan mbo-logistiek. De maker noemt op dezelfde pagina ook 30 minuten. Daarom is geen vaste lesduur toegekend.",
+    "verificationNote": "De drie beslissingen, feedback bij de keuzes, zelfstandige vervolgcasus en afdruk van de werkkaart zijn bij de maker gecontroleerd. De mbo-indeling is een redactionele inschatting van de aansluiting bij ordercontrole en klantcontact.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Opgenomen na controle van de fictieve ordercasus, antwoordfeedback, begeleidersinstructie en werkkaart bij de maker."
       }
     ]
   }
