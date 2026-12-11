@@ -17936,7 +17936,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -17972,11 +17972,18 @@
       "kennisdeling"
     ],
     "notes": null,
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De rechtstreekse SURF Communities-pagina is op 11 december 2026 geopend. De community is actief, beschrijft AI in onderwijs en onderzoek, toont recente artikelen van 11 en 30 november 2026 en heeft momenteel geen evenementen op de agenda.",
     "changeHistory": [
       {
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 4."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "verified",
+        "summary": "Rechtstreekse communitypagina herbevestigd; een automatisch verdwijnsignaal bleek rotatie van de SURF-homepage."
       }
     ]
   },
@@ -41730,12 +41737,12 @@
       "Veilige AI-omgeving",
       "Data en infrastructuur"
     ],
-    "status": "planned",
-    "availabilityText": "De online sessie is op 8 december 2026 van 13.00 tot 14.00 uur CET en vereist aanmelding. De voorbereidingsdocumentatie was op 27 november nog aangekondigd als binnenkort beschikbaar.",
+    "status": "archived",
+    "availabilityText": "De online sessie van 8 december 2026 om 13.00–14.00 uur CET is verstreken. De officiële pagina en de gekoppelde voorbereidingsdocumentatie blijven beschikbaar.",
     "startDate": "2026-12-08",
     "endDate": "2026-12-08",
     "publicationDate": null,
-    "lastVerified": "2026-11-27",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -41778,12 +41785,17 @@
     ],
     "notes": "Dit is een technisch vragenuur over inloggen en autorisaties, niet een algemene training over didactisch gebruik van eduGenAI. Pilotdeelnemers blijven volgens SURF tot maart 2027 via SRAM inloggen. De aangekondigde documentatie is niet als gelezen of beschikbaar aangemerkt.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële detailpagina is volledig gelezen op inhoud, doelgroepcontext, datum, tijd, locatie, aanmeldroute, voorbereiding en de afwijkende loginroute voor pilotdeelnemers. Kosten en hergebruiklicentie zijn niet vermeld en blijven onbekend.",
+    "verificationNote": "De officiële detailpagina is op 11 december 2026 opnieuw volledig gelezen. De datum en tijd zijn verstreken; de pagina bevat geen opname of nieuwe sessiedatum. De voorbereidingsdocumentatie blijft gekoppeld. Kosten en hergebruiklicentie zijn niet vermeld en blijven onbekend.",
     "changeHistory": [
       {
         "date": "2026-11-27",
         "type": "added",
         "summary": "Technische inhoud, datum, doelgroepcontext, aanmeldroute en beperkingen gecontroleerd."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "Verstreken vragenuur gearchiveerd; officiële pagina en voorbereidingsdocumentatie blijven als bron beschikbaar."
       }
     ]
   },
@@ -44525,5 +44537,255 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "buas-introduction-to-machine-learning",
+    "title": "Introduction to Machine Learning",
+    "providerName": "Breda University of Applied Sciences",
+    "authors": [
+      "M. Alican Noyan"
+    ],
+    "subtype": "Open zelfstudiecursus met Jupyter-notebooks",
+    "description": "Engelstalige cursus met zes modules waarin studenten classificatie, regressie, clustering, datavoorbereiding, evaluatie en boomgebaseerde modellen leren en toepassen op molecuuldata voor zonnecellen.",
+    "purpose": "Een volledig machinelearningproject leren uitvoeren van probleemverkenning en ruwe data tot modelvergelijking, evaluatie en technische rapportage.",
+    "audiences": [
+      "Studenten",
+      "Docenten",
+      "Zelfstandige lerenden"
+    ],
+    "sectors": [
+      "HBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Informatica"
+    ],
+    "keywords": [
+      "machine learning",
+      "Python",
+      "Jupyter",
+      "classificatie",
+      "regressie",
+      "clustering",
+      "CRISP-DM",
+      "zonnecellen"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Start de cursus bij BUas",
+        "url": "https://ai.buas.nl/open-courses/introduction-to-ml/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de cursusroute en vereisten",
+        "url": "https://ai.buas.nl/open-courses/introduction-to-ml/course-guide.html",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Gratis en zonder registratie, deadline of certificaat. Lezen kan in de browser; voor de volledige cursus zijn basiskennis van Python, NumPy, pandas en Matplotlib, ongeveer 3 GB vrije opslag en een gratis GitHub-account nodig.",
+    "notes": "De openbare versie is aangepast voor zelfstandig leren zonder begeleiding of formele beoordeling. De cursus gebruikt echte molecuuldata en synthetisch gegenereerde doelwaarden. Content is CC BY 4.0 en code MIT; BUas noemt de cursus een vroege openbare release.",
+    "verificationNote": "De officiële BUas-overzichtspagina, volledige cursusgids, eerste moduleoverzichten, wijzigingsgeschiedenis en instellingsaankondiging zijn op 11 december 2026 gelezen. De zes modules, doelgroep, vereisten, toegang en licenties zijn gecontroleerd; de notebooks en modellen zijn niet volledig uitgevoerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "training",
+    "legacyType": "Training",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Open BUas-cursus toegevoegd na controle van de cursusroute, vereisten, toegang, licenties en canonieke doublures."
+      }
+    ],
+    "publicationDate": "2026-11-01"
+  },
+  {
+    "id": "sia-kiem-ai-2027",
+    "title": "KIEM AI 2027",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Praktijkgericht onderzoek naar toepassing van bestaande AI",
+    "organizationIds": [
+      "org-regieorgaan-sia"
+    ],
+    "providerName": "Regieorgaan SIA",
+    "description": "Open subsidieronde voor éénjarig praktijkgericht onderzoek naar toepassing, implementatie, opschaling en borging van bestaande of testbare AI-oplossingen in een realistische werkomgeving.",
+    "purpose": "Kennis ontwikkelen over verantwoorde, duurzame en effectieve toepassing van bestaande AI-oplossingen en de benodigde menselijke, organisatorische, technische en bestuurlijke voorwaarden.",
+    "audiences": [
+      "Onderzoekers",
+      "Hogescholen",
+      "Universiteiten",
+      "Consortia"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Subsidies en financiering",
+      "Onderzoek",
+      "Implementatie en adoptie"
+    ],
+    "status": "open_call",
+    "availabilityText": "Open en doorlopend indienbaar. Eerste ophaalmoment: 23 maart 2027 vóór 14.00 CET. Uiterste sluiting: 14 september 2027 vóór 14.00 CEST, of eerder als het subsidieplafond is bereikt.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "SIA: voorwaarden, bedragen en aanvraagroute",
+        "url": "https://regieorgaan-sia.nl/calls/kiem-ai-2027",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "kiem-arbeidsbesparende-ai-2026"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "fundingAmount": "Maximaal € 40.000 per aanvraag; subsidieplafond € 1.800.000",
+    "fundingDeadline": "2027-09-14",
+    "applicationOpenDate": "2026-12-08",
+    "applicationDeadline": "2027-09-14",
+    "applicationDeadlineAt": "2027-09-14T14:00:00+02:00",
+    "fundingMin": null,
+    "fundingMax": 40000,
+    "totalBudget": 1800000,
+    "eligibility": "Een onderzoeker bij een hogeschool, universiteit of andere onderzoeksorganisatie dient in met minimaal twee praktijkpartners, waarvan minimaal één Nederlandse mkb-onderneming. Praktijkpartners leveren samen minimaal 25% cofinanciering van het subsidiebedrag.",
+    "applicantTypes": [
+      "Hogescholen",
+      "Universiteiten",
+      "Onderzoeksorganisaties"
+    ],
+    "callStatus": "open_call",
+    "recurrence": "Twee ophaalmomenten in 2027; first come, first served",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "KIEM AI",
+      "praktijkgericht onderzoek",
+      "bestaande AI-oplossingen",
+      "digitale soevereiniteit",
+      "cofinanciering"
+    ],
+    "notes": "Een AI-onderwijsproject is voorwaardelijk passend als het bestaande of testbare AI toepast in een realistische onderwijsorganisatie en aan alle consortiumvoorwaarden voldoet. Ontwikkeling van nieuwe AI-technologie valt buiten de regeling. SIA vraagt bijzondere aandacht voor Nederlandse, Europese of open-sourceoplossingen.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële callpagina is op 11 december 2026 volledig gecontroleerd op status, inhoudelijke afbakening, aanvrager, partners, cofinanciering, bedragen, twee indienmomenten, tijdzones, mogelijke vervroegde sluiting en ISAAC-route.",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Open AI-call toegevoegd na controle van de volledige SIA-detailpagina en voorwaarden."
+      }
+    ]
+  },
+  {
+    "id": "nko-scholarship-teaching-learning-2026",
+    "title": "Scholarship of Teaching and Learning 2026",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Beurs voor onderzoek naar de eigen onderwijspraktijk",
+    "organizationIds": [
+      "org-nro"
+    ],
+    "providerName": "Nationaal Kennisinstituut Onderwijs",
+    "description": "Open beurs voor hbo- en wo-docenten die aan het begin staan van onderzoek naar hun eigen onderwijs en met literatuur en praktijkonderzoek het leren van studenten willen verbeteren.",
+    "purpose": "Docenten evidence-informed laten onderzoeken en verbeteren wat studenten in hun eigen onderwijs leren.",
+    "audiences": [
+      "Docenten",
+      "Onderzoekers",
+      "Hogescholen",
+      "Universiteiten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Subsidies en financiering",
+      "Onderzoek",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "open_call",
+    "availabilityText": "Open voor aanvragen tot 2 maart 2027 vóór 14.00 CET. Een AI-onderwijsproject is alleen passend wanneer het leerproces van studenten en onderzoek naar de eigen onderwijspraktijk centraal staan.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "NKO: voorwaarden, bedragen en indienroute",
+        "url": "https://www.nko.nl/calls/scholarship-of-teaching-and-learning-2026",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "fundingAmount": "€ 30.000 tot € 35.000 per project; totaal budget € 1.960.000",
+    "fundingDeadline": "2027-03-02",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-03-02",
+    "applicationDeadlineAt": "2027-03-02T14:00:00+01:00",
+    "fundingMin": 30000,
+    "fundingMax": 35000,
+    "totalBudget": 1960000,
+    "eligibility": "Hoofd- en medeaanvragers zijn docenten in dienst van een universiteit, hogeschool of universitair medisch centrum, doorgaans minimaal 0,5 fte gedurende het project en met minstens één jaar onderwijservaring. Zie de call voor uitsluitingen en aanvullende voorwaarden.",
+    "applicantTypes": [
+      "Hogescholen",
+      "Universiteiten",
+      "Docenten"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "SoTL",
+      "onderwijsonderzoek",
+      "evidence-informed",
+      "studentleren",
+      "docentonderzoek"
+    ],
+    "notes": "De regeling is niet specifiek voor AI. De aanvrager onderzoekt de eigen onderwijspraktijk, deelt bevindingen buiten de eigen context en dient de Engelstalige aanvraag via ISAAC in. De projectduur is 12 tot 24 maanden.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële NKO-detailpagina is op 11 december 2026 volledig gelezen op doel, doelgroep, aanvragersvoorwaarden, projectduur, bedragen, totaalbudget, deadline, tijdzone, beoordelingscriteria en ISAAC-route. De slug met '2027' leidt naar de canonieke rondepagina met titel '2026' en deadline in 2027.",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Voorwaardelijk passende onderwijsbeurs toegevoegd na volledige controle van de canonieke NKO-call."
+      }
+    ]
   }
 ]
