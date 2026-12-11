@@ -119,6 +119,7 @@
   };
   const TRAINING_FORMATS = ['Met begeleider', 'Zelf een teamsessie geven', 'Zelfstudie'];
   const TEAM_FORMATS = TRAINING_FORMATS.slice(0, 2).join(',');
+  const GUIDANCE_PHRASE = /\b(?:(?:met|zonder) (?:begeleiding|(?:een )?(?:begeleider|trainer))|onder begeleiding)\b/;
   const PRACTICE_QUERIES = [
     { terms: ['les over ai', 'lessen over ai', 'lesgeven over ai', 'les over generatieve ai', 'lessen over generatieve ai'], type: 'materials', theme: 'AI-geletterdheid', fallback: 'les' },
     { terms: ['met ai een les voorbereiden', 'met ai lessen voorbereiden', 'les voorbereiden met ai', 'les met ai voorbereiden', 'les ontwerpen met ai'], type: 'materials,knowledge', theme: 'Lesgeven en leren met AI', keyword: 'lesontwerp' },
@@ -959,7 +960,7 @@
       if (practice.scholingsvorm) {
         let format = practice.scholingsvorm;
         if (format === TEAM_FORMATS) {
-          const guidance = residual.match(/\b(?:(?:met|zonder) (?:begeleiding|(?:een )?(?:begeleider|trainer))|onder begeleiding)\b/);
+          const guidance = residual.match(GUIDANCE_PHRASE);
           if (guidance) {
             format = guidance[0].startsWith('zonder ') ? 'Zelf een teamsessie geven' : 'Met begeleider';
             consume(guidance[0]);
@@ -1020,6 +1021,15 @@
     delete base.afgeleid;
     return base;
   }
+  function explicitWorkshop(query) {
+    // Keep ordinary workshop titles and questions about pupil guidance as text.
+    const guided = query.match(/\bbegeleide (?:ai )?(?:workshops?|training(?:en)?)\b/);
+    if (guided) return {terms: [guided[0]], type: 'Training', scholingsvorm: 'Met begeleider'};
+    const guidance = query.match(GUIDANCE_PHRASE);
+    if (!guidance) return;
+    const noun = ['workshop', 'workshops', 'training', 'trainingen'].find(word => phrasePresent(query, word + ' ' + guidance[0]));
+    if (noun) return {terms: [noun], type: 'Training', scholingsvorm: TEAM_FORMATS};
+  }
   function criteriaForQuery(rawQuery, previous = state) {
     // Keep ordinary searches visible and combine them with explicit filters.
     const query = rawQuery.trim();
@@ -1027,7 +1037,7 @@
     const base = explicitQueryBase(previous);
     const normalized = normalize(query);
     const practice = PRACTICE_QUERIES.find(rule => (!rule.action || rule.action.test(normalized)) &&
-      rule.terms.some(term => phrasePresent(normalized, term)));
+      rule.terms.some(term => phrasePresent(normalized, term))) || explicitWorkshop(normalized);
     const isQuestion = /^(?:ik|wij|we|hoe|waar|welke?|kan ik|kunnen we)\b/.test(normalized);
     const taskFragment = practice && (practice.scholingsvorm || practice.action || /\b(?:vinden|zoeken|geven|maken|voorbereiden)\b/.test(normalized) ||
       /^(?:een )?(?:les(?:sen|geven)? (?:over|met) ai|teamafspraken|teamscholing|teamtraining)\b/.test(normalized));

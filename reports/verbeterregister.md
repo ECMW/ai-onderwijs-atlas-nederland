@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Een begeleide workshop vinden en de deelname controleren
+
+Een docent in het wo zoekt een workshop met een begeleider. Bij ‘workshop met begeleider wo’ gaf de Atlas na [de gegevensronde](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/286) nog een downloadmodule van Jisc en een hulpmiddel voor lesanalyse. Dezelfde vraag met het woord ‘team’ vond wel de twee begeleide workshops. Dit verschil is in de browser vastgesteld.
+
+De korte vraag gebruikt nu dezelfde filters voor sector en scholingsvorm. Op 390 en 1280 pixels bleven het twee resultaten, ditmaal de [workshops van Radboud](https://www.ru.nl/over-ons/agenda/onderwijs-en-ai-workshops) en het [drieluik van de Universiteit Utrecht](https://www.uu.nl/onderwijs/centre-for-academic-teaching-and-learning/drieluik-ai-workshops). Op telefoon begint de eerste kaart 90 pixels lager doordat de gekozen filters en andere scholingsvormen zichtbaar zijn. De titel blijft op 390 bij 844 pixels in beeld. Een losse zoekterm of een vraag over leerlingbegeleiding blijft vrij doorzoekbaar.
+
+Bij Radboud zijn de geplande workshops gratis. De inschrijving vraagt een student- of personeelsnummer. Voor een eigen teamsessie is geen afzonderlijk tarief bevestigd. Bij Utrecht is de prijs onbekend. [De workshop voor vo, mbo en hbo](https://www.dimitrivandillen.nl/workshop-ai-voor-docenten/) heeft een prijs op aanvraag. Met ‘gratis’ en ‘met begeleider’ zijn er in deze editie één resultaat voor po, twee voor vo, één voor wo en geen voor mbo en hbo.
+
+De bestaande filters houden de onderhoudslast klein en maken gericht vergelijken mogelijk. Een apart overzicht van gratis maatwerk zou de onbevestigde groepsprijzen niet oplossen. Op 320, 390 en 1280 pixels zijn toetsenbord, 200% zoom, gekopieerde selectie, afdruk en de lesgids met de vorige toetsvraag gecontroleerd. Op telefoon en desktop is bij Radboud de datumkeuze bereikt zonder inschrijving. De geplande keuzehulp van 21 december blijft staan. Er is geen nieuwe aanwijzing voor een ander onderwerp.
+
+De volgende proef is een opleidingscoördinator laten aanwijzen welke prijs voor één deelnemer geldt en wat bij een groepsaanvraag nog te vragen is. Werkelijke aanmeldingen en onderwijseffect zijn onbekend.
+
 ## 11 december 2026 · Wie begeleidt de workshop voor mijn team?
 
 Een schoolleider zoekt een gratis AI-workshop voor het schoolteam. Op de editie van 11 december gaf ‘gratis teamscholing’ in po, mbo, hbo en wo geen resultaat. De [broncontrole van de scholingsvormen](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/284) maakte de begeleide [NOLAI-workshops](https://www.ru.nl/over-ons/nieuws/nolai-kalender-2026-2027-voor-leraren-en-andere-onderwijsprofessionals) en twee pakketten voor eigen gebruik vindbaar. De inschrijving voor 11 februari in Dordrecht opende. NOLAI adviseert met minstens twee collega’s te komen.
