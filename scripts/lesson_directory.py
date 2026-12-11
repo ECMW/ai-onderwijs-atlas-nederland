@@ -20,6 +20,13 @@ SECTOR_GROUPS = (
     ("ho", "Hoger onderwijs", {"HBO", "WO"}),
     ("overig", "Overige onderwijssectoren", set()),
 )
+SECTOR_GUIDES = {
+    "PO": ("Basisonderwijs", "AI-lesmateriaal voor het basisonderwijs"),
+    "VO": ("Voortgezet onderwijs", "AI-lesmateriaal voor het voortgezet onderwijs"),
+    "MBO": ("Mbo", "AI-lesmateriaal voor het mbo"),
+    "HBO": ("Hbo", "AI-lesmateriaal voor het hbo"),
+    "WO": ("Universiteit", "AI-lesmateriaal voor het wetenschappelijk onderwijs"),
+}
 LANGUAGES = {"nl": "Nederlands", "en": "Engels", "de": "Duits", "fr": "Frans", "es": "Spaans",
              "Meertalig": "Meertalig (talen niet gespecificeerd)", "unknown": "Taal niet vastgesteld"}
 
@@ -141,23 +148,27 @@ def worksheet_card(identifier, sheet):
 </article>"""
 
 
+def guide_materials(records):
+    """Apply the same admission rules to the interactive guide and sector overviews."""
+    for record in records:
+        if record.get("status") != "available" or record.get("offerCategory") != "materials":
+            continue
+        lesson = record.get("lessonStart")
+        sources = official_sources(record)
+        if lesson and (not valid_lesson_start(record) or not _canonical_locator(lesson["sourceUrl"])):
+            continue
+        if lesson or sources:
+            yield record, lesson, sources
+
+
 def generate_lesson_directory(root: Path, destination: Path) -> None:
     raw = (root / "data/data-v2.js").read_text(encoding="utf-8").strip()
     published = json.loads(raw.removeprefix("window.ATLAS_RECORDS=").removesuffix(";"))["records"]
     grouped = {key: [] for key, _, _ in SECTOR_GROUPS}
     materials = []
-    for record in published:
-        if record.get("status") != "available" or record.get("offerCategory") != "materials":
-            continue
-        lesson = record.get("lessonStart")
-        sources = official_sources(record)
+    for record, lesson, sources in guide_materials(published):
         if not lesson:
-            if sources:
-                materials.append((record, record.get("sectors", []), sources))
-            continue
-        if not valid_lesson_start(record):
-            continue
-        if not _canonical_locator(lesson["sourceUrl"]):
+            materials.append((record, record.get("sectors", []), sources))
             continue
         extra = [sector for sector in record.get("sectors", []) if sector not in lesson["sectors"]]
         if extra and sources:
@@ -192,7 +203,11 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
             for code in record.get("language") or []:
                 languages.setdefault(code, code)
     template = Template((root / "scripts/lesson_directory.html").read_text(encoding="utf-8"))
+    sector_links = [f'<a href="./{code.lower()}/">{label}</a>'
+                    for code, (label, _) in SECTOR_GUIDES.items() if code in sectors_present]
     page = template.substitute(
+        sector_guides=(f'<nav aria-label="Lesmateriaal per onderwijssector">{" ".join(sector_links)}</nav>'
+                       if sector_links else ""),
         language_options="".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in languages.items()),
         cost_options="".join(f'<option>{label}</option>' for label in [*COST_LABELS.values(), "Kosten onbekend"]),
         sector_options="".join(f'<option value="{escape(key)}">{escape(title)}</option>' for key, title in sector_labels.items()),

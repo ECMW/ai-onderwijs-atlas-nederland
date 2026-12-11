@@ -6,7 +6,8 @@
   if (!/^[a-z0-9](?:[a-z0-9-]{0,60}[a-z0-9])?$/.test(site)) return;
   const root = location.origin === 'https://aionderwijsatlas.nl' ? '/' :
     location.origin === 'https://ecmw.github.io' ? atlasPath : null;
-  const directory = root && [root + 'lesmateriaal/', root + 'lesmateriaal/index.html'].includes(location.pathname);
+  const directory = root && location.pathname.startsWith(root) &&
+    /^lesmateriaal\/(?:(?:po|vo|mbo|hbo|wo)\/)?(?:index\.html)?$/.test(location.pathname.slice(root.length));
   const material = document.querySelector('main[data-atlas-public-material]');
   const materialId = material?.dataset.atlasPublicMaterial;
   const materialPath = root + 'aanbod/' + materialId + '/';

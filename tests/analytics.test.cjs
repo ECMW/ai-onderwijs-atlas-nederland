@@ -200,7 +200,8 @@ test('only fixed content categories are counted once per document without titles
 
 test('the lesson directory shares the historical visit path and gates only with the static directory marker', () => {
   for (const root of ['https://aionderwijsatlas.nl/', 'https://ecmw.github.io/ai-onderwijs-atlas-nederland/']) {
-    for (const entry of ['lesmateriaal/','lesmateriaal/index.html']) {
+    for (const entry of ['lesmateriaal/','lesmateriaal/index.html','lesmateriaal/po/','lesmateriaal/vo/',
+      'lesmateriaal/mbo/','lesmateriaal/hbo/','lesmateriaal/wo/index.html']) {
       const href = root + entry;
       assert.equal(run({href,directory:false}).requests.length,0);
       const app = run({href,directory:true,status:null,now:pilot,referrer:root});
@@ -212,6 +213,7 @@ test('the lesson directory shares the historical visit path and gates only with 
     }
   }
   assert.equal(run({href:'https://aionderwijsatlas.nl/boeken/',directory:true,now:pilot}).requests.length,0);
+  assert.equal(run({href:'https://aionderwijsatlas.nl/lesmateriaal/leerling/klantmail/',directory:true,now:pilot}).requests.length,0);
 });
 
 function materialLink(id, title, href) {

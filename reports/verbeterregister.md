@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · AI-lesmateriaal vinden voor de eigen onderwijssector
+
+Een leerkracht zoekt lesmateriaal over AI voor de basisschool en wil het overzicht delen. Op telefoon en desktop hield de selectie voor het basisonderwijs de algemene titel van de lesgids. De sector stond alleen achter het hekje in de URL. Dat gold ook voor de andere vier sectoren. Google adviseert gewone links voor afzonderlijke inhoud die vindbaar moet zijn. [Google Search Central over navigatie met JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+
+De lesgids verwijst nu naar vijf vaste sectoroverzichten. Elk overzicht bevat de lesvragen en makers bij de reeds gepubliceerde materialen voor die sector, met één link per materiaal. De bestaande uitgebreide lesgids opent met de gekozen sector. Titel, paginabeschrijving, canoniek adres en sitemap worden uit dezelfde publieke selectie opgebouwd. Lege overzichten vervallen bij het opnieuw genereren.
+
+Op 390 en 1280 pixels is vóór en na vergeleken hoe een leerkracht vanuit de lesgids het werkblad *Echt of nep?* en de oorspronkelijke maker bereikt. Ook toetsenbord, inzoomen, rechtstreeks openen en teruggaan naar de filter zijn beproefd. Zonder JavaScript kwamen alle vijf lijsten overeen met de bestaande sectorindeling voor materiaalkaarten. De 165 verschillende bestemmingen op deze overzichten leverden de juiste materiaalpagina op.
+
+De proef toont aan dat de sectorpagina’s afzonderlijk bereikbaar zijn. Het effect op zoekvertoningen en klikken is nog onbekend. Vergelijk bij beschikbare zoekgegevens sectorvragen en bestemmingspagina’s over even lange onderwijsperioden. Tel daarbij ook de bestaande lesgids en materiaalpagina’s mee, zodat verschuivingen tussen pagina’s herkenbaar blijven.
+
 ## 11 december 2026 · Vanuit de lesgids rechtstreeks naar het materiaal
 
 Een hbo-docent zoekt een oefening om bronnen te controleren en wil de gevonden leskaart delen. In de publieke lesgids openden 174 kaartlinks de interactieve startpagina. Voor alle 169 verschillende materialen bestond al een vaste aanbodpagina. De lesgids verwijst nu bij zowel lesstarts als materialen van makers direct naar die pagina. De bestaande links naar de oorspronkelijke bronnen blijven bereikbaar.
