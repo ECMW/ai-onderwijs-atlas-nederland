@@ -224,6 +224,29 @@ class SubmissionAdmissionTests(unittest.TestCase):
         for unwanted in ["VU Amsterdam", "AI", "publishEverything", "studenten", "education"]:
             self.assertNotIn(unwanted, body)
 
+    def test_main_landmarks_include_sibling_prose_and_exclude_unrelated_articles(self):
+        for start, end in [("<main>", "</main>"), ('<div role="main">', "</div>")]:
+            with self.subTest(start=start):
+                parser = _SourceText()
+                parser.feed("<article>Andere activiteit</article>" + start +
+                            "<article>Introductie</article><section><h2>Werksessie</h2>"
+                            "<p>Per opleiding op aanvraag</p></section>"
+                            '<div role="navigation">Aanbevolen</div><div role="complementary">Bijzaak</div>'
+                            "<div hidden>Verborgen toelichting</div>" + end)
+                self.assertEqual(parser.result()[1].splitlines(), ["Introductie", "Werksessie", "Per opleiding op aanvraag"])
+
+    def test_empty_main_is_not_evidence_and_hidden_main_does_not_displace_article(self):
+        for markup, expected in [
+            ("<main></main><article>Andere activiteit</article>", ""),
+            ('<aside><div role="main">Bijzaak</div></aside><article>Workshop</article>', "Workshop"),
+            ("<div>Inleiding</div><article>Workshop</article>", "Workshop"),
+            ("<section>Zelfstudie</section>", "Zelfstudie"),
+        ]:
+            with self.subTest(markup=markup):
+                parser = _SourceText()
+                parser.feed(markup)
+                self.assertEqual(parser.result()[1], expected)
+
     def test_rejected_import_does_not_modify_data_and_report_flag_is_false(self):
         with tempfile.TemporaryDirectory() as directory:
             temporary = Path(directory)
