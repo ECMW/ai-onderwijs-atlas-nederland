@@ -45042,5 +45042,76 @@
       "note": "De aanbieder biedt de workshop zelf aan voor boeking en verstrekt een prijsopgave op basis van de gevraagde invulling, duur, voorbereiding en locatie.",
       "checkedOn": "2026-12-11"
     }
+  },
+  {
+    "id": "han-werksessie-ai-onderwijskundige-gevolgen",
+    "title": "Werksessie AI: de onderwijskundige gevolgen",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Begeleide werksessie per opleiding",
+    "organizationIds": [
+      "hogeschool-van-arnhem-en-nijmegen"
+    ],
+    "providerName": "Hogeschool van Arnhem en Nijmegen",
+    "description": "Een opleidingsteam werkt met een begeleider aan eigen casussen over taal, onderzoek of toetsing. Het team bespreekt bij welke leerdoelen AI kan helpen en wanneer studenten iets zelfstandig moeten kunnen.",
+    "purpose": "Met collega’s bepalen hoe AI past bij de leerdoelen van de eigen opleiding.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "HBO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "status": "available",
+    "availabilityText": "De werksessie duurt 2 tot 2,5 uur. Open bij de HAN onder ‘Meer AI-trainingen’ de werksessie ‘AI: de onderwijskundige gevolgen’. Daar staat de contactpersoon voor informatie en het afstemmen van deelname.",
+    "eligibility": "Deelname per opleiding of met een grote afvaardiging. Dien vooraf actuele casussen in. Een tarief en deelnamevoorwaarden voor teams van buiten de HAN staan er niet bij.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Per opleiding of met een grote afvaardiging · 2 tot 2,5 uur · Geen tarief vermeld"
+    },
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open bij de HAN de werksessie ‘AI: de onderwijskundige gevolgen’",
+        "url": "https://www.han.nl/onderwijsondersteuning/leren-werken-met-ict/artificial-intelligence/professionaliseren-in-ai/",
+        "sourceType": "official"
+      }
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "teamtraining",
+      "onderwijsontwerp",
+      "opleidingsteam",
+      "leeruitkomsten",
+      "werksessie",
+      "HAN"
+    ],
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Onder de eigen werksessietitel noemt de HAN begeleiding, duur, aan te leveren casussen, groepsvoorwaarde en contactroute. Voor deze sessie zijn geen prijs of openbare inschrijfdata vermeld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Werksessie en deelnamevoorwaarden gecontroleerd bij de HAN."
+      }
+    ]
   }
 ]
