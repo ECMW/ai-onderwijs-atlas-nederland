@@ -1127,20 +1127,20 @@
   }
   const PUBLIC_ATLAS = 'https://aionderwijsatlas.nl/';
   function publicItemUrl(record) {
-    return `${PUBLIC_ATLAS}#item/${encodeURIComponent(record.id)}`;
+    return `${PUBLIC_ATLAS}aanbod/${encodeURIComponent(record.id)}/`;
   }
   function sourceCitation(record) {
     if (record.recordType === 'book') {
       const {authors, year, isbn} = bookIdentity(record);
       return [[authors, year && `(${year})`].filter(Boolean).join(' '), record.title, record.providerName,
         isbn && `ISBN ${isbn}`, ...officialSources(record).map(item => item.url),
-        `${PUBLIC_ATLAS}aanbod/${encodeURIComponent(record.id)}/`].filter(Boolean).join('\n');
+        publicItemUrl(record)].filter(Boolean).join('\n');
     }
     return [record.title,
       ...(record.providerName ? [`Aanbieder: ${record.providerName}`] : []),
       ...(publicationDate(record) ? [`Publicatiedatum: ${dateLabel(publicationDate(record))}`] : []),
       ...officialSources(record).map(item => `${item.label || 'Officiële bron'}: ${item.url}`),
-      `AI & Onderwijs Atlas Nederland: ${PUBLIC_ATLAS}aanbod/${encodeURIComponent(record.id)}/`
+      `AI & Onderwijs Atlas Nederland: ${publicItemUrl(record)}`
     ].join('\n');
   }
   async function copySourceCitation(record) {
@@ -2608,7 +2608,7 @@
         const record = publicRecordsById.get(panel.dataset.lessonId);
         const lesson = record.lessonStart;
         const text = [lesson.question, lesson.learningGoal && 'Leerdoel: ' + lesson.learningGoal, lesson.task, lesson.reflection,
-          `Lesstart van de AI & Onderwijs Atlas Nederland: ${publicItemUrl(record)}`,
+          `Lesstart van de AI & Onderwijs Atlas Nederland: ${PUBLIC_ATLAS}#item/${encodeURIComponent(record.id)}`,
           `Lesmateriaal van ${record.providerName}: ${lesson.sourceUrl}`].filter(Boolean).join('\n\n');
         await copyTextWithFallback(button, text, panel.querySelector('.lesson-feedback'), panel.querySelector('.lesson-copy'),
           'Klasopdracht en bronlinks gekopieerd.', 'De opdracht is geselecteerd. Kopieer de tekst om deze te delen.');
@@ -3744,6 +3744,7 @@
         ${funding ? '' : sourceLinks}
         ${sources.length ? '<button class="btn secondary copy-citation" type="button" data-copy-citation>Kopieer bronvermelding</button><div id="citation-fallback" hidden><label for="source-citation">Bronvermelding om te kopiëren</label><textarea id="source-citation" rows="8" readonly></textarea></div>' : ''}
         <button class="btn secondary share-item" type="button" data-share-item>Deel dit item</button>
+        <input type="url" aria-label="Vaste link naar deze kaart" data-item-url readonly hidden>
         ${record.offerCategory === 'materials' ? `<a href="aanbod/${encodeURIComponent(record.id)}/#delen">Deellinks voor LinkedIn en WhatsApp</a>` : ''}
         <p id="detail-feedback" class="action-feedback" aria-live="polite"></p>
         <aside class="item-contribution"><h3>Klopt deze informatie nog?</h3><p>Help mee met een correctie of aanvulling.</p><a class="btn secondary" href="#bijdragen?item=${encodeURIComponent(record.id)}">Fout of aanvulling doorgeven</a></aside>
@@ -3769,14 +3770,21 @@
     document.querySelectorAll('.related-cards a[href^="#item/"], .lesson-options a[href^="#item/"]').forEach(link => link.onclick = () => sessionSet('atlas.lastSearch', lastSearch));
     const copy = document.querySelector('[data-copy-citation]');
     if (copy) copy.onclick = () => copySourceCitation(record);
-    document.querySelector('[data-share-item]').onclick = async () => {
+    const shareButton = document.querySelector('[data-share-item]');
+    shareButton.onclick = async () => {
       const feedback = document.querySelector('#detail-feedback');
-      const url = record.offerCategory === 'materials' ? PUBLIC_ATLAS + 'aanbod/' + encodeURIComponent(record.id) + '/' : location.href;
-      try {
-        if (navigator.share) await navigator.share({ title: record.title, text: record.description || record.title, url });
-        else if (navigator.clipboard) { await navigator.clipboard.writeText(url); feedback.textContent = 'Link gekopieerd.'; }
-        else feedback.textContent = 'Kopieer de URL uit de adresbalk om dit item te delen.';
-      } catch (error) { if (error?.name !== 'AbortError') feedback.textContent = 'Delen lukte niet. Kopieer de URL uit de adresbalk.'; }
+      const field = document.querySelector('[data-item-url]');
+      const url = publicItemUrl(record);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: record.title, text: record.description || record.title, url });
+          return;
+        } catch (error) {
+          if (error?.name === 'AbortError' || !shareButton.isConnected) return;
+        }
+      }
+      await copyTextWithFallback(shareButton, url, feedback, field,
+        'Link gekopieerd.', 'Kopieer de geselecteerde link naar deze kaart.');
     };
   }
 

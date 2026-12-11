@@ -2460,12 +2460,32 @@ test('each flat and grouped result opens an email draft with its own public item
       const body = email.searchParams.get('body');
       assert.ok(body.includes(expected.title));
       assert.ok(body.includes(`Aanbieder: ${expected.providerName}`));
-      assert.ok(body.endsWith(`https://aionderwijsatlas.nl/#item/${expected.id}`));
+      assert.ok(body.endsWith(`https://aionderwijsatlas.nl/aanbod/${expected.id}/`));
       assert.ok(!/localhost|atlas-no-count|sector=|theme=/.test(body));
       assert.ok(card.includes('aria-label="Delen via e-mail:'));
     }
     assert.ok(html.includes('aria-label="Delen via e-mail: AI &amp; onderwijs: &quot;café&quot;'));
   }
+});
+
+test('sharing an offer keeps its permanent link available when copying is blocked and respects cancellation', async () => {
+  const item = record('deelbare-kaart');
+  const button = { isConnected: true };
+  const field = { hidden: true, focus() {}, select() { this.selected = true; } };
+  const feedback = {};
+  const main = { querySelectorAll: () => [] };
+  const elements = { main, '[data-share-item]': button, '[data-item-url]': field, '#detail-feedback': feedback };
+  const document = { querySelector: key => elements[key] || {}, querySelectorAll: () => [] };
+  const navigator = { share: async () => { throw Object.assign(new Error(), { name: 'AbortError' }); } };
+  load([item], '#item/' + item.id, { document, navigator }).renderDetail(item.id);
+  await button.onclick();
+  assert.equal(field.hidden, true);
+  assert.equal(feedback.textContent, undefined);
+  delete navigator.share;
+  await button.onclick();
+  assert.equal(field.hidden, false);
+  assert.equal(field.selected, true);
+  assert.equal(field.value, 'https://aionderwijsatlas.nl/aanbod/deelbare-kaart/');
 });
 
 test('source citations preserve official references without inventing authors or publication dates', () => {
@@ -2774,7 +2794,7 @@ test('themed results and meeting sheets both include every matching record', () 
   for (const item of matching) {
     assert.ok(html.includes(item.title));
     assert.ok(html.includes(item.sourceUrls[0].url));
-    assert.ok(html.includes(`https://aionderwijsatlas.nl/#item/${item.id}`));
+    assert.ok(html.includes(`https://aionderwijsatlas.nl/aanbod/${item.id}/`));
   }
   for (const item of [excluded, unverified, differentTheme]) assert.ok(!html.includes(item.id));
   assert.ok(!/2099|Broncontrole|Waarom zie ik dit/.test(html));

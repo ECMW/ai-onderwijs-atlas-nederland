@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Een materiaal doorgeven aan een collega
+
+Een hbo-docent zoekt op ‘Eurostat’ en wil de gevonden oefening per e-mail aan een collega aanraden. De e-mail uit de zoekresultaten verwees naar de interactieve startpagina met een fragment. Een ontvanger kon de oefening met JavaScript openen. Bij het uitlezen van de gedeelde link was alleen de algemene titel van de Atlas zichtbaar.
+
+De e-mail, de deelfunctie op de aanbodkaart en de links in het overlegblad gebruiken nu het vaste adres van de gekozen vermelding. De ontvanger vindt daar de titel, de maker en de bron. Als delen of kopiëren niet beschikbaar is, kan de bezoeker op de kaart de vaste link selecteren en zelf kopiëren.
+
+Op 390 en 1280 pixels is vóór en na gecontroleerd welk adres de e-mail bevat en welke titel de ontvanger zonder JavaScript krijgt. De Eurostat-oefening leverde op beide breedtes haar eigen titel en bron. Op dezelfde breedtes zijn toetsenbordbediening, handmatig kopiëren, deellinks bij dubbele vergroting en de klikbare link in het afgedrukte overlegblad als PDF gecontroleerd.
+
+Of dit meer bezoekers oplevert is nog onbekend. Controleer bij een bevestigde verwijzing vanuit een opleiding of lezers de materiaalpagina bereiken en doorklikken naar de maker. Bij e-mail kan de herkomst ontbreken.
+
 ## 11 december 2026 · Vindbaarheid van de Atlas meten
 
 Bij de proef met de vijf sectorpagina’s ontbrak toegang tot de zoekprestaties. De startpagina bevat nu de verificatietag van Google voor de HTTPS-versie van de Atlas. De tag werkt ook zonder JavaScript. Na publicatie controleert de beheerder in Search Console of Google het eigendom bevestigt en of er zoekgegevens beschikbaar zijn.
