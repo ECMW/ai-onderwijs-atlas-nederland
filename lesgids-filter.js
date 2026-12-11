@@ -130,7 +130,11 @@
     const keywords = queryGroups(normalize(query?.value));
     let worksheetCount = 0;
     for (const item of cards) {
-      item.link.setAttribute('href', item.id + '?' + context + '&groep=' + encodeURIComponent(item.group));
+      const group = '&groep=' + encodeURIComponent(item.group);
+      let href = item.id;
+      if (item.worksheet) href += '?' + context + group;
+      else if (params.size) href += selectionHash(params) + group;
+      item.link.setAttribute('href', href);
       const matchesOtherFilters = !invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
         (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
         (!users.length || users.some(user => item.users.includes(user))) &&
@@ -185,8 +189,9 @@
     if (advancedFields.some(field => field.value.trim())) advanced.open = true;
     update();
     if (params.getAll('groep').length === 1 && params.getAll('kaart').length === 1) {
+      const slug = params.get('kaart');
       const target = cards.find(item => !item.card.hidden && item.group === params.get('groep') &&
-        item.id.replace(/^\.\.\/#(?:item\/)?/, '') === params.get('kaart'));
+        item.id === (item.worksheet ? '../#' + slug : '../aanbod/' + slug + '/'));
       if (target) focusHeading(target.card.querySelector('h3'));
     }
   }

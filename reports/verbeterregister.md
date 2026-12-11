@@ -1,5 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Vanuit de lesgids rechtstreeks naar het materiaal
+
+Een hbo-docent zoekt een oefening om bronnen te controleren en wil de gevonden leskaart delen. In de publieke lesgids openden 174 kaartlinks de interactieve startpagina. Voor alle 169 verschillende materialen bestond al een vaste aanbodpagina. De lesgids verwijst nu bij zowel lesstarts als materialen van makers direct naar die pagina. De bestaande links naar de oorspronkelijke bronnen blijven bereikbaar.
+
+In de browser is de Eurostat-oefening van European AI Tools vóór en na de wijziging op 390 en 1280 pixels geopend. In de kandidaatversie lukten ook toetsenbordbediening, inzoomen, het leerlingblad openen, terugkeren naar dezelfde gefilterde kaart en doorklikken naar de maker. Bij delen en herladen bleef het materiaaladres vrij van de zoekwoorden. Zonder JavaScript wezen alle 174 kaartlinks naar een bestaande pagina met het juiste canonieke adres en een bronlink.
+
+Of meer docenten de Atlas via zoekmachines vinden, is nog onbekend. Vergelijk na twee even lange perioden van vier onderwijsweken de beschikbare zoekklikken en bezoeken die op materiaalpagina’s beginnen. Kijk apart of bezoekers de bron bij de maker openen. Houd rekening met de gewijzigde route vanuit de lesgids en met de schoolvakanties.
+
 ## 11 december 2026 · Zien wat een gedeeld materiaal oplevert
 
 De drie materiaallinks in een LinkedIn-post landden op vaste aanbodpagina’s. De Atlas telde op die pagina’s geen bezoek of bronkeuze. Ook een docent die een materiaal in WhatsApp aanbeval, had geen herkenbare deellink. Dit is op de publieke editie in de browser vastgesteld. Eerdere aankomsten op die pagina’s zijn niet te reconstrueren.

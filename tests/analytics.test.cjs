@@ -216,18 +216,17 @@ test('the lesson directory shares the historical visit path and gates only with 
 
 function materialLink(id, title, href) {
   return {href,textContent:title,dataset:{atlasUsage:'lesson-open',atlasItemId:id,atlasItemTitle:title},
-    closest:() => ({querySelector:() => ({getAttribute:() => '../#item/' + id})})};
+    closest:() => ({querySelector:() => ({getAttribute:() => '../aanbod/' + id + '/'})})};
 }
 const selectLink = (app, link) => app.fire('click',{isTrusted:true,button:0,target:{closest:() => link}});
 const materialRequests = app => app.requests.map(req => new URL(req.url).searchParams).filter(params => params.get('p').startsWith('materiaal-'));
 
 test('lesson directory selections keep official material counts without transmitting filter text or return links', () => {
-  const canonical = '../#item/les-een';
+  const canonical = '../aanbod/les-een/';
   for (const [href, accepted] of [
-    [canonical, true], [canonical + '?van=lesgids&sector=VO&doel=PRIVATE+lesdoel', true],
-    [canonical + '?van=lesgids&terug=https%3A%2F%2Fexample.org', false],
-    [canonical + '?van=lesgids&van=anders', false], [canonical + '?van=anders', false],
-    ['https://example.org/' + canonical + '?van=lesgids', false], ['../#item/andere-les?van=lesgids', false]
+    [canonical, true], [canonical + '#selectie?sector=VO&doel=PRIVATE+lesdoel&groep=vo', true],
+    [canonical + '?doel=PRIVATE', false], [canonical + 'ander#selectie?groep=vo', false],
+    ['https://example.org/' + canonical + '#selectie?groep=vo', false], ['../aanbod/andere-les/#selectie?groep=vo', false]
   ]) {
     const link = materialLink('les-een', 'Publieke brontitel', 'https://example.org/materiaal');
     link.closest = () => ({querySelector:() => ({getAttribute:() => href})});

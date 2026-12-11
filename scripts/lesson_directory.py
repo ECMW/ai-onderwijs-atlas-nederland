@@ -97,7 +97,7 @@ def lesson_card(record, sector_group=None):
     <p><strong>Nabespreking</strong> {escape(lesson['reflection'])}</p>
   </details>
   <p><a href="{escape(lesson['sourceUrl'])}" data-atlas-usage="lesson-open"{material_attributes}>{escape(title)}</a>{attribution}</p>
-  <a class="directory-card-link" href="../#item/{record_id}">Bekijk de leskaart<span class="directory-sr"> bij {escape(record['title'])}</span></a>
+  <a class="directory-card-link" href="../aanbod/{record_id}/">Bekijk de leskaart<span class="directory-sr"> bij {escape(record['title'])}</span></a>
 </article>"""
 
 
@@ -121,7 +121,7 @@ def material_card(record, sectors, sources):
     <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div>{duration_fact(record.get("sourceMinutes"))}</dl>
   {practical_note}
   <p>{' · '.join(links)}</p>
-  <a class="directory-card-link" href="../#item/{record_id}">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>
+  <a class="directory-card-link" href="../aanbod/{record_id}/">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>
 </article>"""
 
 
