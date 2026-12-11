@@ -1,5 +1,11 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Vindbaarheid van de Atlas meten
+
+Bij de proef met de vijf sectorpagina’s ontbrak toegang tot de zoekprestaties. De startpagina bevat nu de verificatietag van Google voor de HTTPS-versie van de Atlas. De tag werkt ook zonder JavaScript. Na publicatie controleert de beheerder in Search Console of Google het eigendom bevestigt en of er zoekgegevens beschikbaar zijn.
+
+De eerstvolgende proef is een zoekvraag met veel vertoningen en weinig klikken naast de gevonden Atlas-pagina leggen. De gemiddelde positie en de periode helpen beoordelen of de titel en beschrijving een verbetering verdienen. Zoekgegevens blijven buiten dit register.
+
 ## 11 december 2026 · AI-lesmateriaal vinden voor de eigen onderwijssector
 
 Een leerkracht zoekt lesmateriaal over AI voor de basisschool en wil het overzicht delen. Op telefoon en desktop hield de selectie voor het basisonderwijs de algemene titel van de lesgids. De sector stond alleen achter het hekje in de URL. Dat gold ook voor de andere vier sectoren. Google adviseert gewone links voor afzonderlijke inhoud die vindbaar moet zijn. [Google Search Central over navigatie met JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
