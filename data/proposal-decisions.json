@@ -1273,6 +1273,48 @@
       "decision": "rejected",
       "decidedAt": "2026-12-09T08:35:00+01:00",
       "reason": "THCS 2027 richt zich op transformatie van zorgsystemen en bevat op de officiële callpagina geen specifieke AI-onderwijscomponent."
+    },
+    {
+      "proposalId": "proposal-be52fc3fe519e774",
+      "evidenceHash": "d6281260679e0f7a33f15ff8d1e69e37154d68137b943de9326a570b824db3b3",
+      "decision": "accepted",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De overzichtswijziging wees op nieuwe SIA-rondes. KIEM AI 2027 is op de primaire detailpagina gecontroleerd en als afzonderlijke open AI-call toegevoegd; de andere brede rondes leverden geen aparte AI-onderwijsvermelding op."
+    },
+    {
+      "proposalId": "proposal-d7243a3600c0d701",
+      "evidenceHash": "093c0387d9b3887b3b6b601281f3d6529a6f0d0e0afefe6d581eaad8f30b79d0",
+      "decision": "rejected",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De wijziging is rotatie van het brede Erasmus+-deadlineoverzicht. De toegevoegde centrale acties zijn niet specifiek voor AI-onderwijs en onderbouwen geen correctie van een bestaand Atlas-record."
+    },
+    {
+      "proposalId": "proposal-8e23d75c8f6a74b9",
+      "evidenceHash": "9f0a4392899a271f81c7c7945134c3458d6d92608af04f735d168ecc99460541",
+      "decision": "rejected",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De tweede SIA-wijziging weerspiegelt paginering en rotatie van het open-rondesoverzicht. De relevante KIEM AI-call is rechtstreeks gecontroleerd en afzonderlijk toegevoegd; dit aggregaatsignaal vraagt geen extra recordwijziging."
+    },
+    {
+      "proposalId": "proposal-fa6590d73e89c130",
+      "evidenceHash": "30a8a319f520ac47dd0057562501576580dfaef58d536902de1a25227aadd737",
+      "decision": "accepted",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De nieuwe NKO-deadline hoort bij Scholarship of Teaching and Learning 2026. De canonieke detailpagina, voorwaarden, bedragen en deadline zijn gecontroleerd en de ronde is voorwaardelijk passend toegevoegd."
+    },
+    {
+      "proposalId": "proposal-36ec28e37a0b0ce3",
+      "evidenceHash": "d8352a23cc8d0552a6d08f6b38777ebf9d76dd4a277164c4ab0eea36b4ef6441",
+      "decision": "rejected",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De rechtstreekse SURF Communities-pagina is bereikbaar, actief en toont recente inhoud. Het verdwijnsignaal komt door rotatie van de SURF-homepage; het bestaande record is herbevestigd."
+    },
+    {
+      "proposalId": "proposal-be7f3861cf7cff96",
+      "evidenceHash": "749f41c2041ce46ed202948b96fddcc8ccb6e4f406617b7c294c1df599b944f1",
+      "decision": "accepted",
+      "decidedAt": "2026-12-11T14:05:00+01:00",
+      "reason": "De officiële detailpagina is nog bereikbaar, maar bevestigt dat het vragenuur op 8 december 2026 is verstreken. Het doelrecord is daarom gearchiveerd zonder de bron te verwijderen."
     }
   ]
 }
