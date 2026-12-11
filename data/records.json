@@ -12107,10 +12107,10 @@
     "title": "Onderwijs en AI Workshops",
     "recordType": "training",
     "legacyType": "Training",
-    "subtype": null,
+    "subtype": "Workshops op locatie en op aanvraag voor docententeams",
     "organizationIds": [],
     "providerName": "Radboud Universiteit",
-    "description": "Reeks van drie workshops waarin docenten AI-bewustzijn, onderwijsontwerp en verantwoord gebruik van generatieve AI vertalen naar een concreet verbeterplan.",
+    "description": "Docenten werken in een workshop aan AI-bewustzijn bij studenten, hun onderwijsontwerp of afspraken over het gebruik van generatieve AI. Elke bijeenkomst duurt drie uur. Een team kan ook een workshop over een eigen vraag aanvragen.",
     "purpose": "Docenten praktisch ondersteunen bij aanpassing van hun onderwijs aan generatieve AI.",
     "audiences": [
       "Docenten"
@@ -12124,15 +12124,15 @@
       "Implementatie en adoptie"
     ],
     "status": "available",
-    "availabilityText": "Op aanvraag en via geplande reeksen",
+    "availabilityText": "De geplande workshops in Nijmegen zijn gratis. Lunch is niet inbegrepen. Voor een eigen teamsessie vermeldt de universiteit geen afzonderlijk tarief.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-07-21",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Officiële bron",
+        "label": "Bekijk workshops, voorbereiding en inschrijving bij Radboud",
         "url": "https://www.ru.nl/over-ons/agenda/onderwijs-en-ai-workshops",
         "sourceType": "official"
       }
@@ -12141,8 +12141,8 @@
     "parentIds": [],
     "childIds": [],
     "geographicScope": "Nederland",
-    "accessType": "public",
-    "costType": "unknown",
+    "accessType": "registration_required",
+    "costType": "free",
     "fundingAmount": null,
     "fundingDeadline": null,
     "applicationOpenDate": null,
@@ -12150,11 +12150,12 @@
     "fundingMin": null,
     "fundingMax": null,
     "totalBudget": null,
-    "eligibility": null,
+    "eligibility": "Bereid het aangegeven deel van de zelfstudiemodule voor. Het inschrijfformulier vraagt een student- of personeelsnummer en een faculteit. De voertaal is Engels, tenzij iedereen Nederlands spreekt. Vraag als externe docent vooraf of u kunt deelnemen.",
     "applicantTypes": [],
     "callStatus": null,
     "recurrence": null,
     "language": [
+      "en",
       "nl"
     ],
     "keywords": [
@@ -12169,8 +12170,24 @@
         "date": "2026-07-21",
         "type": "added",
         "summary": "Toegevoegd in gecontroleerde inhoudstranche 3."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "Kosten, taal, voorbereiding, drie geplande bijeenkomsten en inschrijving bij Radboud gecontroleerd. Een eigen teamsessie kan op aanvraag."
       }
-    ]
+    ],
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Geplande workshops gratis · 3 uur · Student- of personeelsnummer nodig · Prijs voor maatwerk onbekend",
+      "startDates": [
+        "2027-03-30",
+        "2027-05-13",
+        "2027-06-22"
+      ]
+    },
+    "verificationNote": "De data van de drie workshops zijn afzonderlijk gecontroleerd in het programma en in de zichtbare editieopties van het inschrijfformulier. Deelnemen van buiten de instelling en het tarief voor een eigen groep zijn niet bevestigd.",
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "vu-workshop-ai-in-onderwijs",
@@ -40958,10 +40975,10 @@
   {
     "recordType": "funding_call",
     "legacyType": "Call",
-    "status": "open_call",
+    "status": "archived",
     "startDate": null,
     "endDate": null,
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-11",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -40971,7 +40988,7 @@
     "fundingMin": null,
     "fundingMax": null,
     "totalBudget": null,
-    "callStatus": "open_call",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "nl",
@@ -41003,15 +41020,11 @@
       "Beleid en governance",
       "Praktijkvoorbeelden"
     ],
-    "status": "archived",
-    "callStatus": "closed",
     "availabilityText": "Gesloten. De officiële Npuls-pagina noemde 6 december 2026 als uiterste inzenddatum voor sessievoorstellen.",
     "publicationDate": null,
-    "lastVerified": "2026-12-07",
-    "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "SURF en Npuls — sessievoorstel voorbereiden en insturen",
+        "label": "SURF en Npuls — gesloten oproep voor sessievoorstellen",
         "url": "https://pretalx.surf.nl/richting-verantwoorde-inzet-ai-2026/cfp",
         "sourceType": "official"
       },
@@ -41045,8 +41058,7 @@
       "governance"
     ],
     "notes": "De oproep selecteert inhoudelijke bijdragen voor het programma. Het gaat om een sessievoorstel; de organisatoren kondigen hierbij geen subsidie aan.",
-    "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële Npuls-pagina is op 7 december 2026 gecontroleerd en noemt 6 december 2026 als uiterste inzenddatum. Pretalx was tijdens deze controle niet bereikbaar; de eerder geverifieerde sluitingstijd en tijdzone zijn daarom niet opnieuw bevestigd.",
+    "verificationNote": "Het SURF-loket vermeldt dat voorstellen gesloten zijn. Npuls bevestigt 6 december 2026 als uiterste inzenddatum. De bijeenkomst van 4 februari 2027 heeft een andere datum dan de inzenddeadline.",
     "changeHistory": [
       {
         "date": "2026-11-23",
@@ -41057,6 +41069,11 @@
         "date": "2026-12-07",
         "type": "updated",
         "summary": "Status bijgewerkt naar gesloten nadat de officiële uiterste inzenddatum was verstreken."
+      },
+      {
+        "date": "2026-12-11",
+        "type": "updated",
+        "summary": "Sluiting bij SURF en Npuls bevestigd. Dubbele velden voor status en verificatie samengevoegd met behoud van de bestaande archiefstatus."
       }
     ]
   },
@@ -44881,5 +44898,149 @@
         "summary": "Opgenomen na controle van de fictieve ordercasus, antwoordfeedback, begeleidersinstructie en werkkaart bij de maker."
       }
     ]
+  },
+  {
+    "id": "uu-drieluik-ai-workshops",
+    "title": "Drieluik AI-workshops",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Afzonderlijk aan te vragen workshops voor docenten",
+    "organizationIds": [
+      "universiteit-utrecht"
+    ],
+    "providerName": "Universiteit Utrecht",
+    "description": "Docententeams kunnen met trainers van de Universiteit Utrecht aan de slag met generatieve AI, afspraken met studenten of het herzien van een toets. In de toetsworkshop onderzoeken docenten aan de hand van eigen toetsmateriaal waar hun toets kwetsbaar is.",
+    "purpose": "Met het docententeam afspraken maken over AI of toetsen aanpassen aan de leerdoelen.",
+    "audiences": [
+      "Docenten"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "status": "available",
+    "availabilityText": "De workshops staan in het docentontwikkelaanbod. Teams kunnen via ‘Workshops aanvragen’ een of meer sessies afspreken. Duur en kosten staan niet op de aanbodpagina.",
+    "eligibility": "Voor docententeams. Gebruik bij de toetsworkshop eigen toetsmateriaal. Vraag de universiteit naar de mogelijkheden voor uw team en de benodigde accounts.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Per workshop of als reeks aan te vragen · Tarief onbekend"
+    },
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de drie workshops en de aanvraagroute bij de Universiteit Utrecht",
+        "url": "https://www.uu.nl/onderwijs/centre-for-academic-teaching-and-learning/drieluik-ai-workshops",
+        "sourceType": "official"
+      }
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "teamtraining",
+      "onderwijsontwerp",
+      "toetsontwerp",
+      "docententeam",
+      "GenAI",
+      "CAT"
+    ],
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker noemt drie afzonderlijke workshops met begeleiders en een aanvraagroute voor teams. De bredere overzichtspagina voor Utrechtse docenten staat al apart in de Atlas.",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Workshop, doelgroep, deelnamevoorwaarden en aanvraagroute bij de aanbieder gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "van-dillen-ai-workshop-docenten",
+    "title": "AI-workshop voor docenten",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Workshop voor docententeams en vakgroepen",
+    "organizationIds": [],
+    "providerName": "Dimitri van Dillen",
+    "description": "Docenten vergelijken een eigen lesopdracht met een AI-variant en bepalen welke aanpassingen bij het leerdoel passen. Het team bespreekt ook wat studenten zelf moeten doen en hoe zij AI en bronnen vermelden.",
+    "purpose": "AI-uitkomsten beoordelen op juistheid en bruikbaarheid voor een eigen les of opdracht.",
+    "audiences": [
+      "Docenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO",
+      "HBO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "availabilityText": "De aanbieder maakt een prijsopgave op basis van de invulling, duur, voorbereiding en locatie.",
+    "eligibility": "Voor docententeams en vakgroepen in vo, mbo en hbo. Neem een les, opdracht of feedbackvraag mee. Stem vooraf apparatuur, accounts en ervaring met de aanbieder af.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Betaald · Prijs op aanvraag · Duur en groepsgrootte in overleg"
+    },
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-11",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de workshop en vraag een prijsopgave aan",
+        "url": "https://www.dimitrivandillen.nl/workshop-ai-voor-docenten/",
+        "sourceType": "official"
+      }
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "paid",
+    "costType": "paid",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "teamtraining",
+      "vakgroep",
+      "feedback",
+      "studiedag",
+      "lesontwerp"
+    ],
+    "commercialStatus": "commercial",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Opdracht, sectoren, afspraken over accounts, kosten op aanvraag en bereikbaarheid van de contactpagina gecontroleerd. Geen aanvraag verstuurd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-11",
+        "type": "added",
+        "summary": "Workshop, doelgroep, deelnamevoorwaarden en aanvraagroute bij de aanbieder gecontroleerd."
+      }
+    ],
+    "commercialEvidence": {
+      "url": "https://www.dimitrivandillen.nl/workshop-ai-voor-docenten/",
+      "note": "De aanbieder biedt de workshop zelf aan voor boeking en verstrekt een prijsopgave op basis van de gevraagde invulling, duur, voorbereiding en locatie.",
+      "checkedOn": "2026-12-11"
+    }
   }
 ]
