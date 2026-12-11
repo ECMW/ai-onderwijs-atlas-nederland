@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Wie begeleidt de workshop voor mijn team?
+
+Een schoolleider zoekt een gratis AI-workshop voor het schoolteam. Op de editie van 11 december gaf ‘gratis teamscholing’ in po, mbo, hbo en wo geen resultaat. De [broncontrole van de scholingsvormen](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/284) maakte de begeleide [NOLAI-workshops](https://www.ru.nl/over-ons/nieuws/nolai-kalender-2026-2027-voor-leraren-en-andere-onderwijsprofessionals) en twee pakketten voor eigen gebruik vindbaar. De inschrijving voor 11 februari in Dordrecht opende. NOLAI adviseert met minstens twee collega’s te komen.
+
+Daarna liet de browserproef een tweede probleem zien. Bij ‘gratis teamscholing met begeleiding PO’ vond de Atlas alleen een gratis trainingspakket waarvan de externe begeleiding extra kost. Het woord ‘begeleiding’ werd als losse zoekterm gelezen. ‘Gratis workshop voor mijn team in het basisonderwijs’ gaf geen resultaat.
+
+De zoekfunctie herkent nu een teamworkshop, ook in de woorden ‘workshop voor ons team’. Bij ‘met begeleiding’ of ‘onder begeleiding’ kiest ze de bestaande filter voor een begeleider. Bij ‘zonder begeleiding’ toont ze materiaal om zelf een sessie te geven. Op 390 en 1280 pixels kwam bij de eerste zoekvraag alleen NOLAI terug. De tweede vraag gaf op beide breedtes drie mogelijkheden. Een vraag naar gratis begeleiding in het hbo blijft terecht leeg zolang alleen materiaal voor eigen gebruik is bevestigd.
+
+Deze kleine aanpassing gebruikt de bestaande gegevens en filters voor alle vijf sectoren. Een aparte agenda met workshopdata zou bij elke wissel onderhoud vragen. Bij de brede zoekvraag zijn er nu drie resultaten voor po, vier voor vo, twee voor mbo en één voor zowel hbo als wo. Voor mbo, hbo en wo gaat het om materiaal voor een eigen sessie. De aantallen beschrijven het aanbod in de Atlas. Of schoolleiders het verschil herkennen en een passende sessie kiezen, moet nog blijken. Laat als volgende proef een mbo-teamleider zonder aanwijzingen een gratis sessie kiezen en benoemen wie de begeleiding verzorgt.
+
+Op 320, 390 en 1280 pixels zijn de zoekroute, het toetsenbord, 200% zoom, een gekopieerde selectie en het afdrukbare overlegblad gecontroleerd. De uitgelichte lesgids leidde via mbo en ‘bestelling’ naar [de oefening van Siem’s World](https://aionderwijsatlas.nl/aanbod/siems-world-mag-ai-deze-bestelling-doorzetten/). De drie keuzes, feedback en afdrukbare werkkaart zijn bij de maker beproefd. Het vorige onderwerp opende de eigen toetsvraag. De aandacht voor het beoordelen van AI-toepassingen in het [Regieplan Digitalisering en AI](https://www.tweedekamer.nl/downloads/document?id=2026D64147) past bij de al gekozen vergelijking van dicteren en transcriberen op 21 december. Er is geen sterker signaal voor een andere keuze.
+
 ## 8 december 2026 · Een studiedag vinden voor een schoolteam
 
 Een VO-schoolleider zoekt vanaf de startpagina gratis begeleiding voor een team. Op de publieke editie leverden ‘studiedag’ en ‘gratis teamscholing’ nul resultaten op. ‘Teamscholing’ opende alle 64 scholingsvermeldingen. Van de acht gratis, beschikbare VO-trainingen stond de begeleide Kennisnet-sessie als achtste. De bronlink op de interactieve kaart begon bij 1822 pixels op telefoon en 1784 op desktop. Bij Fontys gaf de kaart de novembereditie van een doorlopende cursus als afgelopen weer.

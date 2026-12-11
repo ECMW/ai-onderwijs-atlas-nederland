@@ -126,8 +126,10 @@
     { terms: ['lesmateriaal', 'lesmaterialen', 'lespakket', 'werkblad'], type: 'materials', fallback: 'les' },
     { terms: ['toets', 'toetsen', 'tentamen', 'examen'], action: /\b(?:herontwerp|herontwerpen|ontwerp|ontwerpen|herzie|herzien|aanpassen|pas)\b/, type: 'materials,knowledge', theme: 'Toetsing en examinering', keyword: 'toets' },
     { terms: ['teamafspraken', 'schoolafspraken', 'afspraken maken', 'afspraken over ai'], theme: 'Beleid en governance', keyword: 'afspraken' },
-    { terms: ['zelf een teamsessie geven', 'zelf een studiedag geven', 'zelf een studiedag organiseren', 'workshopkit', 'trainerskit'], type:'Training', scholingsvorm:'Zelf een teamsessie geven' },
-    { terms: ['studiedag', 'studiedagen', 'teamscholing', 'teamtraining', 'team scholen', 'training voor mijn team', 'training voor ons team', 'scholing voor mijn team', 'scholing voor ons team'], type: 'Training', scholingsvorm: TEAM_FORMATS },
+    { terms: ['zelf een teamsessie geven', 'zelf een teamworkshop geven', 'zelf een studiedag geven', 'zelf een studiedag organiseren', 'workshopkit', 'trainerskit'], type:'Training', scholingsvorm:'Zelf een teamsessie geven' },
+    { terms: ['studiedag', 'studiedagen', 'teamscholing', 'teamtraining', 'team scholen', 'teamworkshop', 'teamworkshops',
+      'training voor mijn team', 'training voor ons team', 'scholing voor mijn team', 'scholing voor ons team',
+      'workshop voor mijn team', 'workshop voor ons team', 'workshop voor het team'], type: 'Training', scholingsvorm: TEAM_FORMATS },
     { terms: ['zelfstudie'], type: 'Training', scholingsvorm: 'Zelfstudie' }
   ];
   const REQUEST_WORDS = new Set([
@@ -955,9 +957,18 @@
     if (practice) {
       if (practice.type) found.type.push(practice.type);
       if (practice.scholingsvorm) {
-        const guided = practice.scholingsvorm === TEAM_FORMATS && phrasePresent(residual, 'met begeleider');
-        found.scholingsvorm.push(guided ? 'Met begeleider' : practice.scholingsvorm);
-        if (guided) consume('met begeleider');
+        let format = practice.scholingsvorm;
+        if (format === TEAM_FORMATS) {
+          const guidance = residual.match(/\b(?:(?:met|zonder) (?:begeleiding|(?:een )?(?:begeleider|trainer))|onder begeleiding)\b/);
+          if (guidance) {
+            format = guidance[0].startsWith('zonder ') ? 'Zelf een teamsessie geven' : 'Met begeleider';
+            consume(guidance[0]);
+          } else if (practice.terms.some(term => phrasePresent(residual, 'begeleide ' + term))) {
+            format = 'Met begeleider';
+            consume('begeleide');
+          }
+        }
+        found.scholingsvorm.push(format);
       }
       if (practice.theme) found.theme.push(practice.theme);
       practice.terms.forEach(consume);

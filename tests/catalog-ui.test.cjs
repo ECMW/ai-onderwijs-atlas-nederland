@@ -2079,6 +2079,36 @@ test('team queries distinguish a facilitated session, a workshop kit and individ
   assert.equal(api.practicalDateRows(recurring, false, '2027-06-01')[0][1], 'Informeer bij de aanbieder');
 });
 
+test('team workshops respect the requested guidance, sector, cost and search terms', () => {
+  const api = load(JSON.parse(fs.readFileSync(path.join(__dirname, '../data/records.json'), 'utf8')));
+  const guided = 'nolai-professionaliseringskalender-ai-2026-2027';
+  const kit = 'eerlijk-over-ai-ai-coach-opleiding-open-source';
+  const ids = criteria => api.recordsForCriteria(criteria).map(item => item.id);
+  for (const q of ['gratis teamscholing met begeleiding PO', 'gratis teamworkshop met een begeleider voor het basisonderwijs',
+    'gratis AI-workshop voor ons team met een trainer PO', 'gratis teamworkshop onder begeleiding PO', 'gratis begeleide teamscholing PO']) {
+    const result = api.criteriaForQuery(q);
+    assert.equal(result.scholingsvorm, 'Met begeleider', q);
+    assert.equal(result.q, '');
+    assert.equal(result.cost, 'Gratis');
+    assert.equal(result.sector, 'PO');
+    assert.ok(ids(result).includes(guided));
+    assert.ok(!ids(result).includes(kit));
+  }
+  const both = api.criteriaForQuery('gratis workshop voor mijn team in het basisonderwijs');
+  assert.ok(ids(both).includes(guided) && ids(both).includes(kit));
+  for (const q of ['gratis teamscholing zonder begeleiding PO', 'zelf een teamworkshop geven PO']) {
+    const own = api.criteriaForQuery(q);
+    assert.equal(own.scholingsvorm, 'Zelf een teamsessie geven');
+    assert.ok(ids(own).includes(kit) && !ids(own).includes(guided));
+  }
+  const manual = api.criteriaForQuery('teamworkshop met begeleiding mbo privacy', {sector:'HBO'});
+  assert.equal(manual.sector, 'HBO');
+  assert.match(manual.theme, /Privacy/);
+  assert.equal(api.criteriaForQuery('workshop voor leerlingen').q, 'workshop voor leerlingen');
+  assert.equal(api.criteriaForQuery('begeleiding bij stage').q, 'begeleiding bij stage');
+  assert.equal(api.criteriaForQuery('teamworkshop met trainersopleiding').q, 'trainersopleiding');
+});
+
 test('ordinary training searches preserve visible words and find named trainers', () => {
   const api = load();
   for (const q of ['workshops', 'trainers', 'trainingen', 'workshop', 'trainer']) {
