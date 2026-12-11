@@ -85,22 +85,17 @@ class SourceDocument(quality._SourceText):
     """Use the same prose exclusion rules as intake, plus H1 and visible links."""
     def __init__(self):
         super().__init__()
-        self.headings = []
+        self.main_headings = []
+        self.article_headings = []
         self.links = []
         self.heading = None
         self.link = None
-        self.has_main = False
-
-    def visible(self):
-        return not any(excluded or tag == "head" for tag, excluded in self.stack)
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
         if not self.visible():
             return
-        if tag in {"main", "article"}:
-            self.has_main = True
-        if tag == "h1" and any(t in {"main", "article"} for t, _ in self.stack):
+        if tag == "h1" and (self.in_main() or self.in_article()):
             self.heading = []
         if tag == "a":
             self.link = {"url": dict(attrs).get("href", ""), "parts": []}
@@ -115,7 +110,8 @@ class SourceDocument(quality._SourceText):
 
     def handle_endtag(self, tag):
         if tag == "h1" and self.heading is not None:
-            self.headings.append(re.sub(r"\s+", " ", "".join(self.heading)).strip())
+            headings = self.main_headings if self.in_main() else self.article_headings
+            headings.append(re.sub(r"\s+", " ", "".join(self.heading)).strip())
             self.heading = None
         if tag == "a" and self.link is not None:
             self.links.append({"url": self.link["url"], "label": " ".join(self.link["parts"])})
@@ -138,7 +134,8 @@ def page_from_html(url: str, html: str, final_url: str | None = None) -> Page:
     parser = SourceDocument()
     parser.feed(html)
     title, body = parser.result()
-    return Page(url, final_url or url, title or "", body, parser.headings, parser.links, parser.has_main)
+    headings = parser.main_headings if parser.has_main else parser.article_headings
+    return Page(url, final_url or url, title or "", body, headings, parser.links, parser.has_main or bool(parser.article_parts))
 
 
 def safe_fetch_public_url(url: str, timeout: int = 12) -> Page:

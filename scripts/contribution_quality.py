@@ -168,6 +168,7 @@ class _PublicRedirectHandler(urllib.request.HTTPRedirectHandler):
 class _SourceText(HTMLParser):
     """Keep source prose separate from navigation, URLs and executable markup."""
     excluded = {"script", "style", "nav", "header", "footer", "aside", "form", "noscript", "template"}
+    excluded_roles = {"navigation", "banner", "contentinfo", "complementary", "form", "search"}
     void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
     blocks = {"p", "div", "section", "article", "main", "li", "h1", "h2", "h3", "h4", "h5", "h6", "br"}
 
@@ -176,13 +177,28 @@ class _SourceText(HTMLParser):
         self.stack = []
         self.title_parts = []
         self.body_parts = []
+        self.article_parts = []
         self.main_parts = []
+        self.has_main = False
+
+    def visible(self):
+        return not any(excluded or tag == "head" for tag, excluded, _ in self.stack)
+
+    def in_main(self):
+        return any(main for _, _, main in self.stack)
+
+    def in_article(self):
+        return any(tag == "article" for tag, _, _ in self.stack)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        excluded = tag in self.excluded or "hidden" in attrs or attrs.get("aria-hidden") == "true"
+        role = (attrs.get("role") or "").strip().lower()
+        excluded = tag in self.excluded or role in self.excluded_roles or "hidden" in attrs or attrs.get("aria-hidden") == "true"
         if tag not in self.void:
-            self.stack.append((tag, excluded))
+            main = tag == "main" or role == "main"
+            self.stack.append((tag, excluded, main))
+            if main and self.visible():
+                self.has_main = True
         if tag in self.blocks:
             self.handle_data("\n")
 
@@ -199,16 +215,18 @@ class _SourceText(HTMLParser):
                 break
 
     def handle_data(self, text):
-        if any(tag == "title" for tag, _ in self.stack):
+        if any(tag == "title" for tag, _, _ in self.stack):
             self.title_parts.append(text)
-        elif not any(excluded or tag == "head" for tag, excluded in self.stack):
+        elif self.visible():
             self.body_parts.append(text)
-            if any(tag in {"main", "article"} for tag, _ in self.stack):
+            if self.in_main():
                 self.main_parts.append(text)
+            elif self.in_article():
+                self.article_parts.append(text)
 
     def result(self):
         title = re.sub(r"\s+", " ", "".join(self.title_parts)).strip() or None
-        body = "".join(self.main_parts or self.body_parts)
+        body = "".join(self.main_parts if self.has_main else (self.article_parts or self.body_parts))
         body = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in body.splitlines() if line.strip())
         return title, body
 

@@ -99,6 +99,17 @@ class OfficialDiscoveryTests(unittest.TestCase):
         self.assertIsNone(proposal)
         self.assertTrue(reasons)
 
+    def test_title_and_text_come_from_the_same_landmark(self):
+        article = "<article><h1>Andere activiteit</h1></article>"
+        for content in ['<main><h1>Werksessie</h1></main>', '<div role="main"><h1>Werksessie</h1></div>']:
+            for markup in (article + content, content + article):
+                document = discovery.page_from_html(URL, markup)
+                self.assertEqual(document.headings, ["Werksessie"])
+                self.assertEqual(document.body, "Werksessie")
+        document = discovery.page_from_html(URL, article)
+        self.assertTrue(document.has_main)
+        self.assertEqual(document.headings, ["Andere activiteit"])
+
     def test_ambiguous_or_missing_main_title_is_review(self):
         for markup in ("<h1>Handreiking AI</h1><p>" + SENTENCE + "</p>",
                        html(extra="<h1>Nog een titel</h1>")):

@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 11 december 2026 · Een werksessie vinden voor het eigen hbo-opleidingsteam
+
+Een hbo-team zoekt een begeleider om met eigen casussen over AI en toetsing te werken. De [HAN](https://www.han.nl/onderwijsondersteuning/leren-werken-met-ict/artificial-intelligence/professionaliseren-in-ai/) beschrijft zo’n werksessie. De eerdere broncontrole kreeg HTTP 200 maar las alleen een kort artikel over een andere workshop. Daardoor ontbrak de werksessie in de Atlas. Dit is gereproduceerd met de broncontrole. De bezoekersroute is op 320, 390 en 1280 pixels beproefd.
+
+De broncontrole herkent zowel een HTML-hoofdelement als een zichtbaar element met de toegankelijkheidsrol `main`. Titel en tekst worden in hetzelfde deel van de pagina gezocht. Zonder zo’n hoofdgedeelte blijft de bestaande terugval op artikelen of paginatekst mogelijk. Tests met een los artikel, een lege hoofdtekst, menu’s, zijbalken en verborgen inhoud beperken het risico dat informatie bij de verkeerde activiteit terechtkomt. Deze gedeelde aanpassing voorkomt een aparte uitzondering of handmatige controle voor iedere aanbieder met deze paginaopbouw.
+
+De bronproef voor de HAN slaagt nu. Opname loopt via de afzonderlijke gegevensroute. De HAN vraagt actuele casussen vooraf en deelname per opleiding of met een grote afvaardiging. Tarief en toelating van externe teams blijven onbekend. Bij het zoeken naar **gratis** begeleide teamscholing telden we in de huidige publieke selectie één resultaat voor po, twee voor vo, nul voor mbo en hbo en één voor wo. De onderzochte externe alternatieven gaven geen grond om die laatste twee sectoren een gratis optie te beloven. De gratis Vlaamse workshop in Leuven was bijvoorbeeld al op [9 december](https://www.vlajo.org/index.php/evenementen/workshop-hoger-onderwijs-or-ai-in-de-aula-van-kennis-naar-toepassing).
+
+De volgende proef is vanaf het hbo-resultaat de groepsvoorwaarde en contactroute terugvinden en nagaan of de vermelding ook bij onderwijsteams buiten de HAN bruikbaar blijkt. Er is geen nieuwe aanleiding voor een wijziging van de komende uitlichting.
+
 ## 11 december 2026 · Een begeleide workshop vinden en de deelname controleren
 
 Een docent in het wo zoekt een workshop met een begeleider. Bij ‘workshop met begeleider wo’ gaf de Atlas na [de gegevensronde](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/286) nog een downloadmodule van Jisc en een hulpmiddel voor lesanalyse. Dezelfde vraag met het woord ‘team’ vond wel de twee begeleide workshops. Dit verschil is in de browser vastgesteld.
