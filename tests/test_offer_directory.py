@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from offer_directory import BASE_URL, generate_offer_directory, offer_content, read_public_projection
+from lesson_directory import generate_lesson_directory
 from material_alternatives import classroom_alternatives
 
 
@@ -28,7 +29,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
-        if tag == "a":
+        if tag == "a" and "href" in fields:
             self.links.append(fields["href"])
         elif tag == "link" and fields.get("rel") == "canonical":
             self.canonical = fields["href"]
@@ -138,11 +139,29 @@ class OfferDirectoryTests(unittest.TestCase):
             self.assertEqual(index.canonical, BASE_URL + "aanbod/")
             self.assertEqual(json.loads(index.schemas[0])["@type"], "CollectionPage")
             self.assertIn("index.json", index.links)
+            self.assertIn("../lesmateriaal/", index.links)
             self.assertEqual(index.scripts, [])
             ids = {r["id"] for r in projection["records"]}
-            self.assertEqual({link[:-1] for link in index.links if link.endswith("/") and link != "../"}, ids)
+            self.assertEqual({link[:-1] for link in index.links if link.endswith("/") and not link.startswith("../")}, ids)
             self.assertEqual({p.parent.name for p in directory.glob("*/index.html")}, ids)
             expected = {BASE_URL, index.canonical, BASE_URL + "lesmateriaal/"}
+            generate_lesson_directory(ROOT, site / "lesmateriaal/index.html")
+            guide = Page(site / "lesmateriaal/index.html")
+            for code in ("PO", "VO", "MBO", "HBO", "WO"):
+                slug = code.lower()
+                sector = Page(site / "lesmateriaal" / slug / "index.html")
+                self.assertIn(f"./{slug}/", guide.links)
+                self.assertEqual(sector.canonical, f"{BASE_URL}lesmateriaal/{slug}/")
+                self.assertEqual(sector.open_graph["og:url"], sector.canonical)
+                self.assertEqual(json.loads(sector.schemas[0])["@type"], "CollectionPage")
+                self.assertEqual(sector.scripts, ["../../analytics.js"])
+                self.assertIn(f"../#selectie?sector={code}", sector.links)
+                material_ids = [link.split("/")[-2] for link in sector.links if link.startswith("../../aanbod/")]
+                self.assertTrue(material_ids)
+                self.assertEqual(len(material_ids), len(set(material_ids)))
+                for record_id in material_ids:
+                    self.assertIn(f"../aanbod/{record_id}/", guide.links)
+                expected.add(sector.canonical)
             expected.update(BASE_URL + "lesmateriaal/leerling/" + key.removeprefix("werkblad-") + "/"
                             for key in projection.get("worksheets", {}))
             for record in projection["records"]:
@@ -177,7 +196,8 @@ class OfferDirectoryTests(unittest.TestCase):
             site = root / "site"
             (root / "scripts").mkdir()
             (root / "data").mkdir()
-            for name in ("scripts/offer_page.html", "platform.css", "brand.css", "offer-directory.css"):
+            for name in ("scripts/offer_page.html", "platform.css", "brand.css", "offer-directory.css",
+                         "analytics.js", "material-share.js"):
                 shutil.copyfile(ROOT / name, root / name)
             record = {"id": "proef", "title": "A & B <test>", "description": '</script><b>"test"</b>',
                       "sourceUrls": [{"sourceType": "official", "url": "https://www.example.org/?a=1&b=2", "label": "A & B"},
@@ -198,8 +218,15 @@ class OfferDirectoryTests(unittest.TestCase):
             neighbor = site / "aanbod/eigen/index.html"
             neighbor.parent.mkdir()
             neighbor.write_text("Handmatig bestand", encoding="utf-8")
+            material = dict(record, offerCategory="materials", status="available", sectors=["VO"])
+            project([material, dict(material, id="archief", sectors=["PO"], status="archived")])
+            guide_path = site / "lesmateriaal/vo/index.html"
+            self.assertIn("../../aanbod/proef/", Page(guide_path).links)
+            self.assertFalse((site / "lesmateriaal/po/index.html").exists())
             project([])
             self.assertFalse(page_path.exists())
+            self.assertFalse(guide_path.exists())
+            self.assertNotIn("lesmateriaal/vo/", (site / "atlas-sitemap.xml").read_text(encoding="utf-8"))
             self.assertTrue(neighbor.exists())
             self.assertNotIn("proef", (site / "atlas-sitemap.xml").read_text(encoding="utf-8"))
             for invalid in ([record, record], [dict(record, id="../concept")]):

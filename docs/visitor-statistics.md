@@ -179,7 +179,7 @@ De controles vóór publicatie blijven ook dit JavaScriptbestand strikt validere
 Tests simuleren de verzoeken lokaal;
 er worden geen fictieve bezoeken naar een echte teller gestuurd.
 
-De startdocumenten, `lesmateriaal/` en vaste materiaalpagina’s mogen op het eigen domein en het oorspronkelijke GitHub Pages-projectpad tellen, ook met `index.html`.
+De startdocumenten, de lesgids met de vijf sectoroverzichten en de vaste materiaalpagina’s mogen op het eigen domein en het oorspronkelijke GitHub Pages-projectpad tellen, ook met `index.html`. Bezoeken aan sectoroverzichten gebruiken hetzelfde vaste telpad als de lesgids.
 Het startdocument vereist een werkende Atlas, de lesgids zijn directorymarkering en een materiaalpagina een gepubliceerde materiaalcode die bij het pad past. Do Not Track, Global Privacy Control,
 `navigator.webdriver`, verborgen documenten, prerendering en iframes zijn uitgesloten. Eigen bezoeken
 kunnen per opening worden overgeslagen met `?atlas-no-count=1` vóór de hash.
