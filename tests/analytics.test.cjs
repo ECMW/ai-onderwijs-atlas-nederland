@@ -11,7 +11,7 @@ function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now =
   navigator = {}, status = 'ready', blocked = false, embedded = false, prerendering = false,
   directory = false, directoryLinks = [], records = [], empty = false, visibilityState = 'visible', referrer = 'https://private.example/?secret=PRIVATE',
   navigation = {type:'navigate',loadEventStart:500}, fetchSupported = true, detail = null, hits = false,
-  footerDisclosure = true } = {}) {
+  footerDisclosure = true, material = null } = {}) {
   const requests = [], notices = [], listeners = [];
   const dom = {directory,empty,detail,hits};
   let time = Date.parse(now);
@@ -22,6 +22,11 @@ function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now =
     ATLAS_RECORDS: {records},
     document: {
       readyState: 'loading', prerendering, visibilityState, referrer,
+      addEventListener: (name, fn) => listeners.push({name, fn}),
+      removeEventListener: (name, fn) => {
+        const index = listeners.findIndex(item => item.name === name && item.fn === fn);
+        if (index >= 0) listeners.splice(index, 1);
+      },
       createElement: () => ({ append() {} }),
       querySelectorAll: selector => selector.includes('article a[data-atlas-item-id]') ? directoryLinks : [],
       querySelector: selector => {
@@ -32,6 +37,7 @@ function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now =
           notices.push(item);
         }};
         if (selector === 'main[data-atlas-lesson-directory]') return dom.directory && {};
+        if (selector === 'main[data-atlas-public-material]') return material;
         if (selector === '[data-atlas-search-hits]') return dom.hits ? {} : null;
         if (selector === '[data-atlas-material-detail]') return dom.detail;
         return selector === '[data-atlas-empty-search]' && dom.empty ? {} : null;
@@ -272,6 +278,61 @@ test('material choices use only the public canonical code and title and deduplic
 });
 
 const updateHref = 'https://aionderwijsatlas.nl/?via=linkedin-update';
+
+test('public material visits count on the historic path and attribute real maker choices', () => {
+  const id = 'amai-voorbeeld';
+  const href = 'https://aionderwijsatlas.nl/aanbod/' + id + '/';
+  const maker = {href:'https://example.org/kaart'};
+  const material = {dataset:{atlasPublicMaterial:id, atlasMaterialTitle:'Kaart voor teams'},
+    querySelectorAll:() => [maker]};
+  const click = (app,link=maker) => app.fire('click',{button:0,isTrusted:true,target:{closest:()=>link}});
+  for (const [suffix,referrer,channel] of [
+    ['?via=whatsapp&tekst=PRIVATE','', 'whatsapp'],
+    ['index.html?via=linkedin#delen','', 'linkedin'],
+    ['', 'https://www.linkedin.com/feed/PRIVATE', 'linkedin'],
+    ['', 'https://web.whatsapp.com/PRIVATE', 'whatsapp'],
+    ['?via=linkedin', 'https://web.whatsapp.com/', 'linkedin'],
+    ['', '', null], ['', 'https://fakelinkedin.com/PRIVATE', null],
+    ['?via=PRIVATE','', null], ['?via=linkedin&via=whatsapp','', null]
+  ]) {
+    const app = run({href:href+suffix,referrer,material,status:null});
+    assert.equal(new URL(app.requests[0].url).searchParams.get('p'), '/ai-onderwijs-atlas-nederland/');
+    const opening = ['materiaalbezoek-'+id];
+    if (channel) opening.push('deel-'+channel+'-open-'+id);
+    assert.deepEqual(app.events(),opening);
+    click(app,{href:maker.href});
+    app.fire('click',{button:0,isTrusted:false,target:{closest:()=>maker}});
+    assert.deepEqual(app.events(),opening);
+    click(app); click(app);
+    assert.deepEqual(app.events(),channel ? [...opening,'deel-'+channel+'-bron-'+id] : opening);
+    for (const request of app.requests) {
+      assert.doesNotMatch(request.url,/PRIVATE|example\.org|https%3A/i);
+      assert.equal(request.options.credentials,'omit');
+      assert.equal(request.options.referrerPolicy,'no-referrer');
+    }
+  }
+  const untagged = run({href, material, now:pilot});
+  click(untagged);
+  assert.ok(untagged.events().includes('materiaal-'+id));
+  for (const options of [{material:null},{href:href.replace(id,'ander')},{href:href+'?atlas-no-count=1'},
+    {href:'https://andere.example/aanbod/'+id+'/'},{navigator:{globalPrivacyControl:true}},
+    {navigator:{doNotTrack:'1'}},{navigator:{webdriver:true}},{embedded:true}]) {
+    assert.equal(run({href,material,status:null,...options}).requests.length,0);
+  }
+  for (const type of ['reload','back_forward']) {
+    const app = run({href:href+'?via=linkedin',material,navigation:{type}});
+    click(app);
+    assert.deepEqual(app.events(),[]);
+  }
+  const old = run({href:href+'?via=whatsapp',material});
+  old.fire('pagehide'); click(old);
+  assert.equal(old.events().some(event=>event.includes('-bron-')),false);
+  const background = run({href:href+'?via=whatsapp',material,visibilityState:'hidden'});
+  assert.equal(background.requests.length,0);
+  background.context.document.visibilityState = 'visible';
+  background.fire('visibilitychange'); background.fire('visibilitychange');
+  assert.deepEqual(background.events(),['materiaalbezoek-'+id,'deel-whatsapp-open-'+id]);
+});
 const updateEvents = app => app.events().filter(name => name.startsWith('linkedin-update-'));
 test('only a new visible canonical update-link visit starts the durable campaign', () => {
   for (const options of [

@@ -23,16 +23,13 @@ informatie en laat persoonsgegevens en vertrouwelijke details weg.
 
 ## Optionele bezoekersmeting
 
-Deze editie koppelt GoatCounter aan Eva's account `ecmw`. Eva heeft de publicatie
-op 9 september 2026 goedgekeurd. De accountinstellingen zijn gecontroleerd en opgeslagen:
-alleen Sessions verzamelen en dashboard privé. Op Eva's verzoek is alleen de
-openbare bezoekenteller aangezet. De homepage leest het geaggregeerde totaal
-en toont dit pas boven 200 gemeten bezoeken; de meting loopt onder deze grens door.
-De leesaanvraag geldt alleen voor het Atlas-pad, zonder cookies of verwijzer;
-dit registreert geen extra bezoek.
-De koppeling kan uit door `atlas-goatcounter-site` in `index.html` leeg te maken.
-Na publicatie vraagt de browser
-eenmaal per paginalading een telling aan voor het vaste Atlas-pad. Zoektermen,
+De Atlas gebruikt Eva’s private GoatCounter-dashboard met het profiel Sessions.
+De publieke editie toont geen bezoekenteller. De startpagina, lesgids en
+publieke materiaalkaarten gebruiken het vaste Atlas-pad voor de bezoektrend.
+Op materiaalkaarten worden de openbare materiaalcode en, indien beschikbaar,
+het vaste deellabel LinkedIn of WhatsApp gebruikt om openingen en een eerste
+klik op een officiële bron te tellen. Een link zonder label kan een herkenbare
+verwijzer van deze platforms hebben. De browser bepaalt het kanaal lokaal. Zoektermen,
 filters, URL-querystrings, fragmenten, verwijzende websites en opgeslagen
 profielvoorkeuren worden niet meegestuurd. De aanvraag sluit cookies en credentials
 uit en gebruikt geen browseropslag of extern JavaScript.
@@ -45,7 +42,6 @@ minimale accountinstellingen en controleer het actuele
 De website toont na activering een korte toelichting in de footer.
 
 Do Not Track, Global Privacy Control, automatische browsercontroles, lokale
-kopieën en ingesloten pagina's worden uitgesloten van de meting. Het openbare
-totaal blijft leesbaar voor bezoekers die niet gemeten willen worden. De teller is optioneel: een
+kopieën en ingesloten pagina's worden uitgesloten van de meting. Een
 geblokkeerd of mislukt meetverzoek beïnvloedt het aanbod en zoeken niet.
 Zie [de inrichting en telwijze](visitor-statistics.md).

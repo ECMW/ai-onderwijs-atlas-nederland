@@ -20,6 +20,9 @@ class Page(HTMLParser):
         self.canonical = None
         self.schemas = []
         self.headings = []
+        self.scripts = []
+        self.share_urls = []
+        self.open_graph = {}
         self.active = None
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -31,8 +34,15 @@ class Page(HTMLParser):
             self.canonical = fields["href"]
         elif tag == "script":
             if fields.get("type") != "application/ld+json":
-                raise AssertionError("Onverwacht uitvoerbaar script")
+                if "defer" not in fields or not fields.get("src"):
+                    raise AssertionError("Onverwacht uitvoerbaar script")
+                self.scripts.append(fields["src"].split("?v=")[0])
+                return
             self.active = self.schemas
+        elif tag == "input" and fields.get("type") == "url" and "readonly" in fields:
+            self.share_urls.append(fields["value"])
+        elif tag == "meta" and fields.get("property", "").startswith("og:"):
+            self.open_graph[fields["property"]] = fields["content"]
         elif tag == "h1":
             self.active = self.headings
 
@@ -128,6 +138,7 @@ class OfferDirectoryTests(unittest.TestCase):
             self.assertEqual(index.canonical, BASE_URL + "aanbod/")
             self.assertEqual(json.loads(index.schemas[0])["@type"], "CollectionPage")
             self.assertIn("index.json", index.links)
+            self.assertEqual(index.scripts, [])
             ids = {r["id"] for r in projection["records"]}
             self.assertEqual({link[:-1] for link in index.links if link.endswith("/") and link != "../"}, ids)
             self.assertEqual({p.parent.name for p in directory.glob("*/index.html")}, ids)
@@ -140,6 +151,11 @@ class OfferDirectoryTests(unittest.TestCase):
                     canonical = index.canonical + record["id"] + "/"
                     expected.add(canonical)
                     self.assertEqual(page.canonical, canonical)
+                    material = record.get("offerCategory") == "materials"
+                    self.assertEqual(page.scripts, ["../../material-share.js", "../../analytics.js"] if material else [])
+                    self.assertEqual(page.share_urls, [canonical + "?via=" + c for c in ("linkedin", "whatsapp")] if material else [])
+                    self.assertEqual(page.open_graph["og:url"], canonical)
+                    self.assertEqual(page.open_graph["og:title"], record["title"])
                     self.assertEqual(page.headings, [record["title"]])
                     self.assertIn("../../#item/" + record["id"], page.links)
                     self.assertIn("../../#bijdragen?item=" + record["id"], page.links)

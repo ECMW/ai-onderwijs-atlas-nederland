@@ -135,7 +135,9 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
     verified = date_markup(record.get("lastVerified"))
     if verified:
         facts.append(f'<div><dt>Bron gecontroleerd op</dt><dd>{verified}</dd></div>')
-    links = "".join(f'<li><a href="{escape(s["url"])}">{escape(s.get("label") or record["providerName"])}</a></li>' for s in sources)
+    material = record.get("offerCategory") == "materials"
+    marker = " data-material-source" if material else ""
+    links = "".join(f'<li><a href="{escape(s["url"])}"{marker}>{escape(s.get("label") or record["providerName"])}</a></li>' for s in sources)
     funding_note = "<p>Controleer de openstelling en de voorwaarden bij de aanbieder.</p>" if funding else ""
     practical = funding_section(record) if funding else ""
     lesson = record.get("lessonStart")
@@ -193,6 +195,7 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
       <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
     {"" if show_training_source else sources_section}
+    {share_material(record["id"]) if material else ""}
     {other_lessons}
     {practical if not funding else ""}
     <dl class="offer-facts">{''.join(facts)}</dl>{access_details}
@@ -200,13 +203,25 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
     return content, [source["url"] for source in sources]
 
 
-def render_page(template, title, description, canonical, content, schema_type, sources=()):
+def share_material(identifier):
+    rows = []
+    for channel, label in (("linkedin", "LinkedIn"), ("whatsapp", "WhatsApp")):
+        url = f"{CATALOGUE_URL}{identifier}/?via={channel}"
+        rows.append(f'<div><label>Link voor {label}<input type="url" readonly value="{escape(url)}"></label>'
+                    f'<button type="button" hidden aria-label="Kopieer link voor {label}">Kopieer</button></div>')
+    return ('<details class="material-share"><summary id="delen">Deel dit materiaal</summary>'
+            + "".join(rows) + '<p role="status"></p></details>')
+
+
+def render_page(template, title, description, canonical, content, schema_type, sources=(), material_id=None):
     schema = {"@context": "https://schema.org", "@type": schema_type, "url": canonical,
               "name": title, "description": description, "inLanguage": "nl"}
     if sources:
         schema["citation"] = list(sources)
     return template.substitute(
         title=escape(title), description=escape(description), canonical=escape(canonical), content=content,
+        material_marker=(f' data-atlas-public-material="{escape(material_id)}" data-atlas-material-title="{escape(title)}"'
+                         if material_id else ""),
         schema=json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
     )
 
@@ -233,11 +248,19 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     directory.mkdir(exist_ok=True, parents=True)
     source = Template((root / "scripts/offer_page.html").read_text(encoding="utf-8"))
 
-    def page_template(base, document_dir):
-        return Template(versioned_html(root, source.safe_substitute(base=base), document_dir=document_dir))
+    def page_template(base, document_dir, material=False):
+        scripts = (f'<meta name="atlas-goatcounter-site" content="ecmw">\n'
+                   f'  <script defer src="{base}/material-share.js"></script>\n'
+                   f'  <script defer src="{base}/analytics.js"></script>') if material else ""
+        footer = ('<footer><details><summary>Over de bezoekersmeting</summary>'
+                  '<div data-footer-notes></div></details></footer>') if material else ""
+        markup = source.safe_substitute(base=base, material_scripts=scripts, material_footer=footer)
+        return Template(versioned_html(root, markup, document_dir=document_dir))
 
     index_template = page_template("..", root / "aanbod")
     detail_template = page_template("../..", root / "aanbod/item")
+    material_template = (page_template("../..", root / "aanbod/item", material=True)
+                         if any(r.get("offerCategory") == "materials" for r in records) else None)
     index = render_page(index_template, "Aanbod van A tot Z",
                         "Vind materialen, hulpmiddelen, onderzoeken en financieringsmogelijkheden over AI in het Nederlandse onderwijs.",
                         CATALOGUE_URL, directory_content(records), "CollectionPage")
@@ -252,8 +275,10 @@ def generate_offer_directory(root: Path, site: Path) -> None:
         content, sources = offer_content(record, description, provider_terms, suggestions)
         path = directory / record["id"]
         path.mkdir(exist_ok=True)
-        page = render_page(detail_template, record["title"], description, f'{CATALOGUE_URL}{record["id"]}/',
-                           content, "WebPage", sources)
+        material = record.get("offerCategory") == "materials"
+        page = render_page(material_template if material else detail_template, record["title"], description,
+                           f'{CATALOGUE_URL}{record["id"]}/', content, "WebPage", sources,
+                           material_id=record["id"] if material else None)
         (path / "index.html").write_text(page, encoding="utf-8")
     write_catalogue_feed(directory / "index.json", records)
     write_sitemap(site, projection)
