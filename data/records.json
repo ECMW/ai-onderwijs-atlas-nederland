@@ -45888,5 +45888,372 @@
         "summary": "De module, de volledige prompt, de controle op dubbeltellingen en de nabespreking zijn gelezen. De gekoppelde spreadsheet was als Excelbestand bereikbaar."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigd Koninkrijk",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "cs4fn-intelligent-piece-of-paper",
+    "title": "The Intelligent Piece of Paper",
+    "providerName": "Teaching London Computing / CS4FN (Queen Mary University of London)",
+    "subtype": "Klassenspel met afdrukbare spelregels",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Informatica",
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "boter kaas en eieren",
+      "algoritme",
+      "spelregels volgen",
+      "zonder computer",
+      "unplugged",
+      "beslisregels",
+      "bordspel"
+    ],
+    "description": "Kan een vel papier boter-kaas-en-eieren spelen? Eén leerling kiest zelf de zetten. Een tweede leerling voert voor het papier steeds de voorgeschreven zet uit. Na het spel bespreekt de klas waar de beslissingen vandaan kwamen en aan wie je de intelligentie zou toeschrijven.",
+    "purpose": "Vanaf acht jaar ervaren hoe een algoritme een spel kan spelen door vaste instructies te volgen.",
+    "availabilityText": "Engelstalige docentengids met het speelvel op de laatste pagina. De makers rekenen op ongeveer 15 minuten en veronderstellen dat de spelers het spel kennen. De activiteit kan op papier.",
+    "verificationNote": "De activiteit van Peter McOwan en Paul Curzon vermeldt acht jaar en ouder, spelkennis en de tijdsindicatie. De rollen en de regels voor de vijf zetten staan in de pdf.",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de demonstratie van Paul Curzon",
+        "url": "https://teachinglondoncomputing.org/resources/inspiring-unplugged-classroom-activities/the-intelligent-piece-of-paper-activity/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de docentenuitleg en het speelvel op pagina 5 (pdf)",
+        "url": "https://teachinglondoncomputing.org/wp-content/uploads/2014/01/activity-intelligentpaper.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De activiteit van Peter McOwan en Paul Curzon vermeldt acht jaar en ouder, spelkennis en de tijdsindicatie. De rollen en de regels voor de vijf zetten staan in de pdf."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "universiteit-van-amsterdam"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "network-pages-wiskunde-achter-ai",
+    "title": "De wiskunde achter AI",
+    "providerName": "The Network Pages",
+    "subtype": "Vier lessen wiskunde D met syllabus en opgaven",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Wiskunde",
+      "Informatica"
+    ],
+    "keywords": [
+      "wiskunde D",
+      "5 vwo",
+      "matrices",
+      "neuraal netwerk",
+      "neurale netwerken",
+      "gradiënt",
+      "backpropagation",
+      "matrixvermenigvuldiging"
+    ],
+    "description": "Wat rekent een neuraal netwerk eigenlijk uit? Leerlingen in 5 vwo werken met matrices, partiële afgeleiden en het bijstellen van gewichten in een netwerk. Het pakket bevat vier lesplannen, vier presentaties en een syllabus van 40 pagina’s. De opgaven beginnen op pagina 35.",
+    "purpose": "De berekeningen achter een neuraal netwerk behandelen in wiskunde D.",
+    "availabilityText": "Het Nederlandstalige pakket is gratis te downloaden. De website noemt vier lessen van 90 minuten. Boven elk afzonderlijk lesplan staat 80 minuten. Les 1 veronderstelt kennis van vectorrekening.",
+    "notes": "De lessen zijn ontwikkeld door studenten van de Universiteit van Amsterdam, samen met een docent van het Hermann Wesselink College en de universitaire lerarenopleiding.",
+    "verificationNote": "Het zipbestand is geopend en op leesbaarheid gecontroleerd. De vier lesplannen, de titels van de vier presentaties en de opgaven in de syllabus zijn nagegaan. De twee tijdsaanduidingen zijn apart vermeld.",
+    "publicationDate": "2025-02-01",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de lesmodule, doelgroep en makers bij The Network Pages",
+        "url": "https://onderwijs.networkpages.nl/de-wiskunde-achter-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de vier lessen en de syllabus (zip)",
+        "url": "https://nicosstarreveld.github.io/Onderwijs-Communicatie/Projecten/WiskundeAI/Wiskunde_achter_AI.zip",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Het zipbestand is geopend en op leesbaarheid gecontroleerd. De vier lesplannen, de titels van de vier presentaties en de opgaven in de syllabus zijn nagegaan. De twee tijdsaanduidingen zijn apart vermeld."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "veiligonline-luisteroefening-nepbeller",
+    "title": "Luisteroefening: hang op!",
+    "providerName": "VeiligOnline.nl",
+    "subtype": "Interactieve luister- en leesoefening met feedback",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Burgerschap",
+      "Mediawijsheid"
+    ],
+    "keywords": [
+      "stemfraude",
+      "telefoonfraude",
+      "nepstem",
+      "oplichting",
+      "nepbeller",
+      "terugbellen",
+      "stemklonen",
+      "telefonische oplichting",
+      "geldzaken"
+    ],
+    "description": "Hoe reageer je als iemand met een vertrouwde stem dringend geld vraagt? Kies ‘Je kleinzoon in nood’, neem het fictieve gesprek op en hang op zodra je de situatie niet vertrouwt. Na afloop laat de oefening zien welke signalen in dit gesprek voorkomen en hoe je de identiteit van de beller via een bekend nummer controleert.",
+    "purpose": "In mbo-burgerschap oefenen met een onverwacht telefoontje en bespreken welke actie helpt bij mogelijke stemfraude.",
+    "availabilityText": "Gratis in de browser, zonder account. JavaScript is nodig. Deelnemers kunnen de gesprekken beluisteren of de tekst meelezen.",
+    "notes": "De aanbieder richt zich op een breed publiek. De Atlas selecteert deze casus voor mbo-burgerschap. De stemmen in de vijf nagespeelde gesprekken zijn met een computer gemaakt.",
+    "verificationNote": "De casus over een familielid, de beslisknop en de feedback na ophangen zijn in een mobiele browserweergave doorlopen. De deelnemer hoeft geen stemopname in te leveren.",
+    "sourceUrls": [
+      {
+        "label": "Speel of lees het gesprek ‘Je kleinzoon in nood’",
+        "url": "https://veiligonline.nl/tools/luisteroefening/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting van de maker over AI-stemfraude",
+        "url": "https://veiligonline.nl/ai-stemfraude/",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De casus over een familielid, de beslisknop en de feedback na ophangen zijn in een mobiele browserweergave doorlopen. De deelnemer hoeft geen stemopname in te leveren."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Toetsmakers",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Professionalisering"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Canada",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "western-ai-aware-assessment-strategies",
+    "title": "AI-Aware Assessment Strategies",
+    "providerName": "Western University – Centre for Teaching and Learning",
+    "subtype": "Invulbaar werkblad voor toetsontwerp",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "toets herontwerpen",
+      "toetsontwerp",
+      "toetsing",
+      "toets aanpassen",
+      "leerdoelen",
+      "toetsopdracht",
+      "bewijs van leren",
+      "beoordelen"
+    ],
+    "description": "Neem één bestaande toets mee. In het Word-werkblad beschrijf je wat studenten inleveren, wat je daaruit over hun leren wilt kunnen afleiden en wat je als beoordelaar belangrijk vindt. Daarna onderzoek je waar generatieve AI invloed kan hebben en welke onderdelen van de toets je wilt aanpassen.",
+    "purpose": "Een bestaande toets herontwerpen vanuit de kennis of vaardigheid die de student moet aantonen.",
+    "availabilityText": "De Engelstalige handleiding en het Word-bestand zijn gratis en zonder account te openen. Houd de beschrijving van een eigen toets bij de hand.",
+    "notes": "Ontwikkeld voor docenten in het Canadese hoger onderwijs. De Atlas selecteert de werkvorm voor Nederlandse hbo- en wo-docenten.",
+    "verificationNote": "De vier delen van het Word-bestand zijn gecontroleerd, waaronder de invultabel voor de eigen toets en de vragen over herontwerp.",
+    "sourceUrls": [
+      {
+        "label": "Lees de werkwijze van het Centre for Teaching and Learning",
+        "url": "https://teaching.uwo.ca/resources/generative-ai/ai-aware-assessment-strategies.html",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het invulbare werkblad (Word)",
+        "url": "https://teaching.uwo.ca/resources/generative-ai/AI-Aware-Assessment-Strategies-RESOURCE-.docx",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De vier delen van het Word-bestand zijn gecontroleerd, waaronder de invultabel voor de eigen toets en de vragen over herontwerp."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Studenten"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Duitsland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "goettingen-ai-disclosure-systematic-reviews"
+    ],
+    "id": "goettingen-ai-tools-research-disclosure-log",
+    "title": "AI tools for research: a disclosure log template for papers and theses",
+    "providerName": "University of Göttingen – AI Usage Cards",
+    "subtype": "Kopieerbaar onderzoekslogboek met vier ingevulde voorbeelden",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "logboek",
+      "AI-gebruik verantwoorden",
+      "onderzoekslogboek",
+      "transparantie",
+      "scriptie",
+      "proefschrift",
+      "documenteren",
+      "verantwoording",
+      "disclosure"
+    ],
+    "description": "Hoe reconstrueer je bij het schrijven van een artikel of scriptie waar AI heeft bijgedragen? Kopieer de tabel en noteer per taak onder meer het model, het invoermateriaal, welke uitvoer je gebruikte en wat een mens heeft gecontroleerd of gewijzigd. Vier voorbeelden tonen hoe dat werkt bij literatuur zoeken, kwalitatief coderen, analysecode en tekstredactie.",
+    "purpose": "Tijdens een onderzoeksproject een controleerbaar verslag van AI-gebruik opbouwen voor de latere verantwoording.",
+    "availabilityText": "Het Engelstalige sjabloon staat als tekst op de pagina. Kopieer het naar een eigen Markdown-bestand of neem de kolommen over in een spreadsheet. Geen account nodig.",
+    "notes": "Het sjabloon laat de onderzoeker ook vastleggen welk invoermateriaal is verwerkt en welke privacyafweging daarbij speelde.",
+    "verificationNote": "De tabelkop, de voorbeeldrij en de vier toepassingen zijn gecontroleerd. Dit logboek is een afzonderlijk materiaal naast de bestaande gids voor systematische reviews.",
+    "sourceUrls": [
+      {
+        "label": "Open het kopieerbare logboek en de vier voorbeelden",
+        "url": "https://aicards.uni-goettingen.de/ai-tools-for-research/",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De tabelkop, de voorbeeldrij en de vier toepassingen zijn gecontroleerd. Dit logboek is een afzonderlijk materiaal naast de bestaande gids voor systematische reviews."
+      }
+    ]
   }
 ]
