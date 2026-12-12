@@ -45113,5 +45113,77 @@
         "summary": "Werksessie en deelnamevoorwaarden gecontroleerd bij de HAN."
       }
     ]
+  },
+  {
+    "id": "exalo-mbokeuzedelen-k1499-ai",
+    "title": "Artificial intelligence: werken met generatieve AI",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Bewerkbaar onderwijsraamwerk",
+    "organizationIds": [],
+    "providerName": "Exalo Media – MBOkeuzedelen.nl",
+    "description": "Bewerkbare basis voor het mbo-keuzedeel K1499 met zes modules, veertig lessen, basispresentaties, opdrachten, BPV-opdrachten, voortgangstoetsen, antwoordmodellen en een docentenhandleiding. De docent vult vakinhoud, voorbeelden en praktijkbegeleiding zelf aan.",
+    "purpose": "Mbo-teams een aanpasbare structuur geven om studenten verantwoord met generatieve AI in de beroepspraktijk te laten oefenen.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Curriculumontwikkeling",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Gratis aan te vragen. De aanbieder koppelt de download na een afgeronde bestelling aan een persoonlijk account en verstuurt binnen 24 uur een inloglink. Per account kunnen maximaal twee keuzedelen worden aangevraagd.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "MBOkeuzedelen.nl – inhoud, toegang en licentie van K1499",
+        "url": "https://mbokeuzedelen.nl/lesmateriaal/k1499/",
+        "sourceType": "official"
+      }
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "rocva-f-werken-met-generatieve-ai-lespakket",
+      "boek-keuzedeel-generatieve-ai"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "K1499",
+      "keuzedeel",
+      "beroepspraktijk",
+      "BPV",
+      "portfolio",
+      "bewerkbaar lesmateriaal"
+    ],
+    "notes": "De maker noemt dit nadrukkelijk een onderwijsraamwerk en geen volledig uitgewerkte methode. De basispresentaties en opdrachten vragen vakinhoudelijke aanvulling, selectie en begeleiding door de docent. De bestanden vallen volgens de aanbiederspagina onder CC BY-NC-SA 4.0; bronvermelding, licentielink en vermelding van wijzigingen zijn vereist en commercieel hergebruik is uitgesloten. De accountgebonden ZIP is niet besteld of integraal gelezen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële detailpagina is volledig gelezen op maker, doelgroep, opbouw, aantallen onderdelen, BPV-koppeling, accountgebonden levering, maximum van twee keuzedelen per account en CC BY-NC-SA 4.0. De downloadbestanden zelf zijn niet geopend; aantallen en inhoudsbeschrijving zijn daarom bronclaims van de maker, geen inhoudelijke controle van ieder bestand.",
+    "commercialEvidence": {
+      "url": "https://mbokeuzedelen.nl/lesmateriaal/k1499/",
+      "note": "Exalo Media biedt via MBOkeuzedelen.nl gratis onderwijsraamwerken aan en verwijst voor examens naar een afzonderlijk eigen aanbod. Het K1499-raamwerk zelf wordt kosteloos geleverd onder CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-12"
+    },
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de officiële aanbiederspagina, toegang, hergebruikvoorwaarden en overlap met bestaande K1499-vermeldingen."
+      }
+    ]
   }
 ]
