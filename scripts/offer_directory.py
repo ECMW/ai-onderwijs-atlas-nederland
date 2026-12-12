@@ -246,17 +246,19 @@ def write_sitemap(site, projection, sector_codes=()):
     ElementTree.ElementTree(document).write(site / "atlas-sitemap.xml", encoding="utf-8", xml_declaration=True)
 
 
-def write_sector_guides(site, records, template):
+def write_sector_guides(site, records, worksheets, template):
     selections = defaultdict(list)
     for record, lesson, sources in guide_materials(records):
         lesson_sectors = set(lesson["sectors"]) if lesson else set()
         material_sectors = set(record.get("sectors", [])) if sources else set()
         for code in SECTOR_GUIDES.keys() & (lesson_sectors | material_sectors):
             selections[code].append((record, lesson if code in lesson_sectors else None))
+    sector_codes = []
     for code, (_, title) in SECTOR_GUIDES.items():
         path = site / "lesmateriaal" / code.lower() / "index.html"
         canonical = f"{BASE_URL}lesmateriaal/{code.lower()}/"
-        if code not in selections:
+        sheets = [(key, sheet) for key, sheet in worksheets.items() if code in sheet["sectors"]]
+        if code not in selections and not sheets:
             if (path.is_file() and not path.is_symlink() and path.resolve() == site.resolve() / path.relative_to(site)
                     and GENERATED_MARKER in path.read_text(encoding="utf-8")):
                 path.unlink()
@@ -271,11 +273,24 @@ def write_sector_guides(site, records, template):
                 classroom.append(f'<li>{link}{credit}<p>{escape(lesson["level"])} · {escape(lesson["question"])}</p></li>')
             else:
                 other.append(f'<li>{link}{credit}</li>')
+        handouts = []
+        for key, sheet in sorted(sheets, key=lambda item: title_key(item[1]["title"])):
+            slug = key.removeprefix("werkblad-")
+            name = escape(sheet["title"])
+            level = escape(sheet["level"])
+            handouts.append(
+                f'<li><a href="../leerling/{slug}/">{name}</a>'
+                f'<p>{level} · <a href="../../#{key}" aria-label="Docentversie bij {name}">Docentversie</a></p></li>')
         sections = "".join(f'<section><h2>{heading}</h2><ul>{"".join(items)}</ul></section>'
-                           for heading, items in (("Lesstarts voor de klas", classroom), ("Les- en werkmateriaal", other))
+                           for heading, items in (("Werkbladen van de Atlas", handouts),
+                                                  ("Lesstarts voor de klas", classroom), ("Les- en werkmateriaal", other))
                            if items)
-        count = "1 materiaal" if len(entries) == 1 else f"{len(entries)} materialen"
-        intro = f"Bekijk {count} met de naam van de maker en een link naar de oorspronkelijke bron."
+        intro = ""
+        if entries:
+            count = "1 materiaal" if len(entries) == 1 else f"{len(entries)} materialen"
+            intro = f"Bekijk {count} met de naam van de maker en een link naar de oorspronkelijke bron."
+        if sheets:
+            intro = (intro + " Open een leerlingblad van de Atlas om het te delen of af te drukken.").strip()
         example = next((lesson["question"] for _, lesson in entries if lesson and lesson["sectors"] == [code]), "")
         description = " ".join(filter(None, (title + ".", example, intro)))
         content = (f'<nav aria-label="Broodkruimel"><a href="../">Lesgids voor alle onderwijssectoren</a></nav>'
@@ -284,7 +299,8 @@ def write_sector_guides(site, records, template):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(render_page(template, title, description, canonical, content, "CollectionPage", sector_guide=True),
                         encoding="utf-8")
-    return selections.keys()
+        sector_codes.append(code)
+    return sector_codes
 
 
 def generate_offer_directory(root: Path, site: Path) -> None:
@@ -330,9 +346,9 @@ def generate_offer_directory(root: Path, site: Path) -> None:
                            material_id=record["id"] if material else None)
         (path / "index.html").write_text(page, encoding="utf-8")
     write_catalogue_feed(directory / "index.json", records)
-    sector_template = page_template("../..", root / "lesmateriaal/po", sector_guide=True) if any(
-        r.get("offerCategory") == "materials" for r in records) else None
-    sector_codes = write_sector_guides(site, records, sector_template)
+    worksheets = projection.get("worksheets", {})
+    sector_template = page_template("../..", root / "lesmateriaal/po", sector_guide=True)
+    sector_codes = write_sector_guides(site, records, worksheets, sector_template)
     write_sitemap(site, projection, sector_codes)
     # Rebuilding in place must also withdraw a page once its public record disappears.
     current = {record["id"] for record in records}
