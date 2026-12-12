@@ -45185,5 +45185,305 @@
         "summary": "Toegevoegd na controle van de officiële aanbiederspagina, toegang, hergebruikvoorwaarden en overlap met bestaande K1499-vermeldingen."
       }
     ]
+  },
+  {
+    "id": "onderwijskennis-kwaliteitskader-leermiddelen",
+    "title": "Kwaliteitskader leermiddelen",
+    "providerName": "Nationaal Kennisinstituut Onderwijs (NKO)",
+    "subtype": "Kwaliteitskader met praktijkkaart",
+    "description": "Met de praktijkkaart kiest je schoolteam een aanpak om een leermiddel te beoordelen, te kiezen of te ontwikkelen. In het kader staan vragen over AI. Op pagina 8 kijk je welk denkwerk leerlingen zelf blijven doen. Op pagina 15 beoordeel je of de lerarenhandleiding duidelijk maakt wanneer AI mag helpen.",
+    "purpose": "Samen bepalen of een leermiddel met AI past bij de leerdoelen en bij wat leerlingen zelfstandig moeten kunnen.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Curriculumontwikkeling"
+    ],
+    "subjects": [
+      "Leermiddelenkeuze"
+    ],
+    "keywords": [
+      "Onderwijskennis",
+      "leermiddel kiezen",
+      "leermiddelen vergelijken",
+      "praktijkkaart",
+      "lerarenhandleiding",
+      "gespecialiseerd onderwijs"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open het kader bij de vragen over AI-gebruik (pdf, pagina 8)",
+        "url": "https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/NKO-Kwaliteitskader-leermiddelen_WCAG.pdf#page=8",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de praktijkkaart voor je team (pdf)",
+        "url": "https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/Praktijkkaart-Kwaliteitskader-leermiddelen.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het kader en de praktijkkaart zijn gratis als pdf te openen.",
+    "notes": "Het NKO ontwikkelde het kader met SLO voor het primair, voortgezet en gespecialiseerd onderwijs. Alle scholen kunnen het gebruiken. In schooljaar 2026–2027 onderzoekt het ministerie het gebruik, onder meer in een begeleide pilot met scholen.",
+    "verificationNote": "De doelgroep, de drie gebruiksscenario’s op de praktijkkaart en de AI-criteria op pagina 8 en 15 zijn in de oorspronkelijke documenten gecontroleerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "nationaal-regieorgaan-onderwijsonderzoek-nro",
+      "slo"
+    ],
+    "status": "available",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De doelgroep, de drie gebruiksscenario’s op de praktijkkaart en de AI-criteria op pagina 8 en 15 zijn in de oorspronkelijke documenten gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "onderwijskennis-taal-in-alle-vakken-vo",
+    "title": "Taal in alle vakken in het voortgezet onderwijs",
+    "providerName": "Nationaal Kennisinstituut Onderwijs (NKO)",
+    "subtype": "Leidraad met een voorbeeld van feedback op schrijfwerk",
+    "description": "Hoe laat je leerlingen hun tekst verbeteren met een chatbot? Op pagina 24 van deze leidraad bespreken E. Stronks en M. van Oostendorp hoe leerlingen feedback op een onduidelijke zin of een ontbrekend argument kunnen wegen. De leerling beslist welke suggestie bij de eigen tekst past.",
+    "purpose": "Een schrijfopdracht in een vakles voorbereiden en afspreken hoe leerlingen chatbotfeedback beoordelen.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "Onderwijskennis",
+      "AI als feedbackmachine",
+      "chatbotfeedback",
+      "schrijfvaardigheid",
+      "schrijfopdracht",
+      "taalcoördinator",
+      "vakdocenten"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open ‘AI als feedbackmachine’ op pagina 24 van de leidraad (pdf)",
+        "url": "https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/taal_in_alle_vakken_vo.pdf#page=26",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de leidraad en de bijbehorende posters",
+        "url": "https://www.onderwijskennis.nl/kennisbank/leidraad-taal-in-alle-vakken",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De leidraad is gratis te lezen. De directe pdf-link opent bij ‘AI als feedbackmachine’.",
+    "notes": "De leidraad behandelt taal in alle vakken. De auteurs bespreken de mogelijkheden en onzekerheden van chatbotfeedback in het schrijfonderwijs.",
+    "verificationNote": "De publicatiedatum en auteurs zijn gecontroleerd bij Onderwijskennis. De passage staat op gedrukte pagina 24, het 26e blad van de pdf.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "nationaal-regieorgaan-onderwijsonderzoek-nro"
+    ],
+    "status": "available",
+    "publicationDate": "2026-11-26",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De publicatiedatum en auteurs zijn gecontroleerd bij Onderwijskennis. De passage staat op gedrukte pagina 24, het 26e blad van de pdf."
+      }
+    ]
+  },
+  {
+    "id": "onderwijskennis-ai-geletterdheid-voor-docenten",
+    "title": "AI-geletterdheid: kansen en uitdagingen voor docenten",
+    "providerName": "Nationaal Kennisinstituut Onderwijs (NKO)",
+    "subtype": "Overzichtsartikel met een online leergang",
+    "description": "Wat moeten docenten in jouw opleiding met AI kunnen? Kim Schildkamp en collega’s beschrijven hoe docenten AI-uitvoer beoordelen en welke kennis en vaardigheden dat vraagt. In de bijbehorende aflevering bespreken onderzoekers en een projectleider van ROC Mondriaan voorbeelden uit onderwijs en beroepspraktijk.",
+    "purpose": "Met het docententeam bepalen voor welke AI-vaardigheid verdere scholing nodig is.",
+    "audiences": [
+      "Docenten",
+      "Lerarenopleiders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering"
+    ],
+    "subjects": [
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "Onderwijskennis",
+      "AI-geletterdheid van docenten",
+      "deskundigheidsbevordering",
+      "teamscholing",
+      "AI-GO",
+      "digitale kansen voor het vervolgonderwijs"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees het overzichtsartikel op Onderwijskennis",
+        "url": "https://www.onderwijskennis.nl/kennisbank/ai-geletterdheid-kansen-en-uitdagingen-voor-docenten",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de eerste aflevering van de leergang van NKO en Npuls",
+        "url": "https://www.onderwijskennis.nl/kennisbank/online-leergang-aflevering-1-ai-geletterdheid-uitdagingen-en-kansen-voor-docenten",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het overzichtsartikel is gratis online te lezen. Onderwijskennis biedt de video aan via YouTube.",
+    "notes": "Het artikel bouwt voort op het AI-GO!-raamwerk. De gekoppelde aflevering hoort bij de leergang Digitale kansen voor het vervolgonderwijs.",
+    "verificationNote": "De auteurs, het publicatiemoment, de sectoren en de onderdelen over docentprofessionalisering zijn gecontroleerd. De afleveringspagina noemt de sprekers en bevat de videospeler.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "nationaal-regieorgaan-onderwijsonderzoek-nro"
+    ],
+    "status": "available",
+    "publicationDate": "2026-09-07",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-go-raamwerk-voor-ai-geletterdheid"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De auteurs, het publicatiemoment, de sectoren en de onderdelen over docentprofessionalisering zijn gecontroleerd. De afleveringspagina noemt de sprekers en bevat de videospeler."
+      }
+    ]
+  },
+  {
+    "id": "onderwijskennis-slimmer-leren-met-ai",
+    "title": "Slimmer leren met AI",
+    "providerName": "Mieke Nauta (Hanzehogeschool)",
+    "subtype": "Praktijkvoorbeeld van onderzoek in vier hbo-opleidingen",
+    "description": "Hoe onderzoek je wat studenten met AI doen tijdens een vak? Mieke Nauta beschrijft hoe vier docenten in het commerciële domein AI in een bestaand vak opnamen. Het team combineerde gesprekken met bedrijven, vragenlijsten, studentendagboeken en groepsgesprekken om zicht te krijgen op het leerproces.",
+    "purpose": "Een evaluatie van AI-gebruik in een eigen hbo-vak ontwerpen en passende informatie verzamelen bij studenten, docenten en het werkveld.",
+    "audiences": [
+      "Docenten",
+      "Onderzoekers",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "HBO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Lesgeven en leren met AI",
+      "Praktijkvoorbeelden"
+    ],
+    "subjects": [
+      "Onderwijsonderzoek"
+    ],
+    "keywords": [
+      "Onderwijskennis",
+      "onderwijsontwerp",
+      "evaluatie",
+      "studentendagboek",
+      "focusgroep",
+      "werkveld",
+      "commerciële opleidingen",
+      "SoTL"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees de onderzoeksaanpak en evaluatie van Mieke Nauta op Onderwijskennis",
+        "url": "https://www.onderwijskennis.nl/kennisbank/slimmer-leren-met-ai",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het praktijkverslag is gratis online te lezen.",
+    "notes": "De auteur meldt dat weinig studenten beide vragenlijsten invulden. Daarom kregen de groepsgesprekken meer gewicht in de evaluatie.",
+    "verificationNote": "Auteurschap, afbakening tot vier opleidingen, dataverzameling en beperkte respons zijn in het praktijkverslag gecontroleerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "nationaal-regieorgaan-onderwijsonderzoek-nro"
+    ],
+    "status": "available",
+    "publicationDate": "2025-10-07",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Auteurschap, afbakening tot vier opleidingen, dataverzameling en beperkte respons zijn in het praktijkverslag gecontroleerd."
+      }
+    ]
   }
 ]
