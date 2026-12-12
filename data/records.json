@@ -45515,5 +45515,378 @@
         "summary": "Zoektermen toegevoegd voor de bezoekerstaak AI-gebruik evalueren."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "generation-ai-basislessen-6-8"
+    ],
+    "id": "generation-ai-zelfrijdende-auto-scratch",
+    "title": "Design je eigen zelfrijdende auto!",
+    "providerName": "Generation AI",
+    "subtype": "Scratch-opdracht voor 9–12 jaar",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "keywords": [
+      "zelfrijdende auto",
+      "programmeren",
+      "Scratch",
+      "sensor",
+      "radar",
+      "algoritme",
+      "auto programmeren",
+      "basisonderwijs"
+    ],
+    "description": "Hoe laat je een auto op de weg blijven? Leerlingen openen een startproject in Scratch, laten de auto bewegen en voegen een radar toe die de weg detecteert. Ze kiezen een startpunt en testen of hun programma de auto langs de baan stuurt.",
+    "purpose": "Bij een les over zelfrijdende auto's onderzoeken hoe een zelfgeschreven regel het gedrag van een voertuig bepaalt.",
+    "availabilityText": "Opdracht en startproject zijn openbaar te openen. Leerlingen werken met Scratch in de browser op een computer met internet.",
+    "notes": "Dit is de afzonderlijke programmeeruitdaging uit de les Verantwoord gebruik voor 9–12 jaar. Leerlingen programmeren regels voor de auto. De 120 minuten van de aanbieder gelden voor de hele les. De aparte link naar het steen-papier-schaarspel in de handleiding komt op een bedrijfshomepage uit.",
+    "verificationNote": "De opdracht, de Nederlandstalige docentenhandleiding, de leeftijdsroute en het gelinkte startproject zijn bij de makers gecontroleerd.",
+    "sourceUrls": [
+      {
+        "label": "Open de Nederlandstalige opdracht (pdf, één pagina)",
+        "url": "https://www.elearning.generation-ai.eu/wp-content/uploads/2022/11/Advanced_Challenge_RUG_NL.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het bijbehorende startproject in Scratch",
+        "url": "https://scratch.mit.edu/projects/243547455/editor/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de les en de docentenhandleiding voor 9–12 jaar",
+        "url": "https://www.elearning.generation-ai.eu/nl/lessons/responsible-use-2/",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De opdracht, de Nederlandstalige docentenhandleiding, de leeftijdsroute en het gelinkte startproject zijn bij de makers gecontroleerd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "radboud-universiteit"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "radboud-onderwijsleergesprek-ai-kunst",
+    "title": "Is het erg dat een kunstwerk door AI gegenereerd is?",
+    "providerName": "Radboud Universiteit",
+    "subtype": "Gespreksles met kunstvoorbeelden en docentvragen",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Beeldende vorming",
+      "Burgerschap"
+    ],
+    "keywords": [
+      "kunst",
+      "kunstmatige intelligentie",
+      "AI-kunst",
+      "creativiteit",
+      "kunstbeschouwing",
+      "argumenteren",
+      "filosofisch gesprek",
+      "auteurschap",
+      "CKV"
+    ],
+    "description": "Wie is de maker van een kunstwerk dat met AI is gemaakt? De docent kiest een kunstvoorbeeld en leidt een gesprek met vragen uit de handleiding. Leerlingen onderbouwen hun oordeel met voorbeelden, luisteren naar klasgenoten en kunnen hun eerste oordeel herzien.",
+    "purpose": "Bovenbouwleerlingen laten argumenteren over kunst, creativiteit en makerschap in een les CKV, kunst of maatschappijleer.",
+    "availabilityText": "Gratis pdf van 15 pagina’s. De docent kiest vooraf een kunstwerk en vragen. Voor het klassengesprek is geen AI-account nodig.",
+    "verificationNote": "Lesdoelen, voorbereiding, startvraag, kunstvoorbeelden en vervolgvragen zijn in de docentengids gecontroleerd. De reeks vermeldt de bovenbouw van het voortgezet onderwijs.",
+    "sourceUrls": [
+      {
+        "label": "Open de lesopzet met beelden, kunstvoorbeelden en gespreksvragen (pdf)",
+        "url": "https://www.ru.nl/sites/default/files/2025-04/onderwijsleergesprek-over-ai-in-de-kunsten_0.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de lessenreeks Feit en fictie van de Radboud Universiteit",
+        "url": "https://www.ru.nl/opleidingen/voor-schooldecanen-leraren-en-docenten/middelbare-scholen/lesmaterialen/vakoverstijgend/feit-en-fictie",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Lesdoelen, voorbereiding, startvraag, kunstvoorbeelden en vervolgvragen zijn in de docentengids gecontroleerd. De reeks vermeldt de bovenbouw van het voortgezet onderwijs."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "org-mbo-mediawijs"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "mbo-mediawijs-open-ai-leermaterialen"
+    ],
+    "id": "mbomediawijs-campagneposter-ai-ethiek",
+    "title": "AI & ethiek 1 | Introductie",
+    "providerName": "Practoraat Mediawijsheid & Burgerschap",
+    "subtype": "Ontwerpopdracht voor de opleiding Mediavormgever",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Mediavormgeving",
+      "Burgerschap"
+    ],
+    "keywords": [
+      "campagneposter",
+      "poster ontwerpen",
+      "beeldgeneratie",
+      "ethiek",
+      "vormgeving",
+      "Photoshop",
+      "reclame",
+      "transparantie"
+    ],
+    "description": "Studenten ontwerpen in tweetallen een campagneposter of socialemediabericht met Photoshop en een AI-beeldgenerator. Ze laten op het ontwerp zien dat ze AI hebben gebruikt. In de nabespreking leggen ze uit welke creatieve keuzes ze zelf maakten en welke rol het hulpmiddel speelde.",
+    "purpose": "Met mbo-studenten mediavormgeving bespreken hoe je in een ontwerp zichtbaar maakt wat je zelf hebt gemaakt en wat AI heeft bijgedragen.",
+    "availabilityText": "De lesinstructie is gratis online te lezen. Voor de uitvoering noemt de maker Photoshop en een AI-beeldgenerator. Voor het ontwerpen staat 30 minuten, voor de nabespreking 10 minuten.",
+    "notes": "De les is ontwikkeld voor de opleiding Mediavormgever aan het Mediacollege Amsterdam.",
+    "license": "CC BY-NC-SA 4.0 voor het open leermateriaal op het platform",
+    "verificationNote": "De benodigdheden, de opdracht voor tweetallen, de vragen voor de presentatie en de licentievermelding zijn op de lespagina gecontroleerd.",
+    "sourceUrls": [
+      {
+        "label": "Open de les met de ontwerpopdracht en de vragen voor de nabespreking",
+        "url": "https://mbomediawijs.nl/openleermaterialen/ai-ethiek-introductie/",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De benodigdheden, de opdracht voor tweetallen, de vragen voor de presentatie en de licentievermelding zijn op de lespagina gecontroleerd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen; Nederlandstalig materiaal online bruikbaar in Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "uantwerpen-ai-activerend-leermiddel",
+    "title": "AI als een activerend leermiddel in de les",
+    "providerName": "Universiteit Antwerpen",
+    "subtype": "Twee werkvormen met een uitgewerkt promptlogboek",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "promptlogboek",
+      "kritisch denken",
+      "broncontrole",
+      "argumentatie",
+      "prompts vergelijken",
+      "bronnen controleren",
+      "vakdidactiek",
+      "didactiek"
+    ],
+    "description": "Hoe weet een student of een AI-argument standhoudt? In een van de twee werkvormen annoteren studenten een AI-tekst, controleren ze beweringen met primaire bronnen en vergelijken ze de herziene tekst met hun kritiek. De andere werkvorm laat met een ingevuld promptlogboek zien wat opeenvolgende vragen veranderen.",
+    "purpose": "Een werkcollege voorbereiden waarin studenten redeneringen en bronnen beoordelen en hun keuzes bij het gebruik van generatieve AI toelichten.",
+    "availabilityText": "De Nederlandstalige werkvormen en het logboek zijn openbaar te lezen. Voor het genereren en herzien van antwoorden tijdens de oefeningen is toegang tot een AI-tool nodig.",
+    "notes": "Het uitgewerkte logboek gaat over handelsnetwerken in het Abbasidische kalifaat. De docent kan voor de analyse een thema uit het eigen vak nemen.",
+    "verificationNote": "De opdrachten voor docenten en studenten, het voorbeeldlogboek en de stap voor verificatie aan primaire bronnen zijn bij ECHO gecontroleerd. De Atlas duidt de werkvormen voor het Nederlandse hoger onderwijs.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk beide werkvormen en het promptlogboek bij het Expertisecentrum Hoger Onderwijs",
+        "url": "https://www.uantwerpen.be/nl/centra/expertisecentrum-hoger-onderwijs/didactische-info/onderwijstips-chronologisch/2026-2027/ai-activerend-leermiddel/",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De opdrachten voor docenten en studenten, het voorbeeldlogboek en de stap voor verificatie aan primaire bronnen zijn bij ECHO gecontroleerd. De Atlas duidt de werkvormen voor het Nederlandse hoger onderwijs."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderzoekers"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigde Staten",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ucsb-soar-generative-ai-in-research",
+    "title": "SOAR² – Generative AI in Research: een data-analyse reproduceren",
+    "providerName": "University of California, Santa Barbara (UCSB Library)",
+    "subtype": "Onderzoekspracticum met een prompt en controlevragen",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Statistiek",
+      "Informatica"
+    ],
+    "keywords": [
+      "reproduceerbaarheid",
+      "reproduceerbaar onderzoek",
+      "Python",
+      "data-analyse",
+      "onderzoeksdata",
+      "dubbeltellingen",
+      "visualisatie",
+      "code controleren",
+      "onderzoeksmethoden"
+    ],
+    "description": "Levert dezelfde prompt dezelfde analyse op? Deelnemers gebruiken een gegeven prompt om Python-code en een leesmijbestand te laten genereren. Ze controleren hoe dubbele deelnemers in de spreadsheet zijn verwerkt, vergelijken twee grafieken met die van een medestudent en bespreken wat nodig is om de analyse te kunnen herhalen.",
+    "purpose": "In een onderzoekspracticum AI-gegenereerde code, rekenstappen, grafieken en documentatie op reproduceerbaarheid beoordelen.",
+    "availabilityText": "De Engelstalige opdracht en bijbehorende spreadsheet zijn openbaar. Voor uitvoering zijn een generatieve AI-tool en een omgeving voor Python nodig.",
+    "notes": "Onderdeel van het SOAR²-programma. De opdracht vraagt deelnemers uitkomsten te vergelijken en afwijkingen te verklaren.",
+    "verificationNote": "De module, de volledige prompt, de controle op dubbeltellingen en de nabespreking zijn gelezen. De gekoppelde spreadsheet was als Excelbestand bereikbaar.",
+    "sourceUrls": [
+      {
+        "label": "Open de UCSB-module en ga naar Handouts → Activity 3 – Prompt",
+        "url": "https://ucsb-library-research-data-services.github.io/SOAR2/sessions/module5/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de opdracht met prompt en controlevragen",
+        "url": "https://docs.google.com/document/d/1z8sKuSHq4zn6ldd4Xd6Cb_33oYFhkaHOB2UVDFoluH0/view",
+        "sourceType": "official"
+      }
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De module, de volledige prompt, de controle op dubbeltellingen en de nabespreking zijn gelezen. De gekoppelde spreadsheet was als Excelbestand bereikbaar."
+      }
+    ]
   }
 ]
