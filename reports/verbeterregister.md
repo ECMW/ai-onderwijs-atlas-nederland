@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 12 december 2026 · Werkbladen openen vanaf de sectorpagina
+
+Een docent logistiek zoekt een opdracht om mbo-studenten een AI-picklijst te laten controleren. Op de vaste mbo-pagina ontbrak het werkblad. Op telefoon en desktop kon de docent het via de algemene lesgids alsnog openen. De opdracht oefent het controleren van aantallen, kwaliteit en afwijkingen uit het kwalificatiedossier van SBB. De magazijnafspraak en de gegevens op het blad zijn fictief. [SBB, werkproces B1-K2-W1](https://kwalificatie-mijn.s-bb.nl/Details/DownloadDocument/1249133#page=10)
+
+De sectorpagina's tonen de bestaande Atlas-werkbladen met een passend sectorlabel. De titellink opent het leerlingblad en de tweede link opent de docentversie met de kopieerbare klaslink. De bestaande gegevens bepalen welke bladen verschijnen. Daardoor is geen apart sectoroverzicht bij te houden.
+
+Op 390 en 1280 pixels is vóór en na via de uitgelichte lesgids en de mbo-pagina naar hetzelfde picklijstwerkblad genavigeerd. De mbo-pagina verwijst nu rechtstreeks naar het blad, ook zonder JavaScript. Met het toetsenbord zijn het leerlingblad, de docentversie en de kopieerknop gebruikt. Bij 200% zoom bleef de route bruikbaar. De browserafdruk toont de casus en de drie opdrachten met schrijfruimte op één A4. De controles op de andere sectorpagina's gebruiken dezelfde sectorlabels.
+
+Laat bij een volgende praktijkproef een mbo-docent zelfstandig de klaslink vinden en een student de twee picklijsten met tussenstanden verklaren. Daadwerkelijk gebruik, voorbereidingstijd en leerresultaat zijn nog onbekend.
+
 ## 11 december 2026 · De lesgids herkennen in een gedeelde link
 
 Een leerkracht krijgt de link naar de lesgids en zoekt een werkblad over nepbeelden voor groep 7 en 8. De gids had een gewone paginatitel en beschrijving, maar gaf apps bij het delen geen Open Graph-titel, omschrijving of afbeelding mee. De vijf sectorpagina’s gaven al linkinformatie mee. De algemene gids krijgt één vaste kaart in de bestaande huisstijl, met de onderwijssectoren en de route naar de maker. Dezelfde beschrijving wordt gebruikt in de HTML en in de deelgegevens. Een wijziging van het aanbod vraagt geen nieuw beeld.

@@ -183,6 +183,7 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
         cards = ''.join(worksheet_card(key, sheet) for key, sheet in worksheets.items())
         sections.append(f'<section aria-labelledby="werkbladen"><h2 id="werkbladen">Werkbladen van de Atlas</h2>{cards}</section>')
     sectors_present = {sector for rows in grouped.values() for row in rows for sector in row["lessonStart"]["sectors"]}
+    sectors_present.update(sector for sheet in worksheets.values() for sector in sheet["sectors"])
     if materials:
         sectors_present.update(sector for _, sectors, _ in materials for sector in sectors)
         links.insert(0, '<a href="#materialen">Lesmateriaal van makers</a>')

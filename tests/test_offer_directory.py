@@ -161,6 +161,16 @@ class OfferDirectoryTests(unittest.TestCase):
                 self.assertEqual(len(material_ids), len(set(material_ids)))
                 for record_id in material_ids:
                     self.assertIn(f"../aanbod/{record_id}/", guide.links)
+                worksheets = projection.get("worksheets", {})
+                pupil_links = [f"../leerling/{key.removeprefix('werkblad-')}/"
+                               for key, sheet in worksheets.items() if code in sheet["sectors"]]
+                self.assertCountEqual([link for link in sector.links if link.startswith("../leerling/")],
+                                      pupil_links)
+                for key, sheet in worksheets.items():
+                    if code in sheet["sectors"]:
+                        self.assertIn(f"../../#{key}", sector.links)
+                for link in pupil_links:
+                    self.assertTrue((site / "lesmateriaal" / slug / link / "index.html").is_file())
                 expected.add(sector.canonical)
             expected.update(BASE_URL + "lesmateriaal/leerling/" + key.removeprefix("werkblad-") + "/"
                             for key in projection.get("worksheets", {}))
