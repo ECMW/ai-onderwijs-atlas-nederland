@@ -46255,5 +46255,229 @@
         "summary": "De tabelkop, de voorbeeldrij en de vier toepassingen zijn gecontroleerd. Dit logboek is een afzonderlijk materiaal naast de bestaande gids voor systematische reviews."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "commercial",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ozobot-ethieklab-ai-voor-de-rechter",
+    "title": "Ethieklab: AI voor de rechter",
+    "providerName": "Ozobot-Benelux",
+    "subtype": "Robotles met zes dossierkaarten voor groep 5–7",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "keywords": [
+      "kritisch denken",
+      "eerlijkheid",
+      "AI-bias",
+      "vooringenomenheid",
+      "eerlijk of oneerlijk",
+      "kleurcodes",
+      "groep 5",
+      "groep 6",
+      "groep 7"
+    ],
+    "description": "Welke boeken blijven buiten beeld als een boekenrobot leert van wat eerder het meest is uitgeleend? Leerlingen bespreken wie voordeel of nadeel heeft van zo’n beslissing. Ze kiezen een kleurcode voor hun oordeel, laten de robot de bijbehorende route rijden en leggen uit wat er zou moeten veranderen.",
+    "purpose": "In groep 5 tot en met 7 een AI-besluit beoordelen en met een voorbeeld uitleggen wie de gevolgen ondervindt.",
+    "availabilityText": "Het Nederlandstalige lesplan met werkkaarten is gratis te downloaden. Voor de les van 45 minuten rekent de maker op een Ozobot Evo of Ari en kleurcodestiften per leerling. Ervaring met de richtingskleurcodes is nodig.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Bekijk de les en de benodigdheden",
+        "url": "https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het lesplan met werkkaarten en zes dossiers (pdf)",
+        "url": "https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/download/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het lesplan en de pdf van veertien pagina’s zijn geopend. De leerlinginstructie, de kleurcodes voor het oordeel, de zes dossierkaarten en de benodigde robot zijn gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Het lesplan en de pdf van veertien pagina’s zijn geopend. De leerlinginstructie, de kleurcodes voor het oordeel, de zes dossierkaarten en de benodigde robot zijn gecontroleerd."
+      }
+    ],
+    "commercialEvidence": {
+      "url": "https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/download/",
+      "note": "Het lespakket vermeldt Ozobot-Benelux als onderdeel van TJM Supplies B.V. en schrijft voor de uitvoering een Ozobot Evo of Ari en kleurcodestiften voor. Het lesplan zelf is gratis te downloaden.",
+      "checkedOn": "2026-12-12"
+    }
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "lsu-reading-the-flood-archiefbronnen",
+    "title": "Reading the Flood: Humans vs. AI in the Archive",
+    "providerName": "Louisiana State University – Gordon A. Cain Center for STEM Literacy",
+    "subtype": "Geschiedenisles met werkbladen voor bronnenonderzoek",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Geschiedenis",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "kritisch denken",
+      "archiefbronnen",
+      "historische bronnen",
+      "brononderzoek",
+      "waarneming en interpretatie",
+      "overstroming",
+      "bronnen controleren"
+    ],
+    "description": "Wat zie je zelf op een foto van de overstroming van de Mississippi in 1927 en wat vul je in? Leerlingen leggen hun eerste waarnemingen vast. Daarna vergelijken ze hun lezing met een AI-uitleg van hetzelfde archiefstuk. Per bewering noteren ze welk detail als bewijs dient en waar ze onzeker blijven.",
+    "purpose": "Bij geschiedenis leren onderscheiden wat een historische bron laat zien, wat een interpretatie is en welke beweringen de bron kan dragen.",
+    "availabilityText": "De Engelstalige pdf bevat docentaanwijzingen en printbare leerlingbladen voor grades 6–12. De docent kiest vooraf archiefstukken. Voor het vergelijken is ook een AI-interpretatie van hetzelfde materiaal nodig.",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigde Staten",
+    "sourceUrls": [
+      {
+        "label": "Open de les met de werkbladen voor bronanalyse (pdf)",
+        "url": "https://www.lsu.edu/caincenter/programs/1927-flood-grant/documents/4-activity-reading-the-flood-ai-vs-human_accessible.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de lescontext en historische beelden bij de overstroming",
+        "url": "https://www.lsu.edu/caincenter/programs/1927-flood-grant/index.php",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De module van 25 pagina’s en het programmaoverzicht zijn geopend. De leerlingbladen voor fotoanalyse, het toetsen van AI-beweringen en het vergelijken van interpretaties zijn gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "De module van 25 pagina’s en het programmaoverzicht zijn geopend. De leerlingbladen voor fotoanalyse, het toetsen van AI-beweringen en het vergelijken van interpretaties zijn gecontroleerd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "vrije-universiteit-amsterdam"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "vu-ai-samenvatting-vergelijken",
+    "title": "De AI-samenvatting tegen het licht",
+    "providerName": "Vrije Universiteit Amsterdam – VU EduBase",
+    "subtype": "Werkvorm voor kritisch lezen van een wetenschappelijk artikel",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "kritisch denken",
+      "samenvatting controleren",
+      "kritisch lezen",
+      "samenvatten",
+      "wetenschappelijk artikel",
+      "onderzoeksmethode",
+      "bronnen vergelijken"
+    ],
+    "description": "Welke nuance uit een artikel verdwijnt in de AI-samenvatting? Studenten lezen eerst het artikel en noteren wat de auteurs beweren, hoe ze het onderzochten en wat ze concluderen. In groepjes vergelijken ze hun aantekeningen met de AI-samenvatting en leggen ze uit waarom een verschil ertoe doet.",
+    "purpose": "Met de oorspronkelijke publicatie in de hand beoordelen of een samenvatting recht doet aan de methode en conclusies.",
+    "availabilityText": "De VU geeft 20–30 minuten als richttijd. De docent kiest zelf een passend peer-reviewed artikel. Voor het maken van de samenvatting hebben studenten toegang tot een AI-tool nodig. De Nederlandse en Engelse instructie zijn vrij te lezen.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees de Nederlandstalige werkvorm en bespreekvragen",
+        "url": "https://edubase.vu-edulab.nl/ai-literacy/ai-generated-summary-check/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de Engelstalige versie",
+        "url": "https://edubase.vu-edulab.nl/en/ai-literacy/ai-generated-summary-check/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Beide taalversies zijn geopend. De stappen, groepsbespreking, richttijd en mogelijke toetsopdracht met vijf verschillen zijn gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-12",
+        "type": "added",
+        "summary": "Beide taalversies zijn geopend. De stappen, groepsbespreking, richttijd en mogelijke toetsopdracht met vijf verschillen zijn gecontroleerd."
+      }
+    ]
   }
 ]
