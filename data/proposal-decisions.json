@@ -1315,6 +1315,20 @@
       "decision": "accepted",
       "decidedAt": "2026-12-11T14:05:00+01:00",
       "reason": "De officiële detailpagina is nog bereikbaar, maar bevestigt dat het vragenuur op 8 december 2026 is verstreken. Het doelrecord is daarom gearchiveerd zonder de bron te verwijderen."
+    },
+    {
+      "proposalId": "proposal-f3b0a6dbd07941ba",
+      "evidenceHash": "9a5c9d4591be7aff37470f0260d08af7921fa56770dc99911dcb8c283cdae2d8",
+      "decision": "rejected",
+      "decidedAt": "2026-12-12T10:15:00+01:00",
+      "reason": "De rechtstreekse SURF-privacycommunity is bereikbaar, beschrijft de doelgroep en toont recente inhoud. Het verdwijnsignaal betreft alleen de wisselende linkselectie op de SURF-homepage en vraagt geen Atlas-correctie."
+    },
+    {
+      "proposalId": "proposal-73923d87bb8d2cb7",
+      "evidenceHash": "3b288c1bd0ba25703ee8cbb4fdb310858403a15c389970967afe640d07d47dc6",
+      "decision": "rejected",
+      "decidedAt": "2026-12-12T10:15:00+01:00",
+      "reason": "Dit is een SURF-nieuwsartikel over het curatorproces voor Tech Trends 2028. Het beschrijft geen zelfstandig AI-onderwijsmateriaal of AI-onderwijsfinanciering en onderbouwt geen wijziging van een bestaand Atlas-record."
     }
   ]
 }
