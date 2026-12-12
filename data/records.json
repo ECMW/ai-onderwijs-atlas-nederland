@@ -45215,7 +45215,9 @@
       "leermiddelen vergelijken",
       "praktijkkaart",
       "lerarenhandleiding",
-      "gespecialiseerd onderwijs"
+      "gespecialiseerd onderwijs",
+      "lesmateriaal beoordelen",
+      "leermateriaal kiezen"
     ],
     "sourceUrls": [
       {
@@ -45258,6 +45260,11 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "De doelgroep, de drie gebruiksscenario’s op de praktijkkaart en de AI-criteria op pagina 8 en 15 zijn in de oorspronkelijke documenten gecontroleerd."
+      },
+      {
+        "date": "2026-12-12",
+        "type": "updated",
+        "summary": "Zoektermen toegevoegd voor de bezoekerstaak lesmateriaal beoordelen."
       }
     ]
   },
@@ -45290,7 +45297,10 @@
       "schrijfvaardigheid",
       "schrijfopdracht",
       "taalcoördinator",
-      "vakdocenten"
+      "vakdocenten",
+      "schrijven met een chatbot",
+      "feedback op schrijfopdrachten",
+      "tekst reviseren"
     ],
     "sourceUrls": [
       {
@@ -45333,6 +45343,11 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "De publicatiedatum en auteurs zijn gecontroleerd bij Onderwijskennis. De passage staat op gedrukte pagina 24, het 26e blad van de pdf."
+      },
+      {
+        "date": "2026-12-12",
+        "type": "updated",
+        "summary": "Zoektermen toegevoegd voor de bezoekerstaak schrijven met een chatbot."
       }
     ]
   },
@@ -45366,7 +45381,9 @@
       "deskundigheidsbevordering",
       "teamscholing",
       "AI-GO",
-      "digitale kansen voor het vervolgonderwijs"
+      "digitale kansen voor het vervolgonderwijs",
+      "AI-scholing voor docenten",
+      "AI-vaardigheden van het docententeam"
     ],
     "sourceUrls": [
       {
@@ -45411,6 +45428,11 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "De auteurs, het publicatiemoment, de sectoren en de onderdelen over docentprofessionalisering zijn gecontroleerd. De afleveringspagina noemt de sprekers en bevat de videospeler."
+      },
+      {
+        "date": "2026-12-12",
+        "type": "updated",
+        "summary": "Zoektermen toegevoegd voor de bezoekerstaak AI-scholing voor docenten."
       }
     ]
   },
@@ -45445,7 +45467,10 @@
       "focusgroep",
       "werkveld",
       "commerciële opleidingen",
-      "SoTL"
+      "SoTL",
+      "AI-gebruik evalueren",
+      "AI-gebruik van studenten onderzoeken",
+      "leerproces van studenten"
     ],
     "sourceUrls": [
       {
@@ -45483,6 +45508,11 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "Auteurschap, afbakening tot vier opleidingen, dataverzameling en beperkte respons zijn in het praktijkverslag gecontroleerd."
+      },
+      {
+        "date": "2026-12-12",
+        "type": "updated",
+        "summary": "Zoektermen toegevoegd voor de bezoekerstaak AI-gebruik evalueren."
       }
     ]
   }
