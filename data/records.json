@@ -46790,5 +46790,300 @@
         "summary": "Twee contrasterende onderzoekssituaties zijn ingevuld in een verse browser. De keuzehulp gaf verschillende adviezen over bestaande modellen, trainen en handmatige correctie. Ook de toelichting en de projectverantwoording zijn geopend."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-slim-bekeken-doorlopende-leerlijn"
+    ],
+    "id": "ai-slim-bekeken-het-volgende-woord",
+    "title": "Het volgende woord – chatbotles voor groep 7 en 8",
+    "providerName": "AI, slim bekeken",
+    "subtype": "Klassikale les met dobbelspel en kopieerblad",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Nederlands"
+    ],
+    "sourceMinutes": 45,
+    "keywords": [
+      "chatbotles",
+      "chatbot",
+      "volgende woord voorspellen",
+      "taalmodel",
+      "dobbelsteen",
+      "woordspel",
+      "groep 7",
+      "groep 8",
+      "kritisch denken"
+    ],
+    "description": "Waarom kan een chatbot iets schrijven dat heel aannemelijk klinkt en toch onjuist is? Leerlingen bedenken in groepjes drie mogelijke vervolgwoorden. Een dobbelsteen bepaalt welk woord ze toevoegen. De groepjes vergelijken hun zinnen en bespreken of je aan een goedlopende zin kunt zien dat hij waar is.",
+    "purpose": "Met een eenvoudig kansspel uitleggen hoe een taalmodel tekst aanvult en waarom een antwoord controle nodig kan hebben.",
+    "availabilityText": "De les duurt 45 minuten. Open op de lespagina onder ‘Instructies’ de docentenhandleiding. Het kopieerblad staat op pagina 9. Reken op één dobbelsteen per groepje. De leerkracht kan voor de demonstratie het meegeleverde voorbeeld gebruiken. Leerlingen hebben geen chatbotaccount nodig.",
+    "sourceUrls": [
+      {
+        "label": "Open de les met de handleiding en het kopieerblad",
+        "url": "https://www.lessonup.com/nl/lesson/Jjno8dB7etWAxjrbL",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De zestien dia’s en bijbehorende lesinstructie zijn gecontroleerd. De pdf is zonder account via de bijlage geopend. Op pagina 9 staan de spelregels en invultabel, op pagina 10 de zinsbegins voor de leerkracht.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De zestien dia’s en bijbehorende lesinstructie zijn gecontroleerd. De pdf is zonder account via de bijlage geopend. Op pagina 9 staan de spelregels en invultabel, op pagina 10 de zinsbegins voor de leerkracht."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "onderwijs-van-morgen-vragen-stellen-aan-ai",
+    "title": "Vragen stellen aan AI",
+    "providerName": "Onderwijs van Morgen – Paulien Sigmans",
+    "subtype": "Kijk- en schrijfopdracht Nederlands bij het NOS Jeugdjournaal",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Mediawijsheid"
+    ],
+    "keywords": [
+      "advies vragen",
+      "chatbot",
+      "AI als vriend",
+      "luistervaardigheid",
+      "gedicht schrijven",
+      "vragen stellen",
+      "Jeugdjournaal",
+      "onderbouw",
+      "poster maken"
+    ],
+    "description": "Waarom stellen kinderen sommige vragen liever aan een chatbot dan aan een bekende? Leerlingen beluisteren de redenen van kinderen in het Jeugdjournaal en bespreken wat er ontbreekt als een chatbot vooral met je meepraat. Daarna kiezen ze tussen een kort gedicht en een informatieve poster voor basisschoolleerlingen.",
+    "purpose": "Bij Nederlands argumenten uit een nieuwsfragment halen en een eigen standpunt over advies van een chatbot verwoorden.",
+    "availabilityText": "Voor de onderbouw van vmbo, havo en vwo. De vragen, schrijfopdrachten en de nieuwsvideo zijn openbaar. Voor het antwoordmodel vraagt de maker om een gratis account. De posteropdracht gebruikt een chatbot, de gedichtopdracht kan zonder.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de vragen en de twee schrijfopdrachten",
+        "url": "https://www.onderwijsvanmorgen.nl/vo-mbo/vragen-stellen-aan-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Speel het bijbehorende fragment van het NOS Jeugdjournaal af",
+        "url": "https://jeugdjournaal.nl/l/2639346",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De lespagina, de twee verwerkingsopdrachten en de toegangsvoorwaarde voor het antwoordmodel zijn gecontroleerd. Het bijbehorende nieuwsfragment van 2 minuten en 26 seconden is in de browser gestart.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De lespagina, de twee verwerkingsopdrachten en de toegangsvoorwaarde voor het antwoordmodel zijn gecontroleerd. Het bijbehorende nieuwsfragment van 2 minuten en 26 seconden is in de browser gestart."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "org-mbo-mediawijs"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "mbo-mediawijs-open-ai-leermaterialen"
+    ],
+    "id": "mbomediawijs-kunstmatig-ontwerpschets",
+    "title": "Kunst(matig)?",
+    "providerName": "Roy de Regt, Hout- en Meubileringscollege Amsterdam – Mbomediawijs",
+    "subtype": "Ontwerpopdracht voor de mbo-opleiding Creatief vakman",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Beeldende vorming",
+      "Mediavormgeving"
+    ],
+    "keywords": [
+      "ontwerpschets",
+      "meubelontwerp",
+      "stoel ontwerpen",
+      "vakmanschap",
+      "beeldgenerator",
+      "ontwerpproces",
+      "schetsen",
+      "ontwerpkeuzes"
+    ],
+    "description": "Hoe verschillend kunnen twee stoelontwerpen worden als ze met dezelfde beschrijving beginnen? Tweetallen schetsen eerst zelf op kalkpapier. Daarna geven ze dezelfde opdracht aan een beeldgenerator. Ze vergelijken de uitkomsten en laten in een presentatie hun oorspronkelijke schets, het AI-beeld en hun definitieve ontwerp zien.",
+    "purpose": "Verantwoorden welke ideeën uit een gegenereerd beeld passen bij een eigen ontwerp en welke keuzes je als maker zelf maakt.",
+    "availabilityText": "De Nederlandstalige les en de pdf met ontwerpbeschrijvingen zijn vrij te openen. Voor de kernopdracht zijn tekenmateriaal, kalkpapier en toegang tot een beeldgenerator nodig. Voor de optionele maquette vermeldt de docent ook karton en modelbouwmateriaal.",
+    "sourceUrls": [
+      {
+        "label": "Lees de lesopzet en de presentatieopdracht",
+        "url": "https://mbomediawijs.nl/openleermaterialen/kunstmatig/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de ontwerpbeschrijvingen voor de tweetallen (pdf)",
+        "url": "https://mbomediawijs.nl/wp-content/uploads/prompts_kunstmatig.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De herkomst bij de opleiding Creatief vakman, de stappen van schets naar beeld en de presentatie zijn op de lespagina gecontroleerd. De bijbehorende promptkaarten zijn als pdf van drie pagina’s geopend.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De herkomst bij de opleiding Creatief vakman, de stappen van schets naar beeld en de presentatie zijn op de lespagina gecontroleerd. De bijbehorende promptkaarten zijn als pdf van drie pagina’s geopend."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderzoekers",
+      "Promovendi",
+      "Studenten"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigd Koninkrijk",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ncrm-kwalitatief-coderen-vergelijken",
+    "title": "Enacting methodologically grounded qualitative coding via critical use of manual, digital and GenAI tools",
+    "providerName": "Christina Silver (University of Surrey) – National Centre for Research Methods",
+    "subtype": "Werkvorm voor een methodenpracticum met een interview- of focusgroepfragment",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Onderwijsonderzoek",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "kwalitatief coderen",
+      "interview coderen",
+      "kwalitatieve analyse",
+      "codeboek",
+      "onderzoeksmethoden",
+      "focusgroep",
+      "interviewanalyse",
+      "deductief coderen"
+    ],
+    "description": "Welke passages markeren onderzoekers verschillend als ze hetzelfde interview met dezelfde codes lezen? Deelnemers coderen eerst zelfstandig. Vervolgens vergelijken ze hun keuzes met tekstzoekopdrachten in analysesoftware en met codering door generatieve AI. Ze bespreken vooral waar de interpretatie van een passage verandert.",
+    "purpose": "Bij kwalitatief onderzoek bepalen welke interpretatieve keuzes bij de onderzoeker liggen en wat coderen met software aan de analyse verandert.",
+    "availabilityText": "De Engelstalige docentinstructie is openbaar. De drie vergelijkingsstappen staan op pagina 3–4. De docent kiest vooraf een fragment dat voor de gebruikte tools mag worden ingezet en levert de codes met definities. Voor de volledige vergelijking zijn kwalitatieve analysesoftware en een GenAI-functie nodig.",
+    "sourceUrls": [
+      {
+        "label": "Open de werkvorm op pagina 3 van de pdf",
+        "url": "https://repository.ncrm.ac.uk/documents/Enacting_Methodologically_Grounded_Qualitative_Coding.pdf#page=3",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de werkvorm in de NCRM-bundel voor methodendocenten",
+        "url": "https://repository.ncrm.ac.uk/resources/trainers/aha.php",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De vijf pagina’s van de docentinstructie en de plaats in de NCRM-bundel zijn gecontroleerd. De drie fasen gebruiken hetzelfde fragment; de tekst bevat geen kant-en-klaar interviewfragment of codeboek.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De vijf pagina’s van de docentinstructie en de plaats in de NCRM-bundel zijn gecontroleerd. De drie fasen gebruiken hetzelfde fragment; de tekst bevat geen kant-en-klaar interviewfragment of codeboek."
+      }
+    ]
   }
 ]
