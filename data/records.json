@@ -30004,7 +30004,7 @@
     "status": "closed_call",
     "availabilityText": "Beide partneroproepen zijn gesloten. De aanmeldtermijn verstreek op 30 september 2026. De actuele NOLAI-pagina’s melden dat geselecteerde onderzoekers en bedrijven bericht hebben ontvangen; welke partners dit zijn is hier niet vastgesteld.",
     "publicationDate": "2026-09-16",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-13",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -30068,6 +30068,11 @@
         "date": "2026-10-09",
         "type": "updated",
         "summary": "Onderzoeks- en ontwikkelpartneroproepen voor hetzelfde project gebundeld na vergelijking van beide officiële bronnen. Beide rollen behouden en aanmelding als gesloten vastgelegd op grond van de deadline van 30 september 2026."
+      },
+      {
+        "date": "2026-12-13",
+        "type": "updated",
+        "summary": "Beide officiële NOLAI-pagina’s opnieuw gecontroleerd; de gebundelde partneroproepen staan nog als gesloten en melden dat geselecteerde onderzoekers en bedrijven bericht hebben ontvangen."
       }
     ]
   },
@@ -39714,7 +39719,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-13",
     "verificationStatus": "verified",
     "relatedIds": [],
     "parentIds": [],
@@ -39734,6 +39739,11 @@
         "date": "2026-11-23",
         "type": "added",
         "summary": "De doelgroep, aanvraagroute, bedragen en sluitingstijd zijn gecontroleerd bij de verstrekker."
+      },
+      {
+        "date": "2026-12-13",
+        "type": "updated",
+        "summary": "De officiële oproeppagina opnieuw gecontroleerd: de ronde staat nog open en de regionale afbakening en aanvraagroute zijn ongewijzigd."
       }
     ],
     "id": "cultuureducatie-en-digitale-technologie-2026",
@@ -39895,7 +39905,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-10-14",
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-13",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -39947,6 +39957,11 @@
         "date": "2026-11-23",
         "type": "added",
         "summary": "Aanvraagperiode, doelgroep, consortiumvoorwaarden en vergoeding gecontroleerd in de open EIT-oproep."
+      },
+      {
+        "date": "2026-12-13",
+        "type": "updated",
+        "summary": "De officiële oproeppagina opnieuw gecontroleerd: de ronde staat open tot 14 december 2026 en doelgroep, consortiumvoorwaarden en maximumbedrag zijn ongewijzigd."
       }
     ],
     "applicationDeadlineAt": "2026-12-14T17:00:00+01:00",
