@@ -47594,5 +47594,80 @@
         "summary": "Op de TeachEUR-pagina de rolverdeling, voorbeeldprompt, toepassing tijdens projectfasen en reflectievragen gecontroleerd."
       }
     ]
+  },
+  {
+    "id": "engineering-fit-ai-beelden-klantbriefing",
+    "title": "Twee AI-beelden beoordelen met een klantbriefing",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les- en werkmateriaal",
+    "organizationIds": [],
+    "providerName": "engineering.fit( ) Learning Lab",
+    "description": "De fictieve reparatieclub Green Bench vraagt om een poster voor een workshop over het herstellen van notitieboeken. Studenten maken twee beeldconcepten met eigen prompts. Op telefoonformaat vergelijken ze hoe duidelijk het notitieboek in beeld komt en hoeveel ruimte er overblijft voor de titel. Ze kiezen één ontwerp en onderbouwen een aanpassing.",
+    "purpose": "Een beeldkeuze onderbouwen met de eisen van de opdrachtgever en een concrete verbetering formuleren.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Mediavormgeving",
+      "Marketing en communicatie"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Gratis Engelstalige opdracht met een downloadbaar werkblad (Markdown), zonder account bij het Learning Lab. De maker geeft 65 minuten voor de praktijkopdracht. Voor twee AI-beelden is een eigen beeldgenerator nodig. De maker biedt handgetekende schetsen als alternatief.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Opdracht en voorbeelden bij engineering.fit( )",
+        "url": "https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Werkblad met klantbriefing en beoordelingsvragen (Engels, Markdown)",
+        "url": "https://learninglabs.engineering-fit.org/worksheets/engineering-fit-aic-10-03.md",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "klantbriefing",
+      "AI-beelden beoordelen",
+      "beelden vergelijken",
+      "opdrachtgever",
+      "ontwerpbriefing",
+      "beeldselectie",
+      "poster ontwerpen",
+      "mediavormgeving",
+      "ontwerpkeuze onderbouwen"
+    ],
+    "notes": "De oorspronkelijke opdracht heet “Practical: create a visual direction board” en is de derde les van de module “Direct AI images”. De voorbeelden zijn in tekst beschreven. De Atlas selecteerde de opdracht voor mbo-mediavormgeving en marketingcommunicatie.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de lespagina en in het werkblad de fictieve briefing, de opdracht voor twee concepten, de vergelijking op telefoonformaat, de ontwerpkeuze en het gevraagde wijzigingsvoorstel gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Op de lespagina en in het werkblad de fictieve briefing, de opdracht voor twee concepten, de vergelijking op telefoonformaat, de ontwerpkeuze en het gevraagde wijzigingsvoorstel gecontroleerd."
+      }
+    ]
   }
 ]
