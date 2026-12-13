@@ -3335,7 +3335,7 @@
     const back = /^#zoeken(?:\?|$)/.test(previous) ? `<a href="${escapeHtml(previous)}">Terug naar uw zoekopdracht</a> · ` : '';
     main.innerHTML = `<section class="assessment-page tool-choice"><nav aria-label="Terug naar het aanbod">${back}<a href="#zoeken?type=software">Naar alle AI-software in de Atlas</a></nav>
         <header><h1 tabindex="-1">Welke AI-toepassing past bij mijn les?</h1><p>Wilt u een bestaande opname laten uitschrijven of een tekst dicteren? Kies op basis van wat de leerling zelf moet oefenen.</p>
-          <p>Een keuze maken voor meerdere klassen of een opleiding? <a href="#pilotbesluit">Vul samen het besluitblad voor een AI-proef in</a>.</p></header>
+          <p>Vraag ICT of uw privacyadviseur welke opnames u mag verwerken en waar u het transcript mag bewaren. <a href="#pilotbesluit">Open het besluitblad en de handreikingen</a>.</p></header>
       ${examples.length ? `<div class="assessment-layout">${examples.map(({id, record, guide, goal, task, privacy, access}) => `<article class="assessment-preview">
         <h2>${goal}</h2><p><a href="#item/${escapeHtml(id)}">${escapeHtml(record.title)}</a></p><dl>
           <div><dt>Leshandeling</dt><dd>${task}</dd></div>

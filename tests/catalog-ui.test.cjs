@@ -2668,6 +2668,7 @@ test('the tool guide contrasts two published teaching situations, preserves sour
     return {html:main.innerHTML, choose:index => { choices.onchange({target:{value:String(index)}}); return feedback.textContent; }};
   }
   const guide = render(tools);
+  assert.match(guide.html, /<header>[\s\S]+welke opnames u mag verwerken en waar u het transcript mag bewaren\. <a href="#pilotbesluit">Open het besluitblad en de handreikingen<\/a>[\s\S]+<\/header>[\s\S]+Een bestaande opname uitschrijven/);
   assert.match(guide.html, /Een bestaande opname uitschrijven[\s\S]+Tijdens het spreken een concept schrijven/);
   assert.match(guide.html, /#vergelijken\?item=aigo-transcribe-tool&amp;item=aigo-dicteermachine/);
   assert.match(guide.html, /#zoeken\?type=software/);
