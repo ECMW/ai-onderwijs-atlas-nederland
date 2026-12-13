@@ -46494,5 +46494,301 @@
         "summary": "Beide taalversies zijn geopend. De stappen, groepsbespreking, richttijd en mogelijke toetsopdracht met vijf verschillen zijn gecontroleerd."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ecbo-reageren-op-gastreviews",
+    "title": "Reageren op reviews van gasten in het restaurant",
+    "providerName": "ECBO",
+    "subtype": "Beroepsopdracht Nederlands en horeca voor mbo 3",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "horeca",
+      "gastreview",
+      "klantreactie",
+      "reageren op een review",
+      "gastvrijheid",
+      "klantenservice",
+      "beroepsopdracht",
+      "schrijfvaardigheid",
+      "AI-feedback beoordelen",
+      "kritisch denken"
+    ],
+    "description": "Hoe reageer je op een kritische review van een restaurantgast? In het voorbeeld van lesrestaurant Brasserie Rocks lezen mbo-studenten een gastreview en schrijven ze zelf een antwoord. Een AI-tool geeft feedback op toon, duidelijkheid en de aansluiting bij de review. Studenten bespreken met de docent wat ze in hun eigen tekst willen aanpassen.",
+    "purpose": "Een professionele reactie op een compliment of klacht schrijven en beoordelen welke AI-feedback die reactie verbetert.",
+    "availabilityText": "De Nederlandstalige casus staat op pagina 28–29 van de gratis ECBO-bundel, in paragraaf 2.12. De beroepsdocent en de docent Nederlands werken met reviews uit het lesrestaurant. Voor de feedback op de eigen tekst is een AI-tool nodig.",
+    "sourceUrls": [
+      {
+        "label": "Open paragraaf 2.12 op pagina 28 van de pdf",
+        "url": "https://ecbo.nl/wp-content/uploads/Onderwijs-aan-de-hand-van-de-nieuwe-taaleisen-mbo-Voorbeelden-sep-2026.pdf#page=28",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de publicatie en de auteurs bij ECBO",
+        "url": "https://ecbo.nl/onderzoekspublicatie/onderwijs-aan-de-hand-van-de-nieuwe-taaleisen-mbo-voorbeelden/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het mbo-niveau, de beschreven situatie bij Brasserie Rocks en de onderwijsactiviteiten op pagina 28 en 29 zijn gecontroleerd. De bundel beschrijft de werkwijze voor de docent.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "Het mbo-niveau, de beschreven situatie bij Brasserie Rocks en de onderwijsactiviteiten op pagina 28 en 29 zijn gecontroleerd. De bundel beschrijft de werkwijze voor de docent."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Europa",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ep-vertaalopdrachten-machinevertaling",
+    "title": "Vertaalopdrachten met AI en machinevertaling",
+    "providerName": "Europees Parlement – lesmateriaal voor European Parliament Ambassador Schools",
+    "subtype": "Vertaalopdrachten vanaf 14 jaar, onderdeel 3C",
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Taalvaardigheid",
+      "Engels"
+    ],
+    "keywords": [
+      "machinevertaling",
+      "vertaling verbeteren",
+      "thuistaal",
+      "vertaalopdracht",
+      "meertaligheid",
+      "vertaalmachine",
+      "betekenis",
+      "vertalen",
+      "kritisch lezen"
+    ],
+    "description": "Blijft een zin hetzelfde betekenen als je die via verschillende talen terugvertaalt? Leerlingen proberen het uit. In een volgende opdracht kiest een leerling een tekst in een taal die diegene kent en verbetert de Nederlandse machinevertaling. Bij een lied of gedicht bespreken leerlingen ook wat er met ritme en woordkeuze gebeurt.",
+    "purpose": "Een machinevertaling toetsen aan de bedoeling van de oorspronkelijke tekst en onderbouwd een betere formulering kiezen.",
+    "availabilityText": "Onderdeel 3C staat op pagina 34–36 van de vrij toegankelijke Nederlandse lesmodule uit 2024. De maker richt zich op vo en mbo vanaf 14 jaar. Voor de oefeningen is toegang tot een vertaaltool nodig. De publicatiepagina biedt ook de Engelse versie.",
+    "notes": "Deze vermelding betreft de vertaalopdrachten. Het aparte hoofdstuk over AI-wetgeving beschrijft de situatie ten tijde van het schrijven.",
+    "sourceUrls": [
+      {
+        "label": "Open de vertaalopdrachten op pagina 34 van de Nederlandse pdf",
+        "url": "https://netherlands.representation.ec.europa.eu/system/files/2024-02/Lesmodule%20Generatieve%20AI%20en%20MT.NL_.pdf#page=34",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de module en de taalversies op de publicatiepagina",
+        "url": "https://netherlands.representation.ec.europa.eu/publicaties/generatieve-ai-en-machinevertaling-praktische-handleiding_nl",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De doelgroep en herkomst zijn gecontroleerd op de publicatiepagina. De oorspronkelijke opdrachten, voorbeelden en bespreekvragen zijn nagelezen in onderdeel 3C van de Nederlandse pdf.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De doelgroep en herkomst zijn gecontroleerd op de publicatiepagina. De oorspronkelijke opdrachten, voorbeelden en bespreekvragen zijn nagelezen in onderdeel 3C van de Nederlandse pdf."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "saxion-sollicitatiegesprek-oefenen",
+    "title": "Sollicitatiegesprek oefenen met AI",
+    "providerName": "Hogeschool Saxion – Blendy",
+    "subtype": "Werkvorm voor een sollicitatierollenspel in tweetallen",
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "sollicitatiegesprek",
+      "sollicitatievragen",
+      "solliciteren",
+      "vacaturetekst",
+      "rollenspel",
+      "peerfeedback",
+      "gespreksvaardigheid",
+      "stagegesprek"
+    ],
+    "description": "Welke vragen kun je verwachten bij een vacature die je aanspreekt? Studenten laten AI op basis van de vacature tien vragen bedenken. In de les oefenen ze in tweetallen als interviewer en sollicitant. Ze vragen door en geven elkaar feedback op de antwoorden, houding en communicatie.",
+    "purpose": "Een sollicitatiegesprek voorbereiden met een vacaturetekst en mondeling oefenen met vragen, doorvragen en feedback.",
+    "availabilityText": "De Nederlandstalige instructie staat vrij op Blendy. Studenten kiezen zelf een vacature en gebruiken tijdens de voorbereiding een AI-tool. Voor het rollenspel hebben ze een medestudent nodig.",
+    "sourceUrls": [
+      {
+        "label": "Lees de voorbereiding en de stappen voor het rollenspel",
+        "url": "https://blendy.saxion.nl/werkvorm/sollicitatiegesprek-oefenen-met-ai/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De voorbereiding met tien vragen, de rolverdeling en de onderlinge feedback zijn nagelezen in de oorspronkelijke werkvorm.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De voorbereiding met tien vragen, de rolverdeling en de onderlinge feedback zijn nagelezen in de oorspronkelijke werkvorm."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Studenten"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Zwitserland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ad-fontes-keuzehulp-handschriftherkenning",
+    "title": "Workflow Recommendation Tool for your Research Project",
+    "providerName": "Ad fontes – Universität Zürich en Zürcher Hochschule für Angewandte Wissenschaften",
+    "subtype": "Interactieve keuzehulp voor automatische tekstherkenning in archiefonderzoek",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Geschiedenis",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "handschriftherkenning",
+      "archiefonderzoek",
+      "transcriberen",
+      "tekstherkenning",
+      "handgeschreven bronnen",
+      "transcriptie",
+      "onderzoeksmethode",
+      "close reading"
+    ],
+    "description": "Wat vraagt een klein dagboek van één schrijver aan correctiewerk, en wat verandert er bij een archief vol verschillende handschriften? Vul de variatie aan handschriften, de hoeveelheid tekst, de breedte van de onderzoeksvraag en de leesmethode in. De keuzehulp geeft advies over modelkeuze en het controleren van de transcriptie.",
+    "purpose": "Voor een historisch onderzoeksproject afwegen welke aanpak voor tekstherkenning en correctie past bij de bronnen en de onderzoeksvraag.",
+    "availabilityText": "De Engelstalige keuzehulp werkt gratis in de browser, zonder account of documentupload. De vier keuzes hebben telkens twee uitersten. Bij een tussengeval adviseert de maker de uitkomsten van beide mogelijkheden te lezen.",
+    "sourceUrls": [
+      {
+        "label": "Vul de vier keuzes in en bekijk het advies",
+        "url": "https://www.adfontes.uzh.ch/en/tutorium/atr/workflow-recommendation",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe je de vier kenmerken van je project bepaalt",
+        "url": "https://www.adfontes.uzh.ch/en/tutorium/atr/when-is-it-helpful",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de makers van de module",
+        "url": "https://www.adfontes.uzh.ch/en/tutorium/atr/credits",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Twee contrasterende onderzoekssituaties zijn ingevuld in een verse browser. De keuzehulp gaf verschillende adviezen over bestaande modellen, trainen en handmatige correctie. Ook de toelichting en de projectverantwoording zijn geopend.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "Twee contrasterende onderzoekssituaties zijn ingevuld in een verse browser. De keuzehulp gaf verschillende adviezen over bestaande modellen, trainen en handmatige correctie. Ook de toelichting en de projectverantwoording zijn geopend."
+      }
+    ]
   }
 ]
