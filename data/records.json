@@ -47449,5 +47449,150 @@
         "summary": "De opdracht en de twee figuren zijn zonder inloggen geopend. De vier dagtotalen in de voorbeeldgrafiek zijn nagerekend op basis van de zes gepubliceerde regels."
       }
     ]
+  },
+  {
+    "id": "codekinderen-train-je-computer",
+    "title": "Train je computer",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les- en werkmateriaal",
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "providerName": "CodeKinderen",
+    "organizationIds": [],
+    "description": "Leerlingen trainen in tweetallen een beeldherkenner met foto’s van twee voorwerpen. Daarna proberen ze vier voorwerpen die op elkaar lijken. Wat verandert er als ze nieuwe foto’s maken?",
+    "purpose": "Ontdekken hoe de keuze van trainingsbeelden beïnvloedt welke voorwerpen een computer kan herkennen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "availabilityText": "Gratis Nederlandstalige lesbrief en docentenhandleiding. Per tweetal is een computer met internet en camera nodig. Een micro:bit is optioneel voor de verdieping.",
+    "sourceUrls": [
+      {
+        "label": "Lespagina bij CodeKinderen",
+        "url": "https://codekinderen.nl/train-je-computer/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lesbrief voor leerlingen (pdf)",
+        "url": "https://codekinderen.nl/wp-content/uploads/2025/10/Lesbrief-Train-je-computer.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Docentenhandleiding (pdf)",
+        "url": "https://codekinderen.nl/wp-content/uploads/2025/10/Docent-Train-je-computer.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "voorwerpen herkennen",
+      "trainingsbeelden",
+      "beeldherkenning",
+      "beeldclassificatie",
+      "machine learning",
+      "Teachable Machine"
+    ],
+    "verificationNote": "Lespagina, leerlingblad en docentenhandleiding bij de maker geopend. In Teachable Machine met twee groepen van zes synthetische afbeeldingen een model getraind en de voorbeelduitvoer bekeken.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "Lespagina, leerlingblad en docentenhandleiding bij de maker geopend. In Teachable Machine met twee groepen van zes synthetische afbeeldingen een model getraind en de voorbeelduitvoer bekeken."
+      }
+    ]
+  },
+  {
+    "id": "eur-ai-personas-in-the-room",
+    "title": "AI-persona's in the room",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les- en werkmateriaal",
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "providerName": "Erasmus Universiteit Rotterdam – TeachEUR",
+    "organizationIds": [
+      "erasmus-universiteit-rotterdam"
+    ],
+    "description": "Studenten geven elke AI-persona een rol en eigen belangen. Bij een projectkeuze vergelijken ze de adviezen, bespreken ze waar die botsen en lichten ze toe welk perspectief hun besluit heeft beïnvloed.",
+    "purpose": "Belangen afwegen en verantwoorden hoe gesimuleerde perspectieven een projectbesluit hebben beïnvloed.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Communicatie"
+    ],
+    "availabilityText": "Het Nederlandstalige stappenplan, de voorbeeldprompt en de reflectievragen zijn vrij te lezen. Voor de uitvoering hebben studenten toegang tot een generatieve AI-tool nodig.",
+    "notes": "De Atlas koppelt de werkvorm ook aan hbo-projectonderwijs. De persona’s geven gesimuleerde perspectieven. Voor uitspraken over echte belanghebbenden blijft eigen onderzoek nodig.",
+    "sourceUrls": [
+      {
+        "label": "Stappenplan, voorbeeldprompt en reflectievragen bij TeachEUR",
+        "url": "https://www.eur.nl/onderwijsinnovatie/teacheur/ai-personas-room",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "stakeholderperspectieven",
+      "tegenstrijdige adviezen",
+      "belanghebbenden",
+      "perspectieven vergelijken",
+      "projectonderwijs",
+      "stakeholderanalyse",
+      "belangen afwegen"
+    ],
+    "verificationNote": "Op de TeachEUR-pagina de rolverdeling, voorbeeldprompt, toepassing tijdens projectfasen en reflectievragen gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "Op de TeachEUR-pagina de rolverdeling, voorbeeldprompt, toepassing tijdens projectfasen en reflectievragen gecontroleerd."
+      }
+    ]
   }
 ]
