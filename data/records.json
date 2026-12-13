@@ -47085,5 +47085,219 @@
         "summary": "De vijf pagina’s van de docentinstructie en de plaats in de NCRM-bundel zijn gecontroleerd. De drie fasen gebruiken hetzelfde fragment; de tekst bevat geen kant-en-klaar interviewfragment of codeboek."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "college-mensenrechten-solliciteren-robotrecruiter",
+    "title": "Solliciteren bij de robotrecruiter",
+    "providerName": "College voor de Rechten van de Mens",
+    "subtype": "Interactief verhaal over de selectie van sollicitanten",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Burgerschap"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "keywords": [
+      "robotrecruiter",
+      "sollicitatiealgoritme",
+      "discriminatie",
+      "solliciteren",
+      "loopbaan en burgerschap",
+      "werving en selectie",
+      "sollicitatieprocedure"
+    ],
+    "description": "Salma en Richard willen dezelfde baan bij een winkelketen. Wie denk je dat wordt uitgenodigd? Volg beide sollicitanten van vacature tot selectie. Achter de schermen zie je onder meer waarom zij verschillende vacatures zien en hoe een selectiespel voor de een anders uitpakt dan voor de ander.",
+    "purpose": "Bij burgerschap of loopbaanbegeleiding onderzoeken op welke momenten een sollicitant door geautomatiseerde selectie kansen kan mislopen en welke vraag je daarover aan een werkgever kunt stellen.",
+    "availabilityText": "Het Nederlandstalige verhaal is gratis te doorlopen in de browser, zonder account. Het College maakte het voor werkzoekenden. De Atlas selecteerde het voor mbo-lessen over solliciteren.",
+    "sourceUrls": [
+      {
+        "label": "Volg de sollicitatie van Salma en Richard",
+        "url": "https://www.solliciterenbijderobot.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting van het College voor de Rechten van de Mens",
+        "url": "https://www.mensenrechten.nl/actueel/nieuws/2022/05/16/afgewezen-voor-een-sollicitatie-stel-vragen-over-algoritmes",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het verhaal en de herkomst zijn bij het College gecontroleerd. De keuze voor Salma en de uitleg over de winkelketen zijn in de browser geopend.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "Het verhaal en de herkomst zijn bij het College gecontroleerd. De keuze voor Salma en de uitleg over de winkelketen zijn in de browser geopend."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "vives-gesprek-bemiddeling-rollenspel",
+    "title": "AI in de sociale sector – rollenspel bij bemiddeling",
+    "providerName": "Hogeschool VIVES",
+    "subtype": "Rollenspel uit de workshop AI in de sociaal-agogische sector",
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Sociaal werk",
+      "Communicatie"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "keywords": [
+      "bemiddeling",
+      "slechtnieuwsgesprek",
+      "cliëntgesprek",
+      "gespreksvaardigheden",
+      "social work",
+      "sociaal werk",
+      "rollenspel",
+      "feedback",
+      "professionele grenzen"
+    ],
+    "description": "Hoe leg je aan een cliënt uit dat de gevraagde bemiddeling niet kan starten? In deze oefening speelt de student de hulpverlener en reageert een chatbot als teleurgestelde of boze cliënt. Na het gesprek vraagt de meegeleverde instructie om één sterke interventie en een andere formulering die had kunnen helpen.",
+    "purpose": "Oefenen hoe je een moeilijke boodschap duidelijk brengt, ruimte laat voor emoties en je professionele grenzen bewaakt. De terugkoppeling geeft studenten concrete uitspraken om na te bespreken.",
+    "availabilityText": "De Nederlandstalige workshopdia’s zijn vrij toegankelijk. De casus, voorbereiding en kopieerbare rolinstructie staan op pagina 33–35. Voor het rollenspel is toegang tot een tekstchatbot nodig. De fictieve situatie staat in de opdracht.",
+    "sourceUrls": [
+      {
+        "label": "Open de casus en de rolinstructie (pdf, pagina 33–35)",
+        "url": "https://www.vumc.nl/home/hgzo-2026_sociale-sector.htm#page=33",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de workshopbeschrijving van VIVES in het HGZO-programma (pdf, pagina 5)",
+        "url": "https://www.vumc.nl/home/hgzo-workshops-2026-ronde-3.htm#page=5",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vind de presentatie op de officiële congrespagina",
+        "url": "https://www.vumc.nl/educatie/onze-opleidingen/opleidingsdetail/hgzo-congres-2026.htm",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De casus, beide rollen, de stopinstructie en de feedbackvragen zijn gecontroleerd in de congresdia’s. Het programma bevestigt de herkomst bij VIVES en de gerichtheid op sociaal werk.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De casus, beide rollen, de stopinstructie en de feedbackvragen zijn gecontroleerd in de congresdia’s. Het programma bevestigt de herkomst bij VIVES en de gerichtheid op sociaal werk."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "gerion-feedbackgesprek-arts-in-opleiding",
+    "title": "Oefenen van moeilijke gesprekken met ChatGPT",
+    "providerName": "Gerion",
+    "subtype": "Oefening voor medische opleiders met voorbeeldcasus en reflectievragen",
+    "sectors": [
+      "WO"
+    ],
+    "subjects": [
+      "Geneeskunde",
+      "Communicatie"
+    ],
+    "audiences": [
+      "Docenten"
+    ],
+    "keywords": [
+      "feedbackgesprek",
+      "feedback geven",
+      "arts in opleiding",
+      "aios",
+      "begeleidingsgesprek",
+      "vakjargon",
+      "gespreksvaardigheden",
+      "medische vervolgopleiding"
+    ],
+    "description": "Een arts in opleiding gebruikt in familiegesprekken zoveel vaktaal dat naasten de uitleg moeilijk kunnen volgen. Als opleider heb je dit al eerder besproken. In de voorbeeldcasus oefen je een nieuw feedbackgesprek met ChatGPT in de rol van de arts. Vijf reflectievragen helpen je terug te kijken op weerstand, je formuleringen en je eigen gespreksstijl.",
+    "purpose": "Als medisch opleider een terugkerend communicatieprobleem bespreekbaar maken en reflecteren op de manier waarop je feedback geeft.",
+    "availabilityText": "De tweepagina-opdracht van de opleidersdag is gratis als Nederlandstalige pdf te openen. Gerion vraagt voor het oefenen een ChatGPT-account. De voorbeeldcasus is volledig meegeleverd en de spraakfunctie is optioneel.",
+    "sourceUrls": [
+      {
+        "label": "Open de oefening met de voorbeeldcasus en vijf reflectievragen (pdf)",
+        "url": "https://gerion.nl/wp-content/uploads/2025/06/Gerion_Opdracht_AI_Gesprek_oefenen.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "In de twee pagina’s van de oorspronkelijke opdracht zijn de doelgroep, accountvoorwaarde, casus, rolinstructie en vijf reflectievragen gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "In de twee pagina’s van de oorspronkelijke opdracht zijn de doelgroep, accountvoorwaarde, casus, rolinstructie en vijf reflectievragen gecontroleerd."
+      }
+    ]
   }
 ]
