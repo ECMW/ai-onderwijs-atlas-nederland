@@ -1329,6 +1329,34 @@
       "decision": "rejected",
       "decidedAt": "2026-12-12T10:15:00+01:00",
       "reason": "Dit is een SURF-nieuwsartikel over het curatorproces voor Tech Trends 2028. Het beschrijft geen zelfstandig AI-onderwijsmateriaal of AI-onderwijsfinanciering en onderbouwt geen wijziging van een bestaand Atlas-record."
+    },
+    {
+      "proposalId": "proposal-e6acf1946c55da72",
+      "evidenceHash": "95df37ef059e765eb5ef77e00fe977e85d40552760ca322e53d629e13e7621c7",
+      "decision": "rejected",
+      "decidedAt": "2026-12-13T08:38:00+01:00",
+      "reason": "Dit is een workshopaankondiging bij de al opgenomen Npuls-verkenning over AI en duurzaamheid. De officiële pagina onderbouwt geen zelfstandig nieuw materiaal of actuele financieringsronde."
+    },
+    {
+      "proposalId": "proposal-75956fcc3da87269",
+      "evidenceHash": "bd1f66e4e6fa4b919be6a226b8ceab5a7104608a13294fbd826cb68e135a0b9e",
+      "decision": "rejected",
+      "decidedAt": "2026-12-13T08:38:00+01:00",
+      "reason": "De officiële SURF-pagina is een verlopen oproep uit 2024 om mee te schrijven aan Tech Trends 2025-2026, niet een actueel AI-onderwijsaanbod."
+    },
+    {
+      "proposalId": "proposal-b8bd22951f4c6e56",
+      "evidenceHash": "f3b05377634e1a3aa78d7bc56a2f1b3981176653dd5f71346a264de637196a12",
+      "decision": "rejected",
+      "decidedAt": "2026-12-13T08:38:00+01:00",
+      "reason": "Dit is een procesupdate over het brede Tech Trends 2028-curatortraject. Zij bevat geen zelfstandig AI-onderwijsmateriaal of specifieke AI-onderwijsfinanciering."
+    },
+    {
+      "proposalId": "proposal-c4e1b8d58fa47fe8",
+      "evidenceHash": "f1c40a76a4f9d54dead5cf2fd9a0ae11df52d077227353f29fabd95166f59b6a",
+      "decision": "rejected",
+      "decidedAt": "2026-12-13T08:38:00+01:00",
+      "reason": "De officiële ECIO-pagina is bereikbaar en beschrijft inclusieadvies zonder aangetoonde AI-component. Het verdwijnen van de SURF-homepage vraagt daarom geen Atlas-record."
     }
   ]
 }
