@@ -38657,7 +38657,7 @@
     "subtype": "Doorlopende leerlijn met lessen en docenthandleidingen",
     "organizationIds": [],
     "providerName": "AI, slim bekeken via LessonUp",
-    "description": "Nederlandstalige doorlopende leerlijn van groep 3 tot en met leerjaar 3 met 28 lessen over AI herkennen, begrijpen, gebruiken en afwegen, inclusief interactieve opdrachten, docentnotities en handleidingen per les.",
+    "description": "Nederlandstalige doorlopende leerlijn van groep 3 tot en met leerjaar 3 met 28 lessen over AI herkennen, begrijpen, gebruiken en afwegen, inclusief interactieve opdrachten, docentnotities en handleidingen per les. In de les Aanbevolen voor jou spelen drietallen een kijker, een aanbevelingsalgoritme en een waarnemer. Met 24 filmpjeskaartjes onderzoeken ze hoe kijktijd de volgende aanbeveling beïnvloedt.",
     "purpose": "Leerlingen stapsgewijs AI-geletterd maken met leeftijdsgerichte lessen die aansluiten op de SLO-kerndoelen digitale geletterdheid en het EU-OESO-raamwerk AI-geletterdheid.",
     "audiences": [
       "Leerlingen",
@@ -38674,9 +38674,9 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "De kanaalpagina en lesinhoud zijn openbaar te bekijken. De afzonderlijke lessen verwijzen naar docenthandleidingen als bijlage; starten, bewaren of aanpassen kan een gratis LessonUp-account vereisen.",
+    "availabilityText": "De kanaalpagina en lesinhoud zijn openbaar te bekijken. De afzonderlijke lessen verwijzen naar docenthandleidingen als bijlage; starten, bewaren of aanpassen kan een gratis LessonUp-account vereisen. Voor Aanbevolen voor jou (groep 7–8, 45 minuten) staan de knipkaartjes op pagina 8 en 9 van de docentenhandleiding. Print beide pagina’s één keer per drietal.",
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-13",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -38685,7 +38685,7 @@
         "sourceType": "official"
       },
       {
-        "label": "LessonUp: voorbeeldles PO groep 7-8",
+        "label": "Groep 7–8: Aanbevolen voor jou, met 24 filmpjeskaartjes (pdf bij de les)",
         "url": "https://www.lessonup.com/nl/lesson/xrMrZ3ACYLHph93XJ",
         "sourceType": "official"
       },
@@ -38717,12 +38717,17 @@
       "taalmodellen",
       "bias",
       "AI-verordening",
-      "lesstart"
+      "lesstart",
+      "filmpjeskaartjes",
+      "aanbevelingsalgoritme",
+      "filterbubbel",
+      "kijktijd",
+      "aanbevolen voor jou"
     ],
     "notes": "De collectie beschrijft drie PO-niveaus en vier VO-trajecten, elk met vier lessen: in totaal 28 lessen van 45 of 50 minuten. De twee representatieve lessen zijn volledig gelezen; aanvullende lespagina's voor alle niveaus zijn steekproefsgewijs gecontroleerd. De PO-lessen werken zonder leerlinggebruik van een chatbot; VO-lessen verwijzen waar nodig naar een door de school goedgekeurde tool. LessonUp toont bij meerdere lessen oktober 2026, maar een eenduidige oorspronkelijke publicatiedatum van de collectie is niet vastgesteld. De interactieve start en alle PDF-handleidingen zijn niet volledig uitgevoerd of gelezen; een expliciete auteursnaam is op de gecontroleerde kanaalpagina niet aangetroffen.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële kanaalpagina en twee representatieve volledige lessen voor PO en VO zijn gelezen; aanvullende pagina's voor groep 3-4, 5-6, 7-8, vmbo en havo-vwo zijn steekproefsgewijs gecontroleerd op niveau, lesdoelen, duur, werkvormen en handleidingen. De kanaalpagina is ook in een verse Edge-lading geopend. De interactieve start en alle bijlagen zijn niet volledig gecontroleerd. Controle op 22 november 2026; vergeleken met alle canonieke records op ID, genormaliseerde titel, aanbieder, URL en inhoudelijke overlap. De vmbo-les over een afvalsorteerder noemt zowel burgerschap als digitale geletterdheid. De 50 minuten gelden voor deze specifieke les in leerjaar 2–3.",
+    "verificationNote": "De officiële kanaalpagina en twee representatieve volledige lessen voor PO en VO zijn gelezen; aanvullende pagina's voor groep 3-4, 5-6, 7-8, vmbo en havo-vwo zijn steekproefsgewijs gecontroleerd op niveau, lesdoelen, duur, werkvormen en handleidingen. De kanaalpagina is ook in een verse Edge-lading geopend. De interactieve start en alle bijlagen zijn niet volledig gecontroleerd. Controle op 22 november 2026; vergeleken met alle canonieke records op ID, genormaliseerde titel, aanbieder, URL en inhoudelijke overlap. De vmbo-les over een afvalsorteerder noemt zowel burgerschap als digitale geletterdheid. De 50 minuten gelden voor deze specifieke les in leerjaar 2–3. De po-voorbeeldles Aanbevolen voor jou is opnieuw gecontroleerd. De negen pagina’s van de handleiding zijn geopend. De twee knipbladen zijn als afdruk bekeken en bevatten samen de 24 kaartjes voor het spel.",
     "changeHistory": [
       {
         "date": "2026-11-22",
@@ -38738,6 +38743,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "Leerdoel en werkvorm bij de redactionele lesstart vastgelegd. Vakgebied aan de hand van de gekoppelde lesbron vastgelegd. De aanbieder noemt 50 minuten voor de volledige bronles."
+      },
+      {
+        "type": "updated",
+        "date": "2026-12-13",
+        "summary": "De po-voorbeeldles Aanbevolen voor jou is opnieuw gecontroleerd. De negen pagina’s van de handleiding zijn geopend. De twee knipbladen zijn als afdruk bekeken en bevatten samen de 24 kaartjes voor het spel."
       }
     ],
     "lessonStart": {
@@ -47297,6 +47307,146 @@
         "date": "2026-12-13",
         "type": "added",
         "summary": "In de twee pagina’s van de oorspronkelijke opdracht zijn de doelgroep, accountvoorwaarde, casus, rolinstructie en vijf reflectievragen gecontroleerd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ai-zorg-academy-spraakrapportage-controleren",
+    "title": "Controleren en verantwoordelijkheid – zoek de fouten in een spraakrapportage",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "subtype": "Controleoefening voor mbo-zorgopleidingen",
+    "sectors": [
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Verpleegkunde"
+    ],
+    "keywords": [
+      "spraakrapportage",
+      "spraakgestuurd rapporteren",
+      "verslag controleren",
+      "rapportage controleren",
+      "spraakherkenning",
+      "verstaanfout",
+      "verslaglegging",
+      "verzonnen details"
+    ],
+    "description": "Een ingesproken melding en de automatisch uitgewerkte tekst blijken op twee punten te verschillen. Studenten vergelijken wat de medewerker zei met wat in de rapportage is beland. Ze wijzen de afwijkingen aan, benoemen het soort fout en openen de toelichting om hun antwoord te controleren.",
+    "purpose": "Bij een spraakgestuurd zorgverslag kunnen onderscheiden wat verkeerd is verstaan en welke informatie zonder grond aan de tekst is toegevoegd.",
+    "availabilityText": "De Nederlandstalige casus en de uitklapbare uitwerking staan onderaan module 4. Ze zijn gratis in de browser te lezen, zonder account, microfoon of cliëntgegevens. Als de uitwerking bij de eerste klik gesloten blijft, open de knop nogmaals.",
+    "sourceUrls": [
+      {
+        "label": "Open de module en zoek de twee fouten in de rapportage",
+        "url": "https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de leerroute Spraakgestuurd rapporteren",
+        "url": "https://aizorgacademy.nl/spraakgestuurd-rapporteren/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De fictieve melding, de uitgewerkte rapportage en beide verklaringen zijn gecontroleerd. De antwoordknop reageerde bij een verse browserlading op de tweede klik.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De fictieve melding, de uitgewerkte rapportage en beide verklaringen zijn gecontroleerd. De antwoordknop reageerde bij een verse browserlading op de tweede klik."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-13",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Finland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "aalto-grafiek-van-ai-beoordelen",
+    "title": "Critiquing AI-Suggested Visualizations",
+    "providerName": "Aalto University · Aalto OpenCS",
+    "subtype": "Practicumopdracht datavisualisatie met een uitgewerkt voorbeeld",
+    "sectors": [
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Statistiek",
+      "Informatica"
+    ],
+    "keywords": [
+      "datavisualisatie",
+      "grafiek beoordelen",
+      "grafiek controleren",
+      "staafdiagram",
+      "lijngrafiek",
+      "groeperen",
+      "studietijd",
+      "Python",
+      "data-analyse"
+    ],
+    "description": "Een student wil weten hoe de studietijd van dag tot dag verandert. De door AI voorgestelde grafiek toont gemiddelden per vak. Met zes logboekregels onderzoeken studenten wat de grafiek werkelijk weergeeft. Ze leggen de fout uit en vergelijken het voorstel met een lijngrafiek van de dagtotalen.",
+    "purpose": "Een plausibele AI-grafiek toetsen aan de oorspronkelijke vraag, de gekozen groepering en de onderliggende gegevens.",
+    "availabilityText": "De Engelstalige opdracht, zes gegevensregels, twee grafieken en voorbeeldcode zijn vrij te lezen. Het voorstel van de AI is meegeleverd. Voor de schriftelijke vergelijking is geen AI-account nodig. Wie de Python-code zelf uitvoert, heeft pandas, seaborn en matplotlib nodig.",
+    "sourceUrls": [
+      {
+        "label": "Open de opdracht, de zes gegevensregels en de twee grafieken",
+        "url": "https://opencs.aalto.fi/en/courses/introduction-to-programming-summer-2026/part-8/9-critiquing-ai-suggested-visualizations",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De opdracht en de twee figuren zijn zonder inloggen geopend. De vier dagtotalen in de voorbeeldgrafiek zijn nagerekend op basis van de zes gepubliceerde regels.",
+    "changeHistory": [
+      {
+        "date": "2026-12-13",
+        "type": "added",
+        "summary": "De opdracht en de twee figuren zijn zonder inloggen geopend. De vier dagtotalen in de voorbeeldgrafiek zijn nagerekend op basis van de zes gepubliceerde regels."
       }
     ]
   }
