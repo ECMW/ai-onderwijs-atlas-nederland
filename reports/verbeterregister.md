@@ -1,5 +1,14 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 13 december 2026 · Vooraf afspraken over opnames controleren
+
+Een hbo-docent wil beoordelen of een bestaande opname in een transcriptietool mag. In de keuzehulp was de verwijzing naar het besluitblad gericht op gebruik in meerdere klassen of een opleiding. Op telefoon en desktop stond bij de keuze voor één les geen directe aanwijzing welke afspraken de docent kon navragen.
+
+De keuzehulp noemt vóór de twee toepassingen welke vragen de docent aan ICT of de privacyadviseur kan stellen over verwerking en opslag. Het bestaande besluitblad leidt naar de handreikingen voor po en vo en voor mbo, hbo en wo. De Atlas gebruikt dezelfde bronnen en hetzelfde besluitblad. [Schoolafspraken van Kennisnet](https://www.kennisnet.nl/artificial-intelligence/schoolafspraken-over-het-gebruik-van-generatieve-ai/) · [RAISE van Npuls](https://npuls.nl/kennisbank/raise-raamwerk-voor-risicobeoordeling-van-ai)
+
+Op 390 en 1280 pixels is vóór en na vanaf de startpagina via de praktijkgids naar de toepassingen en het besluitblad gegaan. Toetsenbord, dubbele vergroting, bronbestemmingen en een gekopieerd proefbesluit zijn gecontroleerd. De browserproef met de datum op 21 december opende ook de keuzehulp en de vorige editie. De vergelijking helpt bij de keuze van een werkwijze. In de volgende praktijkproef kan een docent aanwijzen wie toestemming voor het beoogde gebruik kan bevestigen en waar een transcript bewaard mag worden. Gebruik in de les, leerresultaat en de privacywerking van de toepassingen zijn nog niet vastgesteld.
+
+
 ## 12 december 2026 · Werkbladen openen vanaf de sectorpagina
 
 Een docent logistiek zoekt een opdracht om mbo-studenten een AI-picklijst te laten controleren. Op de vaste mbo-pagina ontbrak het werkblad. Op telefoon en desktop kon de docent het via de algemene lesgids alsnog openen. De opdracht oefent het controleren van aantallen, kwaliteit en afwijkingen uit het kwalificatiedossier van SBB. De magazijnafspraak en de gegevens op het blad zijn fictief. [SBB, werkproces B1-K2-W1](https://kwalificatie-mijn.s-bb.nl/Details/DownloadDocument/1249133#page=10)
