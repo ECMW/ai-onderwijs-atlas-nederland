@@ -51546,5 +51546,158 @@
         "summary": "Medilex bevestigt plaats, datum, tarief en doelgroep. Het middagprogramma noemt AI bij toetsing en kwaliteitsborging. Het inschrijfformulier bevestigt de tijden en het bedrag voor de congresdag."
       }
     ]
+  },
+  {
+    "id": "tu-delft-student-docentendag-ai-onderwijs-2027",
+    "title": "Student-docentendag: Het perspectief van studenten op AI-onderwijs",
+    "providerName": "TU Delft",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Gespreksmiddag",
+    "organizationIds": [],
+    "description": "Hoe goed sluit het AI-onderwijs aan op de beroepspraktijk? Studenten, docenten en alumni bespreken waar studenten bij machine learning tegenaan lopen en hoe generatieve AI hun leerproces beïnvloedt. De Machine Learning Teachers Community van de TU Delft organiseert de middag.",
+    "purpose": "Ervaringen van studenten en alumni gebruiken om te bespreken wat er in het AI-onderwijs beter kan.",
+    "audiences": [
+      "Studenten",
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Curriculumontwikkeling"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-13",
+    "availabilityText": "Op 13 januari 2027 van 14.30 tot 17.00 uur in de Arena van het Teaching Lab in Delft. Voor de vooraanmelding om het volledige programma te ontvangen vraagt Microsoft om in te loggen. Daarmee is een plaats nog niet bevestigd.",
+    "eligibility": "TU Delft noemt studenten en medewerkers met belangstelling voor onderwijs over AI en machine learning. Deelname van externen, de voertaal en eventuele kosten zijn niet bevestigd.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "13 januari 2027 · 14.30–17.00 uur · Arena, Teaching Lab, Delft · Studenten en medewerkers · Microsoft-login voor het programma · Toegang voor externen onbekend"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de student-docentendag en de vooraanmelding bij TU Delft",
+        "url": "https://www.tudelft.nl/evenementen/2027/ewi/student-docentendag-het-perspectief-van-studenten-op-ai-onderwijs",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de Engelstalige aankondiging van TU Delft",
+        "url": "https://www.tudelft.nl/en/events/2027/eemcs/student-teacher-day-students-perspective-on-ai-education",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De Nederlandse en Engelse aankondiging bevestigen het onderwerp, de doelgroep, datum, tijd en locatie. Beide verwijzen naar een vooraanmelding voor het programma. De openbare route eindigt bij de Microsoft-aanmelding. De aankondigingen noemen geen prijs of voertaal.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "restricted",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "unknown"
+    ],
+    "keywords": [
+      "studentperspectief",
+      "studentenervaringen",
+      "machine learning",
+      "AI-onderwijs",
+      "beroepspraktijk",
+      "generatieve AI",
+      "alumni",
+      "Teaching Lab",
+      "Delft",
+      "student-docentendag"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De Nederlandse en Engelse aankondiging bevestigen het onderwerp, de doelgroep, datum, tijd en locatie. Beide verwijzen naar een vooraanmelding voor het programma. De openbare route eindigt bij de Microsoft-aanmelding. De aankondigingen noemen geen prijs of voertaal."
+      }
+    ]
+  },
+  {
+    "id": "education-intelligence-think-first-webinar-2027",
+    "title": "Think First – The Thinking Classroom",
+    "providerName": "Education Intelligence",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Hoe zet u AI in tijdens de les terwijl leerlingen zelf blijven nadenken? Leraren delen voorbeelden uit hun klas en laten zien hoe zij AI gebruiken om het leren te ondersteunen. Na de voorbeelden kunnen deelnemers hun eigen vragen aan het panel voorleggen.",
+    "purpose": "Lesideeën kiezen waarbij AI leerlingen ondersteunt en zij zelf de redenering uitwerken.",
+    "audiences": [
+      "Leraren",
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "status": "planned",
+    "startDate": "2027-02-11",
+    "endDate": "2027-02-11",
+    "availabilityText": "Gratis online op 11 februari 2027 van 13.00 tot 14.30 uur Nederlandse tijd. Kies in de kalender van de organisator 11 februari. Daarna verschijnt het tijdstip. Na inschrijving ontvangt u de Zoom-link per e-mail.",
+    "eligibility": "Voor leraren, schoolleiders en teams die werken aan het curriculum voor taal, denken en AI. De organisator kondigt ook een opname voor aangemelde deelnemers aan.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 11 februari 2027 · 13.00–14.30 uur Nederlandse tijd · Online via Zoom · Engels · Kies 11 februari in de aanmeldkalender"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Kies 11 februari in de aanmeldkalender van Education Intelligence",
+        "url": "https://educationintelligence.ai/webinars/#register",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De aankondiging en de gekoppelde kalender bevestigen gratis deelname. De kalender noemt The Thinking Classroom, 13.00 uur in Nederland en een duur van 90 minuten. De Atlas deelt het schoolgerichte webinar in bij po en vo. De terugblik op november 2026 hoort bij de vorige editie.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "Think First",
+      "The Thinking Classroom",
+      "kritisch denken",
+      "zelfstandig denken",
+      "leerlingen laten nadenken",
+      "lesvoorbereiding",
+      "taal",
+      "AI in de klas",
+      "webinar",
+      "Zoom"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De aankondiging en de gekoppelde kalender bevestigen gratis deelname. De kalender noemt The Thinking Classroom, 13.00 uur in Nederland en een duur van 90 minuten. De Atlas deelt het schoolgerichte webinar in bij po en vo. De terugblik op november 2026 hoort bij de vorige editie."
+      }
+    ]
   }
 ]
