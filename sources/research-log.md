@@ -273,3 +273,21 @@ De tijd hoort bij de volledige activiteit op de leskaart. Bij iedere vermelding 
 De andere tijden zijn gekoppeld aan de les van [Stanford CRAFT](https://craft.stanford.edu/resource/is-ai-more-efficient-than-the-human-brain/) van 60 minuten, [module 3 van AI Zorg Academy](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) van 9 minuten en [BARNGA van FLAIR](https://learners-ai-readiness.org/learning-activities/barnga-ai-edition/) van 90 minuten. De [spelregels van de University of Michigan](https://sites.lsa.umich.edu/equitable-teaching/barnga/) beschrijven alleen het spel.
 
 De [beleidsnotitie van de OESO](https://doi.org/10.1787/880142bc-en) over toetsing hoort bij de kennisbronnen voor hbo en wo. De notitie heeft geen lestijd.
+
+## 14 december 2026 · Lestijd en voorbereiding per activiteit
+
+| Les | Lestijd volgens de maker | Voorbereiding |
+| --- | --- | --- |
+| [CodeHS, How Machines Learn](https://codehs.com/curriculum/elementary/sample/hour_of_ai_how_machines_learn) | De hele Hour of AI-les duurt 45 minuten. De [docentenhandleiding](https://codehs.com/uploads/b00b1b8dc5ff9c1c38d31860180745a7) beschrijft het maken van een beslisboom. | Kies een versie van het werkblad, print die en vorm tweetallen. De maker geeft geen tijd. |
+| [Make it Open, Machine learning](https://openschoolingnavigator.eu/nl/learning-unit/machine-learning/) | 45 minuten voor eenheid 2 van Besluitvorming, voor 14- en 15-jarigen. | De maker noemt daarnaast 45 minuten om materialen en digitale bronnen te regelen. |
+| [AI Automation, derde opdracht van module 9](https://learninglabs.engineering-fit.org/ai-automation/modules/09/#lesson-aia-09-03) | 60 minuten voor de controle van boekingsgegevens. De koppeling aan mbo-softwareontwikkeling is een redactionele keuze op basis van de Python-opdracht. | De editor of het notebook is nodig. De maker geeft geen tijd. |
+| [FLAIR, AI-supported Classroom Debate](https://learners-ai-readiness.org/learning-activities/ai-supported-classroom-debate/) | 120 minuten over twee of drie bijeenkomsten samen. Dezelfde opdracht past bij hbo en wo. | Kies het onderwerp en de standpunten en regel toegang tot toegestane hulpmiddelen. De maker geeft geen tijd. |
+
+De [les van CEAMLS](https://k12ceamlsmsu.com/lesson-machine-learning.html) blijft buiten de selectie. De pagina geeft een lestijd en voorbereidingstijd, maar voor de onderliggende materialen is een account nodig. De werkbladen konden daardoor niet worden beoordeeld. Een ontbrekende voorbereidingsduur blijft onbekend. Het lestijdfilter gebruikt alleen de duur van de activiteit.
+
+### Onderzoek en indienmomenten
+
+- [Universiteit Utrecht](https://www.uu.nl/sites/default/files/UU-Guideline-AI-in-research.pdf) behandelt onderzoeksgegevens, controle en verantwoording van generatieve AI bij onderzoek. De richtlijn richt zich op eigen medewerkers. 23 april 2026 is de datum van de bijgewerkte versie.
+- [AIED 2027](https://www.aied-conference.org/2027/call-for-papers/main-track) en de [conferentiekalender](https://www.aied-conference.org/2027/important-dates) noemen 22 januari en 1 februari om 23.59 uur AoE voor de samenvatting en het artikel. De eerste deadline stuurt de kaart. Controleer opnieuw of het indienportaal beschikbaar is. De beursinformatie bevatte nog geen aanvraagvoorwaarden.
+- [L.INT](https://regieorgaan-sia.nl/calls/lint-lectoraten-en-instituten-2027) is een brede regeling voor lectoraten. Hoofdstuk 3 van de [oproep](https://regieorgaan-sia.nl/sites/sia/files/media-files/call_for_proposals_l.int-lectoraten_en_instituten_juni_2027.pdf) geeft 27 april voor de eventuele toelatingstoets van een nieuw instituut en 8 juni 2027 voor de aanvraag, beide vóór 14.00 uur CEST. De openstelling op 8 december is geen vastgestelde publicatiedatum.
+- [NKO](https://www.nko.nl/calls/aanbesteding-peildigitale-geletterdheid-bo-sbo-en-so-2028-2029) en [TED](https://ted.europa.eu/nl/notice/708054-2026/pdf) vermelden dezelfde opdracht voor peilingsonderzoek. De geraamde waarde is € 565.000 exclusief btw. De procedure loopt via [TenderNed](https://www.tenderned.nl/aankondigingen/overzicht/444194).

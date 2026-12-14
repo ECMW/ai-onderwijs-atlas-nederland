@@ -2136,6 +2136,58 @@
       "atlas_record_ids": [
         "oecd-assessing-students-in-an-age-of-ai"
       ]
+    },
+    {
+      "source_id": "flair-ai-supported-classroom-debate-2026",
+      "title": "AI-supported Classroom Debate",
+      "author_or_organisation": "FLAIR Collaboration",
+      "publication_date": "2026-04-28",
+      "url_or_doi": "https://learners-ai-readiness.org/learning-activities/ai-supported-classroom-debate/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid",
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Europa",
+      "claims_supported": [
+        "FLAIR geeft in totaal 120 minuten voor twee of drie bijeenkomsten over debatteren met generatieve AI."
+      ],
+      "reliability_notes": "De tijd op de lespagina staat bij de volledige werkvorm voor studenten uit verschillende disciplines.",
+      "limitations": "De bron specificeert geen voorbereidingstijd voor de docent of duur per bijeenkomst.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "flair-ai-supported-classroom-debate"
+      ]
+    },
+    {
+      "source_id": "ted-peil-digitale-geletterdheid-708054-2026",
+      "title": "Peil.Digitale geletterdheid bo, sbo en so 2028-2029",
+      "author_or_organisation": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+      "publication_date": "2026-10-14",
+      "url_or_doi": "https://ted.europa.eu/nl/notice/708054-2026/pdf",
+      "source_type": "official_framework",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Onderzoek",
+        "Toetsing en examinering"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "De uiterste ontvangsttijd voor inschrijvingen is 11 januari 2027 om 11.00 uur Nederlandse tijd."
+      ],
+      "reliability_notes": "Paragraaf 5.1.12 van de aankondiging in TED vermeldt 11 januari 2027 om 11.00 uur UTC+01 en verwijst naar TenderNed 444194. De NKO-pagina bevestigt datum en tijd.",
+      "limitations": "Deze termijn geldt voor de aanbesteding. Controleer eventuele wijzigingen in de aanbestedingsstukken op TenderNed.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "nko-peil-digitale-geletterdheid-2028-2029"
+      ]
     }
   ]
 }
