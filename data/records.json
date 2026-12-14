@@ -47961,5 +47961,148 @@
       }
     ],
     "notes": "De voorbeelden zijn ontwikkeld met docenten in de Verenigde Arabische Emiraten. De Atlas duidt PO en VO af uit de expliciete K-12- en grades 4-12-indeling; aanpassing aan Nederlandse schoolafspraken en taal blijft nodig."
+  },
+  {
+    "recordType": "training",
+    "legacyType": "Training",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Toetsing en examinering",
+      "Beleid en governance"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "codeerschool-kompas-in-de-klas-mbo",
+    "title": "Kompas in de Klas MBO",
+    "providerName": "Dé Codeerschool",
+    "subtype": "Zelfstandige online scholing in vier niveaus",
+    "description": "Mbo-scholing met acht e-learnings over basisbegrippen, verantwoord gebruik, lespraktijk, BPV, toetsing en examinering, leiderschap en beleid. Elk niveau bevat video's, vragen, directe feedback en een afsluitende toets.",
+    "purpose": "Mbo-teams per rol laten oefenen met verantwoord AI-gebruik in onderwijs, examinering en organisatiebeleid.",
+    "audiences": [
+      "Docenten",
+      "Ondersteunend personeel",
+      "Examencommissies",
+      "Schoolleiders",
+      "Bestuurders"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "availabilityText": "Kosteloos online programma na registratie. De maker rekent ongeveer tien uur voor alle vier niveaus; deelnemers kunnen ook een afzonderlijk niveau volgen. Een optionele inspiratiesessie op locatie is apart aan te vragen.",
+    "sourceUrls": [
+      {
+        "label": "Programma en registratie bij Dé Codeerschool",
+        "url": "https://codeerschool.nl/kik/mbo/",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "Kompas in de Klas",
+      "AI-geletterdheid mbo",
+      "BPV",
+      "toetsing en examinering",
+      "AI-beleid",
+      "teamprofessionalisering"
+    ],
+    "notes": "De maker koppelt certificaten en een eigen keurmerk aan deelname en teamdekking. De Atlas presenteert die niet als wettelijk bewijs van naleving of als onafhankelijk erkende kwalificatie. Microsoft Elevate financiert volgens de maker de kosteloze toegang.",
+    "verificationNote": "De primaire programmapagina is volledig gecontroleerd op doelgroep, niveaus, e-learnings, studieduur, registratie, kosten, rol- en sectorspecifieke casussen en certificaatopzet. De afgeschermde leeromgeving zelf is niet zonder registratie geopend; de inhoudelijke kwaliteit van alle lessen en toetsen is daarom niet onafhankelijk vastgesteld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Mbo-programma toegevoegd na controle van de primaire programmapagina; certificaatclaims en de niet-geopende leeromgeving zijn begrensd vastgelegd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "Beleid en governance",
+      "Veilige AI-omgeving",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "publicationDate": "2026-09-18",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "kaufmann-safe-secure-ai-research-projects",
+    "title": "Safe and secure use of AI in research projects",
+    "providerName": "Renat Kaufmann",
+    "subtype": "Open werkboek, workshopslides en projectchecklists",
+    "description": "Open leermateriaal over ethische, wetenschappelijke-integriteits-, juridische en beveiligingsrisico's van AI in onderzoeksprojecten. Deelnemers analyseren een AI-toepassing in elke onderzoeksfase, kiezen beheersmaatregelen en bouwen een risicoregister en projectspecifieke afspraken op.",
+    "purpose": "Onderzoekers en onderzoeksondersteuners risico's van AI-gebruik door de hele onderzoekscyclus laten herkennen, behandelen, documenteren en bespreken.",
+    "audiences": [
+      "Onderzoekers",
+      "Ondersteunend personeel",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "availabilityText": "Gratis Engelstalig materiaal zonder account: een werkboek van 56 pagina's, een bewustwordingspresentatie van 69 dia's, een volledige presentatie van 310 dia's en bewerkbare bronbestanden. De oefeningen zijn bedoeld voor een workshop of onderzoeksteam.",
+    "sourceUrls": [
+      {
+        "label": "Versie 1.3, bestanden en metadata op Zenodo",
+        "url": "https://zenodo.org/records/22829420",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bewerkbare bron en werkboek op GitHub",
+        "url": "https://github.com/renat-kaufmann/safe_ai/",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "AI in onderzoek",
+      "research integrity",
+      "AI safety",
+      "AI security",
+      "risicoregister",
+      "onderzoeksgovernance",
+      "projectbeleid"
+    ],
+    "license": "CC BY 4.0, behalve waar in het materiaal anders is aangegeven.",
+    "notes": "Het materiaal is internationaal en vraagt vertaling naar het beleid, de systemen en de juridische beoordeling van de eigen instelling. De Zenodo- en repositorymetadata noemen Renat Kaufmann; het gerenderde werkboek vermeldt Renat Shigapov. De Atlas doet geen uitspraak over de relatie tussen die namen.",
+    "verificationNote": "Zenodo-versie 1.3, de openbare GitHub-bron, alle praktijkhoofdstukken en checklists zijn gecontroleerd. Het 56-paginawerkboek en representatieve pagina's uit de 69-dia's bewustwordingsversie zijn visueel bekeken; de volledige presentatie telt 310 dia's. Niet iedere theoriepagina of externe verwijzing is afzonderlijk gevalideerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Open werkboek en workshop toegevoegd na bron-, inhouds- en visuele controle van versie 1.3, inclusief oefeningen, risicoregister en projectchecklists."
+      }
+    ]
   }
 ]

@@ -1357,6 +1357,41 @@
       "decision": "rejected",
       "decidedAt": "2026-12-13T08:38:00+01:00",
       "reason": "De officiële ECIO-pagina is bereikbaar en beschrijft inclusieadvies zonder aangetoonde AI-component. Het verdwijnen van de SURF-homepage vraagt daarom geen Atlas-record."
+    },
+    {
+      "proposalId": "proposal-336e2d66b2df6cfe",
+      "evidenceHash": "6bedcdb1cdb4dd10a7f334c3d4b4877785d83e876fddaf5c881c1c65beb28030",
+      "decision": "rejected",
+      "decidedAt": "2026-12-14T08:58:00+01:00",
+      "reason": "Dit is opnieuw een procesupdate over het brede Tech Trends 2028-curatortraject en geen zelfstandig AI-onderwijsmateriaal, financieringsronde of noodzakelijke recordwijziging."
+    },
+    {
+      "proposalId": "proposal-788ad03be41f4b39",
+      "evidenceHash": "c9c2e10c111268e8bb2d2dd3d9df97d4076ad1b5dcad2300b78a2a3e15d9a78c",
+      "decision": "rejected",
+      "decidedAt": "2026-12-14T08:58:00+01:00",
+      "reason": "Dit is een reflectieblog over AI en onderwijs en geen zelfstandig uitvoerbaar materiaal of scholingsaanbod."
+    },
+    {
+      "proposalId": "proposal-a3ac6cb320d705bd",
+      "evidenceHash": "d75d0e137e72878db5c982f214c26040202ac028058e11023d55d0bfaa5989eb",
+      "decision": "rejected",
+      "decidedAt": "2026-12-14T08:58:00+01:00",
+      "reason": "Dit is de gedateerde URL-variant van hetzelfde MBO Digitaal-signaal. De primaire aanbieder is gecontroleerd en de canonieke cursus wordt eenmaal opgenomen."
+    },
+    {
+      "proposalId": "proposal-cdef7902fd5ce41f",
+      "evidenceHash": "fb556b97a5fb640b060255298677bcdc32cb9d058ed091d47752242b3f7b9234",
+      "decision": "accepted",
+      "decidedAt": "2026-12-14T08:58:00+01:00",
+      "reason": "Het signaal leidde naar de primaire programmapagina van Dé Codeerschool. Doelgroep, opbouw, toegang, kosten, studieduur en beperkingen zijn gecontroleerd en Kompas in de Klas MBO is afzonderlijk toegevoegd."
+    },
+    {
+      "proposalId": "proposal-f0b11b55e2a639d9",
+      "evidenceHash": "021f9ded1d318bfd342cdee86ed4150ce09565631109be7155a375668744f371",
+      "decision": "rejected",
+      "decidedAt": "2026-12-14T08:58:00+01:00",
+      "reason": "Dit is een reflectieartikel met inzichten uit een evenement en geen zelfstandig uitvoerbaar AI-onderwijsmateriaal of actuele financieringsronde."
     }
   ]
 }
