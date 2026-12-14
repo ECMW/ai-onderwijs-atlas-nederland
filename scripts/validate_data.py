@@ -56,6 +56,25 @@ def _ordered_days(days: object) -> bool:
             and days == sorted(set(days)))
 
 
+def _valid_public_registration(record: dict, days: list) -> bool:
+    details = record["trainingDetails"]
+    if "publicRegistration" not in details:
+        return True
+    proof = details["publicRegistration"]
+    if (not isinstance(proof, dict) or set(proof) - {"checkedOn", "dates", "validBefore"}
+            or details["format"] != "Met begeleider"
+            or record.get("accessType") != "registration_required"):
+        return False
+    checked, dates = proof.get("checkedOn"), proof.get("dates")
+    verified = record.get("lastVerified")
+    if (not _calendar_day(checked) or not _calendar_day(verified) or checked > verified
+            or not _ordered_days(dates) or not all(day in days for day in dates)
+            or checked >= dates[0]):
+        return False
+    until = proof.get("validBefore")
+    return "validBefore" not in proof or (_calendar_day(until) and checked < until <= dates[-1])
+
+
 def valid_training_details(record: dict) -> bool:
     details = record["trainingDetails"]
     if (record.get("recordType") != "training" or not isinstance(details, dict)
@@ -67,7 +86,7 @@ def valid_training_details(record: dict) -> bool:
     if "startDates" in details and (start or end or not _ordered_days(starts)):
         return False
     if "sessions" not in details:
-        return True
+        return _valid_public_registration(record, starts or [start])
     sessions = details["sessions"]
     if details["format"] != "Met begeleider" or not isinstance(sessions, list):
         return False
@@ -76,6 +95,7 @@ def valid_training_details(record: dict) -> bool:
         return False
     days = [item["date"] for item in sessions]
     return (_ordered_days(days) and set(starts).issubset(days)
+            and _valid_public_registration(record, days)
             and (start is None or (_calendar_day(start) and start <= days[0]))
             and (end is None or (_calendar_day(end) and days[-1] <= end)))
 
@@ -112,7 +132,7 @@ def validation_errors(root: Path) -> tuple[list[str], int]:
         errors.extend(publication_exclusion_errors(record))
         identifier = record.get("id")
         if "trainingDetails" in record and not valid_training_details(record):
-            errors.append(f"{identifier}: ongeldige scholingsvorm, deelname-informatie, startdata of bijeenkomsten")
+            errors.append(f"{identifier}: ongeldige scholingsvorm, deelname-informatie, startdata, bijeenkomsten of openbare inschrijving")
         if "sourceMinutes" in record and (record.get("offerCategory") != "materials"
                                           or type(record["sourceMinutes"]) is not int or record["sourceMinutes"] < 1):
             errors.append(f"{identifier}: sourceMinutes vereist lesmateriaal met een positieve hele bronduur")

@@ -617,14 +617,27 @@
   const agendaSectors = SECTORS.filter(s => s !== 'Overheid');
   const agendaCosts = ['Gratis', 'Betaald', 'Kosten onbekend'];
 
-  function agendaHref(sector, cost) {
+  function agendaHref(sector, cost, openOnly = false) {
     const params = new URLSearchParams();
     if (agendaSectors.includes(sector)) params.set('sector', sector);
     if (agendaCosts.includes(cost)) params.set('cost', cost);
+    if (openOnly) params.set('open', '1');
     return '#agenda' + (params.toString() ? '?' + params : '');
   }
 
-  function agendaEntries(today, sector, cost) {
+  // A working form is not sufficient evidence of unrestricted admission.
+  // Expire the separate registration check even if the course itself was rechecked.
+  function openRegistration(record, date, today) {
+    const proof = record.trainingDetails?.publicRegistration;
+    if (!proof || record.accessType !== 'registration_required' || record.verificationStatus !== 'verified' ||
+        !Array.isArray(proof.dates) || !proof.dates.includes(date) || date <= today) return false;
+    const checked = validDate(proof.checkedOn);
+    if (!checked || checked > today || checked > validDate(record.lastVerified)) return false;
+    if (proof.validBefore !== undefined && validDate(proof.validBefore) <= today) return false;
+    return Date.parse(today) - Date.parse(checked) < 14 * 86400000;
+  }
+
+  function agendaEntries(today, sector, cost, openOnly = false) {
     const entries = [];
     for (const record of records) {
       if (record.recordType !== 'training' || !['planned', 'available'].includes(effectiveStatus(record, today))) continue;
@@ -635,6 +648,7 @@
       const sessions = details?.sessions || (details?.startDates || [record.startDate]).map(date => ({date}));
       for (const {date, label} of sessions) {
         if (!validDate(date) || date < today) continue;
+        if (openOnly && !openRegistration(record, date, today)) continue;
         const info = label || details?.participation || record.availabilityText || '';
         // Only use a stated clock time to order meetings on the same day.
         const clock = info.match(/\b([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:uur\b|[–-]|tot\b))/i);
@@ -645,8 +659,10 @@
     return entries.sort((a, b) => a.date.localeCompare(b.date) || a.minutes - b.minutes || a.record.title.localeCompare(b.record.title, 'nl'));
   }
 
-  function agendaList(entries, today) {
-    if (!entries.length) return '<p class="agenda-empty">Geen komende bijeenkomsten voor deze keuze. Probeer een andere sector of kies alle kosten.</p>';
+  function agendaList(entries, today, openOnly = false) {
+    if (!entries.length) return openOnly
+      ? '<p class="agenda-empty">Geen open inschrijvingen voor iedereen bevestigd bij deze keuze. Wis de filters om alle bijeenkomsten te zien.</p>'
+      : '<p class="agenda-empty">Geen komende bijeenkomsten voor deze keuze. Probeer een andere sector of kies alle kosten.</p>';
     const months = new Map();
     for (const entry of entries) {
       const month = entry.date.slice(0, 7);
@@ -664,6 +680,7 @@
             <h3><a data-agenda-id="${date}-${escapeHtml(record.id)}" href="#item/${encodeURIComponent(record.id)}">${escapeHtml(record.title)}</a></h3>
             <p class="agenda-meta">${escapeHtml(record.providerName)}${sectors ? ' · ' + escapeHtml(sectors) : ''}</p>
             ${info ? `<p>${escapeHtml(info)}</p>` : ''}
+            ${openOnly ? `<p class="agenda-checked">Inschrijving gecontroleerd op ${escapeHtml(dateLabel(record.trainingDetails.publicRegistration.checkedOn))}</p>` : ''}
           </div>
           <span class="agenda-cost${record.costType === 'free' ? ' free' : ''}">${name}</span>
         </li>`;
@@ -685,7 +702,10 @@
         <label>Kosten<select id="agenda-cost"><option value="">Alle kosten</option>
           ${agendaCosts.map(c => option(c, c, 'cost')).join('')}</select></label>
         <button class="btn secondary" type="button" data-agenda-reset>Wis filters</button>
+        <label class="agenda-open"><input id="agenda-open" type="checkbox"${params.get('open') === '1' ? ' checked' : ''}>
+          Voor iedereen toegankelijk en inschrijving open</label>
       </div>
+      <p class="agenda-note" hidden>U ziet alleen inschrijvingen die in de afgelopen 14 dagen zijn gecontroleerd. Kijk bij de organisator of er nog plek is.</p>
       <div class="agenda-summary"><strong role="status" aria-atomic="true"></strong>
         <button type="button" data-agenda-share>Deel deze agenda</button></div>
       <p id="action-feedback" aria-live="polite"></p>
@@ -696,20 +716,22 @@
     const cost = main.querySelector('#agenda-cost');
     const list = main.querySelector('[data-agenda-list]');
     const reset = main.querySelector('[data-agenda-reset]');
-    const href = () => agendaHref(sector.value, cost.value);
+    const open = main.querySelector('#agenda-open');
+    const href = () => agendaHref(sector.value, cost.value, open.checked);
     const refresh = () => {
       const today = dutchCalendar.format(Date.now());
-      const entries = agendaEntries(today, sector.value, cost.value);
+      const entries = agendaEntries(today, sector.value, cost.value, open.checked);
+      main.querySelector('.agenda-note').hidden = !open.checked;
       list.dataset.day = today;
-      list.innerHTML = agendaList(entries, today);
+      list.innerHTML = agendaList(entries, today, open.checked);
       main.querySelector('.agenda-summary strong').textContent = entries.length === 1 ? '1 bijeenkomst' : entries.length + ' bijeenkomsten';
-      reset.disabled = !sector.value && !cost.value;
+      reset.disabled = !sector.value && !cost.value && !open.checked;
       setActionFeedback('');
       sessionSet('atlas.lastSearch', href());
       if (location.hash !== href()) window.history.replaceState(window.history.state, '', href());
     };
-    sector.onchange = cost.onchange = refresh;
-    reset.onclick = () => { sector.value = cost.value = ''; refresh(); sector.focus(); };
+    sector.onchange = cost.onchange = open.onchange = refresh;
+    reset.onclick = () => { sector.value = cost.value = ''; open.checked = false; refresh(); sector.focus(); };
     main.querySelector('[data-agenda-share]').onclick = () => shareCurrentSelection('Komende bijeenkomsten over AI in het onderwijs', PUBLIC_ATLAS + href(), 'de agenda');
     list.onclick = event => {
       const link = event.target.closest('[data-agenda-id]');

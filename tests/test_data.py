@@ -5,6 +5,28 @@ R=Path(__file__).parents[1]; D=json.loads((R/'data/records.json').read_text(enco
 sys.path.insert(0,str(R/'scripts'))
 from validate_data import isbn13_is_valid, valid_lesson_start, valid_training_details
 class DataTests(unittest.TestCase):
+ def test_public_registration_requires_checked_dates_and_registration_access(self):
+  proof = {'checkedOn': '2026-12-14', 'dates': ['2027-01-21', '2027-02-18'], 'validBefore': '2027-01-21'}
+  details = {'format': 'Met begeleider', 'participation': 'Per reeks', 'publicRegistration': proof,
+             'sessions': [{'date': day, 'label': 'Webinar'} for day in proof['dates']]}
+  course = {'recordType': 'training', 'accessType': 'registration_required',
+            'lastVerified': '2026-12-14', 'trainingDetails': details}
+  self.assertTrue(valid_training_details(course))
+  for invalid in [None, True, [], {}, dict(proof, extra=True), dict(proof, dates=[]),
+                  dict(proof, dates=['2027-01-22']), dict(proof, dates=proof['dates'][::-1]),
+                  dict(proof, checkedOn='2026-12-15'), dict(proof, validBefore='2026-12-14'),
+                  dict(proof, validBefore='2027-02-30'), dict(proof, validBefore='2027-03-01')]:
+   with self.subTest(invalid=invalid):
+    self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(details, publicRegistration=invalid))))
+  for access in ('restricted', 'public', 'unknown'):
+   self.assertFalse(valid_training_details(dict(course, accessType=access)))
+  single = dict(details, publicRegistration={'checkedOn':'2026-12-14', 'dates':['2027-01-21']})
+  single.pop('sessions')
+  self.assertFalse(valid_training_details(dict(course, trainingDetails=single)))
+  self.assertTrue(valid_training_details(dict(course, startDate='2027-01-21', trainingDetails=single)))
+  self.assertTrue(valid_training_details(dict(course, trainingDetails=dict(single, startDates=proof['dates']))))
+  self.assertFalse(valid_training_details(dict(course, startDate='2027-01-21', trainingDetails=dict(single, format='Zelfstudie'))))
+
  def test_unique_ids(self): self.assertEqual(len(D),len({x['id'] for x in D}))
  def test_titles(self): self.assertTrue(all(x.get('title') for x in D))
  def test_verified_complete(self): self.assertTrue(all(x.get('lastVerified') and x.get('sourceUrls') for x in D if x['verificationStatus']=='verified'))

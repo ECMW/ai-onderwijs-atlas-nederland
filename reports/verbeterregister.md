@@ -1,5 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Waar kan ik mij als externe deelnemer nog aanmelden?
+
+In de browser gaf wo 36 momenten, waaronder vier volle bijeenkomsten. Ook tussen de elf gratis momenten stonden bijeenkomsten met toegang via een instelling. Een docent of onderzoeker van buiten de instelling moest per aanbieder uitzoeken of aanmelden mogelijk was. Eén extra keuze in de agenda combineert daarom openbare toegang met een gecontroleerde inschrijving. Zo blijven ook betaalde, publiek toegankelijke bijeenkomsten vindbaar.
+
+De controles per datum staan bij de bestaande scholingskaarten ([#348](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/348) en [#349](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/349)). Bij [NOLAI](https://www.ru.nl/over-ons/agenda/nolai-webinar-educatieve-ai-1) is er een aanmelding per webinar. Bij [CLEAR](https://www.literacyworldwide.org/meetings-events/clear-webinar-series-ai-early-literacy) geldt één aanmelding voor de reeks. De selectie vervalt uiterlijk na veertien dagen en op de dag van de bijeenkomst. Dit beperkt het risico dat een verouderde bevestiging blijft staan.
+
+Voor en na vergeleken op 390 en 1280 pixels. De nieuwe keuze gaf tien van de zeventig momenten, waaronder twee voor wo. Alle combinaties met sector en kosten, een lege selectie, toetsenbord, delen, herstel na terugkeer, weergave tot 320 pixels breed en afdrukweergave zijn getest. Een formulier kan alsnog sluiten of vol raken. Controleer uiterlijk 27 december de zes inschrijfroutes opnieuw en ga na of bij de start van CLEAR op 21 januari ook de vervolgdata uit deze selectie verdwijnen.
+
 ## 14 december 2026 · Een gratis bijeenkomst voor het vo vinden
 
 In de browser kon een docent bij gratis scholing sorteren op publicatie of toevoeging. Welke bijeenkomst het eerst plaatsvindt, moest de docent per kaart uitzoeken. De agenda toont komende momenten per maand, met filters voor sector en kosten. De datums komen uit de bestaande scholingskaarten. Alleen de door aanbieders bevestigde momenten van een reeks worden afzonderlijk bijgehouden. Zo blijft het aanbod op één plek te onderhouden. Een einddatum of inschrijfdeadline maakt op zichzelf geen nieuwe bijeenkomst.
