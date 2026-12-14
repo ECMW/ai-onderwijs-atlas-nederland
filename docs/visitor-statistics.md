@@ -225,4 +225,13 @@ Bronkeuze omvat activeren met het toetsenbord, een gewone klik of een middelklik
 
 ## Keuzegids AI en toetsing
 
-Filter Search Console op het exacte adres `https://aionderwijsatlas.nl/thema/ai-en-toetsing/` voor de vertoningen en klikken uit Google. In GoatCounter telt `gids-toetsing-open` het openen van de gids bij een nieuwe navigatie. `gids-toetsing-bron` telt binnen zo’n opening hoogstens één rechtstreekse keuze voor een officiële bron. Een sprong binnen de pagina of een klik naar een Atlas-kaart telt niet als bronkeuze. Doorklikken vanuit zo’n kaart is niet aan de gids toe te schrijven. De twee vaste tellers bevatten geen zoektermen, bronadressen of identificatie van bezoekers. Delen, doorsturen en daadwerkelijk lesgebruik zijn hieruit niet af te leiden.
+Filter Search Console op het exacte adres `https://aionderwijsatlas.nl/thema/ai-en-toetsing/` voor de vertoningen en klikken uit Google. Gebruik in GoatCounter de gebeurtenistotalen voor dezelfde periode.
+
+| Vraag | Telling |
+|---|---|
+| Hoe vaak werd de gids geopend? | `gids-toetsing-open` telt nieuwe navigaties naar de gids. Herladen en teruggaan leveren geen nieuwe opening op. |
+| Hoe vaak is vanuit de gids een Atlas-kaart gekozen? | Tel `gids-toetsing-kaart-waaier`, `gids-toetsing-kaart-toolkit` en `gids-toetsing-kaart-visie` bij elkaar op. Per opening telt alleen de eerste kaart. Deel deze som door de gidsopeningen voor het aandeel met een kaartkeuze. |
+| Hoe vaak koos iemand rechtstreeks voor de website van een maker? | `gids-toetsing-bron` telt hoogstens één rechtstreekse bronkeuze per opening. Dezelfde opening kan ook een kaartkeuze opleveren. Houd de twee uitkomsten apart. |
+| Wat levert de gedeelde LinkedIn-link op? | Deel het gidsadres met `?via=linkedin`. Vergelijk `gids-toetsing-linkedin-open` met `gids-toetsing-linkedin-keuze`. De tweede telt hoogstens één keuze voor een kaart of maker per opening van deze link. Een doorgestuurde kopie van dezelfde link blijft meetellen. |
+
+De kaart- en LinkedIn-tellers starten bij de publicatie van deze aanvulling op 14 december 2026. De telling betreft openingen van de pagina. Binnen de pagina springen, doorklikken vanuit een afzonderlijke Atlas-kaart en daadwerkelijk gebruik in een les zijn hieruit niet af te leiden. De tellers bevatten alleen vaste categorieën.
