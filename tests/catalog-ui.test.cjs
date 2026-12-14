@@ -438,6 +438,51 @@ test('practice links count matching offers and retain the chosen sectors and aud
   assert.ok(!destination.includes('data-record-id="other-'));
 });
 
+test('assessment guide is a separate search hit by title, subject and teaching question', () => {
+  const href = 'thema/ai-en-toetsing/';
+  for (const q of ['Keuzegids: AI & Toetsing', 'Keuzegids AI en toetsing: welke bron past bij jouw vraag?',
+    'AI en toetsing', 'toetsing en AI', 'AI bij toetsen in het hbo', 'AI en toetsing voor het mbo',
+    'Hoe pas ik mijn bestaande toets aan?', 'Hoe pas ik mijn bestaande hbo-toets aan?',
+    'Wat mogen mijn studenten met AI doen?', 'Hoe maken we binnen de opleiding gezamenlijke afspraken?']) {
+    const api = load([]);
+    assert.equal(api.suggestionData(q).flatMap(group => group.items).filter(item => item.href === href).length, 1, q);
+    api.setState(api.criteriaForQuery(q));
+    const html = api.resultsMarkup();
+    assert.ok(html.includes('data-question-route href="' + href + '">Keuzegids AI en toetsing</a>'), q);
+    assert.match(html, /data-atlas-search-hits/);
+    assert.doesNotMatch(html, /data-atlas-empty-search|class="empty"/);
+    assert.match(api.catalogFilterPanel([], [], []), /class="apply btn">Toon 1 keuzegids</);
+  }
+  const api = load([record('gids', undefined, 'AI en toetsing')]);
+  const criteria = api.criteriaForQuery('AI en toetsing');
+  assert.equal(criteria.q, 'AI en toetsing');
+  assert.ok(!criteria.theme);
+  api.setState(criteria);
+  assert.match(api.resultsMarkup(), /1 resultaat en 1 keuzegids/);
+});
+
+test('assessment guide respects sectors and filters and leaves student support and fraud routes intact', () => {
+  const q = 'Keuzegids AI en toetsing';
+  const href = 'thema/ai-en-toetsing/';
+  for (const sector of ['MBO','HBO','WO']) {
+    const api = load([], '#zoeken?' + new URLSearchParams({q, sector, audience:'Examencommissies'}));
+    assert.ok(api.resultsMarkup().includes(href), sector);
+  }
+  for (const filter of [{sector:'PO'}, {sector:'VO'}, {type:'Training'}, {language:'en'}, {vak:'Biologie'},
+    {theme:'Privacy en AVG'}, {audience:'Leerlingen'}, {sector:'MBO',q:'AI en toetsing hbo'}]) {
+    const api = load([], '#zoeken?' + new URLSearchParams({q,...filter}));
+    assert.ok(!api.suggestionData(filter.q || q).flatMap(group => group.items).some(item => item.href === href));
+    const html = api.resultsMarkup();
+    assert.ok(!html.includes(href));
+    assert.match(html, /Zonder [^<]+ <strong>1 keuzegids<\/strong>/);
+  }
+  const api = load([]);
+  for (const query of ['AI en toetsing VO', 'AI en toetsing in het po', 'Toetsen nakijken met AI',
+    'Mag ik AI gebruiken bij mijn opdracht?', 'AI-fraude melden bij een toets', 'training AI en toetsing']) {
+    assert.ok(!api.suggestionData(query).flatMap(group => group.items).some(item => item.href === href), query);
+  }
+});
+
 test('teachers can reach an assessment agreement from the redesign route, agreement route and named search', () => {
   const recordList = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/records.json'), 'utf8'));
   const items = recordList.filter(row => ['visie-op-toetsing-examinering-en-ai-en-handreikingen', 'toetsing-en-generatieve-ai-in-het-voortgezet-onderwijs'].includes(row.id));

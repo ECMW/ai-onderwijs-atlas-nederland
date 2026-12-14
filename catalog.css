@@ -386,6 +386,17 @@ footer a{color:#fff}.site-header nav a[href="#mijn-atlas"]::before{content:'☆'
 .teacher-routes li + li, .practice-rules li + li { margin-top: .7rem; }
 .teacher-routes a, .teacher-routes span { display: block; }
 .teacher-routes span { color: var(--muted); }
+.teacher-routes li:has(> a[href^="thema/"]) {
+  padding: .35rem 1rem .85rem;
+  background: var(--brand-mist);
+  border-inline-start: .25rem solid var(--brand-bluegray-deep);
+  border-radius: .5rem;
+}
+.teacher-routes a[href^="thema/"] {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: 1.15rem; font-weight: 650;
+}
+.teacher-routes a[href^="thema/"] + span { color: var(--brand-ink); }
 .practice-rules section { max-width: 74ch; }
 .practice-rules li { line-height: 1.65; }
 
