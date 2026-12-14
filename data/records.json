@@ -4554,12 +4554,12 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-05-11",
-    "lastVerified": "2026-11-12",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Npuls: AI-waaier voor toetsen",
-        "url": "https://www.npuls.nl/kennisbank/ai-waaier",
+        "url": "https://npuls.nl/kennisbank/ai-waaier-voor-toetsen",
         "sourceType": "official"
       },
       {
@@ -4616,11 +4616,16 @@
         "date": "2026-11-12",
         "type": "updated",
         "summary": "Actuele landingspagina en beide waaiers gecontroleerd; publicatiedatum, inhoud, toegang, licentie en bronlinks aangevuld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De oude landingspagina gaf HTTP 404. Vervangen door de huidige Npuls-pagina en beide officiële PDF-links opnieuw geopend."
       }
     ],
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Officiële Npuls-landingspagina en de volledige docent- en studentenwaaier gecontroleerd op doelgroep, inhoud, beschikbaarheid, publicatiedatum en licentie. Controle op 12 november 2026; record opnieuw vergeleken met alle canonieke records."
+    "verificationNote": "De nieuwe Npuls-pagina beschrijft de vijf niveaus, de ontwikkeling voor het mbo en de toepasbaarheid in hbo en wo. De docent- en studentversie openen als PDF."
   },
   {
     "id": "ai-en-kansengelijkheid-handreiking-voor-een-zo-positief-mogelijke-impact",
