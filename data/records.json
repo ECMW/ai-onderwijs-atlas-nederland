@@ -49338,5 +49338,83 @@
     "endDate": null,
     "fundingDeadline": "2027-01-11",
     "notes": "Het onderzoek wordt aanbesteed door het NKO en betreft digitale geletterdheid in brede zin."
+  },
+  {
+    "id": "fontys-masterclass-lambert-schuwirth-2026",
+    "title": "Masterclass Lambert Schuwirth – AI en toetsing",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online masterclass over AI en toetsing",
+    "organizationIds": [
+      "fontys-hogeschool"
+    ],
+    "providerName": "Fontys Master Toets- en Onderwijskwaliteit",
+    "description": "Wat heeft de student geleerd? Twee studenten leveren met AI even goed werk in. Hoeveel denkwerk hebben ze elk zelf gedaan? Lambert Schuwirth bespreekt wat een cijfer zichtbaar maakt en welke beslissingen studenten zelf moeten leren nemen. De gratis online masterclass is op woensdag 16 december 2026 van 09.00 tot 10.00 uur. De Teams-link staat op de bijeenkomstpagina onder Gegevens bij Site.",
+    "purpose": "Bespreken welk denkwerk studenten bij een opdracht zelf moeten doen, wat ze aan AI kunnen overlaten en wat een diploma over hun bekwaamheid zegt.",
+    "audiences": [
+      "Docenten",
+      "Toetsmakers",
+      "Examencommissies",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "availabilityText": "Gratis online voor iedereen op woensdag 16 december 2026 van 09.00 tot 10.00 uur Nederlandse tijd. Open op de bijeenkomstpagina onder Gegevens de link bij Site om deel te nemen via Teams.",
+    "startDate": "2026-12-16",
+    "endDate": "2026-12-16",
+    "publicationDate": "2026-11-30",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de masterclass en de deelnamelink bij Site op Netwerk Toetsbekwaamheid",
+        "url": "https://toetsbekwaamheid.nl/event/masterclass-lambert-schuwirth/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De agenda en de bijeenkomstpagina van Netwerk Toetsbekwaamheid h(b)o noemen Lambert Schuwirth, Fontys, gratis online deelname en 16 december 2026 van 09.00 tot 10.00 uur. De evenementgegevens bevestigen de tijdzone UTC+01. De deelnamelink verwijst naar Microsoft Teams.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "oecd-assessing-students-in-an-age-of-ai"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Lambert Schuwirth",
+      "Master Toetsdeskundige",
+      "toetsbekwaamheid",
+      "beoordelen",
+      "toetsing en AI",
+      "hybride intelligentie",
+      "denkwerk",
+      "zelfstandig oordelen",
+      "cijfers",
+      "diploma",
+      "wat heeft de student geleerd",
+      "masterclass"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De agenda en de bijeenkomstpagina van Netwerk Toetsbekwaamheid h(b)o noemen Lambert Schuwirth, Fontys, gratis online deelname en 16 december 2026 van 09.00 tot 10.00 uur. De evenementgegevens bevestigen de tijdzone UTC+01. De deelnamelink verwijst naar Microsoft Teams."
+      }
+    ]
   }
 ]
