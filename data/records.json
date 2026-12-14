@@ -51884,5 +51884,405 @@
         "summary": "De publicatie van TNO en het workshopcanvas van NWO ELSA Lab AI-MAPS zijn gecontroleerd. De duur geldt voor één workshop. De toepassing in het onderwijs is een redactioneel voorbeeld."
       }
     ]
+  },
+  {
+    "id": "5rights-children-ai-design-code",
+    "title": "Children & AI Design Code – aanwezigheid op school registreren",
+    "providerName": "5Rights Foundation",
+    "subtype": "Schoolcasus en checklist voor kinderrechten",
+    "description": "Een school wil tijd besparen bij het opnemen van de aanwezigheid. Het voorgestelde systeem volgt ook waar kinderen zijn en kan voorspellingen doen over gedrag en prestaties. In deze fictieve casus vergelijkt het team het oorspronkelijke doel met wat het systeem verder kan. De checklist helpt risico’s voor kinderen en mogelijke alternatieven te bespreken.",
+    "purpose": "Bij de keuze van een AI-systeem nagaan welke gegevens echt nodig zijn en welke extra functies kinderen kunnen schaden.",
+    "audiences": [
+      "Schoolleiders",
+      "ICT-professionals",
+      "Privacyprofessionals",
+      "Beleidsadviseurs"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Privacy en AVG",
+      "Beleid en governance"
+    ],
+    "subjects": [],
+    "availabilityText": "Open de Engelstalige pdf bij de schoolcasus op blz. 76–77 (pdf-pagina 39). De checklist begint op blz. 68 (pdf-pagina 35). De pagina’s staan per twee naast elkaar.",
+    "sourceUrls": [
+      {
+        "label": "Open de schoolcasus van 5Rights (pdf, p. 39)",
+        "url": "https://5rightsfoundation.com/wp-content/uploads/2025/03/5rights_AI_CODE_DIGITAL.pdf#page=39",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de volledige Children & AI Design Code bij 5Rights",
+        "url": "https://5rightsfoundation.com/resource/children-ai-design-code/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "kinderrechten",
+      "aanwezigheid",
+      "absentie",
+      "leerlinggegevens",
+      "privacy",
+      "leerlingvolgsysteem",
+      "schoolleiding",
+      "risico’s",
+      "kinderen",
+      "AI inkopen",
+      "gedrag voorspellen",
+      "aanwezigheidsregistratie"
+    ],
+    "notes": "5Rights richt zich op wie AI ontwikkelt of inzet die kinderen raakt. De casus gaat over scholieren. De indeling bij po en vo is van de Atlas. De code geeft vrijwillige richtlijnen.",
+    "verificationNote": "De publicatiepagina van 5Rights, de checklist in paragraaf 6.4 en de fictieve schoolcasus op blz. 76–77 zijn gecontroleerd. De pdf bevat geen digitale invulvelden.",
+    "publicationDate": "2025-03-18",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De publicatiepagina van 5Rights, de checklist in paragraaf 6.4 en de fictieve schoolcasus op blz. 76–77 zijn gecontroleerd. De pdf bevat geen digitale invulvelden."
+      }
+    ]
+  },
+  {
+    "id": "prodemos-algoritmes-vijf-casussen",
+    "title": "Algoritmes: Introductie – vijf casussen over grondrechten",
+    "providerName": "ProDemos",
+    "subtype": "Kijkopdracht en discussie met werkbladen",
+    "description": "Mag een zelflerend algoritme sollicitanten selecteren? Leerlingen bekijken een video van Amnesty International over algoritmes en discriminatie. In duo’s bespreken ze één van vijf casussen. Ze wegen de gevolgen voor grondrechten af en verdedigen voor de klas of het systeem mag blijven. De voorbeelden komen uit 2020.",
+    "purpose": "Een beargumenteerd oordeel vormen over de gevolgen van een algoritme voor burgers en de rechtsstaat.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Praktijkvoorbeelden"
+    ],
+    "subjects": [
+      "Burgerschap",
+      "Mediawijsheid"
+    ],
+    "availabilityText": "Voor havo, vwo en mbo. De handleiding rekent 50 minuten voor de volledige werkvorm. De website noemt 30 tot 75 minuten. Zet de YouTube-video klaar en deel de kijkvragen en casussen uit. De pdf bevat ook de antwoorden bij de video.",
+    "sourceUrls": [
+      {
+        "label": "Open de handleiding, werkbladen en antwoorden (pdf)",
+        "url": "https://lesmateriaal.prodemos.nl/app/uploads/2025/08/OA-Algoritmes-5-casussen-handleiding-2.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de les en losse bestanden bij ProDemos",
+        "url": "https://lesmateriaal.prodemos.nl/lesmateriaal/oa-algoritmes-kijktip-5-casussen/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "algoritmen",
+      "AI",
+      "discriminatie",
+      "sollicitaties",
+      "vooroordelen",
+      "gezichtsherkenning",
+      "grondrechten",
+      "rechtsstaat",
+      "debat",
+      "havo",
+      "vwo",
+      "burgerschap",
+      "sollicitanten selecteren"
+    ],
+    "notes": "De casussen zijn bedoeld voor meningsvorming. Gebruik ze als voorbeelden uit de tijd van publicatie. Bij downloaden via de lespagina vraagt ProDemos naar niveau en groepsgrootte.",
+    "verificationNote": "De lespagina, de complete handleiding met de kijkvragen op pagina 4, de casussen op pagina 5–11, het antwoordmodel op pagina 12–13 en de gekoppelde Amnesty-video zijn gecontroleerd. De tijd in het filter komt van pagina 1 van de handleiding.",
+    "publicationDate": "2020-12-10",
+    "sourceMinutes": 50,
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De lespagina, de complete handleiding met de kijkvragen op pagina 4, de casussen op pagina 5–11, het antwoordmodel op pagina 12–13 en de gekoppelde Amnesty-video zijn gecontroleerd. De tijd in het filter komt van pagina 1 van de handleiding."
+      }
+    ]
+  },
+  {
+    "id": "pianoo-inkoop-algoritmes-ai",
+    "title": "Het kopen of laten ontwikkelen van algoritmes en AI",
+    "providerName": "PIANOo",
+    "subtype": "Leidraad voor publieke inkoop",
+    "description": "Een inkoopteam bepaalt eerst welk probleem het wil oplossen en of daar een algoritme voor nodig is. Daarna vergelijkt het bestaande software, aanpassingen en maatwerk. De leidraad helpt om eisen aan menselijk ingrijpen en het volgen van de prestaties met de leverancier te bespreken. Een van de voorbeelden gaat over toelating van studenten.",
+    "purpose": "Vóór een aanbesteding de inkoopbehoefte verduidelijken en afspraken over toezicht in het programma van eisen opnemen.",
+    "audiences": [
+      "Inkoop",
+      "ICT-professionals",
+      "Informatiemanagers",
+      "Beleidsadviseurs"
+    ],
+    "sectors": [
+      "Overheid"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Implementatie en adoptie",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [],
+    "availabilityText": "Nederlandstalige pdf van januari 2025 voor overheidsinkopers. Begin op pagina 8 met de doelen en alternatieven. Het deel op pagina 14–16 gaat over het formuleren en controleren van eisen. Contractbeheer na gunning valt buiten de leidraad.",
+    "sourceUrls": [
+      {
+        "label": "Open de leidraad bij de inkoopbehoefte (pdf, p. 8)",
+        "url": "https://www.pianoo.nl/sites/default/files/media/documents/2025-01/Leidraad-CoP-Digitale-innovaties-jan2025.pdf#page=8",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de publicatie bij PIANOo",
+        "url": "https://www.pianoo.nl/nl/document/22618/leidraad-het-kopen-laten-ontwikkelen-van-algoritmes-en-ai",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI inkopen",
+      "inkoop AI",
+      "aanbesteden",
+      "aanbesteding",
+      "leveranciers",
+      "marktconsultatie",
+      "programma van eisen",
+      "menselijke tussenkomst",
+      "toelating studenten",
+      "algoritmen",
+      "AI inkoop"
+    ],
+    "notes": "De maker richt zich op overheidsorganisaties. Een mbo-instelling kan de vragen bijvoorbeeld gebruiken om met een leverancier te bespreken hoe een medewerker een onjuist advies kan corrigeren. Controleer actuele regels bij de bevoegde instantie.",
+    "verificationNote": "De PIANOo-publicatie en de leidraad zijn gecontroleerd op het onderwijsvoorbeeld op pagina 5, de afweging op pagina 8–11 en de eisen op pagina 14–16. De bron vermeldt januari 2025 zonder precieze publicatiedag.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De PIANOo-publicatie en de leidraad zijn gecontroleerd op het onderwijsvoorbeeld op pagina 5, de afweging op pagina 8–11 en de eisen op pagina 14–16. De bron vermeldt januari 2025 zonder precieze publicatiedag."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-hax-workbook",
+    "title": "HAX Workbook – AI-suggesties negeren en fouten herstellen",
+    "providerName": "Microsoft",
+    "subtype": "Excelwerkboek voor ontwerpteams",
+    "description": "Hoe kan een gebruiker een ongewenste AI-suggestie wegklikken of een fout herstellen? Een team kiest uit achttien richtlijnen voor de interactie tussen mens en AI. Per richtlijn beschrijft het de gevolgen voor gebruikers, de technische eisen en het werk dat nodig is. Het team bepaalt de prioriteiten en houdt de voortgang bij.",
+    "purpose": "Bij ontwerp of herontwerp van een AI-functie vastleggen welke invloed de gebruiker op de uitkomst moet hebben.",
+    "audiences": [
+      "Onderzoekers",
+      "Projectleiders",
+      "ICT-professionals",
+      "Data scientists"
+    ],
+    "sectors": [
+      "Onderzoek"
+    ],
+    "themes": [
+      "Implementatie en adoptie",
+      "Publieke waarden en ethiek",
+      "Onderzoek"
+    ],
+    "subjects": [],
+    "availabilityText": "Engelstalig Excelbestand. Open het tabblad Guidelines Workbook. Voor de korte variant kiest ieder teamlid vooraf drie tot vijf richtlijnen. Op dia 9 van de introductie staat hoe het team samen verdergaat.",
+    "sourceUrls": [
+      {
+        "label": "Download het HAX Workbook (Excel)",
+        "url": "https://www.microsoft.com/en-us/haxtoolkit/uploads/2021/05/2-HAX_Workbook.xlsx",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de vijf stappen bij Microsoft",
+        "url": "https://www.microsoft.com/en-us/haxtoolkit/workbook/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de introductie met de korte variant (PowerPoint)",
+        "url": "https://www.microsoft.com/en-us/haxtoolkit/uploads/2021/05/1-Intro-to-HAX-Workbook.pptx",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "menselijke controle",
+      "menselijk toezicht",
+      "verantwoorde AI",
+      "gebruikersonderzoek",
+      "ontwerp",
+      "human-AI interaction",
+      "suggesties",
+      "feedback",
+      "correctie",
+      "AI ontwerpen",
+      "HAX",
+      "AI-feedback"
+    ],
+    "notes": "Microsoft richt zich op teams die producten ontwerpen of aanpassen, waaronder gebruikersonderzoekers. Een hbo-ontwerpteam kan bijvoorbeeld nagaan hoe een docent een fout in een feedbacksuggestie kan corrigeren.",
+    "verificationNote": "De productpagina, de achttien richtlijnen in het Excelbestand en de introductie met rollen en de verkorte werkvorm zijn gecontroleerd. De publicatiedatum van het werkboek zelf is niet vastgesteld.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De productpagina, de achttien richtlijnen in het Excelbestand en de introductie met rollen en de verkorte werkvorm zijn gecontroleerd. De publicatiedatum van het werkboek zelf is niet vastgesteld."
+      }
+    ]
+  },
+  {
+    "id": "data-maatschappij-data-collection-bias-assessment",
+    "title": "Data Collection Bias Assessment – wie ontbreekt in de dataset?",
+    "providerName": "Kenniscentrum Data & Maatschappij",
+    "subtype": "Invulformulier voor onderzoeksteams",
+    "description": "Onderzoekers vergelijken de beoogde steekproef met de mensen van wie zij daadwerkelijk gegevens verzamelden. Ze leggen vast wie tijdens het onderzoek afhaakte, welke reacties uitbleven en hoe dat de voorspellingen van een AI-model kan vertekenen. Het formulier vraagt ook naar de sterke en zwakke kanten van de meetinstrumenten.",
+    "purpose": "Bij het verzamelen van gedragsgegevens voor een voorspelmodel mogelijke vertekening documenteren en de grenzen van hergebruik bespreken.",
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Data scientists"
+    ],
+    "sectors": [
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "Data en infrastructuur"
+    ],
+    "subjects": [
+      "Statistiek"
+    ],
+    "availabilityText": "Nederlandstalige toelichting en Engelstalige invulbare pdf van negen pagina’s. De tabellen op pagina 7–9 gaan over meetinstrumenten, de samenstelling van de steekproef en uitval.",
+    "sourceUrls": [
+      {
+        "label": "Open het invulbare onderzoeksformulier (pdf)",
+        "url": "https://data-en-maatschappij.ai/uploads/Tools-downloads/DANDA-form.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting bij Kenniscentrum Data & Maatschappij",
+        "url": "https://data-en-maatschappij.ai/tools/tool-data-collection-bias-assessment-form",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "bias",
+      "selectiebias",
+      "vooringenomenheid",
+      "representativiteit",
+      "steekproef",
+      "dataverzameling",
+      "non-respons",
+      "onderzoeksdata",
+      "datakwaliteit",
+      "voorspellend model"
+    ],
+    "notes": "Het formulier richt zich op modellen die gegevens over menselijk gedrag gebruiken. Een onderzoeker in het hoger onderwijs kan bijvoorbeeld nagaan welke groepen studenten ontbreken in de gegevens voor een model dat studieuitval voorspelt.",
+    "verificationNote": "De toelichting en het formulier met digitale invulvelden zijn gecontroleerd. De laatste drie bijlagen bevatten tabellen voor instrumenten, steekproef en respons. Een publicatiedatum is niet vastgesteld.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De toelichting en het formulier met digitale invulvelden zijn gecontroleerd. De laatste drie bijlagen bevatten tabellen voor instrumenten, steekproef en respons. Een publicatiedatum is niet vastgesteld."
+      }
+    ]
   }
 ]
