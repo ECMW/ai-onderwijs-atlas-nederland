@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Kom ik van mijn vraag tot een bruikbare uitkomst?
+
+Bij de vervolgproef van [Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids) zijn alle twaalf keuzes doorlopen. Op 390 pixels kwam de subsidievraag midden in een kaart uit. Aanvragers en deadline waren afgekapt. De filter Open miste een al geopende Europese oproep. De vragen over notulen en AI-fouten wekten bovendien de indruk dat bezoekers hun eigen documenten of software konden laten corrigeren. Die verwachting is een redactionele inschatting.
+
+De gids geeft een eerste stap bij elke vraag. De oefening met notulen gebruikt een fictief gesprek. Het besluitblad vraagt naar de voorwaarden om door te gaan en te stoppen. De subsidievraag opent bij de keuze tussen aanvraagstatussen. De belangrijkste gegevens lopen door op de volgende regel. De teruglinks behouden de context van de vraag. Een aanpassing van de bestaande hulp kost minder onderhoud dan een tweede versie van de instrumenten. De [gegevenscorrecties in #355](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/355) volgen de primaire bronnen.
+
+- **Les en toetsing**. Burgerschap, grondrechten en 50 minuten leverden de ProDemos-les op. De drie toetsbronnen zijn geopend. Een docent kon met alleen een leerdoel en de gekozen rol van AI een opdrachttekst kopiëren. Een student kon een eigen vraag en toelichting kopiëren.
+- **AI op school**. De controle vóór een upload, de stopafspraak, de keuze tussen dicteren en transcriberen en de correctie van notulen zijn doorlopen. De spraakvoorbeelden volgen de handleidingen. Spraakherkenning en lokale gegevensverwerking zijn niet onafhankelijk getest.
+- **Onderzoek en financiering**. De drie onderzoeken tonen hun beperkingen. Erasmus+ Teacher Academies staat bij Open. Het formulier voor de steekproef verwijst naar pagina 8 en 9. Het HAX-werkboek verwijst naar richtlijnen 8 en 9 voor ontwerpteams.
+
+Dezelfde routes zijn voor en na de ingreep bekeken bij 390 en 1280 pixels. De aanvragers en deadlines zijn ook bij 320 pixels gecontroleerd, de navigatie met toetsenbord en 200% tekstgrootte. De lesgids op de startpagina, de vorige editie en de geplande keuzehulp voor 21 december blijven bruikbaar. De proef levert geen nieuw signaal van belangstelling op. Of bezoekers zelfstandig de passende bron kiezen is onbekend. Laat bij de volgende proef een onderzoeker zonder voorbeeldnaam een open ronde kiezen en bij de aanbieder nagaan of de eigen instelling kan indienen.
+
 ## 14 december 2026 · Welke hulp past bij mijn AI-vraag?
 
 De naam Praktijkgids was onduidelijk volgens een melding. Bij de browserproef op 390 pixels ontbraken alle tien toelichtingen. Een docent moest op basis van korte labels kiezen tussen het vergelijken van bronnen over toetsing en het opstellen van een toetsafspraak.

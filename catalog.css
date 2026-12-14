@@ -263,6 +263,7 @@ footer a{color:#fff}.site-header nav a[href="#mijn-atlas"]::before{content:'☆'
 @media screen {
   .single-line-facts :is(dt, dd) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .single-line-facts :is(.status-text, .sector-chips, .commercial-label) { display: inline; }
+  .single-line-facts .funding-key-fact :is(dt, dd) { white-space: normal; overflow-wrap: anywhere; }
   .single-line-facts .status-text::before { display: inline-block; margin-inline-end: .35rem; }
   .single-line-facts .sector-chips span + span { margin-inline-start: .3rem; }
   .single-line-facts > div:has(.fact-disclosure) dt { text-decoration: underline dotted; text-underline-offset: .2em; }

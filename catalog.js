@@ -976,8 +976,9 @@
       }
     ];
     main.innerHTML = `<section class="new-offers papers-page" aria-labelledby="evidence-heading">
-      <header class="page-intro"><h1 id="evidence-heading" tabindex="-1">Wat werkt?</h1>
-        <p>Wat blijft er over als de AI-hulp wegvalt? Drie lesvragen verbinden uitkomsten uit de klas met iets dat u morgen zelf kunt bekijken.</p></header>
+      ${fromPracticeGuide() ? guideBack : ''}
+      <header class="page-intro"><h1 id="evidence-heading" tabindex="-1">Wat lukt nog zonder AI?</h1>
+        <p>Een beter resultaat met hulp zegt nog niet wat iemand daarna zelfstandig kan. Laat een nieuwe opdracht zonder AI maken en beoordeel die met hetzelfde criterium. Bekijk hieronder hoe dit uitpakt bij schrijven, wiskunde en ecologie.</p></header>
       <ul class="papers-list">${cards.map(card => `<li><article aria-labelledby="${card.id}">
         <h2 id="${card.id}">${escapeHtml(card.question)}</h2><p class="paper-summary">${escapeHtml(card.finding)}</p>
         <details class="papers-sources"><summary>Wie deden mee en wat is vergeleken?</summary>
@@ -1442,8 +1443,8 @@
   function practicalDates(record, markup = true) {
     return practicalDateRows(record, markup).map(parts => parts.filter(Boolean).join(' ')).join(' · ');
   }
-  function cardFact(label, valueHtml) {
-    return `<div><dt>${escapeHtml(label)}</dt><dd>${valueHtml}</dd></div>`;
+  function cardFact(label, valueHtml, wrap = false) {
+    return `<div${wrap ? ' class="funding-key-fact"' : ''}><dt>${escapeHtml(label)}</dt><dd>${valueHtml}</dd></div>`;
   }
   let factDialog;
   let factOpener;
@@ -1579,9 +1580,9 @@
           ${record.trainingDetails?.participation ? cardFact('Deelname', escapeHtml(record.trainingDetails.participation)) : ''}
           ${material && record.status === 'available' ? '' : cardFact('Status', `<span class="status-text ${trustTone(record)}">${escapeHtml(displayStatus(record))}</span>`)}
           ${opening ? cardFact('Aanvragen vanaf', `<time datetime="${opening}">${escapeHtml(dateLabel(opening))}</time>`) : ''}
-          ${practicalDateRows(record).map(([label, value]) => cardFact(label || 'Aanvraagperiode', value)).join('')}
+          ${practicalDateRows(record).map(([label, value]) => cardFact(label || 'Aanvraagperiode', value, funding)).join('')}
           ${commercial ? cardFact('Commercieel karakter', commercial) : ''}
-          ${funding ? cardFact('Aanvragers', escapeHtml(fundingApplicants(record))) :
+          ${funding ? cardFact('Aanvragers', escapeHtml(fundingApplicants(record)), true) :
             (ordinaryAccess ? '' : costFact + accessFact) + cardFact('Taal', escapeHtml(languageList(record)))}
           ${amount && amount !== 'Varieert' ? cardFact('Bedrag', escapeHtml(amount)) : ''}
           ${material ? '' : audienceFact}
@@ -1760,25 +1761,30 @@
       }).join('')}
       ${materials.length && (!activeGroup || activeGroup === 'materials') ? `<section id="boeken-materialen" class="book-group"><div class="section-title"><div><h2 tabindex="-1">Les- en werkmaterialen</h2><p>${materials.length} Nederlandstalige materialen voor lessen, AI-geletterdheid en toetsing.</p></div><a href="#zoeken?type=materials">Bekijk alle les- en werkmaterialen →</a></div><div class="result-list">${materials.map(record => simpleCard(record)).join('')}</div></section>` : ''}<p class="listing-notice">${LISTING_NOTICE}</p></section>`;
   }
+  function fromPracticeGuide() {
+    return new URLSearchParams(location.hash.split('?')[1]).get('van') === 'praktijkgids';
+  }
+  const guideBack = '<a href="#praktijkgids" data-guide-back>← Terug naar Hulp bij AI-vragen</a>';
+
   function renderPracticeGuide() {
     const groups = [
       ['Les en toetsing', [
-        ['lesmateriaal/', 'Welke AI-les past bij mijn vak?', 'Zoek in de lesgids op vak, leerdoel en beschikbare lestijd.'],
-        [ASSESSMENT_GUIDE.href, 'Hoe toets ik als studenten AI gebruiken?', 'Vergelijk drie bronnen voor toetsontwerp, afspraken en beleid.'],
-        ['#toetsafspraak', 'Hoe leg ik uit welke AI-hulp is toegestaan?', 'Maak een toetsafspraak en kopieer die naar uw opdracht.'],
-        ['#ai-bij-mijn-opdracht?van=praktijkgids', 'Mag ik AI gebruiken bij mijn opdracht?', 'Vraag je docent wat mag of leg uit hoe je AI hebt gebruikt.']
+        ['lesmateriaal/', 'Welke AI-les past bij mijn vak?', 'Kies vak, leerdoel en tijd. Probeer bijvoorbeeld burgerschap, grondrechten en 50 minuten.'],
+        [ASSESSMENT_GUIDE.href, 'Hoe toets ik als studenten AI gebruiken?', 'Vergelijk drie bronnen voor toetsontwerp, afspraken en beleid in mbo, hbo en wo.'],
+        ['#toetsafspraak?van=praktijkgids', 'Hoe leg ik uit welke AI-hulp is toegestaan?', 'Maak een toetsafspraak op basis van uw leerdoel en kopieer de tekst voor uw klas.'],
+        ['#ai-bij-mijn-opdracht?van=praktijkgids', 'Mag ik AI gebruiken bij mijn opdracht?', 'Volg de opdracht. Gebruik bij twijfel de voorbeeldvraag voor je docent.']
       ]],
       ['AI op school', [
-        ['#regels-in-de-praktijk', 'Mag ik leerlingwerk of lesmateriaal delen met AI?', 'Controleer persoonsgegevens, auteursrecht en schoolafspraken.'],
-        ['#pilotbesluit', 'Wanneer gaan we door met een AI-proef?', 'Leg vast wie beslist, wat het team toetst en wanneer de proef stopt.'],
-        ['#toolkeuze', 'Hoe zet ik spraak om in tekst?', 'Vergelijk dicteren met het uitschrijven van een opname.'],
-        ['#notulen-controleren?van=praktijkgids', 'Kloppen de notulen die AI heeft gemaakt?', 'Controleer besluiten en actiepunten aan de hand van het overleg.']
+        ['#regels-in-de-praktijk?van=praktijkgids', 'Mag ik leerlingwerk uploaden naar een AI-tool?', 'Gebruik bij twijfel een verzonnen voorbeeld. Bekijk de controles voor leerlingwerk en lesmateriaal.'],
+        ['#pilotbesluit', 'Wanneer gaan we door met een AI-proef?', 'Leg in het besluitblad vast wat de proef moet opleveren en wanneer u stopt.'],
+        ['#toolkeuze?van=praktijkgids', 'Hoe zet ik spraak om in tekst?', 'Dicteer tijdens het spreken of laat een opname uitschrijven. Vergelijk beide hulpmiddelen.'],
+        ['#notulen-controleren?van=praktijkgids', 'Hoe controleer ik notulen die AI heeft gemaakt?', 'Oefen met een fictief overleg. Vergelijk uw correcties met de uitgewerkte afsprakenlijst.']
       ]],
       ['Onderzoek en financiering', [
-        ['#wat-werkt', 'Wat leren leerlingen als ze AI gebruiken?', 'Vergelijk prestaties met AI en wat leerlingen daarna zelfstandig kunnen.'],
-        [criteriaHref(FUNDING_CRITERIA), 'Welke subsidies en onderzoeksoproepen zijn er?', 'Bekijk wie kan aanvragen en wanneer de ronde sluit.'],
-        ['#item/data-maatschappij-data-collection-bias-assessment', 'Wie ontbreekt er in mijn onderzoeksdata?', 'Toets uw steekproef met een invulbaar formulier (Engels).'],
-        ['#item/microsoft-hax-workbook', 'Hoe kan een gebruiker fouten van AI herstellen?', 'Onderzoek het ontwerp met het HAX Workbook (Engels).']
+        ['#wat-werkt?van=praktijkgids', 'Wat kunnen leerlingen na het oefenen nog zonder AI?', 'Vergelijk drie onderzoeken en probeer zelf een korte controle bij schrijven, wiskunde of ecologie.'],
+        [criteriaHref({...FUNDING_CRITERIA, van:'praktijkgids'}), 'Welke subsidies en onderzoeksoproepen zijn er?', 'Kies ‘Open’ om te zien wie nu kan aanvragen en tot wanneer. Bekijk ook aangekondigde rondes.'],
+        ['#item/data-maatschappij-data-collection-bias-assessment', 'Hoe zie ik wie er in mijn onderzoeksdata ontbreekt?', 'Vergelijk op pagina 8 uw steekproef met de beoogde groep. Bekijk op pagina 9 de uitval (pdf, Engels).'],
+        ['#item/microsoft-hax-workbook', 'Hoe ontwerp ik AI-suggesties die gebruikers kunnen corrigeren?', 'Voor ontwerpteams. Bekijk richtlijnen 8 en 9 in het HAX-werkboek (Excel, Engels).']
       ]]
     ];
     const choices = groups.map(([heading, links]) => {
@@ -2239,8 +2245,8 @@
     const previous = sessionGet('atlas.lastSearch');
     const back = /^#zoeken(?:\?|$)/.test(previous) ? previous : '#zoeken';
     main.innerHTML = `<article class="personal-page research-page practice-rules">
-      <nav class="practice-back"><a href="${escapeHtml(back)}">← Terug naar zoeken</a></nav>
-      <header class="page-intro"><h1 id="rules-heading" tabindex="-1">Regels in de praktijk</h1><p>Loop de vragen langs voordat u leerlingwerk deelt of lesmateriaal van iemand anders bewerkt.</p></header>
+      <nav class="practice-back">${fromPracticeGuide() ? guideBack : `<a href="${escapeHtml(back)}">← Terug naar zoeken</a>`}</nav>
+      <header class="page-intro"><h1 id="rules-heading" tabindex="-1">Regels in de praktijk</h1><p>Twijfelt u of de toepassing voor dit werk is goedgekeurd? Gebruik een verzonnen voorbeeld en vraag na welke afspraken gelden. Controleer bij lesmateriaal van anderen ook de licentie.</p></header>
       <section><h2>Mag ik leerlingwerk uploaden naar ChatGPT?</h2>
         <ol><li><strong>Kan iemand de leerling herkennen?</strong> Bekijk de tekst, de bestandsnaam, opmerkingen en details over de klas. Ook zonder naam kan een leerling herkenbaar zijn. Kunt u hetzelfde oefenen met een zelfgeschreven voorbeeld? Gebruik dat dan.</li>
         <li><strong>Welke gegevens zijn nodig?</strong> Leg vast waarvoor u de toepassing wilt gebruiken. Voor persoonsgegevens is een grondslag nodig. Beperk de gegevens tot wat voor dit doel noodzakelijk is. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/2016-05-04?locale=nl">AVG, artikelen 4, 5 en 6</a>.</li>
@@ -2385,7 +2391,7 @@
     const choice = explicitExample ? startPoint : (ownTest || comparing ? '' : assessmentChoice);
     const example = ASSESSMENT_EXAMPLES[choice];
     const draft = readAssessmentDraft(choice);
-    const taskField = `<label for="assessment-task">${example ? 'Wat is de opdracht?' : 'Uw bestaande toetsvraag of opdracht'}</label>
+    const taskField = `<label for="assessment-task">${example ? 'Wat is de opdracht?' : 'Uw bestaande toetsvraag of opdracht'}${!ownTest && !example ? ' (optioneel)' : ''}</label>
       <textarea id="assessment-task" rows="4" ${ownTest ? 'required' : ''}>${escapeHtml(draft.task)}</textarea>`;
     const evidenceField = `<label for="assessment-evidence">${ownTest ? 'Wat moet de leerling bij deze vraag zelf laten zien?' : 'Wat wilt u terugzien?'}</label>
       <textarea id="assessment-evidence" rows="2" maxlength="500" placeholder="${ownTest ? 'Bijv. licht je bronkeuze toe en leg uit welke nieuwe informatie je oordeel zou veranderen.' : 'Bijv. een schets met een korte mondelinge toelichting.'}">${escapeHtml(draft.evidence)}</textarea>`;
@@ -2398,9 +2404,9 @@
       return official ? [`<li><a href="${escapeHtml(official.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`] : [];
     });
     main.innerHTML = `<section class="assessment-page">
-      <a href="${escapeHtml(criteriaHref(filteredReturn ? originFilters : ASSESSMENT_CRITERIA))}">← ${filteredReturn ? 'Naar uw zoekselectie' : 'Naar toetsmateriaal'}</a>
+      ${params.get('van') === 'praktijkgids' ? guideBack : `<a href="${escapeHtml(criteriaHref(filteredReturn ? originFilters : ASSESSMENT_CRITERIA))}">← ${filteredReturn ? 'Naar uw zoekselectie' : 'Naar toetsmateriaal'}</a>`}
       <header><h1>${ownTest ? 'Maak eigen werk zichtbaar in uw toets' : 'Maak een toetsafspraak'}</h1>
-        <p>${ownTest ? 'Neem één bestaande toetsvraag. Kies wat de leerling zelf moet kunnen aantonen. U krijgt een opdrachttekst met een bewijsstap en een beoordelingscriterium.' : 'Werk met uw eigen leerdoel of pas een uitgewerkt toetsvoorbeeld aan voor uw klas.'}</p></header>
+        <p>${ownTest ? 'Neem één bestaande toetsvraag. Kies wat de leerling zelf moet kunnen aantonen. U krijgt een opdrachttekst met een bewijsstap en een beoordelingscriterium.' : 'Volg de afspraken van uw school of opleiding. Vul een leerdoel in en kies welke AI-hulp mag. U kunt de opdrachttekst daarna kopiëren of eerst een voorbeeld aanpassen.'}</p></header>
       <div class="assessment-start"><label for="assessment-start">Kies een startpunt</label>
         <select id="assessment-start"><option value="">Mijn eigen opdracht</option>
           ${Object.entries(ASSESSMENT_EXAMPLES).map(([key, item]) => `<option value="${key}" ${key === choice ? 'selected' : ''}>${escapeHtml(item.title)}</option>`).join('')}</select>
@@ -2860,6 +2866,8 @@
     focusAfterNavigation(main.querySelector('[data-open-funding]'), '#funding-heading');
   }
   function fundingNavigation(context) {
+    const fromGuide = fromPracticeGuide();
+    const statusLink = status => stateHref({ status, ...(fromGuide ? {van:'praktijkgids'} : {}) });
     const pool = recordsForCriteria({ ...state, status: '' });
     const counts = new Map();
     for (const record of pool) {
@@ -2879,11 +2887,12 @@
         (statuses !== CURRENT_FUNDING_STATUSES || current.length === statuses.length);
       const content = `${label} (${count})`;
       if (!count && !selected) return `<span>${content}</span>`;
-      return `<a href="${escapeHtml(stateHref({ status: statuses.join(',') }))}"${selected ? ' aria-current="page"' : ''}>${content}</a>`;
+      return `<a href="${escapeHtml(statusLink(statuses.join(',')))}"${selected ? ' aria-current="page"' : ''}>${content}</a>`;
     });
-    links.push(`<a href="${escapeHtml(stateHref({ status: '' }))}"${!current.length ? ' aria-current="page"' : ''}>Alle (${pool.length})</a>`);
-    return `<nav class="practice-back" aria-label="Praktijkvragen"><a href="${escapeHtml(criteriaHref(context))}">← Andere taak</a></nav>
+    links.push(`<a href="${escapeHtml(statusLink(''))}"${!current.length ? ' aria-current="page"' : ''}>Alle (${pool.length})</a>`);
+    return `<nav class="practice-back" aria-label="Praktijkvragen">${fromGuide ? guideBack : `<a href="${escapeHtml(criteriaHref(context))}">← Andere taak</a>`}</nav>
       <section class="funding-nav"><h2 id="funding-heading" tabindex="-1">Subsidies en calls</h2>
+      <p>Controleer bij de aanbieder of u kunt aanvragen en of er een eerdere indienronde is.</p>
       <nav aria-label="Aanvraagstatus">${links.join('')}</nav><p><a href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Ik zoek een promotieplaats</a></p></section>`;
   }
   function lessonDirectoryLink(timed = null) {
@@ -3260,6 +3269,9 @@
     if (restoring || view.focusId) {
       const targetY = view.y ?? Number(sessionGet('atlas.resultsScroll'));
       restoreCardFocus(resultFocusTarget(main, view.focusId, view.focusControl), targetY);
+    } else if (fromPracticeGuide()) {
+      const heading = main.querySelector('#funding-heading');
+      if (heading) restoreCardFocus(heading, 0);
     }
   }
 
@@ -3304,8 +3316,8 @@
     ['doel', 'Doel en afbakening', 'Wat probeert u, met wie en welk onderwijsprobleem wilt u oplossen?'],
     ['rollen', 'Wie voert uit en wie mag besluiten?', 'Noem de rollen en wat zij mogen beslissen. Laat het mandaat bij twijfel bevestigen.'],
     ['afweging', 'Risico en maatregel', 'Wiens belang kan onder druk komen? Welke maatregel en welk alternatief spreekt u af?'],
-    ['bewijs', 'Bewijs voor het besluit', 'Welke bron of observatie hebt u al? Wat moet nog blijken en waaraan ziet u dat?'],
-    ['herzien', 'Herbeoordeling en stopafspraak', 'Wanneer kijkt u terug? Wie kan ingrijpen als een leerling of medewerker een probleem meldt?']
+    ['bewijs', 'Bewijs voor het besluit', 'Wat moet de proef opleveren om door te gaan? Welke observaties ondersteunen dat en wat is nog onzeker?'],
+    ['herzien', 'Herbeoordeling en stopafspraak', 'Wanneer beoordeelt u de uitkomst? Bij welk signaal stopt u en wie grijpt dan in?']
   ];
   const PILOT_CHOICES = [
     ['uitvoeren', 'Uitvoeren binnen de afgesproken grenzen', 'Leg vast wie akkoord gaf, wat de grenzen zijn en wie de inzet kan stoppen.'],
@@ -3338,7 +3350,7 @@
       ${fromSearch ? `<a data-pilot-back href="${escapeHtml(back)}">${fromAgreements ? 'Terug naar AI-afspraken' : 'Terug naar zoeken'}</a> · ` : ''}
       <a href="#praktijkgids">Naar Hulp bij AI-vragen</a> · <a href="#toolkeuze">Naar de toepassing voor mijn les</a></nav>
       <header><h1 tabindex="-1">Besluiten over een AI-proef</h1>
-        <p>Wil een team een AI-toepassing gaan gebruiken? Vul samen met schoolleiding, onderwijs en ICT of privacy één besluitblad in. Benoem wie volgens de afspraken van uw instelling mag besluiten en wie het besluit later kan herzien.</p></header>
+        <p>Spreek vooraf af wat moet verbeteren en wanneer u stopt. Vergelijk de uitkomst met die afspraken. Betrek de schoolleiding, docenten en een ICT- of privacyadviseur. Leg vast wie mag besluiten en wie het besluit kan herzien.</p></header>
       <div class="assessment-layout"><section class="assessment-form" aria-labelledby="pilot-sheet"><h2 id="pilot-sheet">Uw besluitblad</h2>
         <p>Gebruik functienamen en een algemene beschrijving. De Atlas verstuurt of bewaart uw invoer niet. Kopieer het blad als u het wilt meenemen.</p>
         ${fields}<fieldset><legend>Welke keuze legt u voor?</legend>
@@ -3381,7 +3393,8 @@
     main.innerHTML = `<article class="assessment-page">
       <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar Hulp bij AI-vragen' : 'Terug naar zoeken'}</a>
       <header><h1 tabindex="-1">Controleer een AI-conceptverslag</h1>
-        <p>Vergelijk de vier regels uit de conceptnotulen met het fictieve schooloverleg. Welke afspraak klopt? Verbeter de andere regels met wat er werkelijk is gezegd.</p></header>
+        <p>Leg de notulen naast uw aantekeningen. Scheid voorstellen van besluiten en controleer per actie wie wat doet en wanneer.</p>
+        <p>Oefen met het fictieve schooloverleg hieronder. Eén van de vier regels klopt. Verbeter de andere drie en vergelijk uw lijst met de uitgewerkte afspraken.</p></header>
       <div class="assessment-layout">
         <section class="assessment-preview"><h2>Gespreksfragment</h2>
           <p><strong>Voorzitter:</strong> ‘We hebben afgesproken dat de studiedag op school plaatsvindt. Vrijdag is een voorstel. De datum kiezen we volgende week.’</p>
@@ -3477,7 +3490,7 @@
     main.innerHTML = `<article class="assessment-page student-assignment">
       <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar Hulp bij AI-vragen' : 'Terug naar zoeken'}</a>
       <header><h1 tabindex="-1">Mag ik AI gebruiken bij mijn opdracht?</h1>
-        <p>Pak de instructie van je opdracht of toets erbij. Wat moet je zelf doen? Welke hulp mag je gebruiken? Kies hieronder wat bij jou past.</p></header>
+        <p>Volg de instructie van je opdracht en de afspraken van je opleiding. Is onduidelijk of je AI voor een bepaalde stap mag gebruiken? Vraag het je docent vóór je die stap zet.</p></header>
       <details class="assessment-custom" name="student-situatie"><summary>Ik twijfel of ik AI hiervoor mag gebruiken</summary>
         <p>Kijk ook bij de afspraken van je vak of opleiding. Blijft jouw stap onduidelijk? Vraag het je docent voordat je AI voor die stap gebruikt. Pas de voorbeeldvraag aan jouw situatie aan.</p>
         <div class="assessment-form" data-student-template>
@@ -3527,11 +3540,11 @@
   function renderToolChoice() {
     const examples = [
       {id:'aigo-transcribe-tool', guide:'https://github.com/AIgovernanceofficer/Transcribe-tool#readme',
-        goal:'Een bestaande opname uitschrijven', task:'Open een zelf opgenomen uitleg en vergelijk het transcript met wat u hebt gezegd.',
+        goal:'Een bestaande opname uitschrijven', task:'Kies een eigen oefenopname via ‘click to browse’. Vergelijk de tekst in ‘Transcription View’ met wat u hebt gezegd.',
         privacy:'Volgens de maker verwerkt de browser het gekozen audio- of videobestand lokaal. De app heeft een transcriptiegeschiedenis. Controleer wat op een gedeeld apparaat achterblijft.',
         access:'Een oefenbestand is nodig. Geef ook de uitgeschreven passage, zodat luisteren geen voorwaarde is om mee te doen.'},
       {id:'aigo-dicteermachine', guide:'https://github.com/AIgovernanceofficer/Dicteermachine#readme',
-        goal:'Tijdens het spreken een concept schrijven', task:'Dicteer een eigen uitleg, lees de herkende tekst terug en corrigeer een verkeerd overgenomen vakterm.',
+        goal:'Tijdens het spreken een concept schrijven', task:'Kies de taal en klik op ‘Start dicteren’. Spreek een oefenzin in en verbeter verkeerd herkende woorden in het tekstveld.',
         privacy:'De browser vraagt toegang tot de microfoon. Volgens de maker wordt de spraak lokaal verwerkt. Een opgeslagen Word-bestand blijft op de gekozen opslaglocatie.',
         access:'Dicteren vereist een microfoon en kunnen spreken. Bied typen aan als gelijkwaardige manier om dezelfde tekst te maken.'}
     ].flatMap(example => {
@@ -3546,8 +3559,8 @@
     ];
     const previous = sessionGet('atlas.lastSearch');
     const back = /^#zoeken(?:\?|$)/.test(previous) ? `<a href="${escapeHtml(previous)}">Terug naar uw zoekopdracht</a> · ` : '';
-    main.innerHTML = `<section class="assessment-page tool-choice"><nav aria-label="Terug naar het aanbod">${back}<a href="#zoeken?type=software">Naar alle AI-software in de Atlas</a></nav>
-        <header><h1 tabindex="-1">Welke AI-toepassing past bij mijn les?</h1><p>Wilt u een bestaande opname laten uitschrijven of een tekst dicteren? Kies op basis van wat de leerling zelf moet oefenen.</p>
+    main.innerHTML = `<section class="assessment-page tool-choice"><nav aria-label="Terug naar het aanbod">${fromPracticeGuide() ? guideBack + ' · ' : back}<a href="#zoeken?type=software">Naar alle AI-software in de Atlas</a></nav>
+        <header><h1 tabindex="-1">Dicteren of een opname uitschrijven?</h1><p>Laat een bestaande opname uitschrijven of dicteer een nieuwe tekst via de microfoon. Lees de tekst terug en corrigeer verkeerd herkende woorden. De voorbeelden zijn voor hbo en wo.</p>
           <p>Vraag ICT of uw privacyadviseur welke opnames u mag verwerken en waar u het transcript mag bewaren. <a href="#pilotbesluit">Open het besluitblad en de handreikingen</a>.</p></header>
       ${examples.length ? `<div class="assessment-layout">${examples.map(({id, record, guide, goal, task, privacy, access}) => `<article class="assessment-preview">
         <h2>${goal}</h2><p><a href="#item/${escapeHtml(id)}">${escapeHtml(record.title)}</a></p><dl>
@@ -3556,7 +3569,7 @@
           <div><dt>Gegevens en privacy</dt><dd>${privacy}</dd></div>
           <div><dt>Toegankelijkheid</dt><dd>${access}</dd></div></dl>
           <a href="${guide}" target="_blank" rel="noopener noreferrer">Handleiding van ${escapeHtml(record.title)} ↗</a></article>`).join('')}</div>
-        <p>De Atlas selecteerde deze voorbeelden voor hbo en wo. Ze komen van dezelfde maker, AIGovernanceofficer.nl. De handleidingen zijn geraadpleegd op <time datetime="2026-11-22">22 november 2026</time>. Een minimumleeftijd en ondersteuning van schermlezers zijn daarin niet vastgesteld. De Atlas heeft de privacywerking en de effecten op leren niet onafhankelijk getoetst.</p>
+        <p>De voorbeelden komen van dezelfde maker, AIGovernanceofficer.nl. De handleidingen zijn geraadpleegd op <time datetime="2026-12-14">14 december 2026</time>. Een minimumleeftijd en ondersteuning van schermlezers zijn daarin niet vastgesteld. De Atlas heeft de privacywerking en de effecten op leren niet onafhankelijk getoetst.</p>
         ${examples.length === 2 ? `<a href="${escapeHtml(selectedHref('vergelijken', examples.map(item => item.id)))}">Vergelijk beide Atlas-vermeldingen</a>` : ''}` :
         '<p>Deze praktijkvoorbeelden zijn momenteel niet beschikbaar. Via het overzicht hierboven kunt u andere software bekijken.</p>'}
       <div class="assessment-form"><fieldset><legend>Wat besluit u voor deze les?</legend>
@@ -4533,6 +4546,10 @@
     if (path.startsWith('item/')) renderDetail(decodeURIComponent(path.slice(5)));
     if (path === 'bijdragen') renderContribute();
     if (!['home', 'zoeken', 'organisaties'].includes(path)) observeCardFacts();
+    if (fromPracticeGuide()) {
+      const target = path === 'zoeken' ? '#zoeken?' : '#' + path + '?';
+      focusAfterNavigation(main.querySelector('[data-guide-back]'), `.guide-routes a[href^="${CSS.escape(target)}"]`);
+    }
     document.querySelectorAll('.site-header nav a').forEach(link => link.removeAttribute('aria-current'));
     document.querySelector(`.site-header nav a[href="#${CSS.escape(path)}"]`)?.setAttribute('aria-current', 'page');
     const updated = document.querySelector('[data-updated]'); if (updated) updated.textContent = source.metadata.updated || '';

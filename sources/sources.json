@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-15",
   "verification_window_days": 90,
   "sources": [
     {
@@ -2309,7 +2309,8 @@
       ],
       "jurisdiction": "Internationaal, ontwerp van menselijk gebruik van AI",
       "claims_supported": [
-        "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook."
+        "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook.",
+        "Richtlijn 8 gaat over het negeren van ongewenste suggesties en richtlijn 9 over het corrigeren van fouten."
       ],
       "reliability_notes": "Het tabblad Guidelines Workbook bevat achttien richtlijnen. Dia 9 van de introductie geeft de korte werkwijze. Microsoft verwees bij de introductie van de toolkit in 2021 naar het werkboek.",
       "limitations": "Het publicatiejaar betreft de introductie van de toolkit. Een afzonderlijke releasedatum voor deze versie van het werkboek ontbreekt. De werkvorm is bedoeld voor productteams.",
