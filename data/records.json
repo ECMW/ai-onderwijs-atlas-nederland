@@ -8398,7 +8398,7 @@
       "Lesgeven en leren met AI"
     ],
     "status": "planned",
-    "availabilityText": "Traject vanaf 10 november 2026, met bijeenkomsten tot 13 april 2027 en assessment op 8 juni 2027. Studielast 80 uur; vooraf aanmelden.",
+    "availabilityText": "De groep is vol. Nieuwe aanmeldingen komen op de wachtlijst. Het traject loopt van 10 november 2026 tot en met 13 april 2027, met een assessment op 8 juni 2027. De studielast is 80 uur.",
     "startDate": "2026-11-10",
     "endDate": "2027-06-08",
     "publicationDate": null,
@@ -8452,28 +8452,33 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA vermeldt vier resterende bijeenkomsten voor de lopende groep. Het assessment op 8 juni is geen cursusstart."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De vier bijeenkomsten van het lopende traject tonen de wachtlijst. De UvA vermeldt geen deelnemerstarief voor het traject."
       }
     ],
-    "verificationNote": "Officiele trajectpagina bevestigt BKO/UTQ als toelatingseis, voorbereiding via e-learning, 80 uur studielast en aanmeldroutes voor UvA/AUC/ACTA/FdG. Bijeenkomsten starten op 10 november 2026; assessment op 8 juni 2027. Externe toelating, beschikbare plaatsen en succesvolle inschrijving niet bevestigd; geen algemene publieke toegang geclaimd.",
+    "verificationNote": "De UvA meldt bij de inschrijving voor het lopende BKO+-traject dat de groep vol is en verwijst naar de wachtlijst. De vier resterende bijeenkomsten zijn voor de huidige deelnemers. De trajectpagina vermeldt geen tarief.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Lopend UvA-traject · BKO of UTQ vereist · Vier resterende bijeenkomsten in 2027 · Assessment op 8 juni",
+      "participation": "Groep vol · Alleen aanmelding voor de wachtlijst · BKO of UTQ vereist · Vier bijeenkomsten in 2027 · Assessment op 8 juni",
       "sessions": [
         {
           "date": "2027-01-12",
-          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+          "label": "13.30–16.30 uur · Lopend UvA-traject · Groep vol · Alleen wachtlijst voor nieuwe aanmeldingen"
         },
         {
           "date": "2027-02-09",
-          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+          "label": "13.30–16.30 uur · Lopend UvA-traject · Groep vol · Alleen wachtlijst voor nieuwe aanmeldingen"
         },
         {
           "date": "2027-03-09",
-          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+          "label": "13.30–16.30 uur · Lopend UvA-traject · Groep vol · Alleen wachtlijst voor nieuwe aanmeldingen"
         },
         {
           "date": "2027-04-13",
-          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+          "label": "13.30–16.30 uur · Lopend UvA-traject · Groep vol · Alleen wachtlijst voor nieuwe aanmeldingen"
         }
       ]
     },
