@@ -8392,7 +8392,7 @@
     "startDate": "2026-11-10",
     "endDate": "2027-06-08",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8437,9 +8437,37 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele trajectpagina bevestigt BKO/UTQ als toelatingseis, voorbereiding via e-learning, 80 uur studielast en aanmeldroutes voor UvA/AUC/ACTA/FdG. Bijeenkomsten starten op 10 november 2026; assessment op 8 juni 2027. Externe toelating, beschikbare plaatsen en succesvolle inschrijving niet bevestigd; geen algemene publieke toegang geclaimd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA vermeldt vier resterende bijeenkomsten voor de lopende groep. Het assessment op 8 juni is geen cursusstart."
       }
     ],
-    "verificationNote": "Officiele trajectpagina bevestigt BKO/UTQ als toelatingseis, voorbereiding via e-learning, 80 uur studielast en aanmeldroutes voor UvA/AUC/ACTA/FdG. Bijeenkomsten starten op 10 november 2026; assessment op 8 juni 2027. Externe toelating, beschikbare plaatsen en succesvolle inschrijving niet bevestigd; geen algemene publieke toegang geclaimd."
+    "verificationNote": "Officiele trajectpagina bevestigt BKO/UTQ als toelatingseis, voorbereiding via e-learning, 80 uur studielast en aanmeldroutes voor UvA/AUC/ACTA/FdG. Bijeenkomsten starten op 10 november 2026; assessment op 8 juni 2027. Externe toelating, beschikbare plaatsen en succesvolle inschrijving niet bevestigd; geen algemene publieke toegang geclaimd.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Lopend UvA-traject · BKO of UTQ vereist · Vier resterende bijeenkomsten in 2027 · Assessment op 8 juni",
+      "sessions": [
+        {
+          "date": "2027-01-12",
+          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+        },
+        {
+          "date": "2027-02-09",
+          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+        },
+        {
+          "date": "2027-03-09",
+          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+        },
+        {
+          "date": "2027-04-13",
+          "label": "Lopend UvA-traject · 13.30–16.30 uur · Alleen voor deelnemers"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "uva-dagelijkse-taken-met-ai-chat",
@@ -12199,7 +12227,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-11",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -12246,6 +12274,11 @@
         "date": "2026-12-11",
         "type": "updated",
         "summary": "Kosten, taal, voorbereiding, drie geplande bijeenkomsten en inschrijving bij Radboud gecontroleerd. Een eigen teamsessie kan op aanvraag."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Het Radboud-programma bevestigt voor elk van de drie workshops een afzonderlijk thema, datum, tijd en voertaal."
       }
     ],
     "trainingDetails": {
@@ -12255,6 +12288,20 @@
         "2027-03-30",
         "2027-05-13",
         "2027-06-22"
+      ],
+      "sessions": [
+        {
+          "date": "2027-03-30",
+          "label": "Workshop B · Onderwijs ontwerpen met generatieve AI · Nijmegen · 13.30–16.30 uur · Engels"
+        },
+        {
+          "date": "2027-05-13",
+          "label": "Workshop A · AI-bewustzijn van studenten · Nijmegen · 09.30–12.30 uur · Engels"
+        },
+        {
+          "date": "2027-06-22",
+          "label": "Workshop C · Verantwoord AI-gebruik in de onderwijspraktijk · Nijmegen · 09.30–12.30 uur · Engels"
+        }
       ]
     },
     "verificationNote": "De data van de drie workshops zijn afzonderlijk gecontroleerd in het programma en in de zichtbare editieopties van het inschrijfformulier. Deelnemen van buiten de instelling en het tarief voor een eigen groep zijn niet bevestigd.",
@@ -12439,7 +12486,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -12490,6 +12537,11 @@
         "date": "2026-12-08",
         "type": "updated",
         "summary": "Cursusedities, deelnameprijs en groepsaanvraag gecontroleerd en bijgewerkt."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Fontys bevestigt drie lesdagen per editie. De twee startdata zijn behouden. De afzonderlijke assessments zijn geen lesdagen."
       }
     ],
     "verificationNote": "De officiële cursuspagina toont twee startdata met aanmeldlinks en een deelnemerstarief van € 1.575. Fontys beschrijft apart de mogelijkheden voor een groepsofferte en een cursus op eigen locatie.",
@@ -12500,6 +12552,32 @@
       "startDates": [
         "2027-02-19",
         "2027-05-14"
+      ],
+      "sessions": [
+        {
+          "date": "2027-02-19",
+          "label": "Start groep februari · Lesdag 1 van 3 · Eindhoven · 09.00–16.00 uur"
+        },
+        {
+          "date": "2027-02-26",
+          "label": "Vervolg voor deelnemers groep februari · Lesdag 2 van 3 · Eindhoven · 09.00–16.00 uur"
+        },
+        {
+          "date": "2027-03-12",
+          "label": "Vervolg voor deelnemers groep februari · Lesdag 3 van 3 · Eindhoven · 09.00–16.00 uur"
+        },
+        {
+          "date": "2027-05-14",
+          "label": "Start groep mei · Lesdag 1 van 3 · Eindhoven · 09.00–16.00 uur"
+        },
+        {
+          "date": "2027-05-21",
+          "label": "Vervolg voor deelnemers groep mei · Lesdag 2 van 3 · Eindhoven · 09.00–16.00 uur"
+        },
+        {
+          "date": "2027-06-04",
+          "label": "Vervolg voor deelnemers groep mei · Lesdag 3 van 3 · Eindhoven · 09.00–16.00 uur"
+        }
       ]
     }
   },
@@ -18574,7 +18652,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -18631,6 +18709,11 @@
         "date": "2026-12-08",
         "type": "updated",
         "summary": "Cursusedities, deelnameprijs en groepsaanvraag gecontroleerd en bijgewerkt."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De Fontys-pagina bevestigt twee afzonderlijke cursusdagen in 2027 en de tijden van het ochtend- en middagdeel."
       }
     ],
     "verificationNote": "De officiële cursuspagina toont twee startdata met aanmeldlinks en een deelnemerstarief van € 425. Fontys beschrijft apart de mogelijkheden voor een groepsofferte en een cursus op eigen locatie.",
@@ -18641,6 +18724,16 @@
       "startDates": [
         "2027-02-19",
         "2027-05-14"
+      ],
+      "sessions": [
+        {
+          "date": "2027-02-19",
+          "label": "Cursusdag in Eindhoven · 09.00–16.30 uur"
+        },
+        {
+          "date": "2027-05-14",
+          "label": "Cursusdag in Eindhoven · 09.00–16.30 uur"
+        }
       ]
     }
   },
@@ -21635,16 +21728,26 @@
       "Lesgeven en leren met AI"
     ],
     "status": "planned",
-    "availabilityText": "Komende webinars op 14 januari, 11 maart en 13 mei 2027. De bijeenkomst op 14 januari is online van 15.30 tot 16.30 uur.",
+    "availabilityText": "Op 14 januari, 11 maart en 13 mei 2027 gratis online van 15.30 tot 16.30 uur. Kies de datum bij de officiële bronnen en meld u aan bij NOLAI.",
     "startDate": "2026-09-17",
     "endDate": "2027-05-13",
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Radboud Universiteit: webinar van 14 januari en vervolgdata",
-        "url": "https://www.ru.nl/over-ons/agenda/nolai-webinar-algemene-en-educatieve-ai-1",
+        "label": "Bekijk het NOLAI-webinar van 14 januari 2027 en meld u aan",
+        "url": "https://www.ru.nl/over-ons/agenda/nolai-webinar-educatieve-ai-2",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het NOLAI-webinar van 11 maart 2027 en meld u aan",
+        "url": "https://www.ru.nl/over-ons/agenda/nolai-webinar-educatieve-ai-1",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het NOLAI-webinar van 13 mei 2027 en meld u aan",
+        "url": "https://www.ru.nl/over-ons/agenda/nolai-webinar-educatieve-ai-0",
         "sourceType": "official"
       }
     ],
@@ -21652,7 +21755,7 @@
     "parentIds": [],
     "childIds": [],
     "geographicScope": "Nederland",
-    "accessType": "public",
+    "accessType": "registration_required",
     "costType": "free",
     "fundingAmount": null,
     "fundingDeadline": null,
@@ -21686,10 +21789,33 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "De officiële agendapagina van 14 januari 2027 bevestigt het tijdstip en de vervolgdata in maart en mei. De bronknop verwijst naar deze editie."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De verouderde verwijzing naar de algemene agenda vervangen door drie specifieke webinarpagina’s van de Radboud Universiteit, met data en aanmeldroutes."
       }
     ],
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële agendapagina van 14 januari 2027 bevestigt het tijdstip en de vervolgdata in maart en mei. De bronknop verwijst naar deze editie."
+    "verificationNote": "De afzonderlijke agendapagina’s van NOLAI bevestigen de drie online bijeenkomsten met gratis aanmelding en tijd. De oude verwijzing kwam uit op een algemene agenda.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Online · 14 januari, 11 maart of 13 mei 2027 · 15.30–16.30 uur · Gratis na aanmelding",
+      "sessions": [
+        {
+          "date": "2027-01-14",
+          "label": "Online · 15.30–16.30 uur · Meld u aan per webinar"
+        },
+        {
+          "date": "2027-03-11",
+          "label": "Online · 15.30–16.30 uur · Meld u aan per webinar"
+        },
+        {
+          "date": "2027-05-13",
+          "label": "Online · 15.30–16.30 uur · Meld u aan per webinar"
+        }
+      ]
+    }
   },
   {
     "id": "edusources-open-leermaterialen",
