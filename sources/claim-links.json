@@ -1072,6 +1072,41 @@
       "assessment": "OECD Education Spotlights 26, DOI 10.1787/880142bc-en. Pagina 5 verbindt de toegestane AI-hulp aan de leerdoelen. Pagina 6 beschrijft het combineren van toetsmomenten en geeft het voorbeeld.",
       "last_reviewed": "2026-12-14",
       "time_sensitive": false
+    },
+    {
+      "claim_id": "flair-ai-supported-classroom-debate-2026-lesduur",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "flair-ai-supported-classroom-debate",
+        "field": "sourceMinutes"
+      },
+      "claim": "FLAIR geeft in totaal 120 minuten voor twee of drie bijeenkomsten over debatteren met generatieve AI.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "flair-ai-supported-classroom-debate-2026"
+      ],
+      "assessment": "De tijd op de lespagina staat bij de volledige werkvorm voor studenten uit verschillende disciplines.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "ted-peil-digitale-geletterdheid-708054-2026-deadline",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "nko-peil-digitale-geletterdheid-2028-2029",
+        "field": "applicationDeadlineAt"
+      },
+      "claim": "De uiterste ontvangsttijd voor inschrijvingen is 11 januari 2027 om 11.00 uur Nederlandse tijd.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "ted-peil-digitale-geletterdheid-708054-2026"
+      ],
+      "assessment": "Paragraaf 5.1.12 van de aankondiging in TED vermeldt 11 januari 2027 om 11.00 uur UTC+01 en verwijst naar TenderNed 444194. De NKO-pagina bevestigt datum en tijd.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": true,
+      "review_by": "2027-01-11"
     }
   ]
 }

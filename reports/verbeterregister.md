@@ -1,4 +1,12 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
+## 14 december 2026 · Hoeveel tijd kost de les en wanneer moet ik als onderzoeker beginnen?
+
+Een docent informatica zoekt een les over algoritmen voor 45 minuten. Een gedeelde link opende in de browser de les voor 14- en 15-jarigen met 45 minuten lestijd en nog eens 45 minuten voorbereiding. De lesgids telt nu 25 van 224 unieke vermeldingen met een vaste tijd. Bij drie van de vier nieuwe lessen is de voorbereiding beschreven zonder duur. Een afzonderlijk filter voor voorbereiding is daarmee voorlopig beperkt bruikbaar.
+
+Op 390 en 1280 pixels lukten de vijf sectorproeven op de tijdgrens. Eén minuut minder sloot de betreffende les telkens uit. De bestaande keuze voor vak en leerdoel bleef behouden. Of de opgegeven tijd in de klas volstaat, vraagt een praktijkproef.
+
+Een onderzoeker die een losse kaart opent kan een eerdere deadline missen. Daarom vermelden de kaart voor AIED en die voor L.INT ook de afzonderlijke indienmomenten. De Utrechtse richtlijn en de NKO-aanbesteding zijn op hun eigen taak te vinden. De vier zoekvragen en de bronlinks zijn op beide breedtes gecontroleerd. De [bronnotities](../sources/research-log.md#14-december-2026--lestijd-en-voorbereiding-per-activiteit) geven de afbakening. Controleer bij de volgende materiaalronde de indienlink van AIED en de status van de NKO-opdracht. De proef zegt iets over vindbaarheid. Het aantal succesvolle aanvragen en het onderwijseffect zijn onbekend.
+
 ## 14 december 2026 · Gedeelde vakken en een zoekvraag met een groepsnummer
 
 Bij de proef met vier nieuwe lessen in [voorstel 329](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/329) kwam een po-docent die ‘beslisboom groep 4’ zocht zonder exacte treffer uit bij de suggestie ‘groep’. Het extra lesplan maakte ‘beslisboom’ minder zeldzaam. De zoekhulp laat een aanduiding als ‘groep 4’ nu buiten de keuze van één vervangend trefwoord. De docent kan zelf verbreden binnen po. De Atlas suggereert daarmee geen geschiktheid voor groep 4.
