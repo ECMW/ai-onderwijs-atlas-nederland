@@ -51800,5 +51800,89 @@
         "summary": "De aankondiging en de gekoppelde kalender bevestigen gratis deelname. De kalender noemt The Thinking Classroom, 13.00 uur in Nederland en een duur van 90 minuten. De Atlas deelt het schoolgerichte webinar in bij po en vo. De terugblik op november 2026 hoort bij de vorige editie."
       }
     ]
+  },
+  {
+    "id": "tno-elsa-in-a-box",
+    "title": "ELSA in a Box – workshopcanvas voor verantwoorde AI",
+    "providerName": "TNO",
+    "subtype": "Workshopcanvas met handleiding",
+    "description": "Kies één AI-toepassing en bespreek die met de mensen die het systeem maken, gebruiken of de gevolgen ervan ervaren. Met dit canvas onderzoeken zij ethische, juridische, maatschappelijke en technische vragen. Ze leggen bevindingen, open vragen en acties vast. Een onderwijsteam kan bijvoorbeeld bespreken wie fouten in AI-feedback op studentenwerk kan herkennen en corrigeren.",
+    "purpose": "Tijdens het ontwerpen, invoeren en evalueren van een AI-toepassing bepalen wat moet veranderen en wat de groep nog wil uitzoeken.",
+    "audiences": [
+      "Projectleiders",
+      "Onderzoekers",
+      "Onderwijsprofessionals",
+      "ICT-professionals",
+      "Privacyprofessionals"
+    ],
+    "sectors": [
+      "Onderzoek"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Beleid en governance",
+      "Implementatie en adoptie"
+    ],
+    "subjects": [],
+    "availabilityText": "Gratis Engelstalige pdf. De werkwijze staat op pagina 10 en het afdrukbare canvas op pagina 12. Reken per bijeenkomst op 1 tot 3 uur met 5 tot 8 deelnemers per groep. Deel vooraf het doel en de afbakening. De methode komt uit een onderzoeksproject over publieke veiligheid.",
+    "sourceUrls": [
+      {
+        "label": "Open het workshopcanvas van TNO (pdf, p. 12)",
+        "url": "https://publications.tno.nl/publication/34647277/EaW5MtBv/TNO-2026-18803.pdf#page=12",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de publicatie van Marc Steen bij TNO",
+        "url": "https://repository.tno.nl/SingleDoc?docId=87099",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "ELSA",
+      "ELSA in a Box",
+      "Marc Steen",
+      "AI-MAPS",
+      "ethiek",
+      "publieke waarden",
+      "AI-governance",
+      "verantwoorde AI",
+      "AI beoordelen",
+      "gesprek over AI",
+      "werkblad",
+      "teamoverleg",
+      "ontwerp",
+      "menselijke controle",
+      "privacy",
+      "verantwoord innoveren"
+    ],
+    "license": "Het canvas op pagina 12 vermeldt CC BY-NC-ND 4.0 van NWO ELSA Lab AI-MAPS (2026). Voor de rest van de publicatie is geen open licentie vastgesteld.",
+    "notes": "TNO beschrijft een methode voor onderzoek en innovatie. Het voorbeeld over feedback op studentenwerk is een mogelijke toepassing die de Atlas voor het onderwijs ziet. Een workshop geeft geen juridisch oordeel over het systeem.",
+    "verificationNote": "De TNO-publicatie vermeldt 2026 zonder dag of maand. In de whitepaper zijn de werkwijze en groepsgrootte op pagina 10, de werkvelden en licentie op pagina 12 en de herkomst op pagina 14 gecontroleerd.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "publicationDate": null,
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De publicatie van TNO en het workshopcanvas van NWO ELSA Lab AI-MAPS zijn gecontroleerd. De duur geldt voor één workshop. De toepassing in het onderwijs is een redactioneel voorbeeld."
+      }
+    ]
   }
 ]
