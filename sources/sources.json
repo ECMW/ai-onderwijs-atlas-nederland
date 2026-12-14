@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-08",
+  "last_reviewed": "2026-12-14",
   "verification_window_days": 90,
   "sources": [
     {
@@ -2031,6 +2031,110 @@
       "status": "active",
       "atlas_record_ids": [
         "mbo-mediawijs-open-ai-leermaterialen"
+      ]
+    },
+    {
+      "source_id": "stanford-craft-brain-efficiency-2025",
+      "title": "How efficient is the human brain compared to AI?",
+      "author_or_organisation": "Stanford CRAFT · Jacob Lawton, bewerkt door ’Joba Adisa",
+      "publication_date": "2025-07-21",
+      "url_or_doi": "https://craft.stanford.edu/resource/is-ai-more-efficient-than-the-human-brain/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid",
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Verenigde Staten",
+      "claims_supported": [
+        "De natuurkundeles van Stanford CRAFT over het menselijk brein en AI duurt 60 minuten."
+      ],
+      "reliability_notes": "De lespagina en pagina 1 van de twaalf pagina’s tellende docentengids noemen dezelfde tijd. De gids gaat uit van grades 10–12 en vier vergelijkingen.",
+      "limitations": "De leerlingen maken schattingen. De les onderbouwt geen vaste verhouding tussen het energiegebruik van de hersenen en een taalmodel.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "stanford-craft-energie-brein-ai"
+      ]
+    },
+    {
+      "source_id": "ai-zorg-academy-goed-inspreken-2026",
+      "title": "Goed inspreken",
+      "author_or_organisation": "AI Zorg Academy · Practoraat Zorg en Technologie",
+      "publication_date": "2026-05-27",
+      "url_or_doi": "https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid",
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Nederland",
+      "claims_supported": [
+        "AI Zorg Academy geeft 9 minuten voor de derde module van Spraakgestuurd rapporteren."
+      ],
+      "reliability_notes": "De tijd op het leerrouteoverzicht komt overeen met die bij de titel van de oefenmodule. De module bevat drie zorgcasussen met voorbeelduitwerkingen.",
+      "limitations": "Het gaat om de drie casussen samen. Module 4 over het controleren van de rapportage heeft een eigen tijd.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "ai-zorg-academy-goed-inspreken"
+      ]
+    },
+    {
+      "source_id": "flair-barnga-ai-edition-2026",
+      "title": "BARNGA: AI Edition",
+      "author_or_organisation": "FLAIR Collaboration",
+      "publication_date": "2026-04-16",
+      "url_or_doi": "https://learners-ai-readiness.org/learning-activities/barnga-ai-edition/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid",
+        "Lesgeven en leren met AI"
+      ],
+      "jurisdiction": "Europa",
+      "claims_supported": [
+        "FLAIR geeft in totaal 90 minuten voor de twee bijeenkomsten van BARNGA met AI."
+      ],
+      "reliability_notes": "De tijd staat op het tabblad Duration. De instructie omvat het kaartspel en de bespreking van communicatie met AI. De University of Michigan levert de gelinkte spelregels.",
+      "limitations": "De oorspronkelijke spelgids heeft een eigen tijdindicatie. De totale tijd op de leskaart geldt voor de AI-variant van FLAIR.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "flair-barnga-ai-edition"
+      ]
+    },
+    {
+      "source_id": "oecd-education-spotlights-26-2026",
+      "title": "Assessing students in an age of AI: Considerations for reshaping practice and policy in higher education",
+      "author_or_organisation": "OECD",
+      "publication_date": "2026-12-14",
+      "url_or_doi": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/assessing-students-in-an-age-of-ai_582ce3a0/880142bc-en.pdf",
+      "source_type": "policy_document",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Toetsing en examinering",
+        "Beleid en governance"
+      ],
+      "jurisdiction": "Internationaal",
+      "claims_supported": [
+        "De OESO bespreekt hoe opleidingen kunnen bepalen wat studenten zelfstandig moeten kunnen. Het voorbeeld over veldwerk combineert beslissingen tijdens de uitvoering, verslaglegging en individuele vragen."
+      ],
+      "reliability_notes": "OECD Education Spotlights 26, DOI 10.1787/880142bc-en. Pagina 5 verbindt de toegestane AI-hulp aan de leerdoelen. Pagina 6 beschrijft het combineren van toetsmomenten en geeft het voorbeeld.",
+      "limitations": "Beleidsafwegingen voor het hoger onderwijs. Het voorbeeld is geen voorschrift en bewijst geen effect op leerresultaten.",
+      "legal_effect": "non_binding",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "oecd-assessing-students-in-an-age-of-ai"
       ]
     }
   ]

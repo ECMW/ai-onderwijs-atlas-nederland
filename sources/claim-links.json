@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-08",
+  "last_reviewed": "2026-12-14",
   "claims": [
     {
       "claim_id": "vo-lichtbreking-ai-uitleg-controleren",
@@ -1004,6 +1004,74 @@
       "last_reviewed": "2026-12-08",
       "time_sensitive": true,
       "review_by": "2027-03-08"
+    },
+    {
+      "claim_id": "stanford-craft-brain-efficiency-2025-lesduur",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "stanford-craft-energie-brein-ai",
+        "field": "sourceMinutes"
+      },
+      "claim": "De natuurkundeles van Stanford CRAFT over het menselijk brein en AI duurt 60 minuten.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "stanford-craft-brain-efficiency-2025"
+      ],
+      "assessment": "De lespagina en pagina 1 van de twaalf pagina’s tellende docentengids noemen dezelfde tijd. De gids gaat uit van grades 10–12 en vier vergelijkingen.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "ai-zorg-academy-goed-inspreken-2026-lesduur",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "ai-zorg-academy-goed-inspreken",
+        "field": "sourceMinutes"
+      },
+      "claim": "AI Zorg Academy geeft 9 minuten voor de derde module van Spraakgestuurd rapporteren.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "ai-zorg-academy-goed-inspreken-2026"
+      ],
+      "assessment": "De tijd op het leerrouteoverzicht komt overeen met die bij de titel van de oefenmodule. De module bevat drie zorgcasussen met voorbeelduitwerkingen.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "flair-barnga-ai-edition-2026-lesduur",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "flair-barnga-ai-edition",
+        "field": "sourceMinutes"
+      },
+      "claim": "FLAIR geeft in totaal 90 minuten voor de twee bijeenkomsten van BARNGA met AI.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "flair-barnga-ai-edition-2026"
+      ],
+      "assessment": "De tijd staat op het tabblad Duration. De instructie omvat het kaartspel en de bespreking van communicatie met AI. De University of Michigan levert de gelinkte spelregels.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "oecd-education-spotlights-26-2026-toetsontwerp",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "oecd-assessing-students-in-an-age-of-ai",
+        "field": "description"
+      },
+      "claim": "De OESO bespreekt hoe opleidingen kunnen bepalen wat studenten zelfstandig moeten kunnen. Het voorbeeld over veldwerk combineert beslissingen tijdens de uitvoering, verslaglegging en individuele vragen.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "oecd-education-spotlights-26-2026"
+      ],
+      "assessment": "OECD Education Spotlights 26, DOI 10.1787/880142bc-en. Pagina 5 verbindt de toegestane AI-hulp aan de leerdoelen. Pagina 6 beschrijft het combineren van toetsmomenten en geeft het voorbeeld.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
     }
   ]
 }

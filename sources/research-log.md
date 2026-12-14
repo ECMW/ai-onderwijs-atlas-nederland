@@ -265,3 +265,11 @@ De tijd hoort bij de volledige activiteit op de leskaart. Bij iedere vermelding 
 | hbo, wo | [FLAIR, Mapping AI Support](https://learners-ai-readiness.org/learning-activities/mapping-ai-support-in-multi-step-tasks/) | 120 | Het tabblad Duration geeft het totaal voor twee of drie bijeenkomsten. Het werkvoorbeeld gaat over academisch schrijven. |
 
 [TeachEUR](https://www.eur.nl/onderwijsinnovatie/teacheur/ai-assistent-bouwen) geeft alleen een ondergrens van meer dan 60 minuten. Bij de [VU](https://edubase.vu-edulab.nl/ai-literacy/ai-generated-summary-check/) staat een bereik van 20 tot 30 minuten. Deze informatie blijft in de toelichting. Bij [Which for What?](https://learners-ai-readiness.org/learning-activities/which-for-what/) geeft FLAIR 70 minuten voor de werkvorm en 50 voor het voorbeeld. Die variant is buiten de selectie gehouden.
+
+## 14 december 2026 · Losse lessen uit vier pakketten
+
+[Generation AI](https://www.elearning.generation-ai.eu/nl/lessons/information-media-literacy/) noemt 120 minuten voor Informatie- en Mediageletterdheid. De docentenhandleiding noemt 6 tot 8 jaar. De leerkracht maakt voor de afsluitende opdracht vooraf een chatbot over zoogdieren. Dit staat op pagina 3 van de [uitdaging](https://www.elearning.generation-ai.eu/wp-content/uploads/2022/11/InfoMedia-Challenge-Dutch_6-8.pdf). De publicatiedatum van de lespagina is onbekend. Het uploadpad van de pdf is hiervoor onvoldoende bewijs.
+
+De andere tijden zijn gekoppeld aan de les van [Stanford CRAFT](https://craft.stanford.edu/resource/is-ai-more-efficient-than-the-human-brain/) van 60 minuten, [module 3 van AI Zorg Academy](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) van 9 minuten en [BARNGA van FLAIR](https://learners-ai-readiness.org/learning-activities/barnga-ai-edition/) van 90 minuten. De [spelregels van de University of Michigan](https://sites.lsa.umich.edu/equitable-teaching/barnga/) beschrijven alleen het spel.
+
+De [beleidsnotitie van de OESO](https://doi.org/10.1787/880142bc-en) over toetsing hoort bij de kennisbronnen voor hbo en wo. De notitie heeft geen lestijd.

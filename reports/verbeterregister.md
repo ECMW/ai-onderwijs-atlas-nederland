@@ -1,4 +1,11 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
+## 14 december 2026 · Afzonderlijke lessen in een pakket vinden
+
+Een mbo-docent zoekt een oefening om in negen minuten een waarneming te leren verwoorden voor een zorgverslag. De lesgids bevatte al een module van acht minuten over het controleren van de uitwerking. De oefening voor het inspreken heeft een eigen opdracht, bron en tijd. Een losse kaart maakt die stap vindbaar terwijl de tijd van de bestaande module gelijk blijft.
+
+Vier afzonderlijke activiteiten voor po, vo, mbo en hoger onderwijs hebben nu een vaste tijd. Daardoor zijn 21 van de 220 unieke vermeldingen op tijd te selecteren. Op 390 en 1280 pixels vond de lesgids de gezochte lessen bij alle vijf sectoren op de opgegeven grens en vielen ze één minuut daaronder weg. Ook de zoektermen ‘OESO toetsing’ en ‘assessing students in the age of AI’ leverden de nieuwe beleidsnotitie op.
+
+De voorbereiding van de leerkracht kan extra tijd kosten. Bij de les met de spraakassistent staat daarom dat de leerkracht vooraf een chatbot maakt. Controleer bij de volgende ronde of makers de voorbereiding apart specificeren. De proef meet vindbaarheid. Hoe lang een klas werkelijk nodig heeft, blijft onbekend.
 
 ## 14 december 2026 · Lestijden bij de makers gecontroleerd
 
