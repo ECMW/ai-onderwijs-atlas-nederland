@@ -2216,6 +2216,110 @@
       "atlas_record_ids": [
         "tno-elsa-in-a-box"
       ]
+    },
+    {
+      "source_id": "5rights-children-ai-design-code-2025",
+      "title": "Children & AI Design Code",
+      "author_or_organisation": "5Rights Foundation",
+      "publication_date": "2025-03-18",
+      "url_or_doi": "https://5rightsfoundation.com/resource/children-ai-design-code/",
+      "source_type": "official_framework",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Publieke waarden en ethiek",
+        "Privacy en AVG"
+      ],
+      "jurisdiction": "Internationaal, kinderrechten bij het ontwerp van AI",
+      "claims_supported": [
+        "De fictieve schoolcasus beschrijft hoe een systeem voor aanwezigheidsregistratie ook gedrag en prestaties kan voorspellen."
+      ],
+      "reliability_notes": "De schoolcasus staat op blz. 76–77 van de uitgave. De checklist begint op blz. 68. De pdf toont twee bladzijden naast elkaar.",
+      "limitations": "De casus illustreert een ontwerprisico. Zij geeft geen oordeel over een bestaande toepassing of de toelaatbaarheid in Nederland.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "5rights-children-ai-design-code"
+      ]
+    },
+    {
+      "source_id": "prodemos-algoritmes-vijf-casussen-2020",
+      "title": "Algoritmes: Introductie",
+      "author_or_organisation": "ProDemos",
+      "publication_date": "2020-12-10",
+      "url_or_doi": "https://lesmateriaal.prodemos.nl/lesmateriaal/oa-algoritmes-kijktip-5-casussen/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "AI-geletterdheid",
+        "Publieke waarden en ethiek"
+      ],
+      "jurisdiction": "Nederland, havo, vwo en mbo",
+      "claims_supported": [
+        "De volledige werkvorm met de video en vijf casussen duurt volgens de docentenhandleiding 50 minuten."
+      ],
+      "reliability_notes": "De handleiding noemt op pagina 1 de duur. De kijkvragen staan op pagina 4 en de antwoorden op pagina 12–13.",
+      "limitations": "De webpagina geeft een bandbreedte van 30 tot 75 minuten. De voorbeelden uit 2020 vragen historische duiding.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "prodemos-algoritmes-vijf-casussen"
+      ]
+    },
+    {
+      "source_id": "pianoo-inkoop-algoritmes-ai-2025",
+      "title": "Het kopen of laten ontwikkelen van algoritmes en AI",
+      "author_or_organisation": "PIANOo",
+      "publication_date": "2025-01",
+      "url_or_doi": "https://www.pianoo.nl/nl/document/22618/leidraad-het-kopen-laten-ontwikkelen-van-algoritmes-en-ai",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Beleid en governance",
+        "Implementatie en adoptie"
+      ],
+      "jurisdiction": "Nederland, publieke inkoop",
+      "claims_supported": [
+        "De leidraad begint bij de inkoopbehoefte en de alternatieven. Pagina 14–16 behandelt het formuleren en controleren van eisen."
+      ],
+      "reliability_notes": "De leidraad noemt studenttoelating op pagina 5. Pagina 8–11 bespreekt de afweging voorafgaand aan de inkoop.",
+      "limitations": "De doelgroep bestaat uit overheidsinkopers. De leidraad behandelt geen contractbeheer na gunning en geeft geen oordeel over een concrete onderwijsinkoop.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "pianoo-inkoop-algoritmes-ai"
+      ]
+    },
+    {
+      "source_id": "microsoft-hax-workbook-2021",
+      "title": "HAX Workbook",
+      "author_or_organisation": "Microsoft",
+      "publication_date": "2021",
+      "url_or_doi": "https://www.microsoft.com/en-us/haxtoolkit/workbook/",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Implementatie en adoptie",
+        "Onderzoek"
+      ],
+      "jurisdiction": "Internationaal, ontwerp van menselijk gebruik van AI",
+      "claims_supported": [
+        "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook."
+      ],
+      "reliability_notes": "Het tabblad Guidelines Workbook bevat achttien richtlijnen. Dia 9 van de introductie geeft de korte werkwijze. Microsoft verwees bij de introductie van de toolkit in 2021 naar het werkboek.",
+      "limitations": "Het publicatiejaar betreft de introductie van de toolkit. Een afzonderlijke releasedatum voor deze versie van het werkboek ontbreekt. De werkvorm is bedoeld voor productteams.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "microsoft-hax-workbook"
+      ]
     }
   ]
 }

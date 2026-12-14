@@ -4,7 +4,7 @@ De AI & Onderwijs Atlas Nederland is een gratis, open en brongebaseerde wegwijze
 
 - [Publieke Atlas](https://aionderwijsatlas.nl/)
 - [Aanbod van A tot Z](https://aionderwijsatlas.nl/aanbod/) geeft elke publieke vermelding een eigen webadres. De beschrijving, aanbieder en officiële bronnen zijn leesbaar zonder JavaScript. De [JSON-catalogus](https://aionderwijsatlas.nl/aanbod/index.json) bevat dezelfde vermeldingen voor geautomatiseerd gebruik.
-- [Praktijkgids](https://aionderwijsatlas.nl/#praktijkgids) met uitgewerkte toetsvoorbeelden, vragen over leerlingwerk en korte onderzoekssamenvattingen. De [lesgids](https://aionderwijsatlas.nl/lesmateriaal/) laat docenten zelf een vak, leerdoel of activiteit invullen.
+- [Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids) leidt per vraag naar lesmateriaal, keuzehulpen en bronnen voor schoolteams en onderzoekers. De [lesgids](https://aionderwijsatlas.nl/lesmateriaal/) laat docenten zelf een vak, leerdoel of activiteit invullen.
 - [Bijdragen en broncode](https://github.com/ECMW/ai-onderwijs-atlas-nederland)
 
 ## Uitgangspunten

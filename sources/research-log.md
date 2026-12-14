@@ -297,3 +297,12 @@ De [les van CEAMLS](https://k12ceamlsmsu.com/lesson-machine-learning.html) blijf
 [Marc Steen, TNO (2026)](https://repository.tno.nl/SingleDoc?docId=87099) beschrijft op pagina 10 de voorbereiding en rolverdeling voor een gesprek over één toepassing. De genoemde 1 tot 3 uur zijn een indicatie per workshop. TNO geeft geen afzonderlijke voorbereidingstijd. Het [canvas op pagina 12](https://publications.tno.nl/publication/34647277/EaW5MtBv/TNO-2026-18803.pdf#page=12) bevat vier perspectieven en ruimte voor bevindingen, vragen en acties. Alleen voor dit canvas is de vermelding van CC BY-NC-ND 4.0 overgenomen.
 
 Het onderzoeksproject AI-MAPS richt zich op publieke veiligheid. De toepassing bij feedback op studentenwerk is een redactionele suggestie voor onderwijsteams. De controle betrof de bruikbaarheid van de instructies en het werkblad. Er is geen effect in het onderwijs vastgesteld.
+
+## 14 december 2026 · Werkvormen uit andere vakgebieden
+
+- [5Rights](https://5rightsfoundation.com/resource/children-ai-design-code/) laat met een fictieve schoolcasus zien hoe een aanwezigheidssysteem extra doelen kan krijgen. [ProDemos](https://lesmateriaal.prodemos.nl/lesmateriaal/oa-algoritmes-kijktip-5-casussen/) geeft vijf casussen met kijkvragen en een antwoordmodel. Voor de duur van de hele les is de handleiding gevolgd.
+- De [leidraad van PIANOo](https://www.pianoo.nl/nl/document/22618/leidraad-het-kopen-laten-ontwikkelen-van-algoritmes-en-ai) is voor publieke inkopers. Het voorbeeld van toelating van studenten maakt de afweging herkenbaar voor het onderwijs.
+- [Microsoft](https://www.microsoft.com/en-us/haxtoolkit/workbook/) geeft een korte werkvorm voor ontwerpteams. Het jaar volgt uit de [aankondiging van de toolkit](https://blogs.microsoft.com/ai-for-business/hax-toolkit/). De datum van de huidige Excelversie is onbekend.
+- Bij het [Kenniscentrum Data & Maatschappij](https://data-en-maatschappij.ai/tools/tool-data-collection-bias-assessment-form) zijn de [invulvelden en tabellen op pagina 7–9](https://data-en-maatschappij.ai/uploads/Tools-downloads/DANDA-form.pdf#page=7) gecontroleerd. De maker geeft geen publicatiejaar. De kaart verwijst rechtstreeks naar de maker en het formulier. Een gedateerde bibliotheekvermelding wacht op een bron voor het jaar.
+
+De toepassingen bij onderwijsinkoop, onderzoek en ontwerp zijn mogelijke gebruikssituaties. Deze controle zegt niets over het effect in de onderwijspraktijk.
