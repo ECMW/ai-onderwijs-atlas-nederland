@@ -2017,7 +2017,9 @@
     // Suggest a single subject only when a title or keyword in the selection names it.
     const words = [...new Set(question.split(' '))];
     if (words.length > 1) {
-      const topics = words.filter(word => word.length >= 4 && !QUERY_STOPWORDS.has(word) && !REQUEST_WORDS.has(word));
+      // A numbered year qualifies a topic. It is not a useful topic on its own.
+      const topics = words.filter((word, i) => word.length >= 4 && !QUERY_STOPWORDS.has(word) && !REQUEST_WORDS.has(word) &&
+        !(['groep', 'klas', 'leerjaar'].includes(word) && /^\d+$/.test(words[i + 1])));
       const bounded = recordsForCriteria({...state, q:''});
       const suggestions = topics.map(candidate => {
         const named = bounded.filter(record => (record.keywords || []).some(keyword => normalize(keyword) === candidate)
@@ -3653,7 +3655,7 @@
     }
     for (const [key, value] of params) {
       if (!['sector', 'vak', 'q', 'language', 'cost', 'gebruik', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
-          !value.trim() || value.length > (key === 'vak' ? 512 : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
+          !value.trim() || value.length > (key === 'vak' ? window.AtlasSearch.SUBJECT_LIMIT : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
       if (key === 'minuten' && (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return '';
       if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.offerCategory === 'materials' && item.sectors?.includes(sector)))) return '';
     }
