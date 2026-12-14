@@ -612,6 +612,117 @@
       <div class="result-list">${shown.length ? shown.map(({record, date}) => simpleCard(record, false, {date, label})).join('') : '<div class="empty"><p>Er zijn nog geen vermeldingen met deze datum vastgelegd.</p><a href="#zoeken?all=1">Bekijk al het aanbod</a></div>'}</div>
       ${pages > 1 ? `<nav class="new-offers-pagination" aria-label="Meer nieuwe bijdragen">${page > 1 ? `<a class="btn secondary" href="${href(page - 1)}">Vorige</a>` : ''}<span>Pagina ${page} van ${pages}</span>${page < pages ? `<a class="btn secondary" href="${href(page + 1)}">Volgende</a>` : ''}</nav>` : ''}</section>`;
   }
+  const agendaMonth = new Intl.DateTimeFormat('nl-NL', {month:'long', year:'numeric', timeZone:'UTC'});
+  const agendaDay = new Intl.DateTimeFormat('nl-NL', {weekday:'short', timeZone:'UTC'});
+  const agendaSectors = SECTORS.filter(s => s !== 'Overheid');
+  const agendaCosts = ['Gratis', 'Betaald', 'Kosten onbekend'];
+
+  function agendaHref(sector, cost) {
+    const params = new URLSearchParams();
+    if (agendaSectors.includes(sector)) params.set('sector', sector);
+    if (agendaCosts.includes(cost)) params.set('cost', cost);
+    return '#agenda' + (params.toString() ? '?' + params : '');
+  }
+
+  function agendaEntries(today, sector, cost) {
+    const entries = [];
+    for (const record of records) {
+      if (record.recordType !== 'training' || !['planned', 'available'].includes(effectiveStatus(record, today))) continue;
+      if (sector && !record.sectors?.includes(sector)) continue;
+      if (cost && costLabel(record) !== cost) continue;
+      const details = record.trainingDetails;
+      // A course end or registration deadline is not a new meeting.
+      const sessions = details?.sessions || (details?.startDates || [record.startDate]).map(date => ({date}));
+      for (const {date, label} of sessions) {
+        if (!validDate(date) || date < today) continue;
+        const info = label || details?.participation || record.availabilityText || '';
+        // Only use a stated clock time to order meetings on the same day.
+        const clock = info.match(/\b([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:uur\b|[–-]|tot\b))/i);
+        const minutes = clock ? Number(clock[1]) * 60 + Number(clock[2]) : 1440;
+        entries.push({record, date, info, minutes});
+      }
+    }
+    return entries.sort((a, b) => a.date.localeCompare(b.date) || a.minutes - b.minutes || a.record.title.localeCompare(b.record.title, 'nl'));
+  }
+
+  function agendaList(entries, today) {
+    if (!entries.length) return '<p class="agenda-empty">Geen komende bijeenkomsten voor deze keuze. Probeer een andere sector of kies alle kosten.</p>';
+    const months = new Map();
+    for (const entry of entries) {
+      const month = entry.date.slice(0, 7);
+      if (!months.has(month)) months.set(month, []);
+      months.get(month).push(entry);
+    }
+    return [...months.values()].map(group => `<section class="agenda-month">
+      <h2>${agendaMonth.format(new Date(group[0].date))}</h2>
+      <ol>${group.map(({record, date, info}) => {
+        const name = costLabel(record);
+        const sectors = (record.sectors || []).filter(s => agendaSectors.includes(s)).join(' · ');
+        return `<li class="agenda-row">
+          <time datetime="${date}"><span>${date === today ? 'Vandaag' : agendaDay.format(new Date(date))}</span><strong>${Number(date.slice(8))}</strong></time>
+          <div class="agenda-info">
+            <h3><a data-agenda-id="${date}-${escapeHtml(record.id)}" href="#item/${encodeURIComponent(record.id)}">${escapeHtml(record.title)}</a></h3>
+            <p class="agenda-meta">${escapeHtml(record.providerName)}${sectors ? ' · ' + escapeHtml(sectors) : ''}</p>
+            ${info ? `<p>${escapeHtml(info)}</p>` : ''}
+          </div>
+          <span class="agenda-cost${record.costType === 'free' ? ' free' : ''}">${name}</span>
+        </li>`;
+      }).join('')}</ol>
+    </section>`).join('');
+  }
+
+  function renderAgenda() {
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    const option = (value, label, key) => `<option value="${value}"${params.get(key) === value ? ' selected' : ''}>${label}</option>`;
+    document.title = 'Agenda voor AI in het onderwijs | ' + atlasTitle;
+    main.innerHTML = `<section class="agenda-page">
+      <header><h1 tabindex="-1">Agenda</h1>
+        <p>Masterclasses, webinars en bijeenkomsten op datum. U ziet de lokale tijd in Nederland.</p>
+      </header>
+      <div class="agenda-controls">
+        <label>Onderwijssector<select id="agenda-sector"><option value="">Alle sectoren</option>
+          ${agendaSectors.map(s => option(s, SECTOR_NAMES[s] ? s + ' – ' + SECTOR_NAMES[s] : s, 'sector')).join('')}</select></label>
+        <label>Kosten<select id="agenda-cost"><option value="">Alle kosten</option>
+          ${agendaCosts.map(c => option(c, c, 'cost')).join('')}</select></label>
+        <button class="btn secondary" type="button" data-agenda-reset>Wis filters</button>
+      </div>
+      <div class="agenda-summary"><strong role="status" aria-atomic="true"></strong>
+        <button type="button" data-agenda-share>Deel deze agenda</button></div>
+      <p id="action-feedback" aria-live="polite"></p>
+      <div data-agenda-list></div>
+      <a href="#zoeken?type=Training">Alle scholing, ook zonder vaste datum</a>
+    </section>`;
+    const sector = main.querySelector('#agenda-sector');
+    const cost = main.querySelector('#agenda-cost');
+    const list = main.querySelector('[data-agenda-list]');
+    const reset = main.querySelector('[data-agenda-reset]');
+    const href = () => agendaHref(sector.value, cost.value);
+    const refresh = () => {
+      const today = dutchCalendar.format(Date.now());
+      const entries = agendaEntries(today, sector.value, cost.value);
+      list.dataset.day = today;
+      list.innerHTML = agendaList(entries, today);
+      main.querySelector('.agenda-summary strong').textContent = entries.length === 1 ? '1 bijeenkomst' : entries.length + ' bijeenkomsten';
+      reset.disabled = !sector.value && !cost.value;
+      setActionFeedback('');
+      sessionSet('atlas.lastSearch', href());
+      if (location.hash !== href()) window.history.replaceState(window.history.state, '', href());
+    };
+    sector.onchange = cost.onchange = refresh;
+    reset.onclick = () => { sector.value = cost.value = ''; refresh(); sector.focus(); };
+    main.querySelector('[data-agenda-share]').onclick = () => shareCurrentSelection('Komende bijeenkomsten over AI in het onderwijs', PUBLIC_ATLAS + href(), 'de agenda');
+    list.onclick = event => {
+      const link = event.target.closest('[data-agenda-id]');
+      if (link) saveReturnView({agendaId: link.dataset.agendaId, y: scrollY});
+    };
+    refresh();
+    restoreReturnView();
+    const view = resultView();
+    const target = view.agendaId && list.querySelector(`[data-agenda-id="${CSS.escape(view.agendaId)}"]`);
+    if (target) restoreCardFocus(target, view.y);
+    return !!target;
+  }
+
   function renderNewOffers() {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     sessionSet('atlas.lastSearch', location.hash);
@@ -3008,7 +3119,7 @@
       if (!count) return `<span>${label} (0)</span>`;
       return `<a href="${escapeHtml(criteriaHref(criteria))}"${(state.scholingsvorm || '') === format ? ' aria-current="true"' : ''}>${label} (${count})</a>`;
     });
-    return `<section class="training-intro"><h2>Workshops en trainers</h2><nav aria-label="Kies een scholingsvorm">${links.join(' ')}</nav></section>`;
+    return `<section class="training-intro"><h2>Workshops en trainers</h2><nav aria-label="Kies een scholingsvorm">${links.join(' ')}</nav><a href="${escapeHtml(agendaHref(state.sector, state.cost))}">Bekijk de agenda op datum →</a></section>`;
   }
   function filterButtonText() {
     const count = FILTER_KEYS.reduce((sum, key) => sum + values(key).length, 0);
@@ -3095,7 +3206,7 @@
       return primaryDifference || a.localeCompare(b, 'nl');
     });
     const results = resultsMarkup();
-    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a></header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
+    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a>${isHome ? ' <a class="agenda-home" href="#agenda">Agenda</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
     bindSearchPage();
     const view = resultView();
     if (restoring || view.focusId) {
@@ -3731,7 +3842,8 @@
     const lastSearch = directoryReturn || sessionGet('atlas.lastSearch') || '#zoeken';
     const fromDirectory = lastSearch.startsWith('lesmateriaal/');
     const fromNewOffers = lastSearch.split('?')[0] === '#nieuw';
-    const backLabel = fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
+    const fromAgenda = lastSearch.split('?')[0] === '#agenda';
+    const backLabel = fromAgenda ? '← Terug naar de agenda' : fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
       : lastSearch.split('?')[0] === '#boeken' ? '← Terug naar uw boekenlijst' : fromNewOffers ? '← Terug naar Nieuw aanbod'
       : lastSearch === '#praktijkgids' ? '← Terug naar de praktijkgids'
       : lastSearch.startsWith('#vergelijken?') ? 'Terug naar vergelijking' : '← Terug naar resultaten';
@@ -3775,7 +3887,7 @@
       <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${availabilityNotice(record)}
         ${keyFacts ? `<p class="material-key-facts">${escapeHtml(keyFacts)}</p>` : ''}${summary ? `<p class="material-summary">${escapeHtml(summary)}</p>` : ''}${materialAction}
         ${practical ? `<p class="material-summary">${escapeHtml(practical)}</p>` : ''}${materialReuse(record, sources)}${lessonOptions}<p class="listing-notice">${LISTING_NOTICE}</p></header>
-      <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
+      <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromAgenda ? 'Agenda' : fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
       <div class="detail-pick">${sheetPickMarkup(record)}<div class="picked-actions" data-detail-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('detail')}</div></div>
       <div class="detail-layout"><article>
         ${funding ? `<section class="funding-conditions"><h2>Aanvraag en voorwaarden</h2><dl>
@@ -4350,7 +4462,7 @@
     document.querySelector('.site-header')?.classList.remove('open');
     document.querySelector('.menu')?.setAttribute('aria-expanded', 'false');
     const guides = {
-      'mijn-atlas': renderProfile,
+      'mijn-atlas': renderProfile, agenda: renderAgenda,
       'praktijkgids': renderPracticeGuide, 'wat-werkt': renderLearningEvidence,
       'toolkeuze': renderToolChoice, 'pilotbesluit': renderPilotDecision, 'regels-in-de-praktijk': renderPracticeRules,
       'notulen-controleren': renderMinutesCheck, 'ai-bij-mijn-opdracht': renderStudentAssignment,
@@ -4358,7 +4470,7 @@
     };
     if (Object.hasOwn(WORKSHEET_TEACHER_NOTES, path)) guides[path] = () => renderWorksheet(path);
     if (path === 'home' || (!Object.hasOwn(guides, path) && !['wegwijzer', 'nieuw', 'boeken', 'papers', 'zoeken', 'onderzoek', 'vergelijken', 'overlegblad', 'leerlingblad', 'toetsafspraak', 'teamproef', 'organisaties', 'mijn-atlas', 'bijdragen', 'over', 'beheer', 'wijzigingen', 'ecosysteem', 'dashboard', 'ik-zoek'].includes(path) && !path.startsWith('item/'))) renderHome();
-    if (Object.hasOwn(guides, path)) guides[path]();
+    const focusedGuide = Object.hasOwn(guides, path) && guides[path]() === true;
     if (path === 'wegwijzer') { location.replace('#zoeken'); return; }
     const focusedNewOffer = path === 'nieuw' && renderNewOffers();
     if (path === 'papers') renderPapers();
@@ -4376,7 +4488,7 @@
     document.querySelectorAll('.site-header nav a').forEach(link => link.removeAttribute('aria-current'));
     document.querySelector(`.site-header nav a[href="#${CSS.escape(path)}"]`)?.setAttribute('aria-current', 'page');
     const updated = document.querySelector('[data-updated]'); if (updated) updated.textContent = source.metadata.updated || '';
-    if (!['zoeken', 'organisaties'].includes(path) && !focusedBookGroup && !focusedNewOffer) {
+    if (!['zoeken', 'organisaties'].includes(path) && !focusedBookGroup && !focusedNewOffer && !focusedGuide) {
       if (path.startsWith('item/') && new URLSearchParams(location.hash.split('?')[1]).get('actie') === 'vergelijken') {
         const pick = main.querySelector('.detail-pick input');
         if (pick) { pick.focus(); return; }
@@ -4416,6 +4528,7 @@
     const previousDay = dutchCalendar.format(since);
     const today = dutchCalendar.format(now);
     todayCache = {checkedAt: now, value: today};
+    if (previousDay !== today && main.querySelector('.agenda-page')) { renderAgenda(); return; }
     if (!records.some(record => isFunding(record) &&
         effectiveStatus(record, previousDay, since) !== effectiveStatus(record, today, now))) return;
     if (document.querySelector('.catalog-grid')) updateSearchResults();

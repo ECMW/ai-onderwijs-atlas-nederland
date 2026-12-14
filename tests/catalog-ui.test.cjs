@@ -8,6 +8,7 @@ const catalogue = fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf
 const boot = "  addEventListener('hashchange', route); addEventListener('popstate', route); route();";
 assert.equal(catalogue.split(boot).length, 2, 'Test hook must replace exactly the route startup');
 const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
+    agendaEntries, agendaList, agendaHref,
     pilotSheetText, renderPilotDecision, renderWorksheet, renderMinutesCheck, renderStudentAssignment, renderExamCases,
     renderLearningEvidence, renderPracticeGuide, practiceCasesMarkup,
     commercialLabel, commercialBadge, commercialDetails, offerFacts, costLabel, publicationDate, addedDate, datedOffers, newOffersMarkup, papersMarkup, paperRis, requestPaperEdition, matchingPapers, comparisonTitle, sortRecords, stateHref, parseState, hasIntent, resultsMarkup, simpleCard,
@@ -42,6 +43,46 @@ function load(records = [], hash = '#zoeken', overrides = {}) {
   context.window.testCatalogue.parseState();
   return context.window.testCatalogue;
 }
+
+test('agenda separates sessions, independent starts and individual meetings in Dutch date order', () => {
+  const training = (id, fields) => ({...record(id), recordType:'training', legacyType:'Training', ...fields});
+  const api = load([
+    training('series', {costType:'paid', startDate:'2027-01-03', endDate:'2027-04-04',
+      trainingDetails:{sessions:[{date:'2027-01-03',label:'Eerste'}, {date:'2027-02-01',label:'Vervolg & afronding'}]}}),
+    training('choices', {costType:'free', sectors:['PO','VO'], trainingDetails:{startDates:['2027-01-10','2027-02-03']}}),
+    training('single', {startDate:'2027-01-11', title:'<lezen>'}),
+    training('duplicate', {costType:'paid', trainingDetails:{startDates:['2027-01-22'], sessions:[{date:'2027-01-22',label:'Op locatie'}]}}),
+    training('past', {startDate:'2026-01-01',endDate:'2027-04-01'}),
+    training('archived', {startDate:'2027-02-03',status:'archived'}),
+    training('ended', {startDate:'2027-01-10', endDate:'2027-01-10'}),
+    training('invalid', {startDate:'2027-02-30'}),
+    training('undated', {endDate:'2027-01-12'}),
+    training('private', {startDate:'2027-01-12',publicationExclusion:{}}),
+    {...record('call'),recordType:'funding_call',startDate:'2027-01-15'}
+  ]);
+  const today = '2027-01-11';
+  const entries = api.agendaEntries(today);
+  const ids = list => Array.from(list, e => e.record.id);
+  assert.deepEqual(ids(entries), ['single','duplicate','series','choices']);
+  assert.deepEqual(ids(api.agendaEntries(today, 'VO','Gratis')), ['choices']);
+  assert.deepEqual(ids(api.agendaEntries(today, 'HBO','Betaald')), ['duplicate','series']);
+  assert.deepEqual(ids(api.agendaEntries(today, 'HBO','Kosten onbekend')), ['single']);
+  assert.equal(api.agendaEntries('2027-02-04').length, 0);
+  const html = api.agendaList(entries, today);
+  assert.match(html, /Vandaag/);
+  assert.match(html, /&lt;lezen&gt;/);
+  assert.match(html, /Vervolg &amp; afronding/);
+  assert.equal((html.match(/<h2>/g)||[]).length, 2);
+  assert.match(api.agendaList([],today), /Geen komende bijeenkomsten/);
+  assert.equal(api.agendaHref('MBO','Gratis'), '#agenda?sector=MBO&cost=Gratis');
+  assert.equal(api.agendaHref('onbekend','<tag>'), '#agenda');
+});
+
+test('agenda uses stated start times within a day and keeps unknown times last', () => {
+  const entries = ['15.30–16.30 uur', '09:00 tot 10:00 uur', 'Prijs € 12.50', '11.00 uur'].map((participation, i) =>
+    ({...record(String(i)), recordType:'training', legacyType:'Training', startDate:'2027-01-14', trainingDetails:{participation}}));
+  assert.deepEqual(Array.from(load(entries).agendaEntries('2027-01-01'), row => row.record.id), ['1','3','0','2']);
+});
 
 test('worksheets copy the pupil task separately from teacher answers and the edited instruction', async () => {
   const worksheets = require('../data/worksheets.json');

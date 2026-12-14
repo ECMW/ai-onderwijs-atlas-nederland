@@ -1,4 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
+
+## 14 december 2026 · Een gratis bijeenkomst voor het vo vinden
+
+In de browser kon een docent bij gratis scholing sorteren op publicatie of toevoeging. Welke bijeenkomst het eerst plaatsvindt, moest de docent per kaart uitzoeken. De agenda toont komende momenten per maand, met filters voor sector en kosten. De datums komen uit de bestaande scholingskaarten. Alleen de door aanbieders bevestigde momenten van een reeks worden afzonderlijk bijgehouden. Zo blijft het aanbod op één plek te onderhouden. Een einddatum of inschrijfdeadline maakt op zichzelf geen nieuwe bijeenkomst.
+
+Op 390 en 1280 pixels zijn de agenda, alle combinaties van sector en kosten en de terugweg vanaf een kaart met toetsenbord getest. Bij de proef leverde vo met gratis deelname 13 momenten op. De gedeelde selectie kwam terug met dezelfde filters. Bij terugkeer vanaf het NOLAI-webinar van 11 maart kreeg diezelfde bijeenkomst weer focus. De prijs van centraal gefinancierde UvA-scholing is als onbekend gelaten. De controle zegt niets over vrije plaatsen of feitelijke deelname.
+
+Controleer na de jaarwisseling of bij SURF alleen het vragenuur van januari overblijft. Ga bij de volgende reeks na of bezoekers zien wanneer inschrijving voor het hele traject nodig is.
+
 ## 14 december 2026 · Hoeveel tijd kost de les en wanneer moet ik als onderzoeker beginnen?
 
 Een docent informatica zoekt een les over algoritmen voor 45 minuten. Een gedeelde link opende in de browser de les voor 14- en 15-jarigen met 45 minuten lestijd en nog eens 45 minuten voorbereiding. De lesgids telt nu 25 van 224 unieke vermeldingen met een vaste tijd. Bij drie van de vier nieuwe lessen is de voorbereiding beschreven zonder duur. Een afzonderlijk filter voor voorbereiding is daarmee voorlopig beperkt bruikbaar.

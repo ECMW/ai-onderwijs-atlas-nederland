@@ -42,22 +42,42 @@ def isbn13_is_valid(value: object) -> bool:
     return digits[-1] == expected
 
 
+def _calendar_day(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def _ordered_days(days: object) -> bool:
+    return (isinstance(days, list) and bool(days) and all(_calendar_day(day) for day in days)
+            and days == sorted(set(days)))
+
+
 def valid_training_details(record: dict) -> bool:
     details = record["trainingDetails"]
     if (record.get("recordType") != "training" or not isinstance(details, dict)
             or details.get("format") not in ("Met begeleider", "Zelf een teamsessie geven", "Zelfstudie")
             or not isinstance(details.get("participation"), str) or not details["participation"].strip()):
         return False
-    if "startDates" not in details:
+    start, end = record.get("startDate"), record.get("endDate")
+    starts = details.get("startDates", [])
+    if "startDates" in details and (start or end or not _ordered_days(starts)):
+        return False
+    if "sessions" not in details:
         return True
-    dates = details["startDates"]
-    if (not isinstance(dates, list) or not dates or record.get("startDate") or record.get("endDate")
-            or not all(isinstance(day, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) for day in dates)):
+    sessions = details["sessions"]
+    if details["format"] != "Met begeleider" or not isinstance(sessions, list):
         return False
-    try:
-        return dates == sorted(set(dates)) and all(date.fromisoformat(day) for day in dates)
-    except ValueError:
+    if not all(isinstance(item, dict) and set(item) == {"date", "label"}
+               and isinstance(item["label"], str) and item["label"].strip() for item in sessions):
         return False
+    days = [item["date"] for item in sessions]
+    return (_ordered_days(days) and set(starts).issubset(days)
+            and (start is None or (_calendar_day(start) and start <= days[0]))
+            and (end is None or (_calendar_day(end) and days[-1] <= end)))
 
 
 def valid_lesson_start(record: dict) -> bool:
@@ -92,7 +112,7 @@ def validation_errors(root: Path) -> tuple[list[str], int]:
         errors.extend(publication_exclusion_errors(record))
         identifier = record.get("id")
         if "trainingDetails" in record and not valid_training_details(record):
-            errors.append(f"{identifier}: ongeldige scholingsvorm, deelname-informatie of reeks startdata")
+            errors.append(f"{identifier}: ongeldige scholingsvorm, deelname-informatie, startdata of bijeenkomsten")
         if "sourceMinutes" in record and (record.get("offerCategory") != "materials"
                                           or type(record["sourceMinutes"]) is not int or record["sourceMinutes"] < 1):
             errors.append(f"{identifier}: sourceMinutes vereist lesmateriaal met een positieve hele bronduur")
