@@ -48720,5 +48720,279 @@
       }
     ],
     "publicationDate": "2026-12-14"
+  },
+  {
+    "id": "codehs-how-machines-learn",
+    "title": "Hour of AI: How Machines Learn – een beslisboom maken",
+    "providerName": "CodeHS",
+    "subtype": "Lesplan voor de bovenbouw",
+    "description": "Leerlingen vergelijken drie manieren waarop computers leren. Welke aanpak past bij welke situatie? Ze maken een beslisboom en proberen die met een klasgenoot uit.",
+    "purpose": "Een beslisboom maken en uitleggen hoe een computer voorbeelden kan indelen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "De volledige Engelstalige les duurt 45 minuten. Voorbereiding voor de leerkracht gaat vooral om het kiezen en printen van een leeg of deels ingevuld werkblad en het indelen van tweetallen. CodeHS noemt geen voorbereidingstijd.",
+    "sourceUrls": [
+      {
+        "label": "Open het lesplan, de presentatie en het werkblad bij CodeHS",
+        "url": "https://codehs.com/curriculum/elementary/sample/hour_of_ai_how_machines_learn",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "machine learning",
+      "classificeren",
+      "beslisboom",
+      "bovenbouw",
+      "patronen herkennen"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "sourceMinutes": 45,
+    "verificationNote": "De voorbeeldles en de docentenhandleiding van CodeHS vermelden de lesopbouw en de voorbereiding. De tijd geldt voor de complete Hour of AI-les, inclusief de opdracht met de beslisboom.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "codehs-sorting-with-decision-trees"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De voorbeeldles en de docentenhandleiding van CodeHS vermelden de lesopbouw en de voorbereiding. De tijd geldt voor de complete Hour of AI-les, inclusief de opdracht met de beslisboom."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "make-it-open-machine-learning",
+    "title": "Machine learning – schrijf een algoritme voor een boterham",
+    "providerName": "Open Schooling Navigator · Make it Open",
+    "subtype": "Les uit Besluitvorming voor 14- en 15-jarigen",
+    "description": "Leerlingen schrijven instructies voor het smeren van een boterham. De docent volgt ze letterlijk. Na een tweede poging onderzoeken de leerlingen hoe een computer leert beslissen en hoe vooroordelen in zo’n beslissing kunnen belanden.",
+    "purpose": "Een algoritme testen en uitleggen hoe de keuze van trainingsvoorbeelden een beslissing kan beïnvloeden.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "Lestijd 45 minuten. Voorbereiding voor de docent 45 minuten. Zorg vooraf voor onder meer brood, beleg en een computer per tweetal. Zet de digitale voorbeelden klaar.",
+    "sourceUrls": [
+      {
+        "label": "Open de Nederlandstalige les en de materialen bij Make it Open",
+        "url": "https://openschoolingnavigator.eu/nl/learning-unit/machine-learning/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "algoritme",
+      "machine learning",
+      "bias",
+      "trainingsdata",
+      "besluitvorming",
+      "broodje smeren",
+      "Teachable Machine"
+    ],
+    "subjects": [
+      "Informatica",
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 45,
+    "verificationNote": "Open Schooling Navigator vermeldt afzonderlijk 45 minuten voorbereiding en 45 minuten les voor leereenheid 2 van Besluitvorming. Het lesplan geeft de leeftijd, benodigdheden en stappen.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Open Schooling Navigator vermeldt afzonderlijk 45 minuten voorbereiding en 45 minuten les voor leereenheid 2 van Besluitvorming. Het lesplan geeft de leeftijd, benodigdheden en stappen."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "engineering-fit-extraction-packet",
+    "title": "Practical: Check an extraction packet – controleer een reservering",
+    "providerName": "engineering.fit( ) Learning Lab",
+    "subtype": "Programmeeropdracht met fictieve boekingen",
+    "description": "Studenten controleren in Python of een boekingscode en datum uit een AI-antwoord letterlijk in een bericht staan. Dan proberen ze een tegenvoorbeeld. Wat als het bericht de boeking juist ontkent?",
+    "purpose": "Gegevens uit een reservering controleren en uitleggen waarom een letterlijk citaat onvoldoende bewijs kan zijn.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "De derde les van module 9 duurt 60 minuten. Zet de browsereditor of het notebook klaar. Studenten werken met fictieve berichten en gesimuleerde AI-antwoorden. De maker geeft geen voorbereidingstijd op.",
+    "sourceUrls": [
+      {
+        "label": "Ga naar de derde opdracht van module 9 met Python-voorbeelden",
+        "url": "https://learninglabs.engineering-fit.org/ai-automation/modules/09/#lesson-aia-09-03",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "Python",
+      "programmeren",
+      "reservering",
+      "software developer",
+      "AI-output controleren",
+      "gegevens controleren",
+      "testen"
+    ],
+    "subjects": [
+      "Informatica",
+      "Softwareontwikkeling"
+    ],
+    "sourceMinutes": 60,
+    "verificationNote": "De 60 minuten staan bij de afzonderlijke praktijkopdracht in AI Automation. De beschrijving en voorbeeldcode onderscheiden letterlijke tekstcontrole van verificatie van de boeking. De mbo-koppeling is een redactionele keuze voor studenten met basiskennis van Python.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De 60 minuten staan bij de afzonderlijke praktijkopdracht in AI Automation. De beschrijving en voorbeeldcode onderscheiden letterlijke tekstcontrole van verificatie van de boeking. De mbo-koppeling is een redactionele keuze voor studenten met basiskennis van Python."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "flair-ai-supported-classroom-debate",
+    "title": "AI-supported Classroom Debate – een debat voorbereiden met AI",
+    "providerName": "FLAIR Collaboration",
+    "subtype": "Werkvorm voor een debat",
+    "description": "Studenten bereiden in teams een debat voor. Ze beproeven argumenten met generatieve AI, verdedigen hun standpunt in de klas en bespreken achteraf welk denkwerk ze zelf hebben gedaan.",
+    "purpose": "Argumenten toetsen en verantwoorden welke rol AI bij de voorbereiding van het debat speelde.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "FLAIR rekent 120 minuten in totaal, verdeeld over twee of drie bijeenkomsten. Kies vooraf de stelling en standpunten, spreek af welke AI-hulpmiddelen zijn toegestaan en regel toegang. FLAIR noemt geen aparte voorbereidingstijd voor de docent.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de zes stappen en de beoordeling van het debat bij FLAIR",
+        "url": "https://learners-ai-readiness.org/learning-activities/ai-supported-classroom-debate/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "debatteren",
+      "kritisch denken",
+      "tegenargumenten",
+      "mondelinge vaardigheden",
+      "argumenteren",
+      "reflectie"
+    ],
+    "subjects": [
+      "Communicatie",
+      "Argumentatie"
+    ],
+    "sourceMinutes": 120,
+    "verificationNote": "De werkvorm vermeldt 120 minuten voor twee of drie bijeenkomsten samen, 15 tot 30 studenten en teams van maximaal vijf. De tijd voor het voorbereiden van argumenten door studenten is geen docentvoorbereiding.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "flair-barnga-ai-edition"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De werkvorm vermeldt 120 minuten voor twee of drie bijeenkomsten samen, 15 tot 30 studenten en teams van maximaal vijf. De tijd voor het voorbereiden van argumenten door studenten is geen docentvoorbereiding."
+      }
+    ],
+    "publicationDate": "2026-04-28"
   }
 ]
