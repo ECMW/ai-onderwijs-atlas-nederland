@@ -315,22 +315,26 @@ def write_assessment_guide(site, records_by_id, template, body):
     description = ("Twijfel je over AI bij opdrachten of tentamens? Vergelijk drie Nederlandse "
                    "handreikingen voor toetsafspraken, toetsontwerp en opleidingsbeleid.")
     choices = {
-        "waaier": ("ai-waaier-voor-toetsen", "Open de AI-waaier bij Npuls"),
-        "toolkit": ("toolkit-ai-in-je-toetsontwerp", "Open de toolkit op SURF Communities"),
-        "visie": ("visie-op-toetsing-examinering-en-ai-en-handreikingen", "Open de visie en handreikingen bij Npuls"),
+        "waaier": ("ai-waaier-voor-toetsen", "AI-waaier van Npuls", "Open de AI-waaier bij Npuls"),
+        "toolkit": ("toolkit-ai-in-je-toetsontwerp", "Toolkit van De Haagse Hogeschool",
+                    "Open de toolkit op SURF Communities"),
+        "visie": ("visie-op-toetsing-examinering-en-ai-en-handreikingen", "Visie en vier handreikingen van Npuls",
+                  "Open de visie en handreikingen bij Npuls"),
     }
     links, source_by_id = {}, {}
-    for key, (identifier, action) in choices.items():
+    for key, (identifier, label, action) in choices.items():
         record = records_by_id.get(identifier)
         sources = official_sources(record) if record else []
         if not sources or record.get("status") == "archived":
+            links[f"{key}_card"] = "Momenteel niet beschikbaar"
             links[key] = "Deze bron is momenteel niet beschikbaar via de Atlas."
             continue
         url = sources[0]["url"]
         source_by_id[identifier] = url
-        links[key] = (f'<a data-assessment-source href="{escape(url)}">{action}</a> · '
-                      f'<a data-assessment-card="{key}" href="../../aanbod/{identifier}/">Bekijk de Atlas-kaart '
-                      f'voor {escape(record["title"])}</a>')
+        card = f'<a data-assessment-card="{key}" href="../../aanbod/{identifier}/">'
+        links[f"{key}_card"] = f'{card}{escape(label)}</a>'
+        links[key] = (f'<a data-assessment-source href="{escape(url)}">{escape(action)}</a> · '
+                      f'{card}Bekijk de Atlas-kaart voor {escape(record["title"])}</a>')
     canonical = BASE_URL + ASSESSMENT_PATH
     content = Template(body.read_text(encoding="utf-8")).substitute(title=escape(title), canonical=escape(canonical), **links)
     path = site / ASSESSMENT_PATH / "index.html"

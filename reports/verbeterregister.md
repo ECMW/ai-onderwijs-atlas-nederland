@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Direct een bron kiezen in de keuzegids AI en toetsing
+
+Een hbo-docent wil een bestaande toets herzien en de [toolkit van De Haagse Hogeschool](https://communities.surf.nl/digitaal-toetsen/artikel/ai-en-toetsen-check-je-toetsen-met-de-toolkit-ai-in-je-toetsontwerp) bekijken. In de browser bleek de naam in de keuzetabel geen link. De vraag opende de uitleg verderop. Op 320 pixels breed bedekte de vaste kop het begin van de uitleg en op 390 bij 844 pixels viel een deel van de derde keuze buiten beeld.
+
+De [keuzegids](https://aionderwijsatlas.nl/thema/ai-en-toetsing/) begint na één zin met de drie vragen. Elke vraag opent de uitleg en elke bronnaam de bijbehorende Atlas-kaart. De tabel gebruikt dezelfde gecontroleerde vermeldingen als de uitleg, ook voor de [AI-waaier](https://npuls.nl/kennisbank/ai-waaier-voor-toetsen) en de [visie en handreikingen](https://npuls.nl/kennisbank/visie-op-toetsing-examinering-en-ai-handreikingen). Op smalle schermen staan vraag, bron en doelgroep onder elkaar en schuift de kop mee. Dat verkort de route zonder een tweede lijst te onderhouden.
+
+Voor en na zijn dezelfde schermbreedtes van 320, 390 en 1280 pixels vergeleken. Op 390 bij 844 pixels zijn nu alle drie de keuzes en de deelknop zichtbaar. Met het toetsenbord zijn de drie vragen, kaarten, teruglinks en de toolkit op SURF Communities gecontroleerd. De route werkt ook bij 200% zoom en zonder JavaScript. De kopieerknop levert het vaste adres op. Op twee A4’s blijft de uitleg per bron bij elkaar.
+
+Of docenten sneller de juiste bron kiezen, is nog onbekend. Laat een docent zelfstandig de toolkit vinden en een examencommissie de handreikingen voor opleidingsafspraken aanwijzen. Vergelijk na vier lesweken de openingen en eerste kaart- en bronkeuzes. Een klik toont geen toepassing of onderwijseffect.
+
 ## 13 december 2026 · Vooraf afspraken over opnames controleren
 
 Een hbo-docent wil beoordelen of een bestaande opname in een transcriptietool mag. In de keuzehulp was de verwijzing naar het besluitblad gericht op gebruik in meerdere klassen of een opleiding. Op telefoon en desktop stond bij de keuze voor één les geen directe aanwijzing welke afspraken de docent kon navragen.
