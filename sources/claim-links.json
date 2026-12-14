@@ -1183,13 +1183,13 @@
         "record_id": "microsoft-hax-workbook",
         "field": "availabilityText"
       },
-      "claim": "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook.",
+      "claim": "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook. Richtlijn 8 gaat over het negeren van ongewenste suggesties en richtlijn 9 over het corrigeren van fouten.",
       "claim_kind": "source_statement",
       "evidence_status": "SUPPORTED",
       "source_ids": [
         "microsoft-hax-workbook-2021"
       ],
-      "assessment": "De selectie vooraf geldt voor de korte variant op dia 9.",
+      "assessment": "De selectie vooraf geldt voor de korte variant op dia 9. De twee richtlijnen staan op rij 11 en 12 van Guidelines Workbook.",
       "last_reviewed": "2026-12-14",
       "time_sensitive": false
     }

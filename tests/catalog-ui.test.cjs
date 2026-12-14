@@ -917,6 +917,41 @@ test('switching AI roles preserves custom instructions and requires a review bef
   assert.equal(JSON.parse(stored.get('atlas.toetsafspraak.adviesmail')).reviewRequired,false);
 });
 
+test('rapid input survives the second navigation event without hiding a different assignment route', () => {
+  const ui = assessmentFormFixture();
+  const location = {hash:'#toetsafspraak?van=praktijkgids'};
+  const select = ui.main.querySelector;
+  ui.main.querySelector = s => s === '.assessment-page' ? ui.form : select(s);
+  ui.main.focus = () => {};
+  const api = load([], location.hash, {
+    location, document:{...ui.document, querySelectorAll:() => []},
+    CSS:{escape:s=>s}, clearTimeout() {}, scrollTo() {}
+  });
+  api.route();
+  assert.match(ui.main.innerHTML, /optioneel/);
+  const original = ui.main.innerHTML;
+  ui.main.innerHTML = 'filled';
+  api.route();
+  assert.equal(ui.main.innerHTML, 'filled');
+  location.hash = '#toetsafspraak?start=eigen';
+  api.route();
+  assert.notEqual(ui.main.innerHTML, original);
+  assert.match(ui.main.innerHTML, /Maak eigen werk zichtbaar/);
+});
+
+test('the help route can produce a feedback agreement without pasting the assignment', () => {
+  const ui = assessmentFormFixture();
+  const api = load([], '#toetsafspraak?van=praktijkgids', {document:ui.document});
+  api.renderAssessment();
+  assert.match(ui.main.innerHTML, /href="#praktijkgids" data-guide-back/);
+  assert.match(ui.main.innerHTML, /Uw bestaande toetsvraag of opdracht \(optioneel\)/);
+  ui.goal.value = 'Onderbouw een keuze met twee bronnen.';
+  ui.mode.value = 'feedback';
+  ui.form.oninput();
+  assert.match(ui.result.innerHTML, /Maak eerst zelf een concept/);
+  assert.match(ui.result.innerHTML, /data-assessment-copy/);
+});
+
 test('each custom assessment field triggers review on changing roles and empty fields use the new defaults immediately', () => {
   for (const key of ['evidence','criterion','alternative']) {
     const ui = assessmentFormFixture();
@@ -1498,6 +1533,8 @@ test('funding cards preserve the documented amount and only show a valid checked
   assert.match(facts, /<dt>Aanvragen vanaf<\/dt><dd><time datetime="2027-01-05">/);
   assert.match(facts, /<dt>Aanvraagdeadline<\/dt><dd><time datetime="2027-03-30">/);
   assert.match(facts, /<dt>Aanvragers<\/dt><dd>Hogescholen<\/dd>/);
+  assert.match(facts, /class="funding-key-fact"><dt>Aanvragers/);
+  assert.match(facts, /class="funding-key-fact"><dt>Aanvraagdeadline/);
   assert.doesNotMatch(facts, /<dt>Kosten<\/dt>/);
   for (const fundingAmount of [null, '  Nog niet ingevuld ', 'Varieert']) {
     assert.doesNotMatch(api.simpleCard({...call, fundingAmount, applicationOpenDate:'2027-02-30'}), /<dt>(Bedrag|Aanvragen vanaf)<\/dt>/);
@@ -2803,7 +2840,9 @@ test('the tool guide contrasts two published teaching situations, preserves sour
   assert.match(guide.html, /#zoeken\?type=software/);
   assert.match(guide.html, /minimumleeftijd en ondersteuning van schermlezers[\s\S]+niet vastgesteld/);
   assert.match(guide.html, /privacywerking en de effecten op leren niet onafhankelijk getoetst/);
-  assert.match(guide.html, /datetime="2026-11-22"/);
+  assert.match(guide.html, /datetime="2026-12-14"/);
+  assert.match(guide.html, /click to browse/);
+  assert.match(guide.html, /Start dicteren/);
   for (const card of guide.html.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)) {
     assert.match(card[1], /Leshandeling[\s\S]+Gratis · Publiek toegankelijk[\s\S]+Gegevens en privacy[\s\S]+Toegankelijkheid/);
     assert.match(card[1], /https:\/\/github\.com\/AIgovernanceofficer\/[\w-]+#readme/);
@@ -3030,17 +3069,34 @@ test('the practice guide connects each teaching stage to published material and 
   assert.equal(questions.length, 12);
   assert.equal(new Set(questions.map(m => m[1])).size, 12);
   assert.ok(questions.every(m => m[2].endsWith('?')));
+  assert.match(questions.find(m => m[1].startsWith('#notulen-controleren'))[3], /fictief overleg/);
+  assert.match(questions.find(m => m[1] === '#item/microsoft-hax-workbook')[3], /richtlijnen 8 en 9/);
+  assert.match(questions.find(m => m[1] === '#item/data-maatschappij-data-collection-bias-assessment')[3], /pagina 8.*pagina 9/);
   assert.match(questions.find(m => m[1] === 'thema/ai-en-toetsing/')[3], /Vergelijk drie bronnen/);
-  assert.match(questions.find(m => m[1] === '#toetsafspraak')[3], /Maak een toetsafspraak/);
+  assert.match(questions.find(m => m[1] === '#toetsafspraak?van=praktijkgids')[3], /Maak een toetsafspraak/);
   const ids = new Set(records.map(record => record.id));
   const linkedIds = Array.from(main.innerHTML.matchAll(/href="#item\/([^"]+)"/g), match => match[1]);
   for (const id of linkedIds) assert.ok(ids.has(id), id);
   for (const id of ['digiduck-ai-lespakket-groep-7-8','stanford-craft-ai-ecosystemen','mbo-mediawijs-open-ai-leermaterialen','vu-ai-wijs-informatie-zoeken-beoordelen-2026']) {
     assert.ok(linkedIds.includes(id), id);
   }
-  for (const href of ['lesmateriaal/', '#toetsafspraak', '#toolkeuze', '#regels-in-de-praktijk', '#wat-werkt']) {
+  for (const href of ['lesmateriaal/', '#toetsafspraak?van=praktijkgids', '#toolkeuze?van=praktijkgids', '#regels-in-de-praktijk?van=praktijkgids', '#wat-werkt?van=praktijkgids']) {
     assert.ok(main.innerHTML.includes(`href="${href}"`), href);
   }
+});
+
+test('help preserves a way back when switching between announced and open calls', () => {
+  const grant = {...record('grant'), recordType:'funding_call', legacyType:'Call', status:'open_call'};
+  const query = '#zoeken?type=Subsidie+of+call%2CSubsidie';
+  const page = hash => load([grant], hash).resultsMarkup();
+  const help = page(query + '&van=praktijkgids');
+  assert.match(help, /href="#praktijkgids" data-guide-back/);
+  const open = help.match(/<a href="([^"]+)"[^>]*>Open \(1\)/);
+  assert.ok(open);
+  const link = open[1].replaceAll('&amp;', '&');
+  assert.equal(new URLSearchParams(link.split('?')[1]).get('van'), 'praktijkgids');
+  assert.match(page(link), /href="#praktijkgids" data-guide-back/);
+  assert.doesNotMatch(page(query), /data-guide-back/);
 });
 
 test('help only links to resources available in this edition', () => {
