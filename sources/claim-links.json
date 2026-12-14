@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-14",
   "claims": [
     {
       "claim_id": "vo-lichtbreking-ai-uitleg-controleren",
@@ -1190,7 +1190,7 @@
         "microsoft-hax-workbook-2021"
       ],
       "assessment": "De selectie vooraf geldt voor de korte variant op dia 9. De twee richtlijnen staan op rij 11 en 12 van Guidelines Workbook.",
-      "last_reviewed": "2026-12-15",
+      "last_reviewed": "2026-12-14",
       "time_sensitive": false
     }
   ]

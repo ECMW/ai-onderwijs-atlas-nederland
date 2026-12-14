@@ -917,6 +917,28 @@ test('switching AI roles preserves custom instructions and requires a review bef
   assert.equal(JSON.parse(stored.get('atlas.toetsafspraak.adviesmail')).reviewRequired,false);
 });
 
+test('rapid input survives the second navigation event without hiding a different assignment route', () => {
+  const ui = assessmentFormFixture();
+  const location = {hash:'#toetsafspraak?van=praktijkgids'};
+  const select = ui.main.querySelector;
+  ui.main.querySelector = s => s === '.assessment-page' ? ui.form : select(s);
+  ui.main.focus = () => {};
+  const api = load([], location.hash, {
+    location, document:{...ui.document, querySelectorAll:() => []},
+    CSS:{escape:s=>s}, clearTimeout() {}, scrollTo() {}
+  });
+  api.route();
+  assert.match(ui.main.innerHTML, /optioneel/);
+  const original = ui.main.innerHTML;
+  ui.main.innerHTML = 'filled';
+  api.route();
+  assert.equal(ui.main.innerHTML, 'filled');
+  location.hash = '#toetsafspraak?start=eigen';
+  api.route();
+  assert.notEqual(ui.main.innerHTML, original);
+  assert.match(ui.main.innerHTML, /Maak eigen werk zichtbaar/);
+});
+
 test('the help route can produce a feedback agreement without pasting the assignment', () => {
   const ui = assessmentFormFixture();
   const api = load([], '#toetsafspraak?van=praktijkgids', {document:ui.document});

@@ -4505,6 +4505,7 @@
       }
     };
   }
+  let lastFormHash = null;
   function route() {
     // Back/forward can replace an open mobile panel without invoking its close
     // button. Release scrolling and detached keyboard handlers before rendering.
@@ -4518,7 +4519,10 @@
     if (window.ATLAS_STARTUP?.status === 'failed') { window.ATLAS_STARTUP.fail(); return; }
     const path = (location.hash.slice(1) || 'home').split('?')[0];
     if (!path.startsWith('item/')) document.title = atlasTitle;
-    // A fragment link can fire both popstate and hashchange. Keep an open sheet and its keyboard focus.
+    // One navigation may emit popstate and then hashchange after the first keystroke.
+    const formRoute = ['notulen-controleren', 'ai-bij-mijn-opdracht', 'toetsafspraak', 'toolkeuze'].includes(path);
+    if (formRoute && lastFormHash === location.hash && main.querySelector('.assessment-page')) return;
+    lastFormHash = formRoute ? location.hash : null;
     if (path === 'pilotbesluit' && main.querySelector('.pilot-page')) return;
     document.querySelector('.site-header')?.classList.remove('open');
     document.querySelector('.menu')?.setAttribute('aria-expanded', 'false');
