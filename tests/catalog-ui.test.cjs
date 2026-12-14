@@ -3451,6 +3451,24 @@ test('school subjects and everyday lesson questions find the intended published 
   assert.ok(!api.queryMatches({...photo, title:'Geschiedenis van het archief'}, 'oude foto'));
 });
 
+test('a timed subject search links to the lesson guide without counting a result or dropping filters', () => {
+  const search = (q, filters = {}) => {
+    const api = load([], '#zoeken?' + new URLSearchParams({q, ...filters}));
+    return api.resultsMarkup();
+  };
+  const empty = search('Biologie dieren indelen binnen 45 minuten', {sector:'VO', language:'nl', type:'materials'});
+  assert.match(empty, /0 resultaten voor/);
+  assert.match(empty, /href="lesmateriaal\/#selectie\?sector=VO&amp;vak=Biologie&amp;language=nl&amp;doel=dieren\+indelen&amp;minuten=45"/);
+  assert.match(search('dieren indelen 45 min', {vak:'Biologie'}), /vak=Biologie&amp;doel=dieren\+indelen&amp;minuten=45/);
+  for (const q of ['Biologie 0 minuten', 'Biologie 15-45 minuten', 'Biologie minimaal 45 minuten',
+      'Biologie 45 minuten per week', 'Training 45 minuten', 'Biologie 4,5 minuten']) {
+    assert.doesNotMatch(search(q), /timed-lesson/, q);
+  }
+  for (const filters of [{vak:'Nederlands'}, {type:'Training'}, {organization:'Voorbeeld'}, {audience:'Docenten'}]) {
+    assert.doesNotMatch(search('Biologie 45 minuten', filters), /timed-lesson/);
+  }
+});
+
 test('worksheet search can refine the subject with exercise text without matching an incidental detail alone', () => {
   const search = (q, filters = {}) => {
     const api = load([]);

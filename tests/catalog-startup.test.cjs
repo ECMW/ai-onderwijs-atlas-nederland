@@ -132,14 +132,15 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     ['ander-vak', 'VO', 'Aardrijkskunde', 'Voedselweb tekenen'], ['ander-doel', 'VO', 'Biologie', 'Planten herkennen'],
     ['kiemproef', 'VO', 'Biologie', 'Een eerlijke vergelijking bij kieming'], ['oefenvragen', '', 'Wiskunde', 'Procenten berekenen']
   ];
-  function open(href) {
+  function open(href, timed = false) {
     const location = new URL(href), document = new Element('document'), events = new EventTarget();
     const cards = cases.map(([id, sector]) => {
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
       const pupil = worksheet ? '<a class="pupil" href="./leerling/' + id + '/"></a>' : '';
+      const time = timed && id === 'doelles' ? '<data data-directory-minutes value="45"></data>' : '';
       return '<article data-id="' + id + '"' + (worksheet ? ' data-worksheet' : '') + '><span data-directory-sectors="' + sector +
         '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><dl><dt>Vakgebied</dt><dd data-directory-subject></dd><dt>Leerdoel</dt><dd data-directory-goal></dd></dl>' + pupil +
-        '<a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
+        time + '<a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
     });
     document.innerHTML = template.replace('$sector_options', ['VO', 'MBO', 'HBO'].map(id => '<option value="' + id + '"></option>').join(''))
       .replace('$language_options', '<option value="nl">Nederlands</option><option value="en">Engels</option>')
@@ -162,10 +163,14 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const metadata = card.querySelector('[data-directory-language]');
       metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
       if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
+      if (card.dataset.id === 'doelles') metadata.dataset.goalContext = 'relaties controleren';
       if (card.dataset.id === 'oefenvragen') metadata.dataset.exercises = 'Hoeveel procent is het aantal fietsen gestegen?';
     }
     const fields = form.querySelectorAll('input,select');
     for (const field of fields) field.validity = {valid:true};
+    Object.defineProperty(form.querySelector('[data-filter-minutes]'), 'valueAsNumber', {
+      get() { return this.value ? Number(this.value) : NaN; }
+    });
     form.addEventListener = events.addEventListener.bind(events);
     form.reportValidity = () => true;
     let copied;
@@ -193,8 +198,9 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const limited = open(base + '#selectie?sector=VO&gebruik=klas&q=zonder+computer');
   const minutes = limited.form.querySelector('[data-filter-minutes]');
   minutes.value = '15';
-  minutes.valueAsNumber = 15;
   limited.events.dispatchEvent(new Event('input'));
+  assert.match(limited.form.querySelector('[role="status"]').textContent, /geen vaste duur/);
+  assert.equal(limited.form.querySelector('[data-extend-duration]').hidden, true);
   const clearDuration = limited.form.querySelector('[data-clear-duration]');
   assert.equal(clearDuration.hidden, false);
   assert.equal(clearDuration.textContent, 'Bekijk 1 resultaat zonder tijdslimiet');
@@ -231,8 +237,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const shared = await original.share();
   assert.equal(shared, base + hash);
   const reopened = open(shared);
-  assert.equal(reopened.form.querySelector('[data-more-filters]').open, true);
-  assert.equal(reopened.form.querySelector('[data-more-count]').textContent, ' (1 actief)');
+  assert.ok(!reopened.form.querySelector('[data-more-filters]').open);
+  assert.equal(reopened.form.querySelector('[data-more-count]').textContent, '');
+  const withUse = open(base + '#selectie?gebruik=klas&doel=voedselweb&minuten=45', true);
+  assert.equal(withUse.form.querySelector('[data-more-filters]').open, true);
+  assert.equal(withUse.form.querySelector('[data-more-count]').textContent, ' (1 actief)');
   assert.equal(reopened.form.querySelector('[data-selection-actions]').hidden, false);
   reopened.skip();
   assert.deepEqual(reopened.visible(), ['doelles']);
@@ -267,9 +276,34 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     '../aanbod/doelles/#selectie?sector=VO&language=nl&cost=Gratis&groep=vo');
   const duration = selected.form.querySelector('[data-filter-minutes]');
   duration.value = '90';
-  duration.valueAsNumber = 90;
   selected.events.dispatchEvent(new Event('input'));
   assert.equal(selected.visible().length, 0);
+  const conditions = base + '#selectie?sector=VO&vak=Biologie&doel=voedselweb+checken';
+  const short = open(conditions + '&minuten=44', true);
+  assert.deepEqual(short.visible(), []);
+  assert.match(short.form.querySelector('[role="status"]').textContent, /45 minuten/);
+  assert.equal(short.form.querySelector('[data-catalog-search]').hidden, true);
+  const extend = short.form.querySelector('[data-extend-duration]');
+  assert.equal(extend.hidden, false);
+  assert.match(extend.textContent, /45 minuten/);
+  assert.equal(await short.share(), conditions + '&minuten=44');
+  extend.onclick();
+  assert.equal(extend.hidden, true);
+  assert.deepEqual(short.visible(), ['doelles']);
+  assert.equal(short.document.scrolledCard, 'doelles');
+  assert.equal(await short.share(), conditions + '&minuten=45');
+  assert.deepEqual(open(await short.share(), true).visible(), ['doelles']);
+  short.form.querySelector('[data-filter-minutes]').validity.valid = false;
+  short.events.dispatchEvent(new Event('input'));
+  assert.deepEqual(short.visible(), []);
+  assert.equal(short.form.querySelector('[data-share-lessons]').disabled, true);
+  assert.deepEqual(open(base + '#selectie?doel=relaties+checken', true).visible(), []);
+  assert.deepEqual(open(conditions + '+kikkers&minuten=45', true).visible(), []);
+  const mixed = open(base + '#selectie?sector=VO&vak=Biologie&minuten=45', true);
+  assert.deepEqual(mixed.visible(), ['doelles']);
+  assert.match(mixed.form.querySelector('[role="status"]').textContent, /2 resultaten hebben geen vaste duur/);
+  mixed.form.querySelector('[data-clear-duration]').onclick();
+  assert.deepEqual(mixed.visible(), ['doelles','ander-doel','kiemproef']);
   const differentSector = open(base + '#selectie?sector=HBO&vak=wiskunde');
   assert.equal(differentSector.visible().length, 0);
   const combined = open(base + '#selectie?sector=HBO%2CVO&vak=Biologie%2CAardrijkskunde');

@@ -158,6 +158,10 @@ class LessonDirectoryTests(unittest.TestCase):
             self.assertRegex(local, r'src="\.\./analytics\.js\?v=[a-f0-9]{16}"')
             self.assertRegex(local, r'src="\.\./lesgids-filter\.js\?v=[a-f0-9]{16}"')
             self.assertIn('<dd data-directory-goal>Bron A &amp; B vergelijken</dd>', local)
+            self.assertIn(f'data-goal-context="{escape(public.get("purpose") or "")}"', local)
+            primary = local.split('<details data-more-filters>')[0]
+            for field in ('subject', 'goal', 'minutes'):
+                self.assertIn(f'data-filter-{field}', primary)
             self.assertIn('<dd data-directory-activity>Vergelijkend lezen</dd>', local)
             self.assertIn('<data value="45" data-directory-minutes>45 minuten</data>', local)
             self.assertRegex(local, r'<form data-directory-filter [^>]*hidden>')

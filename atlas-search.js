@@ -28,7 +28,9 @@
     ['klantbriefing', 'briefing van de klant', 'briefing van een klant', 'ontwerpbriefing'],
     ['recensie', 'recensies', 'review', 'reviews'],
     ['slechte recensie', 'negatieve recensie', 'kritische recensie', 'slechte review', 'negatieve review', 'kritische review'],
-    ['checken', 'controleren'], ['referentie', 'referenties'], ['bestaan', 'bestaat'],
+    ['checken', 'controleren', 'verifiëren'], ['referentie', 'referenties'], ['bestaan', 'bestaat'],
+    ['bericht', 'berichten'], ['ontwerpkeuze', 'ontwerpkeuzes'],
+    ['indelen', 'classificeren', 'classificatie'], ['afval sorteren', 'afvalsorteerder', 'afvalherkenner'],
     ['schrijfles', 'schrijfvaardigheid'], ['burgerschapsles', 'burgerschap'],
     ['geschiedenisles', 'geschiedenis'], ['rekenles', 'rekenen'],
     ['vooroordeel', 'vooroordelen', 'vooringenomenheid'], ['bronnenonderzoek', 'brononderzoek'],
@@ -59,7 +61,7 @@
     return groups;
   }
 
-  function lessonQueryGroups(normalized) {
+  function lessonQueryGroups(normalized, {goal = false} = {}) {
     // Strip question framing only for lesson matches. Parse phrases (e.g.
     // 'briefing van de klant') before skipping prepositions in a question.
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
@@ -74,7 +76,7 @@
     }
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
-    const groups = queryGroups(topic || normalized, lessonSynonyms, question);
+    const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
     for (const group of groups) {
       const word = group[0][0];
       if (word === 'oefenen') {
@@ -120,14 +122,14 @@
         ? phrasePresent(text, alternative.join(' '))
         : alternative.every(token => matchesToken(token))));
   }
-  // An example in an exercise can refine a subject match, never supply the
-  // entire match on its own (e.g. a maths exercise mentions a library).
-  function worksheetMatches(groups, text, words, tasks) {
+  // Extra context can refine a worksheet or learning goal match. A detail
+  // from an exercise or the wider course cannot supply the entire match.
+  function matchesWithContext(groups, text, words, context) {
     const main = token => wordMatches(words, token, false);
     if (groupsMatch(groups, text, main)) return true;
-    if (!tasks || !groups.some(group => groupsMatch([group], text, main))) return false;
-    const extra = normalize(tasks).split(' ');
+    if (!context || !groups.some(group => groupsMatch([group], text, main))) return false;
+    const extra = normalize(context).split(' ');
     return groupsMatch(groups, text, token => main(token) || wordMatches(extra, token, false));
   }
-  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, worksheetMatches, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
 })();

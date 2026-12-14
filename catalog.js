@@ -29,7 +29,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
-  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, worksheetMatches, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
+  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
 
   const THEME_RULES = {
     'AI-geletterdheid': ['ai geletterdheid', 'ai literacy', 'digitale geletterdheid'],
@@ -1870,7 +1870,7 @@
       const text = normalize([id, sheet.title, sheet.level, sheet.activity, sheet.goal, ...sheet.subjects, ...sheet.sectors].join(' '));
       const words = text.split(' ');
       return terms.length > 0 && (terms.every(word => words.includes(word)) ||
-        worksheetMatches(groups, text, words, sheet.tasks?.join(' ')));
+        matchesWithContext(groups, text, words, sheet.tasks?.join(' ')));
     }).map(([id, sheet]) => ({href:'#' + id, label:sheet.title, meta:sheet.level + ' · ' + sheet.activity}));
   }
   function isLessonSelection(criteria) {
@@ -2725,17 +2725,39 @@
       <section class="funding-nav"><h2 id="funding-heading" tabindex="-1">Subsidies en calls</h2>
       <nav aria-label="Aanvraagstatus">${links.join('')}</nav><p><a href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Ik zoek een promotieplaats</a></p></section>`;
   }
-  function lessonDirectoryLink() {
-    const sectors = values('sector'), subjects = values('vak');
+  function lessonDirectoryLink(timed = null) {
+    const sectors = values('sector'), subjects = timed?.subjects || values('vak');
     const params = new URLSearchParams();
     if (sectors.length) params.set('sector', sectors.join(','));
     if (subjects.length) params.set('vak', subjects.join(','));
     const languages = values('language'), costs = values('cost');
     if (languages.length) params.set('language', languages.join(','));
     if (costs.length) params.set('cost', costs.join(','));
+    if (timed) {
+      if (timed.goal) params.set('doel', timed.goal);
+      params.set('minuten', timed.minutes);
+      return `<a class="btn timed-lesson" href="lesmateriaal/#selectie?${escapeHtml(params.toString())}">Zoek in de lesgids (max. ${timed.minutes} min)</a>`;
+    }
     const labels = [sectors, subjects, languages.map(languageLabel), costs].filter(items => items.length);
     const label = labels.length ? 'Open de lesgids voor ' + labels.map(items => items.join(' of ')).join(' · ') : 'Open de lesgids';
     return `<a href="lesmateriaal/${params.size ? '#selectie?' + escapeHtml(params.toString()) : ''}">${escapeHtml(label)}</a>`;
+  }
+  // Offer a handoff, not a counted match. Only the directory can apply
+  // source durations for the relevant lesson and sector.
+  function timedLessonShortcut() {
+    const match = state.q?.trim().match(/^(.+?)\s+(?:(?:in|binnen|max\.?|maximaal)\s+)?([1-9]\d{0,2})\s*min(?:uut|uten)?\.?\??$/i);
+    if (!match || /\d|\b(?:minimaal|minstens|precies|langer|meer|ten minste)\b/i.test(match[1])) return '';
+    if (activeFilters(state).some(([key, selected]) => key === 'type'
+      ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return '';
+    const topic = normalize(match[1]);
+    const name = [...subjectNames.keys()].filter(key => topic === key || topic.startsWith(key + ' '))
+      .sort((a, b) => b.length - a.length)[0];
+    const subjects = values('vak');
+    if (name && subjects.length && !subjects.includes(subjectNames.get(name))) return '';
+    if (!subjects.length && !name) return '';
+    const goal = name ? topic.slice(name.length).trim() : topic;
+    if (goal.length > 160) return '';
+    return lessonDirectoryLink({subjects: name ? [subjectNames.get(name)] : subjects, goal, minutes:match[2]});
   }
   function practiceNavigation() {
     const context = { sector: state.sector, vak: state.vak, audience: state.audience, language: state.language };
@@ -2814,7 +2836,7 @@
     },
     {
       id: 'lesgids', title: 'Vind een les voor uw vak',
-      description: 'Kies een vak en onderwijssector. Bekijk de opdracht en open het leerlingblad dat u met de klas kunt delen.',
+      description: 'Kies een vak, een leerdoel en de tijd die u hebt. Bekijk de opdracht en open het materiaal bij de maker.',
       action: 'Open de lesgids', href: 'lesmateriaal/'
     },
     {
@@ -2965,6 +2987,7 @@
           <a href="#zoeken">Al het aanbod</a><a href="#nieuw">Nieuw aanbod</a><a href="#bijdragen">Aanbod toevoegen of feedback geven</a></div></div>
       </details>
       ${chips ? `<div class="chips">${chips}<button class="clear-link">Wis alles</button></div>` : ''}</header>
+      ${timedLessonShortcut()}
       ${routeGuide}
       ${awaitingPapers ? '<div data-pending-papers role="status">Papers worden doorzocht…</div>' : paperResultsMarkup(papers)}
       ${values('type').length === 1 && values('type')[0] === 'Training' ? trainingChoices() : ''}
