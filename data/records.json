@@ -49416,5 +49416,160 @@
         "summary": "De agenda en de bijeenkomstpagina van Netwerk Toetsbekwaamheid h(b)o noemen Lambert Schuwirth, Fontys, gratis online deelname en 16 december 2026 van 09.00 tot 10.00 uur. De evenementgegevens bevestigen de tijdzone UTC+01. De deelnamelink verwijst naar Microsoft Teams."
       }
     ]
+  },
+  {
+    "id": "ictrecht-ai-slop-onderwijs-2027",
+    "title": "AI-slop in het onderwijs – omgaan met inzageverzoeken van ouders",
+    "providerName": "ICTRecht",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Een ouder vraagt met hulp van AI om inzage in een leerlingdossier en alle e-mails over het kind. Waar begint de school? Aan de hand van voorbeelden bespreekt ICTRecht hoe je de vraag afbakent en omgaat met klachten en vervolgbrieven.",
+    "purpose": "Herkennen wat een ouder precies vraagt en beoordelen hoe de school een uitgebreid inzageverzoek kan behandelen.",
+    "audiences": [
+      "Schoolleiders",
+      "Bestuurders",
+      "Privacyprofessionals",
+      "Kwaliteitszorgprofessionals"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Privacy en AVG",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-14",
+    "endDate": "2027-01-14",
+    "availabilityText": "Online op donderdag 14 januari 2027 van 15.00 tot 16.00 uur. Deelname kost € 125 per persoon exclusief btw. Kies bij inschrijving de datum voor het onderwijswebinar.",
+    "eligibility": "Inschrijving bij ICTRecht voor professionals in het primair en voortgezet onderwijs die inzageverzoeken en klachten behandelen. Een uiterste inschrijfdatum is niet vermeld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "14 januari 2027 · 15.00–16.00 uur · Online · € 125 per persoon excl. btw"
+    },
+    "publicationDate": "2026-11-16",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het programma en schrijf je in bij ICTRecht",
+        "url": "https://www.ictrecht.nl/ai-slop-in-het-onderwijs-webinar",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De pagina en het scholingsoverzicht van ICTRecht bevestigen de onderwijseditie, datum, duur en prijs. Het inschrijfformulier biedt 14 januari 2027 online aan. De aanbieder noemt het po en vo als doelgroep. De publicatiedatum volgt uit de paginagegevens.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI-slop",
+      "webinar",
+      "schoolleiding",
+      "ouders",
+      "ouderbrieven",
+      "inzageverzoek",
+      "inzagerecht",
+      "leerlingdossier",
+      "privacy",
+      "AVG",
+      "klachten",
+      "functionaris gegevensbescherming"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De pagina en het scholingsoverzicht van ICTRecht bevestigen de onderwijseditie, datum, duur en prijs. Het inschrijfformulier biedt 14 januari 2027 online aan. De aanbieder noemt het po en vo als doelgroep. De publicatiedatum volgt uit de paginagegevens."
+      }
+    ]
+  },
+  {
+    "id": "ai-voor-docenten-webinarserie-voorjaar-2027",
+    "title": "Webinarserie AI in het onderwijs – voorjaar 2027",
+    "providerName": "AI voor Docenten",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinarserie met praktijkopdrachten",
+    "organizationIds": [],
+    "description": "Docenten oefenen na elk webinar met hun eigen vak, klas of lesmateriaal. In het basistraject ontwerpen ze op 30 maart een toets waarin ze bewust kiezen welke rol AI krijgt. De verdiepende reeks gaat onder meer over feedback geven met AI. De aanbieder biedt inschrijving per traject aan. Losse deelname aan de toetsingssessie is niet bevestigd.",
+    "purpose": "Oefenen met AI bij lesvoorbereiding en toetsontwerp en bepalen welke taken de docent of de leerling zelf uitvoert.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Toetsing en examinering",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-02",
+    "endDate": "2027-06-22",
+    "availabilityText": "Gezamenlijke start op 2 maart 2027 van 16.00 tot 17.00 uur. De webinars zijn van 16.00 tot 17.30 uur. Basis loopt van 9 maart tot en met 13 april en kost € 350. Gevorderd omvat ook Basis en loopt tot en met 22 juni voor € 699. De prijzen zijn per deelnemer en volgens de aanbieder vrijgesteld van btw. Deelnemers kunnen de opnames zes maanden terugkijken.",
+    "eligibility": "Geen technische voorkennis nodig. De startbijeenkomst duurt van 16.00 tot 17.00 uur en de webinars van 16.00 tot 17.30 uur. Deelnemers kunnen de opnames zes maanden terugkijken. Met het basiscertificaat kun je voor € 349 doorstromen naar de vijf extra webinars vanaf 18 mei. Een uiterste inschrijfdatum is niet vermeld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Online vanaf 2 maart 2027. Basis tot en met 13 april (5 webinars, circa 16 uur, € 350). Gevorderd tot en met 22 juni (10 webinars, circa 31 uur, € 699). Uren inclusief zelfstudie. Prijzen per persoon, volgens de aanbieder vrijgesteld van btw."
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Vergelijk Basis en Gevorderd en bekijk de inschrijving bij AI voor Docenten",
+        "url": "https://aivoordocenten.nl/webinarserie-ai-in-het-onderwijs/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Programma, veelgestelde vragen en inschrijfformulieren bevestigen de twee trajecten en de doorstroomoptie. De startdatum is die van de gezamenlijke opening en de einddatum die van het laatste gevorderde webinar. De studiebelasting omvat zelfstudie. Een publicatiedatum is niet vastgesteld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "webinar",
+      "webinarserie",
+      "AI voor docenten",
+      "AI-ready toetsen",
+      "toetsontwerp",
+      "toetsing",
+      "lesvoorbereiding",
+      "feedback geven",
+      "AI-geletterdheid",
+      "praktijkopdrachten",
+      "bijscholing"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Programma, veelgestelde vragen en inschrijfformulieren bevestigen de twee trajecten en de doorstroomoptie. De startdatum is die van de gezamenlijke opening en de einddatum die van het laatste gevorderde webinar. De studiebelasting omvat zelfstudie. Een publicatiedatum is niet vastgesteld."
+      }
+    ]
   }
 ]
