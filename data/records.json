@@ -50429,7 +50429,13 @@
     "eligibility": "Iedereen is welkom. Het inschrijfformulier heeft ook de optie ‘Ik ben een geïnteresseerde’. Vooraf inschrijven is verplicht.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 25 januari 2027 · 15.30–17.00 uur · Online · Inschrijven verplicht"
+      "participation": "Gratis · 25 januari 2027 · 15.30–17.00 uur · Online · Inschrijven verplicht",
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-01-25"
+        ]
+      }
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -50469,6 +50475,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "De federatie bevestigt datum, gratis deelname en de verplichte inschrijving. Het formulier heeft een optie voor overige geïnteresseerden. De Atlas koppelt de genoemde leerjaren 7 tot en met 12 aan het Nederlandse vo."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De federatie verwelkomt iedereen. Het inschrijfformulier voor 25 januari biedt de keuze om als geïnteresseerde mee te doen. De verwijzing naar een wachtlijst geldt alleen als de groep vol raakt."
       }
     ]
   },
@@ -50730,10 +50741,16 @@
     "startDate": "2027-01-06",
     "endDate": "2027-01-06",
     "availabilityText": "Gratis online congres op 6 januari 2027 van 17.00 tot 20.45 uur Nederlandse tijd. Engelstalig. Vooraf registreren via Zoom.",
-    "eligibility": "Voor leidinggevenden en andere beslissers in het hoger onderwijs. De organisator stelt deelname wereldwijd open.",
+    "eligibility": "Gericht op leidinggevenden en andere beslissers in het hoger onderwijs. Iedereen kan zich wereldwijd gratis aanmelden.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 6 januari 2027 · 17.00–20.45 uur Nederlandse tijd · Online · Engels · Vooraf aanmelden"
+      "participation": "Gratis · 6 januari 2027 · 17.00–20.45 uur Nederlandse tijd · Online · Engels · Vooraf aanmelden",
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-01-06"
+        ]
+      }
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -50774,6 +50791,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "Higher Digital bevestigt het programma voor het hoger onderwijs en gratis wereldwijde deelname. De Britse programmatijd is omgerekend naar Nederland. De Zoom-registratie bevestigt 17.00 uur in Amsterdam. De voorbeelden komen onder meer uit de VS en het VK."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Higher Digital stelt deelname open voor iedereen. De Zoom-registratie voor 6 januari is beschikbaar."
       }
     ]
   },
@@ -50813,17 +50835,26 @@
       "sessions": [
         {
           "date": "2027-01-21",
-          "label": "Onderzoek naar beginnende lezers · 23.00 uur · Engels · Ook terug te kijken"
+          "label": "Onderzoek naar beginnende lezers · 23.00 uur · Engels · Ook terug te kijken · Eén inschrijving voor de hele reeks"
         },
         {
           "date": "2027-02-18",
-          "label": "Hulpmiddelen kiezen voor leesonderwijs · 23.00 uur · Engels · Ook terug te kijken"
+          "label": "Hulpmiddelen kiezen voor leesonderwijs · 23.00 uur · Engels · Ook terug te kijken · Eén inschrijving voor de hele reeks"
         },
         {
           "date": "2027-03-18",
-          "label": "Scholing van leraren · 22.00 uur · Engels · Ook terug te kijken"
+          "label": "Scholing van leraren · 22.00 uur · Engels · Ook terug te kijken · Eén inschrijving voor de hele reeks"
         }
-      ]
+      ],
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-01-21",
+          "2027-02-18",
+          "2027-03-18"
+        ],
+        "validBefore": "2027-01-21"
+      }
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -50876,6 +50907,11 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "Alle drie live webinars staan op hun eigen datum met Nederlandse starttijd. De terugkijktermijn telt niet als bijeenkomst."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De International Literacy Association biedt iedereen gratis toegang. Eén inschrijving geeft toegang tot de drie live webinars en de opnames. Hercontroleer de inschrijving voor de reeks voor de eerste bijeenkomst."
       }
     ]
   },
@@ -50910,7 +50946,13 @@
     "eligibility": "UKRIO stelt het webinar open voor iedereen. De Zoom-registratie vraagt om een Zoom-account.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 11 maart 2027 · 12.00–13.00 uur Nederlandse tijd · Online · Engels · Registratie met Zoom-account"
+      "participation": "Gratis · 11 maart 2027 · 12.00–13.00 uur Nederlandse tijd · Online · Engels · Registratie met Zoom-account",
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-03-11"
+        ]
+      }
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -50952,6 +50994,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "UKRIO bevestigt gratis deelname na registratie en de tijd van 11.00 tot 12.00 GMT. De registratiepagina bevestigt 12.00 uur in Amsterdam, het Zoom-account en de onderwerpen. De toepassing op interviews in onderwijsonderzoek is een voorbeeld van de Atlas."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "UKRIO bevestigt dat iedereen zich mag aanmelden. De Zoom-registratie voor 11 maart is beschikbaar en vereist een Zoom-account."
       }
     ]
   },
@@ -51530,10 +51577,16 @@
     "startDate": "2027-04-22",
     "endDate": "2027-04-22",
     "availabilityText": "Op 22 april 2027 in het Carlton President in Utrecht. Ontvangst vanaf 09.00 uur. De inschrijving en de prijs gelden voor de hele congresdag.",
-    "eligibility": "Onder meer voor mbo-docenten met een examinerende rol en leden van examencommissies. Het standaardtarief is € 500 per persoon, vrijgesteld van btw.",
+    "eligibility": "Voor onder meer mbo-docenten met een examinerende rol en leden van examencommissies. Ook andere geïnteresseerden zijn welkom. Het standaardtarief is € 500 per persoon, vrijgesteld van btw.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "€ 500 p.p. voor het congres · 22 april 2027 · 09.30–16.15 uur · Carlton President, Utrecht · AI komt in de middag aan bod"
+      "participation": "€ 500 p.p. voor het congres · 22 april 2027 · 09.30–16.15 uur · Carlton President, Utrecht · AI komt in de middag aan bod",
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-04-22"
+        ]
+      }
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -51574,6 +51627,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "Medilex bevestigt plaats, datum, tarief en doelgroep. Het middagprogramma noemt AI bij toetsing en kwaliteitsborging. Het inschrijfformulier bevestigt de tijden en het bedrag voor de congresdag."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Medilex verwelkomt ook geïnteresseerden buiten de genoemde beroepsgroepen. Het inschrijfformulier biedt het congres van 22 april aan tegen het volledige dagtarief."
       }
     ]
   },
