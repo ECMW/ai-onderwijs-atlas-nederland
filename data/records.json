@@ -47669,5 +47669,221 @@
         "summary": "Op de lespagina en in het werkblad de fictieve briefing, de opdracht voor twee concepten, de vergelijking op telefoonformaat, de ontwerpkeuze en het gevraagde wijzigingsvoorstel gecontroleerd."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "ppli-parallelle-teksten-machinevertaling",
+    "title": "Parallel Texts – hoe leert een vertaalmachine van voorbeeldzinnen?",
+    "providerName": "PPLI",
+    "subtype": "Printbaar werkblad met antwoorden",
+    "description": "Leerlingen leggen Engelse voorbeeldzinnen naast Spaanse en Kroatische vertalingen. Ze vertalen een nieuwe zin en geven aan waar een woord of woordvorm ontbreekt in de voorbeelden. Daarna passen ze hun aanpak toe op twee verzonnen talen.",
+    "purpose": "Uitleggen wat een vertaalmachine uit voorbeelden kan afleiden en waar de beschikbare taalgegevens tekortschieten.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Engels",
+      "Taalvaardigheid"
+    ],
+    "availabilityText": "Gratis Engelstalig werkblad uit het Ierse Transition Year-programma. Pagina 1 tot en met 3 zijn voor de leerlingen. De antwoorden staan op pagina 4. Op papier uit te voeren zonder account of vertaaltool.",
+    "sourceUrls": [
+      {
+        "label": "Werkblad Parallel Texts met antwoorden (pdf)",
+        "url": "https://ppli.ie/wp-content/uploads/2022/09/Worksheet-10.1-Parallel-Texts.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Module taalkunde bij Post-Primary Languages Ireland",
+        "url": "https://ppli.ie/transition-year-linguistics-module/",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "parallelle teksten",
+      "vertaalmachine",
+      "voorbeeldzinnen",
+      "machinevertaling",
+      "trainingsdata",
+      "woordvormen",
+      "taalkunde"
+    ],
+    "verificationNote": "Werkblad 10.1 bij de makers geopend. De drie opgaven en antwoorden op pagina 4 gecontroleerd, waaronder de ontbrekende Kroatische woordvorm.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Werkblad 10.1 bij de makers geopend. De drie opgaven en antwoorden op pagina 4 gecontroleerd, waaronder de ontbrekende Kroatische woordvorm."
+      }
+    ],
+    "notes": "Post-Primary Languages Ireland ontwikkelde de module met de ADAPT All Ireland Linguistics Olympiad. Dit werkblad is zelfstandig te gebruiken als onderdeel 10.1 van de module over machinevertaling."
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "ncstate-alt-tekst-bij-het-leerdoel",
+    "title": "AI as an Accessibility Assistant – alt-tekst bij een lesfoto",
+    "providerName": "NC State University",
+    "subtype": "Uitgewerkt voorbeeld voor docenten en onderwijsontwikkelaars",
+    "description": "Bij één foto van bomen op een parkeerplaats toont de maker een algemene AI-beschrijving en drie varianten voor verschillende lessen. In een les over schaduw is andere informatie belangrijk dan in een les over de groeiruimte voor wortels. De handleiding laat ook zien waar een beeldbeschrijving bij een toets het antwoord kan verraden.",
+    "purpose": "Een door AI voorgestelde beeldbeschrijving beoordelen op wat de student voor deze les of toets moet kunnen waarnemen.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Communicatie"
+    ],
+    "availabilityText": "De Engelstalige handleiding, foto en voorbeeldbeschrijvingen zijn gratis te bekijken zonder account of AI-tool. Open op de bronpagina het onderdeel “AI can draft alt text” om ze naast elkaar te lezen.",
+    "sourceUrls": [
+      {
+        "label": "Foto, AI-beschrijvingen en toelichting bij NC State",
+        "url": "https://teaching-resources.delta.ncsu.edu/ai-as-an-accessiblity-assistant/",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "alt-tekst",
+      "beeldbeschrijving",
+      "schermlezer",
+      "alternatieve tekst",
+      "toegankelijk lesmateriaal",
+      "toetsvraag toegankelijk maken",
+      "digitale toegankelijkheid"
+    ],
+    "notes": "De Atlas koppelt het voorbeeld ook aan hbo-onderwijsontwikkeling. Een vakdocent beoordeelt of de beschrijving bij de afbeelding en het leerdoel past. De handleiding komt van de afdeling DELTA.",
+    "verificationNote": "De oorspronkelijke handleiding, foto en drie contextgebonden AI-beschrijvingen gecontroleerd. De maker bespreekt ook het formuleren van een beschrijving bij een toetsvraag.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De oorspronkelijke handleiding, foto en drie contextgebonden AI-beschrijvingen gecontroleerd. De maker bespreekt ook het formuleren van een beschrijving bij een toetsvraag."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Onderzoek"
+    ],
+    "status": "available",
+    "publicationDate": "2026-04-08",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "gtn-sprekerlabels-controleren",
+    "title": "Wie zegt wat? Controleer de sprekerlabels in een automatisch transcript",
+    "providerName": "Galaxy Training Network",
+    "subtype": "Practicum met historische opname en uitgewerkt voorbeeld",
+    "description": "In een opname van het verkiezingsdebat tussen Kennedy en Nixon stellen vanaf 14:35 vier journalisten zich voor. WhisperX geeft ze in het uitgewerkte voorbeeld hetzelfde sprekerlabel. Onderzoekers vergelijken de opname met het transcript en oefenen met het toewijzen van tekst aan de juiste spreker.",
+    "purpose": "Controleren of automatische spraakherkenning uitspraken aan de juiste persoon toeschrijft bij het analyseren van een historische opname.",
+    "audiences": [
+      "Onderzoekers",
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "subjects": [
+      "Geschiedenis",
+      "Informatievaardigheden"
+    ],
+    "availabilityText": "Gratis Engelstalig practicum. De maker rekent één uur voor de volledige Galaxy-route. De opname en de uitgewerkte vergelijking zijn openbaar te bekijken. Voor een eigen transcriptie gebruikt de les WhisperX op een Galaxy-server.",
+    "sourceUrls": [
+      {
+        "label": "Practicum met vragen en uitwerking bij Galaxy Training Network",
+        "url": "https://training.galaxyproject.org/training-material/topics/digital-humanities/tutorials/Whisper_speech_recognition/tutorial.html",
+        "sourceType": "official"
+      },
+      {
+        "label": "Opname van het debat met afspeelbare voorvertoning op Zenodo",
+        "url": "https://zenodo.org/records/17949386",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "sprekerlabels",
+      "sprekersherkenning",
+      "automatisch transcriberen",
+      "historische opname",
+      "transcript controleren",
+      "oral history",
+      "spraakherkenning",
+      "WhisperX"
+    ],
+    "verificationNote": "Practicum, vragen en uitwerking gecontroleerd. De Zenodo-opname opent bij het besproken fragment op 14:35. De in het practicum gebruikte WhisperX-versie staat in de catalogus van Galaxy Europe.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Practicum, vragen en uitwerking gecontroleerd. De Zenodo-opname opent bij het besproken fragment op 14:35. De in het practicum gebruikte WhisperX-versie staat in de catalogus van Galaxy Europe."
+      }
+    ],
+    "notes": "Het practicum heet “Transcribing Audio and Video files with Automated Speech Recognition”. Daniela Schneider schreef het practicum en publiceerde het oefenbestand."
   }
 ]
