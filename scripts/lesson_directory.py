@@ -137,7 +137,8 @@ def worksheet_card(identifier, sheet):
     title = escape(sheet["title"])
     return f"""<article data-worksheet>
   <h3>{title}</h3>
-  <dl data-gebruik="klas" data-directory-language="nl" data-directory-cost="Gratis">
+  <dl data-gebruik="klas" data-directory-language="nl" data-directory-cost="Gratis"
+      data-exercises="{escape(' '.join(sheet.get('tasks', [])))}">
     <div><dt>Niveau</dt><dd data-directory-sectors="{escape(' '.join(sheet['sectors']))}">{escape(sheet['level'])}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{escape(', '.join(sheet['subjects']))}</dd></div>
     <div><dt>Leerdoel</dt><dd data-directory-goal>{escape(sheet['goal'])}</dd></div>
@@ -166,7 +167,9 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
     published = json.loads(raw.removeprefix("window.ATLAS_RECORDS=").removesuffix(";"))["records"]
     grouped = {key: [] for key, _, _ in SECTOR_GROUPS}
     materials = []
+    subjects = set()
     for record, lesson, sources in guide_materials(published):
+        subjects.update(record.get("subjects") or [])
         if not lesson:
             materials.append((record, record.get("sectors", []), sources))
             continue
@@ -178,6 +181,7 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
             grouped[key].append(record)
     links, sections = [], []
     worksheets = load_worksheets(root)
+    subjects.update(subject for sheet in worksheets.values() for subject in sheet["subjects"])
     if worksheets:
         links.append('<a href="#werkbladen">Werkbladen</a>')
         cards = ''.join(worksheet_card(key, sheet) for key, sheet in worksheets.items())
@@ -214,6 +218,7 @@ def generate_lesson_directory(root: Path, destination: Path) -> None:
         language_options="".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in languages.items()),
         cost_options="".join(f'<option>{label}</option>' for label in [*COST_LABELS.values(), "Kosten onbekend"]),
         sector_options="".join(f'<option value="{escape(key)}">{escape(title)}</option>' for key, title in sector_labels.items()),
+        subject_options="".join(f'<option value="{escape(subject)}"></option>' for subject in sorted(subjects, key=str.casefold)),
         navigation=(f'<details class="directory-jumps"><summary>Spring naar een onderdeel</summary>'
                     f'<nav aria-label="Onderdelen van de lesgids">{"".join(links)}</nav></details>') if links else "",
         sections="\n".join(sections) or "<p>Er zijn momenteel geen beschikbare lesstarts.</p>",

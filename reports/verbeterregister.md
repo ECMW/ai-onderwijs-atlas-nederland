@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Zoeken op een vak en een lesvraag
+
+Bij ‘logistiek order controleren’ verdween [de bestelling van Siem’s World](https://siemsworld.nl/ai-leren/ai-werkplaats) uit de lesgids. De browser las het label en de waarde van opeenvolgende velden als één woord, bijvoorbeeld ‘VakgebiedLogistiek’. Bij het intypen van de 36 vaknamen ontbrak de bijbehorende kaart in 62 van de 173 combinaties van een kaart en een vermeld vak. Eén kaart kan meerdere vakken hebben.
+
+De lesgids leest nu de waarden afzonderlijk. Het veld Vakgebied biedt de vaknamen uit de gepubliceerde lesgids aan. Dezelfde bron levert de suggesties bij een volgende publicatie. Het zoekvak en de lesgids herkennen ook samengestelde woorden als ‘burgerschapsles’ en ‘rekenles’. Bij een werkblad kunnen de leerlingvragen een zoekopdracht verfijnen. Zo is het blad over procenten vindbaar met ‘stijging en daling’ in een rekenvraag. Het voorbeeld over uitgeleende boeken maakt het op zichzelf geen resultaat voor ‘bibliotheek’.
+
+Op 390 en 1280 pixels bleven na de reparatie alle 173 combinaties vindbaar. Voor Nederlands, rekenen, burgerschap, geschiedenis en beroepsonderwijs zijn twintig zoekopdrachten opgesteld. Die leidden vooraf negen keer via het zoekvak en zes keer via de lesgids naar het bedoelde materiaal. Na de wijziging lukte dat twintig keer in beide routes. Voorbeelden zijn [schrijven met feedback](https://www.hogeschoolrotterdam.nl/onderzoek/lectoren/talentontwikkeling/lectoren/Jacqueline-van-Kruiningen/lectoraat-taalbewust-hoger-onderwijs/leidraad-taalbewust-hoger-onderwijs/tools/beter-leren-schrijven-met-ai/), [eerlijkheid bij AI-beslissingen](https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/), [een historische foto onderzoeken](https://www.lsu.edu/caincenter/programs/1927-flood-grant/documents/4-activity-reading-the-flood-ai-vs-human_accessible.pdf) en [fouten zoeken in een ingesproken verslag](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/).
+
+Met het toetsenbord zijn een gekopieerde mbo-selectie, de oorspronkelijke logistiekopdracht en de afdrukweergave van het rekenblad gecontroleerd, ook op 320 pixels en met 200% zoom. Het rekenblad heeft geen vastgelegde sector en blijft buiten een selectie voor één sector. De proef meet vindbaarheid. Hoe docenten hun eigen vraag formuleren en welk materiaal ze gebruiken, blijft onbekend. Toets bij een volgende ronde of een docent ook met een combinatie van vak, leerdoel en beschikbare lestijd een bruikbare les vindt.
+
 ## 14 december 2026 · Lesmateriaal zoeken in de woorden van docenten
 
 De vraag ‘Hoe laat ik studenten twee AI-plaatjes vergelijken met een klantbriefing?’ gaf op telefoon en desktop nul resultaten. De [opdracht van engineering.fit](https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/) stond al in de Atlas. De zoekfunctie verwachtte onder meer het woord ‘laat’ en herkende ‘plaatjes’ niet als ‘beelden’.

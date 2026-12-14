@@ -3418,6 +3418,58 @@ test('classroom phrasing keeps conditions, numbers and unrelated catalog searche
   assert.ok(!api.queryMatches(lesson('Nieuws over klinisch redeneren'), 'Hoe oefen ik klinisch redeneren?'));
 });
 
+test('school subjects and everyday lesson questions find the intended published sources', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  for (const [id, question, keywords] of [
+    ['samen-leren-redeneren-generatieve-ai',
+      'Hoe laat ik leerlingen bij Nederlands argumenten over AI bespreken?', 'les Nederlands argumentatie AI'],
+    ['hogeschool-rotterdam-beter-leren-schrijven-met-ai',
+      'Hoe laat ik studenten bij Nederlands hun tekst herschrijven met AI-feedback?', 'schrijfles Nederlands feedback'],
+    ['ozobot-ethieklab-ai-voor-de-rechter',
+      'Hoe bespreek ik in de burgerschapsles of een robot eerlijk kiest?', 'burgerschap groep 6 vooroordelen'],
+    ['college-mensenrechten-solliciteren-robotrecruiter',
+      'Hoe bespreek ik discriminatie bij solliciteren in de burgerschapsles?', 'burgerschapsles sollicitatie'],
+    ['lsu-reading-the-flood-archiefbronnen',
+      'Hoe laat ik leerlingen bij geschiedenis een oude foto vergelijken met AI?', 'geschiedenisles bronnenonderzoek'],
+    ['gtn-sprekerlabels-controleren',
+      'Hoe controleer ik bij geschiedenis wie wat zegt in een transcript?', 'geschiedenis transcript sprekers'],
+    ['ai-zorg-academy-spraakrapportage-controleren',
+      'Hoe laat ik studenten fouten opsporen in een ingesproken zorgverslag?', 'zorgopleiding rapportage controleren'],
+    ['siems-world-mag-ai-deze-bestelling-doorzetten',
+      'Hoe laat ik studenten bij logistiek een bestelling controleren?', 'logistiek order controleren']
+  ]) {
+    for (const q of [question, keywords]) {
+      const state = api.criteriaForQuery(q, {sort:'relevant'});
+      api.setState(state);
+      assert.ok(api.sortRecords(api.recordsForCriteria(state)).slice(0, 3).some(row => row.id === id), q);
+    }
+  }
+  const photo = {...record('photo', null, 'Geschiedenis van de foto'), offerCategory:'materials'};
+  assert.ok(!api.queryMatches(photo, 'oude foto'));
+  assert.ok(!api.queryMatches({...photo, title:'Geschiedenis van het archief'}, 'oude foto'));
+});
+
+test('worksheet search can refine the subject with exercise text without matching an incidental detail alone', () => {
+  const search = (q, filters = {}) => {
+    const api = load([]);
+    api.setState(api.criteriaForQuery(q, filters));
+    return api.resultsMarkup();
+  };
+  const question = 'Hoe oefen ik procentuele stijging en daling in de rekenles?';
+  const maths = /data-question-route href="#werkblad-oefenvragen"/;
+  assert.match(search(question), maths);
+  assert.match(search('rekenen percentages', {vak:'Rekenen'}), maths);
+  assert.match(search('Hoe maak ik met de klas een picklijst op basis van de voorraad?'), /data-question-route href="#werkblad-picklijst"/);
+  for (const q of ['bibliotheek', 'fietsen', 'procentuele stijging huurprijzen', 'rekenles breuken', question + ' 2027']) {
+    assert.doesNotMatch(search(q), maths, q);
+  }
+  for (const filters of [{sector:'PO'}, {vak:'Geschiedenis'}, {type:'Training'}]) {
+    assert.doesNotMatch(search(question, filters), maths);
+  }
+});
+
 test('a replacement query drops inferred choices and keeps manually selected values', () => {
   const api = load([]);
   const first = api.criteriaForQuery('privacy leerlingwerk', {sector:'VO'});

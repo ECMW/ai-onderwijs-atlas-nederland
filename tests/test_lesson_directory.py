@@ -52,6 +52,10 @@ class LessonDirectoryTests(unittest.TestCase):
             generate_lesson_directory(ROOT, site / 'index.html')
             page = (site / 'index.html').read_text(encoding='utf-8')
             self.assertEqual(page.count('<article data-worksheet>'), len(sheets))
+            self.assertIn('list="lesson-subjects"', page)
+            subjects = page.split('<datalist id="lesson-subjects">')[1].split('</datalist>')[0]
+            for subject in ['Rekenen', 'Logistiek', 'Geschiedenis', 'Nederlands']:
+                self.assertEqual(subjects.count(f'value="{subject}"'), 1)
             for identifier, sheet in sheets.items():
                 pupil_path = f"leerling/{identifier.removeprefix('werkblad-')}/"
                 self.assertIn(f'href="./{pupil_path}"', page)
@@ -86,8 +90,10 @@ class LessonDirectoryTests(unittest.TestCase):
 
     def test_own_worksheet_has_a_static_pupil_link_and_an_independent_teacher_link(self):
         sheet = {'title': 'Tellen & vergelijken', 'level': 'Vmbo', 'sectors': ['VO'],
-                 'subjects': ['Biologie'], 'goal': 'Eigen metingen vergelijken', 'activity': 'Kiemproef'}
+                 'subjects': ['Biologie'], 'goal': 'Eigen metingen vergelijken', 'activity': 'Kiemproef',
+                 'tasks': ['Vergelijk "droog" & "nat".', 'Tel de kiemplantjes.']}
         card = worksheet_card('werkblad-biologiepracticum', sheet)
+        self.assertIn('data-exercises="Vergelijk &quot;droog&quot; &amp; &quot;nat&quot;. Tel de kiemplantjes."', card)
         self.assertIn('<article data-worksheet>', card)
         self.assertIn('<dd data-directory-sectors="VO">', card)
         self.assertIn('Tellen &amp; vergelijken', card)
