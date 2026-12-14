@@ -40307,7 +40307,7 @@
     "subtype": null,
     "organizationIds": [],
     "providerName": "Europees Uitvoerend Agentschap onderwijs en cultuur (EACEA)",
-    "description": "Werk met Europese lerarenopleidingen, scholen en onderwijsautoriteiten aan de opleiding van leraren en schoolleiders. Een van de aandachtsgebieden is het kindgericht gebruik van digitale technologie en AI bij lesgeven en leren. Het Europese loket opent op 9 december 2026.",
+    "description": "Werk met Europese lerarenopleidingen, scholen en onderwijsautoriteiten aan de opleiding van leraren en schoolleiders. Een van de aandachtsgebieden is het kindgericht gebruik van digitale technologie en AI bij lesgeven en leren. Aanvragen kan sinds 9 december 2026.",
     "purpose": "Ontwikkel en beproef samen een aanpak voor de initiële lerarenopleiding en begeleiding van beginnende leraren of schoolleiders.",
     "audiences": [
       "Lerarenopleiders",
@@ -40326,12 +40326,12 @@
       "Professionalisering",
       "Lesgeven en leren met AI"
     ],
-    "status": "planned",
+    "status": "open_call",
     "availabilityText": "Indienen via het Europese portaal van 9 december 2026 tot 23 februari 2027 om 17.00 uur Nederlandse tijd.",
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-11-20",
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -40347,6 +40347,11 @@
       {
         "label": "Fins nationaal agentschap — Engelstalige uitleg van de aanvraagronde",
         "url": "https://www.oph.fi/en/funding/erasmus-higher-education-vocational-education-and-training-and-school-education-teacher-0",
+        "sourceType": "official"
+      },
+      {
+        "label": "Openstelling en sluitingsdatum bij Erasmus+",
+        "url": "https://erasmus-plus.ec.europa.eu/nl/funding-opportunities/erasmus-teacher-academies-1",
         "sourceType": "official"
       }
     ],
@@ -40371,7 +40376,7 @@
       "Hogescholen",
       "Universiteiten"
     ],
-    "callStatus": "forthcoming",
+    "callStatus": "open_call",
     "recurrence": null,
     "language": [
       "en"
@@ -40389,10 +40394,16 @@
         "date": "2026-11-23",
         "type": "added",
         "summary": "Specifieke openstelling en deadlines bevestigd in het EACEA-portaal. Samenstelling en projectmaximum gecontroleerd in de programmagids 2027."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "verified",
+        "summary": "De Europese Commissie toont ERASMUS-EDU-2027-PEX-TEACH-ACA als open sinds 9 december 2026. Het Europese loket en het Finse agentschap vermelden 23 februari 2027 om 17.00 uur Nederlandse tijd als deadline."
       }
     ],
     "applicationDeadlineAt": "2027-02-23T17:00:00+01:00",
-    "verificationMethod": "agent_primary_source_review"
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De Europese Commissie toont ERASMUS-EDU-2027-PEX-TEACH-ACA als open sinds 9 december 2026. Het Europese loket en het Finse agentschap vermelden 23 februari 2027 om 17.00 uur Nederlandse tijd als deadline."
   },
   {
     "id": "horizon-ai-leeromgeving-basisonderwijs-2027",
@@ -52129,7 +52140,7 @@
     "title": "HAX Workbook – AI-suggesties negeren en fouten herstellen",
     "providerName": "Microsoft",
     "subtype": "Excelwerkboek voor ontwerpteams",
-    "description": "Hoe kan een gebruiker een ongewenste AI-suggestie wegklikken of een fout herstellen? Een team kiest uit achttien richtlijnen voor de interactie tussen mens en AI. Per richtlijn beschrijft het de gevolgen voor gebruikers, de technische eisen en het werk dat nodig is. Het team bepaalt de prioriteiten en houdt de voortgang bij.",
+    "description": "Ontwerpteams onderzoeken hoe gebruikers een ongewenste AI-suggestie kunnen negeren en een fout kunnen herstellen. Een team kiest uit achttien richtlijnen voor de interactie tussen mens en AI. Per richtlijn beschrijft het de gevolgen voor gebruikers, de technische eisen en het werk dat nodig is. Het team bepaalt de prioriteiten en houdt de voortgang bij.",
     "purpose": "Bij ontwerp of herontwerp van een AI-functie vastleggen welke invloed de gebruiker op de uitkomst moet hebben.",
     "audiences": [
       "Onderzoekers",
@@ -52146,7 +52157,7 @@
       "Onderzoek"
     ],
     "subjects": [],
-    "availabilityText": "Engelstalig Excelbestand. Open het tabblad Guidelines Workbook. Voor de korte variant kiest ieder teamlid vooraf drie tot vijf richtlijnen. Op dia 9 van de introductie staat hoe het team samen verdergaat.",
+    "availabilityText": "Open in het Engelstalige Excelbestand het tabblad Guidelines Workbook. Richtlijn 8 gaat over het negeren van suggesties en richtlijn 9 over het corrigeren van fouten. Voor de korte variant kiest ieder teamlid vooraf drie tot vijf richtlijnen. Zie dia 9 van de introductie.",
     "sourceUrls": [
       {
         "label": "Download het HAX Workbook (Excel)",
@@ -52183,7 +52194,7 @@
       "AI-feedback"
     ],
     "notes": "Microsoft richt zich op teams die producten ontwerpen of aanpassen, waaronder gebruikersonderzoekers. Een hbo-ontwerpteam kan bijvoorbeeld nagaan hoe een docent een fout in een feedbacksuggestie kan corrigeren.",
-    "verificationNote": "De productpagina, de achttien richtlijnen in het Excelbestand en de introductie met rollen en de verkorte werkvorm zijn gecontroleerd. De publicatiedatum van het werkboek zelf is niet vastgesteld.",
+    "verificationNote": "Richtlijnen 8 en 9 zijn gecontroleerd op het tabblad Guidelines Workbook in het Excelbestand van Microsoft. De werkwijze voor de korte variant staat op dia 9 van de toelichting.",
     "recordType": "guidance",
     "legacyType": "Handreiking",
     "organizationIds": [],
@@ -52204,6 +52215,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "De productpagina, de achttien richtlijnen in het Excelbestand en de introductie met rollen en de verkorte werkvorm zijn gecontroleerd. De publicatiedatum van het werkboek zelf is niet vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "verified",
+        "summary": "Richtlijnen 8 en 9 zijn gecontroleerd op het tabblad Guidelines Workbook in het Excelbestand van Microsoft. De werkwijze voor de korte variant staat op dia 9 van de toelichting."
       }
     ]
   },
@@ -52230,7 +52246,7 @@
     "subjects": [
       "Statistiek"
     ],
-    "availabilityText": "Nederlandstalige toelichting en Engelstalige invulbare pdf van negen pagina’s. De tabellen op pagina 7–9 gaan over meetinstrumenten, de samenstelling van de steekproef en uitval.",
+    "availabilityText": "Vergelijk op pagina 8 de beoogde steekproef met de mensen die meededen. Noteer op pagina 9 per stap wie afhaakte of niet reageerde en waarom. Pagina 7 gaat over meetinstrumenten. De toelichting is Nederlands, het invulbare formulier is Engels.",
     "sourceUrls": [
       {
         "label": "Open het invulbare onderzoeksformulier (pdf)",
@@ -52261,7 +52277,7 @@
       "voorspellend model"
     ],
     "notes": "Het formulier richt zich op modellen die gegevens over menselijk gedrag gebruiken. Een onderzoeker in het hoger onderwijs kan bijvoorbeeld nagaan welke groepen studenten ontbreken in de gegevens voor een model dat studieuitval voorspelt.",
-    "verificationNote": "De toelichting en het formulier met digitale invulvelden zijn gecontroleerd. De laatste drie bijlagen bevatten tabellen voor instrumenten, steekproef en respons. Een publicatiedatum is niet vastgesteld.",
+    "verificationNote": "De invulbare tabellen op pagina 8 en 9 van het formulier zijn gecontroleerd op steekproefsamenstelling, uitval en uitblijvende reacties. Een publicatiedatum is niet vastgesteld.",
     "recordType": "guidance",
     "legacyType": "Handreiking",
     "organizationIds": [],
@@ -52282,6 +52298,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "De toelichting en het formulier met digitale invulvelden zijn gecontroleerd. De laatste drie bijlagen bevatten tabellen voor instrumenten, steekproef en respons. Een publicatiedatum is niet vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "verified",
+        "summary": "De invulbare tabellen op pagina 8 en 9 van het formulier zijn gecontroleerd op steekproefsamenstelling, uitval en uitblijvende reacties. Een publicatiedatum is niet vastgesteld."
       }
     ]
   }
