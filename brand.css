@@ -710,10 +710,10 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .detail-maker-links .btn { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .detail-hero .atlas-sheet-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-@media (min-width: 901px) and (max-width: 1380px) {
+@media (min-width: 901px) {
   .site-header nav { gap: .75rem; margin-inline-start: 1rem; }
 }
-@media (min-width: 901px) and (max-width: 1220px) {
+@media (min-width: 901px) and (max-width: 1279px) {
   .site-header { flex-wrap: wrap; padding-block: .4rem; }
   .site-header nav { width: 100%; margin: .25rem 0 0; justify-content: space-between; gap: .45rem; }
 }
