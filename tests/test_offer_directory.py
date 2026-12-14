@@ -148,7 +148,8 @@ class OfferDirectoryTests(unittest.TestCase):
             theme = Page(site / "thema/ai-en-toetsing/index.html")
             self.assertEqual(theme.canonical, BASE_URL + "thema/ai-en-toetsing/")
             self.assertEqual(theme.open_graph["og:url"], theme.canonical)
-            self.assertEqual(theme.scripts, ["../../analytics.js"])
+            self.assertEqual(theme.scripts, ["../../material-share.js", "../../analytics.js"])
+            self.assertEqual(theme.share_urls, [theme.canonical])
             expected.add(theme.canonical)
             for identifier in ("ai-waaier-voor-toetsen", "toolkit-ai-in-je-toetsontwerp",
                                "visie-op-toetsing-examinering-en-ai-en-handreikingen"):
@@ -190,6 +191,8 @@ class OfferDirectoryTests(unittest.TestCase):
                     canonical = index.canonical + record["id"] + "/"
                     expected.add(canonical)
                     self.assertEqual(page.canonical, canonical)
+                    self.assertEqual(page.links.count("../../thema/ai-en-toetsing/"),
+                                     int(f"../../aanbod/{record['id']}/" in theme.links))
                     material = record.get("offerCategory") == "materials"
                     self.assertEqual(page.scripts, ["../../material-share.js", "../../analytics.js"] if material else [])
                     self.assertEqual(page.share_urls, [canonical + "?via=" + c for c in ("linkedin", "whatsapp")] if material else [])

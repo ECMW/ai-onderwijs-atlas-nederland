@@ -1,10 +1,10 @@
-// The two canonical links also remain selectable when clipboard access is unavailable.
+// Share links remain selectable when clipboard access is unavailable.
 (() => {
   const panel = document.querySelector('.material-share');
   if (!panel) return;
   const guide = document.querySelector('[data-lesson-directory-link]');
   // Keep the return route on this history entry when reloading or copying the material address.
-  if (location.hash.startsWith('#selectie?')) {
+  if (guide && location.hash.startsWith('#selectie?')) {
     history.replaceState({...history.state, lessonSelection:location.hash}, '', location.pathname + location.search);
   }
   const selectionHash = history.state?.lessonSelection;

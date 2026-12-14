@@ -118,7 +118,7 @@ def availability_notice(record):
     return f'<p class="training-notice"><strong>{label}</strong> · <a href="../../#zoeken?{escape(urlencode(search))}">Bekijk actuele scholing</a></p>'
 
 
-def offer_content(record, description, provider_terms=None, alternatives=()):
+def offer_content(record, description, provider_terms=None, alternatives=(), *, in_assessment_guide=False):
     sources = official_sources(record)
     if not sources:
         raise ValueError(f'Geen openbare officiële bron voor {record["id"]}')
@@ -182,6 +182,8 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
     dates = ", ".join(date_markup(day) for day in training.get("startDates", []))
     training_dates = f"<p>Gepubliceerde startdata: {dates}</p>" if dates else ""
     sources_section = f"<section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>"
+    comparison = (f'<p><a href="../../{ASSESSMENT_PATH}">Vergelijk bronnen over AI en toetsing in de keuzegids</a></p>'
+                  if in_assessment_guide else "")
     show_training_source = bool(training) and record.get("status") == "available" and len(sources) == 1
     other_lessons = ""
     if alternatives:
@@ -195,7 +197,7 @@ def offer_content(record, description, provider_terms=None, alternatives=()):
       {sources_section if show_training_source else ""}
       <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
-    {"" if show_training_source else sources_section}
+    {"" if show_training_source else sources_section}{comparison}
     {share_material(record["id"]) if material else ""}
     {other_lessons}
     {practical if not funding else ""}
@@ -317,7 +319,7 @@ def write_assessment_guide(site, records_by_id, template, body):
         "toolkit": ("toolkit-ai-in-je-toetsontwerp", "Open de toolkit op SURF Communities"),
         "visie": ("visie-op-toetsing-examinering-en-ai-en-handreikingen", "Open de visie en handreikingen bij Npuls"),
     }
-    links, citations = {}, []
+    links, source_by_id = {}, {}
     for key, (identifier, action) in choices.items():
         record = records_by_id.get(identifier)
         sources = official_sources(record) if record else []
@@ -325,16 +327,18 @@ def write_assessment_guide(site, records_by_id, template, body):
             links[key] = "Deze bron is momenteel niet beschikbaar via de Atlas."
             continue
         url = sources[0]["url"]
-        citations.append(url)
+        source_by_id[identifier] = url
         links[key] = (f'<a data-assessment-source href="{escape(url)}">{action}</a> · '
                       f'<a data-assessment-card="{key}" href="../../aanbod/{identifier}/">Bekijk de Atlas-kaart '
                       f'voor {escape(record["title"])}</a>')
-    content = Template(body.read_text(encoding="utf-8")).substitute(title=escape(title), **links)
+    canonical = BASE_URL + ASSESSMENT_PATH
+    content = Template(body.read_text(encoding="utf-8")).substitute(title=escape(title), canonical=escape(canonical), **links)
     path = site / ASSESSMENT_PATH / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_page(template, title, description, BASE_URL + ASSESSMENT_PATH,
-                                content, "CollectionPage", citations, site_title="AI & Onderwijs Atlas"),
+    path.write_text(render_page(template, title, description, canonical,
+                                content, "CollectionPage", source_by_id.values(), site_title="AI & Onderwijs Atlas"),
                     encoding="utf-8")
+    return set(source_by_id)
 
 
 def generate_offer_directory(root: Path, site: Path) -> None:
@@ -344,10 +348,10 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     directory.mkdir(exist_ok=True, parents=True)
     source = Template((root / "scripts/offer_page.html").read_text(encoding="utf-8"))
 
-    def page_template(base, document_dir, material=False, sector_guide=False):
-        measured = material or sector_guide
+    def page_template(base, document_dir, sharing=False, sector_guide=False):
+        measured = sharing or sector_guide
         scripts = [f'<meta name="atlas-goatcounter-site" content="ecmw">'] if measured else []
-        if material:
+        if sharing:
             scripts.append(f'<script defer src="{base}/material-share.js"></script>')
         if measured:
             scripts.append(f'<script defer src="{base}/analytics.js"></script>')
@@ -358,8 +362,9 @@ def generate_offer_directory(root: Path, site: Path) -> None:
 
     index_template = page_template("..", root / "aanbod")
     detail_template = page_template("../..", root / "aanbod/item")
-    material_template = (page_template("../..", root / "aanbod/item", material=True)
-                         if any(r.get("offerCategory") == "materials" for r in records) else None)
+    assessment_body = root / "scripts/assessment_guide.html"
+    share_template = (page_template("../..", root / "aanbod/item", sharing=True)
+                      if assessment_body.is_file() or any(r.get("offerCategory") == "materials" for r in records) else None)
     index = render_page(index_template, "Aanbod van A tot Z",
                         "Vind materialen, hulpmiddelen, onderzoeken en financieringsmogelijkheden over AI in het Nederlandse onderwijs.",
                         CATALOGUE_URL, directory_content(records), "CollectionPage")
@@ -367,15 +372,18 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     provider_terms = {record["id"]: source for record in records for source in official_sources(record)
                       if source.get("label") == "Gebruiksvoorwaarden bij de maker"}
     by_id = {record["id"]: record for record in records}
+    assessment_ids = (write_assessment_guide(site, by_id, share_template, assessment_body)
+                      if assessment_body.is_file() else set())
     alternatives = projection.get("materialAlternatives", {})
     for record in records:
         description = record_description(record)
         suggestions = [(by_id[item["id"]], item["match"]) for item in alternatives.get(record["id"], [])]
-        content, sources = offer_content(record, description, provider_terms, suggestions)
+        content, sources = offer_content(record, description, provider_terms, suggestions,
+                                         in_assessment_guide=record["id"] in assessment_ids)
         path = directory / record["id"]
         path.mkdir(exist_ok=True)
         material = record.get("offerCategory") == "materials"
-        page = render_page(material_template if material else detail_template, record["title"], description,
+        page = render_page(share_template if material else detail_template, record["title"], description,
                            f'{CATALOGUE_URL}{record["id"]}/', content, "WebPage", sources,
                            material_id=record["id"] if material else None)
         (path / "index.html").write_text(page, encoding="utf-8")
@@ -383,9 +391,6 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     worksheets = projection.get("worksheets", {})
     sector_template = page_template("../..", root / "lesmateriaal/po", sector_guide=True)
     sector_codes = write_sector_guides(site, records, worksheets, sector_template)
-    assessment_body = root / "scripts/assessment_guide.html"
-    if assessment_body.is_file():
-        write_assessment_guide(site, by_id, sector_template, assessment_body)
     write_sitemap(site, projection, sector_codes, assessment_body.is_file())
     # Rebuilding in place must also withdraw a page once its public record disappears.
     current = {record["id"] for record in records}
