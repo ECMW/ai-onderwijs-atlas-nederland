@@ -49571,5 +49571,401 @@
         "summary": "Programma, veelgestelde vragen en inschrijfformulieren bevestigen de twee trajecten en de doorstroomoptie. De startdatum is die van de gezamenlijke opening en de einddatum die van het laatste gevorderde webinar. De studiebelasting omvat zelfstudie. Een publicatiedatum is niet vastgesteld."
       }
     ]
+  },
+  {
+    "id": "surf-ai-online-vragenuur-2026-2027",
+    "title": "Online Q&A – SURF AI",
+    "providerName": "SURF",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online vragenuur",
+    "organizationIds": [
+      "surf"
+    ],
+    "description": "Wat moet je binnen je instelling regelen om SURF AI te gebruiken? Leg je vragen voor aan SURF. Op 15 december ligt de nadruk op het voldoen aan regels en afspraken. Op 5 januari is er opnieuw een vragenuur. Voor aanmelden heb je SURFconext nodig.",
+    "purpose": "Nagaan welke technische, juridische en organisatorische vragen je instelling nog moet beantwoorden voor de invoering van SURF AI.",
+    "audiences": [
+      "ICT-professionals",
+      "Informatiemanagers",
+      "Privacyprofessionals",
+      "Beleidsadviseurs"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Data en infrastructuur",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2026-12-15",
+    "endDate": "2027-01-05",
+    "availabilityText": "Twee losse online bijeenkomsten op 15 december 2026 en 5 januari 2027, beide van 13.00 tot 14.00 uur. Gratis na aanmelding via SURFconext.",
+    "eligibility": "Voor medewerkers van bij SURF aangesloten onderwijs- en onderzoeksinstellingen. Geen voorkennis nodig. Controleer de beschikbare momenten na de instellingslogin.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 15 december 2026 of 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de twee vragenuurtjes en meld je aan bij SURF",
+        "url": "https://www.surf.nl/agenda/online-qa-surf-ai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De SURF-agenda bevestigt beide data, tijd, gratis deelname en de aandacht voor compliance op 15 december. De inschrijfroute vraagt om SURFconext. Beschikbaarheid na inloggen is niet gecontroleerd.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "SURF AI",
+      "vragenuur",
+      "Q&A",
+      "AI-infrastructuur",
+      "implementatie",
+      "compliance",
+      "instellingslogin",
+      "SURFconext"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De SURF-agenda bevestigt beide data, tijd, gratis deelname en de aandacht voor compliance op 15 december. De inschrijfroute vraagt om SURFconext. Beschikbaarheid na inloggen is niet gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "lno2-peers-prompts-eindwerk-ai-2026",
+    "title": "Peers & Prompts – Het eindwerk herdenken in tijden van AI",
+    "providerName": "LNO²",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Hoe beoordeel je wat een student zelf heeft geleerd als AI kan meeschrijven aan de scriptie? Odisee laat zien hoe een vraag uit de beroepspraktijk de klassieke bachelorproef kan vervangen. Howest bespreekt hoe je vaststelt wat een eindwerk nog meet.",
+    "purpose": "Een afstudeeropdracht opnieuw bekijken op beroepsrelevantie en op de vraag welk denkwerk van de student zichtbaar wordt.",
+    "audiences": [
+      "Docenten",
+      "Examinatoren",
+      "Examencommissies",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-18",
+    "availabilityText": "Gratis online webinar op 18 december 2026 van 12.00 tot 13.00 uur Nederlandse tijd. Open de deelnamelink op de agendapagina. Vooraf inschrijven hoeft niet.",
+    "eligibility": "Open webinar voor geïnteresseerden in het hoger onderwijs. De voorbeelden komen uit Vlaamse hogescholen.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 18 december 2026 · 12.00–13.00 uur Nederlandse tijd · Online · Zonder inschrijving"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de sessie over afstuderen en de deelnamelink bij LNO²",
+        "url": "https://www.lno2.be/agenda/~82e6336a-493b-48e0-8a54-be2cf70efab3",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de opzet van Peers & Prompts",
+        "url": "https://www.lno2.be/peers-and-prompts",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "LNO² bevestigt gratis deelname zonder inschrijving. De lokale agendaweergave en het programma met bijdragen om 12.00 en 12.30 uur onderbouwen de Nederlandse tijd. De casussen komen uit het Vlaamse hoger onderwijs. De toepassing bij wo-scripties is een redactionele inschatting.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Vlaanderen",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "afstuderen",
+      "scriptie",
+      "eindwerk",
+      "bachelorproef",
+      "afstudeeropdracht",
+      "beoordelen",
+      "toetsvaliditeit",
+      "werkveld",
+      "webinar",
+      "Odisee",
+      "Howest"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "LNO² bevestigt gratis deelname zonder inschrijving. De lokale agendaweergave en het programma met bijdragen om 12.00 en 12.30 uur onderbouwen de Nederlandse tijd. De casussen komen uit het Vlaamse hoger onderwijs. De toepassing bij wo-scripties is een redactionele inschatting."
+      }
+    ]
+  },
+  {
+    "id": "opera-transitie-vo-ho-generatieve-ai-2027",
+    "title": "Van vo naar hoger onderwijs in tijden van generatieve AI",
+    "providerName": "OPeRA",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Netwerkbijeenkomst",
+    "organizationIds": [],
+    "description": "Wat doet generatieve AI met de studiekeuze, motivatie en het leesgedrag van leerlingen en studenten? Mentoren, decanen en studieadviseurs bespreken na de presentaties hoe zij aankomende studenten kunnen begeleiden bij de overstap van vo naar hbo of wo.",
+    "purpose": "Met collega’s aan beide kanten van de overstap bepalen wat leerlingen nodig hebben bij hun voorbereiding op het hoger onderwijs.",
+    "audiences": [
+      "Loopbaanbegeleiders",
+      "Schoolleiders",
+      "Beleidsadviseurs",
+      "Docenten"
+    ],
+    "sectors": [
+      "VO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-14",
+    "endDate": "2027-01-14",
+    "availabilityText": "Gratis op 14 januari 2027 bij Hogeschool Inholland, Pina Bauschplein 4 in Amsterdam. Inloop vanaf 12.30 uur. Programma van 13.00 tot 16.00 uur met aansluitend een borrel. Aanmelden gewenst.",
+    "eligibility": "Voor professionals die werken aan de aansluiting tussen voortgezet en hoger onderwijs. Aanmelden via het formulier van OPeRA.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 14 januari 2027 · 13.00–16.00 uur · Inloop 12.30 uur · Inholland Amsterdam Sluisbuurt · Aanmelden gewenst"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het programma en het aanmeldformulier van OPeRA",
+        "url": "https://opera-educatie.nl/14-januari-2027-opera-netwerkbijeenkomst-transitie-van-vo-naar-ho-ten-tijde-van-generatieve-ai/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "OPeRA vermeldt de doelgroep, kosteloze deelname, locatie, inloop en programmatijden. Het formulier betreft de editie van 14 januari 2027. De oudere paginadatum is niet overgenomen als publicatiedatum van deze editie.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "aansluiting vo-ho",
+      "overstap",
+      "generatieve AI",
+      "studiekeuze",
+      "motivatie",
+      "leesgedrag",
+      "decanen",
+      "mentoren",
+      "studieadviseurs",
+      "Amsterdam",
+      "netwerkbijeenkomst"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "OPeRA vermeldt de doelgroep, kosteloze deelname, locatie, inloop en programmatijden. Het formulier betreft de editie van 14 januari 2027. De oudere paginadatum is niet overgenomen als publicatiedatum van deze editie."
+      }
+    ]
+  },
+  {
+    "id": "brainport-kennisfestival-ai-workshops-2027",
+    "title": "Brainport Kennisfestival 2027 – AI-workshops voor het onderwijs",
+    "providerName": "Brainport Eindhoven en Summa",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Kennisfestival met workshops",
+    "organizationIds": [],
+    "description": "Maak in workshop 1f met AI een eigen hulpmiddel voor de les, zoals een quiz met feedback. Neem je eigen laptop mee voor deze sessie voor po, vo en mbo. In de AI Bias Challenge (2j) onderzoeken docenten uit vo en mbo hoe vooroordelen in een AI-model ontstaan. Kies bij inschrijving maximaal twee workshops of presentaties.",
+    "purpose": "Een eigen onderwijstool uitproberen of ontdekken hoe de keuze van trainingsvoorbeelden de uitkomst van een AI-model beïnvloedt.",
+    "audiences": [
+      "Leraren",
+      "Docenten",
+      "Leraren in opleiding"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-27",
+    "endDate": "2027-01-27",
+    "availabilityText": "Gratis op 27 januari 2027 van 12.30 tot 17.30 uur bij Summa, Sterrenlaan 10 in Eindhoven. Meld je vooraf aan, ook voor een bezoek aan alleen de inspiratiemarkt.",
+    "eligibility": "Voor onderwijsprofessionals uit po, vo, gespecialiseerd onderwijs en mbo en voor studenten van lerarenopleidingen. Bekijk de benodigdheden en beschikbaarheid per workshop bij aanmelding.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 27 januari 2027 · 12.30–17.30 uur · Summa, Eindhoven · Vooraf aanmelden en sessies kiezen"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de toegang en meld je aan bij Brainport Eindhoven",
+        "url": "https://brainporteindhoven.com/nl/evenementen/kennisfestival-2027",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de AI-workshops 1f en 2j in het programma",
+        "url": "https://brainporteindhoven.com/nl/evenementen/kennisfestival-2027/programma",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Brainport vermeldt € 0 entree en verplichte aanmelding. Het programma en het keuzeformulier onderscheiden de doelgroepen van 1f en 2j. Het tijdvak geldt voor het hele festival. Plaatsen per workshop kunnen veranderen.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "techniekonderwijs",
+      "AI bias challenge",
+      "vooroordelen",
+      "vibecoding",
+      "vibecoden",
+      "leermiddel maken",
+      "quiz",
+      "workshop",
+      "Eindhoven",
+      "kennisfestival"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Brainport vermeldt € 0 entree en verplichte aanmelding. Het programma en het keuzeformulier onderscheiden de doelgroepen van 1f en 2j. Het tijdvak geldt voor het hele festival. Plaatsen per workshop kunnen veranderen."
+      }
+    ]
+  },
+  {
+    "id": "surf-npuls-richting-verantwoorde-inzet-ai-2027",
+    "title": "Richting verantwoorde inzet AI",
+    "providerName": "SURF en Npuls",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Congres",
+    "organizationIds": [
+      "surf",
+      "npuls"
+    ],
+    "description": "Wie bepaalt welke AI je instelling inzet en wie draagt de verantwoordelijkheid? Bespreek met andere onderwijs- en onderzoeksinstellingen hoe je beleid omzet in keuzes rond vakmanschap, koers, leiderschap en governance.",
+    "purpose": "Praktijkvoorbeelden vergelijken en bepalen welke verantwoordelijkheid en beslissingen over AI bij je eigen team of bestuur liggen.",
+    "audiences": [
+      "Beleidsmakers",
+      "ICT-coördinatoren",
+      "Informatiemanagers",
+      "Privacyprofessionals",
+      "Kwaliteitszorgprofessionals"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2027-02-04",
+    "endDate": "2027-02-04",
+    "availabilityText": "Gratis middagprogramma op 4 februari 2027 van 12.00 tot 16.30 uur in Gooiland, Emmastraat 2 in Hilversum. De agenda van SURF reserveert tijd tot 17.00 uur.",
+    "eligibility": "Voor onder meer managers, beleidsmakers, ICT-coördinatoren en kwaliteitsmedewerkers in onderwijs en onderzoek. Geen voorkennis nodig. Aanmelden kan ook zonder SURFconext.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 4 februari 2027 · Middagprogramma 12.00–16.30 uur · Gooiland, Hilversum · Vooraf aanmelden"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het middagprogramma bij SURF en meld je aan via Npuls",
+        "url": "https://www.surf.nl/agenda/ai-event-richting-verantwoorde-inzet-ai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De SURF-agenda bevestigt gratis deelname, doelgroep en locatie. Het beschreven middagprogramma eindigt om 16.30 uur, het agendablok om 17.00 uur. Npuls biedt inschrijving zonder instellingslogin. De eerdere oproep voor sprekers betrof een andere taak.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "congres",
+      "AI-event",
+      "AI-beleid",
+      "verantwoord AI-gebruik",
+      "leiderschap",
+      "governance",
+      "verantwoordelijkheid",
+      "Hilversum",
+      "onderzoeksinstellingen"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De SURF-agenda bevestigt gratis deelname, doelgroep en locatie. Het beschreven middagprogramma eindigt om 16.30 uur, het agendablok om 17.00 uur. Npuls biedt inschrijving zonder instellingslogin. De eerdere oproep voor sprekers betrof een andere taak."
+      }
+    ]
   }
 ]
