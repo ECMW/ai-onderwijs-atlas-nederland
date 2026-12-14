@@ -11,7 +11,7 @@ function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now =
   navigator = {}, status = 'ready', blocked = false, embedded = false, prerendering = false,
   directory = false, directoryLinks = [], records = [], empty = false, visibilityState = 'visible', referrer = 'https://private.example/?secret=PRIVATE',
   navigation = {type:'navigate',loadEventStart:500}, fetchSupported = true, detail = null, hits = false,
-  footerDisclosure = true, material = null } = {}) {
+  footerDisclosure = true, material = null, assessmentGuide = null } = {}) {
   const requests = [], notices = [], listeners = [];
   const dom = {directory,empty,detail,hits};
   let time = Date.parse(now);
@@ -37,6 +37,7 @@ function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now =
           notices.push(item);
         }};
         if (selector === 'main[data-atlas-lesson-directory]') return dom.directory && {};
+        if (selector === 'main [data-assessment-guide]') return assessmentGuide;
         if (selector === 'main[data-atlas-public-material]') return material;
         if (selector === '[data-atlas-search-hits]') return dom.hits ? {} : null;
         if (selector === '[data-atlas-material-detail]') return dom.detail;
@@ -461,4 +462,21 @@ test('the lesson guide compares document loads with its verified source activati
   const app = run({now:pilot,href:'https://aionderwijsatlas.nl/lesmateriaal/',directory:true,directoryLinks:[link]});
   selectLink(app,{...link}); selectLink(app,link); selectLink(app,link);
   assert.deepEqual(app.events().filter(name=>name.startsWith('route-')),['route-lesgids-bekeken','route-lesgids-bron-gekozen']);
+});
+
+
+test('the assessment guide counts fresh openings and a single direct maker choice after the earlier pilot', () => {
+  const href = 'https://aionderwijsatlas.nl/thema/ai-en-toetsing/';
+  const maker = {href:'https://example.org/toets'};
+  const assessmentGuide = {querySelectorAll:() => [maker]};
+  const app = run({href:href+'?secret=PRIVATE', assessmentGuide, status:null});
+  const click = link => app.fire('click',{button:0,isTrusted:true,target:{closest:()=>link}});
+  click({href:'https://aionderwijsatlas.nl/aanbod/test/'});
+  assert.deepEqual(app.events(), ['gids-toetsing-open']);
+  click(maker);
+  click(maker);
+  assert.deepEqual(app.events(), ['gids-toetsing-open','gids-toetsing-bron']);
+  assert.ok(app.requests.every(request => !/PRIVATE|example\.org/.test(request.url)));
+  assert.deepEqual(run({href,assessmentGuide,navigation:{type:'reload'}}).events(), []);
+  assert.equal(run({href:href+'?atlas-no-count=1',assessmentGuide}).requests.length, 0);
 });

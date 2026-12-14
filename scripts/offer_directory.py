@@ -215,7 +215,7 @@ def share_material(identifier):
 
 
 def render_page(template, title, description, canonical, content, schema_type, sources=(), material_id=None,
-                *, sector_guide=False):
+                *, sector_guide=False, site_title="AI & Onderwijs Atlas Nederland"):
     schema = {"@context": "https://schema.org", "@type": schema_type, "url": canonical,
               "name": title, "description": description, "inLanguage": "nl"}
     if sources:
@@ -225,14 +225,19 @@ def render_page(template, title, description, canonical, content, schema_type, s
         marker = f' data-atlas-public-material="{escape(material_id)}" data-atlas-material-title="{escape(title)}"'
     return template.substitute(
         title=escape(title), description=escape(description), canonical=escape(canonical), content=content,
-        material_marker=marker,
+        material_marker=marker, site_title=escape(site_title),
         schema=json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
     )
 
 
-def write_sitemap(site, projection, sector_codes=()):
+ASSESSMENT_PATH = "thema/ai-en-toetsing/"
+
+
+def write_sitemap(site, projection, sector_codes=(), assessment_guide=False):
     urls = ["", "lesmateriaal/", "aanbod/"]
     urls.extend(f"lesmateriaal/{code.lower()}/" for code in sector_codes)
+    if assessment_guide:
+        urls.append(ASSESSMENT_PATH)
     for key in projection.get("worksheets", {}):
         slug = key.removeprefix("werkblad-")
         if not key.startswith("werkblad-") or not SLUG.fullmatch(slug):
@@ -303,6 +308,35 @@ def write_sector_guides(site, records, worksheets, template):
     return sector_codes
 
 
+def write_assessment_guide(site, records_by_id, template, body):
+    title = "Keuzegids AI en toetsing: welke bron past bij jouw vraag?"
+    description = ("Twijfel je over AI bij opdrachten of tentamens? Vergelijk drie Nederlandse "
+                   "handreikingen voor toetsafspraken, toetsontwerp en opleidingsbeleid.")
+    choices = {
+        "waaier": ("ai-waaier-voor-toetsen", "Open de AI-waaier bij Npuls"),
+        "toolkit": ("toolkit-ai-in-je-toetsontwerp", "Open de toolkit op SURF Communities"),
+        "visie": ("visie-op-toetsing-examinering-en-ai-en-handreikingen", "Open de visie en handreikingen bij Npuls"),
+    }
+    links, citations = {}, []
+    for key, (identifier, action) in choices.items():
+        record = records_by_id.get(identifier)
+        sources = official_sources(record) if record else []
+        if not sources or record.get("status") == "archived":
+            links[key] = "Deze bron is momenteel niet beschikbaar via de Atlas."
+            continue
+        url = sources[0]["url"]
+        citations.append(url)
+        links[key] = (f'<a data-assessment-source href="{escape(url)}">{action}</a> · '
+                      f'<a href="../../aanbod/{identifier}/">Bekijk de Atlas-kaart '
+                      f'voor {escape(record["title"])}</a>')
+    content = Template(body.read_text(encoding="utf-8")).substitute(title=escape(title), **links)
+    path = site / ASSESSMENT_PATH / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_page(template, title, description, BASE_URL + ASSESSMENT_PATH,
+                                content, "CollectionPage", citations, site_title="AI & Onderwijs Atlas"),
+                    encoding="utf-8")
+
+
 def generate_offer_directory(root: Path, site: Path) -> None:
     projection = read_public_projection(root)
     records = projection["records"]
@@ -349,7 +383,10 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     worksheets = projection.get("worksheets", {})
     sector_template = page_template("../..", root / "lesmateriaal/po", sector_guide=True)
     sector_codes = write_sector_guides(site, records, worksheets, sector_template)
-    write_sitemap(site, projection, sector_codes)
+    assessment_body = root / "scripts/assessment_guide.html"
+    if assessment_body.is_file():
+        write_assessment_guide(site, by_id, sector_template, assessment_body)
+    write_sitemap(site, projection, sector_codes, assessment_body.is_file())
     # Rebuilding in place must also withdraw a page once its public record disappears.
     current = {record["id"] for record in records}
     for page in directory.glob("*/index.html"):

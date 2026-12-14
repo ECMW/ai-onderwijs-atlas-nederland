@@ -145,6 +145,16 @@ class OfferDirectoryTests(unittest.TestCase):
             self.assertEqual({link[:-1] for link in index.links if link.endswith("/") and not link.startswith("../")}, ids)
             self.assertEqual({p.parent.name for p in directory.glob("*/index.html")}, ids)
             expected = {BASE_URL, index.canonical, BASE_URL + "lesmateriaal/"}
+            theme = Page(site / "thema/ai-en-toetsing/index.html")
+            self.assertEqual(theme.canonical, BASE_URL + "thema/ai-en-toetsing/")
+            self.assertEqual(theme.open_graph["og:url"], theme.canonical)
+            self.assertEqual(theme.scripts, ["../../analytics.js"])
+            expected.add(theme.canonical)
+            for identifier in ("ai-waaier-voor-toetsen", "toolkit-ai-in-je-toetsontwerp",
+                               "visie-op-toetsing-examinering-en-ai-en-handreikingen"):
+                record = next(r for r in projection["records"] if r["id"] == identifier)
+                self.assertIn(f"../../aanbod/{identifier}/", theme.links)
+                self.assertIn(record["sourceUrls"][0]["url"], theme.links)
             generate_lesson_directory(ROOT, site / "lesmateriaal/index.html")
             guide = Page(site / "lesmateriaal/index.html")
             for code in ("PO", "VO", "MBO", "HBO", "WO"):

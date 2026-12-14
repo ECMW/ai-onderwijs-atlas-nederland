@@ -518,3 +518,13 @@ Vervolgens staat de reis van docent naar leerlingblad bovenaan. Open één VO-le
 **Extra toetsproef vóór de tweede merge.** Bij wisselen van ‘AI mag feedback geven’ naar ‘Zelfstandig uitwerken’ kon een docent een opdracht kopiëren die tegelijk om AI-feedback vroeg en zelfstandig werken voorschreef. De tool bewaart de eigen tekst en vraagt de docent nu de samenhang te controleren voordat de kopieerknop terugkomt. Dit geldt bij wisselen via het formulier en via de vergelijking zodra eigen bewijs, beoordelingscriteria of afspraken voor werken zonder AI zijn ingevuld. Herladen behoudt de openstaande controle. In Edge en Firefox zijn een rolwissel, controleren en kopiëren opnieuw beproefd bij schermbreedtes van 320 en 1280 pixels. De docent beoordeelt zelf of de uiteindelijke opdracht bij het leerdoel past.
 
 **Vervolg.** Herhaal na publicatie dezelfde route vanaf het openbare domein. De gebruiksproef toont aan dat een docent een complete opdracht kan maken. Of docenten de spotlight opmerken, de opdracht uitreiken en hun leerdoel er beter mee beoordelen, vraagt om bewijs uit de praktijk. Een vrijwillig gedeeld, geanonimiseerd voor-en-na-voorbeeld kan de volgende inhoudelijke verbetering sturen.
+
+## 14 december 2026 — Keuzegids AI en toetsing
+
+Een docent of examencommissie wil bij één toets beslissen of een afspraak met studenten, een aanpassing aan het ontwerp of afstemming binnen de opleiding nodig is. Op de startpagina en in de Praktijkgids was voor deze drie bronkeuzes samen geen vaste pagina te vinden. Dat is in de browser getoetst. Hoe vaak mensen hiernaar zoeken, is nog een aanname.
+
+De [keuzegids AI en toetsing](https://aionderwijsatlas.nl/thema/ai-en-toetsing/) koppelt de vragen aan de AI-waaier van Npuls, de hbo-toolkit van De Haagse Hogeschool en de visie met vier handreikingen van Npuls. De pagina gebruikt de officiële adressen uit de publieke Atlas-projectie. De vervallen landingspagina van de waaier is via [gegevenscorrectie #314](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/314) hersteld. De gids introduceert geen eigen toetsregels.
+
+De route vanaf de startpagina en de Praktijkgids is vóór en na vergeleken op 320, 390 en 1280 pixels. De tabelnavigatie, toetsenbordbediening, drie Atlas-kaarten, sectorfilters, smalle weergave en afdruk zijn beproefd in Edge. De gids en de links naar de makers werken zonder JavaScript.
+
+Vergelijk na vier weken voor het vaste gidsadres de vertoningen en klikken in Search Console met de geaggregeerde gidsopeningen en rechtstreekse bronkeuzes. Uitblijvende vertoningen laten de vraag nog open. Bij vertoningen zonder klikken verdient de titel aandacht, bij bezoeken zonder bronkeuze de keuzehulp. De telling geeft geen uitsluitsel over gebruik in een les of vergadering.
