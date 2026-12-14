@@ -39929,12 +39929,12 @@
       "AI-geletterdheid",
       "Curriculumontwikkeling"
     ],
-    "status": "open_call",
-    "availabilityText": "Indienen van 14 oktober tot 14 december 2026 om 17.00 uur Nederlandse tijd.",
+    "status": "closed_call",
+    "availabilityText": "De aanvraagdeadline van 14 december 2026 om 17.00 uur Nederlandse tijd is verstreken. De organisator kondigt de uitslag aan op 12 februari 2027 en de start van geselecteerde projecten op 1 april 2027.",
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-10-14",
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -39967,7 +39967,7 @@
       "Bedrijven",
       "Consortia"
     ],
-    "callStatus": "open",
+    "callStatus": "closed",
     "recurrence": null,
     "language": [
       "en"
@@ -39991,10 +39991,16 @@
         "date": "2026-12-13",
         "type": "updated",
         "summary": "De officiële oproeppagina opnieuw gecontroleerd: de ronde staat open tot 14 december 2026 en doelgroep, consortiumvoorwaarden en maximumbedrag zijn ongewijzigd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De ronde na het officiële sluitingstijdstip op gesloten gezet; uitslagdatum en geplande projectstart bij de organisator gecontroleerd."
       }
     ],
     "applicationDeadlineAt": "2026-12-14T17:00:00+01:00",
-    "verificationMethod": "agent_primary_source_review"
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële oproeppagina is na het vastgelegde sluitingstijdstip opnieuw geopend. De paginatitel vermeldt nog 'Now Open', maar dezelfde primaire pagina bevestigt de deadline van 14 december 2026; het officiële oproepdocument specificeert 17.00 uur CET. De Atlas volgt daarom de verstreken deadline en markeert de ronde als gesloten."
   },
   {
     "id": "erasmus-teacher-academies-2027",
