@@ -51322,5 +51322,229 @@
         "summary": "Next Level MBO bevestigt datum, locatie en het congresbedrag exclusief btw. Het dagprogramma vermeldt twee keuzerondes van een uur. Het inschrijfformulier biedt beide AI-sessies in beide rondes aan met beperkte capaciteit."
       }
     ]
+  },
+  {
+    "id": "kpc-chatgpt-copilot-docenten-utrecht-2027",
+    "title": "Workshop ChatGPT en Copilot voor docenten",
+    "providerName": "KPC Groep",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Workshop",
+    "organizationIds": [],
+    "description": "Leraren vergelijken AI-uitvoer met ander materiaal en oefenen met het stellen van gerichte vragen aan ChatGPT en Copilot. In kleine groepen werken zij aan een presentatie, quiz of opdracht voor hun leerlingen. Er is ruimte voor vragen over privacy en ethiek.",
+    "purpose": "Oefenen met lesvoorbereiding en zelf beoordelen welke AI-uitvoer past bij de eigen leerlingen.",
+    "audiences": [
+      "Leraren",
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-03",
+    "endDate": "2027-03-03",
+    "availabilityText": "Op 3 maart 2027 van 13.30 tot circa 16.30 uur in Utrecht. Inschrijven via het formulier op de workshoppagina. De groep telt maximaal tien deelnemers.",
+    "eligibility": "Onder meer voor leraren in het primair en voortgezet onderwijs, inclusief het vmbo. De organisator noemt ook speciaal onderwijs, praktijkonderwijs en beroepsonderwijs.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 345 · 3 maart 2027 · 13.30 tot circa 16.30 uur · Utrecht · Maximaal 10 deelnemers"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de workshop en het inschrijfformulier bij KPC Groep",
+        "url": "https://www.kpcgroep.nl/opleidingen/opleidingsagenda/workshop-chatgpt-en-copilot-voor-docenten/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De opleidingsagenda en de workshoppagina bevestigen de datum. KPC Groep vermeldt de doelgroepen, de prijs, de locatie en een indicatieve eindtijd. De algemene aanduiding beroepsonderwijs is niet vertaald naar extra sectorfilters.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "ChatGPT",
+      "Copilot",
+      "lesvoorbereiding",
+      "quiz maken",
+      "werkvormen",
+      "toetsen maken",
+      "Utrecht",
+      "workshop",
+      "vmbo",
+      "praktijkonderwijs"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De opleidingsagenda en de workshoppagina bevestigen de datum. KPC Groep vermeldt de doelgroepen, de prijs, de locatie en een indicatieve eindtijd. De algemene aanduiding beroepsonderwijs is niet vertaald naar extra sectorfilters."
+      }
+    ]
+  },
+  {
+    "id": "cps-ai-in-de-les-amersfoort-2027",
+    "title": "AI in de les: grijp die kans!",
+    "providerName": "CPS",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Studiedag",
+    "organizationIds": [],
+    "description": "Leerkrachten uit de bovenbouw van het po en docenten in het vo en mbo oefenen met het maken van opdrachten op verschillende niveaus. De training gaat ook over formatief handelen, feedback en het begeleiden van leerlingen bij AI-gebruik.",
+    "purpose": "Een les voorbereiden waarin leerlingen op verschillende niveaus aan de slag kunnen.",
+    "audiences": [
+      "Leraren",
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-04-01",
+    "endDate": "2027-04-01",
+    "availabilityText": "Op 1 april 2027 van 10.00 tot 15.30 uur bij CPS in Amersfoort. Voor het aanmelden is een CPS-account nodig.",
+    "eligibility": "Voor de bovenbouw van het primair onderwijs, voortgezet onderwijs en mbo. CPS rekent € 470 per deelnemer.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 470 p.p. · 1 april 2027 · 10.00–15.30 uur · CPS, Amersfoort · Bovenbouw po, vo en mbo · CPS-account nodig"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de studiedag en de aanmeldroute bij CPS",
+        "url": "https://www.cps.nl/academie-detail/3594/ai-in-de-les-grijp-die-kans",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de locatie van de training in Amersfoort",
+        "url": "https://www.cps.nl/academie-detail/3594/ai-in-de-les-grijp-die-kans/location",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "CPS bevestigt de datum, tijden, doelgroep, locatie en het deelnemerstarief. De inschrijving leidt naar een inlogpagina. Het gebruik van gratis hulpmiddelen tijdens de training staat los van de deelnamekosten.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "bovenbouw",
+      "differentiëren",
+      "differentiatie",
+      "opdrachten op niveau",
+      "lesvoorbereiding",
+      "formatief handelen",
+      "feedback",
+      "Amersfoort",
+      "studiedag"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "CPS bevestigt de datum, tijden, doelgroep, locatie en het deelnemerstarief. De inschrijving leidt naar een inlogpagina. Het gebruik van gratis hulpmiddelen tijdens de training staat los van de deelnamekosten."
+      }
+    ]
+  },
+  {
+    "id": "medilex-fraude-examinering-mbo-2027",
+    "title": "Fraude en examinering in het mbo",
+    "providerName": "Medilex Onderwijs",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Congres",
+    "organizationIds": [],
+    "description": "Het congres gaat over betrouwbare examinering in het mbo. Twee programmaonderdelen behandelen ook AI. Om 13.30 uur bespreken deelnemers hoe AI het maken van opdrachten verandert en welke toetsvormen nog passen. Vanaf 15.05 uur gaat het onder meer over de rol van de examencommissie bij AI en integriteitsvragen.",
+    "purpose": "Nagaan welke risico’s bij een toetsvorm horen en waar de examencommissie op kan letten.",
+    "audiences": [
+      "Docenten",
+      "Examencommissies",
+      "Toetsdeskundigen"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Beleid en governance"
+    ],
+    "status": "planned",
+    "startDate": "2027-04-22",
+    "endDate": "2027-04-22",
+    "availabilityText": "Op 22 april 2027 in het Carlton President in Utrecht. Ontvangst vanaf 09.00 uur. De inschrijving en de prijs gelden voor de hele congresdag.",
+    "eligibility": "Onder meer voor mbo-docenten met een examinerende rol en leden van examencommissies. Het standaardtarief is € 500 per persoon, vrijgesteld van btw.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 500 p.p. voor het congres · 22 april 2027 · 09.30–16.15 uur · Carlton President, Utrecht · AI komt in de middag aan bod"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het congresprogramma en de inschrijving bij Medilex Onderwijs",
+        "url": "https://www.medilexonderwijs.nl/aanbod/fraude-en-examinering-in-het-mbo-22-apr-2027/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Medilex bevestigt plaats, datum, tarief en doelgroep. Het middagprogramma noemt AI bij toetsing en kwaliteitsborging. Het inschrijfformulier bevestigt de tijden en het bedrag voor de congresdag.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "examencommissie",
+      "mbo",
+      "fraude",
+      "examinering",
+      "integriteit",
+      "beoordelen",
+      "toetsvormen",
+      "toetskwaliteit",
+      "Utrecht",
+      "congres"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Medilex bevestigt plaats, datum, tarief en doelgroep. Het middagprogramma noemt AI bij toetsing en kwaliteitsborging. Het inschrijfformulier bevestigt de tijden en het bedrag voor de congresdag."
+      }
+    ]
   }
 ]
