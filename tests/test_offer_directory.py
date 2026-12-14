@@ -23,14 +23,20 @@ class Page(HTMLParser):
         self.headings = []
         self.scripts = []
         self.share_urls = []
+        self.choice_cards = []
+        self.in_choices = False
         self.open_graph = {}
         self.active = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
+        if tag == "table" and fields.get("class") == "assessment-choices":
+            self.in_choices = True
         if tag == "a" and "href" in fields:
             self.links.append(fields["href"])
+            if self.in_choices and "data-assessment-card" in fields:
+                self.choice_cards.append((fields["data-assessment-card"], fields["href"]))
         elif tag == "link" and fields.get("rel") == "canonical":
             self.canonical = fields["href"]
         elif tag == "script":
@@ -48,6 +54,8 @@ class Page(HTMLParser):
             self.active = self.headings
 
     def handle_endtag(self, tag):
+        if tag == "table":
+            self.in_choices = False
         if tag in ("h1", "script"):
             self.active = None
 
@@ -151,10 +159,12 @@ class OfferDirectoryTests(unittest.TestCase):
             self.assertEqual(theme.scripts, ["../../material-share.js", "../../analytics.js"])
             self.assertEqual(theme.share_urls, [theme.canonical])
             expected.add(theme.canonical)
-            for identifier in ("ai-waaier-voor-toetsen", "toolkit-ai-in-je-toetsontwerp",
-                               "visie-op-toetsing-examinering-en-ai-en-handreikingen"):
+            choices = [("waaier", "ai-waaier-voor-toetsen"), ("toolkit", "toolkit-ai-in-je-toetsontwerp"),
+                       ("visie", "visie-op-toetsing-examinering-en-ai-en-handreikingen")]
+            self.assertEqual(theme.choice_cards, [(key, f"../../aanbod/{item}/") for key, item in choices])
+            for _, identifier in choices:
                 record = next(r for r in projection["records"] if r["id"] == identifier)
-                self.assertIn(f"../../aanbod/{identifier}/", theme.links)
+                self.assertEqual(theme.links.count(f"../../aanbod/{identifier}/"), 2)
                 self.assertIn(record["sourceUrls"][0]["url"], theme.links)
             generate_lesson_directory(ROOT, site / "lesmateriaal/index.html")
             guide = Page(site / "lesmateriaal/index.html")
@@ -219,8 +229,8 @@ class OfferDirectoryTests(unittest.TestCase):
             site = root / "site"
             (root / "scripts").mkdir()
             (root / "data").mkdir()
-            for name in ("scripts/offer_page.html", "platform.css", "brand.css", "offer-directory.css",
-                         "analytics.js", "material-share.js"):
+            for name in ("scripts/offer_page.html", "scripts/assessment_guide.html", "platform.css", "brand.css",
+                         "offer-directory.css", "analytics.js", "material-share.js"):
                 shutil.copyfile(ROOT / name, root / name)
             record = {"id": "proef", "title": "A & B <test>", "description": '</script><b>"test"</b>',
                       "sourceUrls": [{"sourceType": "official", "url": "https://www.example.org/?a=1&b=2", "label": "A & B"},
@@ -231,6 +241,12 @@ class OfferDirectoryTests(unittest.TestCase):
                     "window.ATLAS_RECORDS=" + json.dumps({"records": records}) + ";", encoding="utf-8")
                 generate_offer_directory(root, site)
 
+            with self.assertRaisesRegex(ValueError, "Geen openbare officiële bron"):
+                project([dict(record, id="toolkit-ai-in-je-toetsontwerp", sourceUrls=[])])
+            project([dict(record, id="ai-waaier-voor-toetsen", status="archived")])
+            unavailable = Page(site / "thema/ai-en-toetsing/index.html")
+            self.assertEqual(unavailable.choice_cards, [])
+            self.assertFalse(any("../../aanbod/" in link for link in unavailable.links))
             project([record])
             page_path = site / "aanbod/proef/index.html"
             page = Page(page_path)

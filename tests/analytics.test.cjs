@@ -470,7 +470,8 @@ test('the assessment guide counts fresh openings and a single direct maker choic
   const maker = {href:'https://example.org/toets'};
   const cards = ['waaier','toolkit','visie'].map(key =>
     ({href:'https://aionderwijsatlas.nl/aanbod/'+key+'/', dataset:{assessmentCard:key}}));
-  const assessmentGuide = {querySelectorAll:selector => selector === 'a[data-assessment-card]' ? cards : [maker]};
+  const detailCards = cards.map(card => ({...card}));
+  const assessmentGuide = {querySelectorAll:selector => selector === 'a[data-assessment-card]' ? [...cards, ...detailCards] : [maker]};
   const app = run({href:href+'?secret=PRIVATE', assessmentGuide, status:null});
   const click = link => app.fire('click',{button:0,isTrusted:true,target:{closest:()=>link}});
   click({href:'https://aionderwijsatlas.nl/aanbod/test/'});
@@ -478,13 +479,14 @@ test('the assessment guide counts fresh openings and a single direct maker choic
   click(maker);
   click(maker);
   assert.deepEqual(app.events(), ['gids-toetsing-open','gids-toetsing-bron']);
-  for (const card of cards) {
+  for (const card of [...cards, ...detailCards]) {
     const tagged = run({href:href+'?via=linkedin',assessmentGuide});
     const clickCard = (link, attrs={}) => tagged.fire('click',{button:0,isTrusted:true,target:{closest:()=>link},...attrs});
     clickCard(card, {isTrusted:false});
     clickCard(card, {defaultPrevented:true});
     assert.deepEqual(tagged.events(), ['gids-toetsing-open','gids-toetsing-linkedin-open']);
     clickCard(card);
+    clickCard(detailCards[1]);
     clickCard(cards[0]);
     clickCard(maker);
     assert.deepEqual(tagged.events(), ['gids-toetsing-open','gids-toetsing-linkedin-open',
