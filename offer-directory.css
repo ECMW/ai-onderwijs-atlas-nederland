@@ -18,3 +18,11 @@
 @media (max-width: 36rem) {
   .offer-directory .offer-application div { grid-template-columns: 1fr; }
 }
+
+.assessment-choices { width: 100%; max-width: 62rem; border-collapse: collapse; }
+.assessment-choices th, .assessment-choices td { padding: .7rem .6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.assessment-choices thead { background: var(--surface-soft, #f3f4ef); }
+@media (max-width: 36rem) {
+  .assessment-choices { table-layout: fixed; }
+  .assessment-choices th, .assessment-choices td { padding: .5rem .3rem; hyphens: auto; }
+}

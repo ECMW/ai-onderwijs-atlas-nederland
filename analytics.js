@@ -13,7 +13,10 @@
   const materialPath = root + 'aanbod/' + materialId + '/';
   const materialPage = root && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(materialId || '') &&
     [materialPath, materialPath + 'index.html'].includes(location.pathname);
-  if (!root || (!materialPage && !directory && ![root, root + 'index.html'].includes(location.pathname))) return;
+  const guidePath = root + 'thema/ai-en-toetsing/';
+  const assessmentGuide = root && [guidePath, guidePath + 'index.html'].includes(location.pathname) &&
+    document.querySelector('main [data-assessment-guide]');
+  if (!root || (!assessmentGuide && !materialPage && !directory && ![root, root + 'index.html'].includes(location.pathname))) return;
 
   const pilotStart = Date.parse('2026-11-22T00:00:00+01:00');
   const pilotEnd = Date.parse('2026-12-20T00:00:00+01:00');
@@ -43,7 +46,7 @@
     'ris-download': ['gebruik-literatuurlijst', 'Gebruik · download literatuurlijst gestart'],
     'search-empty': ['gebruik-zoeken-zonder-resultaat', 'Gebruik · zoeken zonder resultaat']
   };
-  const ready = () => materialPage || (directory ? Boolean(document.querySelector('main[data-atlas-lesson-directory]')) :
+  const ready = () => assessmentGuide || materialPage || (directory ? Boolean(document.querySelector('main[data-atlas-lesson-directory]')) :
     window.ATLAS_STARTUP?.status === 'ready');
   const allowed = () => ready() && document.visibilityState === 'visible' && !document.prerendering &&
     window.self === window.top && typeof window.fetch === 'function' && !navigator.webdriver &&
@@ -88,22 +91,26 @@
       event('materiaalbezoek-', 'Materiaalpagina geopend');
       if (channel) event('deel-' + channel + '-open-', 'Gedeeld materiaal geopend');
     }
-    // Keep only the maker links rendered for this public record at load time.
-    const sources = new Map(Array.from(material.querySelectorAll('a[data-material-source]'), a => [a, a.href]));
     let activeChannel = channel;
-    let sourceCounted = false;
     window.addEventListener('pagehide', () => { activeChannel = null; }, {once:true});
+    onFirstSource(material.querySelectorAll('a[data-material-source]'), () => {
+      if (activeChannel) event('deel-' + activeChannel + '-bron-', 'Bron bij de maker geopend');
+      if (withinPilot()) {
+        send({p:'gebruik-lesmateriaal-open', t:'Gebruik · lesmateriaalbron geopend', e:'1'});
+        if (validMaterialTitle(title)) event('materiaal-', title);
+      }
+    });
+  }
+  function onFirstSource(links, onChoose) {
+    const sources = new Map(Array.from(links, link => [link, link.href]));
+    let sourceCounted = false;
     function chooseSource(action) {
       if (sourceCounted || !action.isTrusted || action.defaultPrevented || !allowed() ||
           (action.type === 'auxclick' ? action.button !== 1 : action.button !== 0)) return;
       const link = action.target.closest?.('a');
       if (!link || !sources.has(link) || sources.get(link) !== link.href) return;
       sourceCounted = true;
-      if (activeChannel) event('deel-' + activeChannel + '-bron-', 'Bron bij de maker geopend');
-      if (withinPilot()) {
-        send({p:'gebruik-lesmateriaal-open', t:'Gebruik · lesmateriaalbron geopend', e:'1'});
-        if (validMaterialTitle(title)) event('materiaal-', title);
-      }
+      onChoose();
     }
     window.addEventListener('click', chooseSource);
     window.addEventListener('auxclick', chooseSource);
@@ -117,9 +124,10 @@
     const notice = document.createElement('p');
     notice.textContent = 'Deze Atlas telt bezoeken met GoatCounter, zonder cookies. ' +
       (materialPage ? 'Bij materiaalpagina’s tellen de openbare materiaalcode en, als die herkenbaar is, LinkedIn of WhatsApp mee. Ook tellen we of vanuit zo’n deellink een bron bij de maker wordt geopend. ' : '') +
+      (assessmentGuide ? 'Voor de keuzegids AI en toetsing tellen we het openen van de gids en de eerste rechtstreekse klik op een bron bij de maker. ' : '') +
       (updateLink ? 'Bij de gedeelde LinkedIn-updatelink tellen we ook een opening en hoogstens één bronkeuze, bezoek aan de lesgids of gestarte bibliografiedownload binnen dit document. ' : '') +
       (withinPilot() && materialPage ? 'Tot en met 19 december 2026 tellen ook de globale herkomst en de titel van het gekozen materiaal mee. ' : '') +
-      (withinPilot() && !materialPage ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
+      (withinPilot() && !materialPage && !assessmentGuide ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
       'Zoektermen, filterwaarden, bronadressen en verwijzende websites worden niet meegestuurd. GoatCounter verwerkt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen.';
     const link = document.createElement('a');
     link.href = 'https://www.goatcounter.com/help/privacy';
@@ -132,6 +140,14 @@
     send({p:atlasPath, t:'AI & Onderwijs Atlas Nederland'});
     const navigation = window.performance?.getEntriesByType?.('navigation')?.[0];
     const freshNavigation = navigation?.type === 'navigate' && !navigation.activationStart;
+    if (assessmentGuide) {
+      if (freshNavigation) {
+        send({p:'gids-toetsing-open', t:'Keuzegids AI en toetsing geopend', e:'1'});
+        onFirstSource(assessmentGuide.querySelectorAll('a[data-assessment-source]'), () =>
+          send({p:'gids-toetsing-bron', t:'Bron uit keuzegids AI en toetsing gekozen', e:'1'}));
+      }
+      return;
+    }
     if (materialPage) {
       countMaterial(freshNavigation);
       if (withinPilot() && freshNavigation) {
@@ -266,7 +282,7 @@
     emptySearch();
   }
   function start() {
-    if (materialPage && document.visibilityState === 'hidden') {
+    if ((materialPage || assessmentGuide) && document.visibilityState === 'hidden') {
       // A shared page can finish loading in a background tab.
       const onVisible = () => {
         if (document.visibilityState !== 'visible') return;
