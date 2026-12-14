@@ -1,5 +1,11 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Een AI-toepassing met betrokkenen beoordelen
+
+Een projectleider die met gebruikers wil bespreken wat er aan een AI-systeem moet veranderen, kan het [workshopcanvas van TNO](https://aionderwijsatlas.nl/aanbod/tno-elsa-in-a-box/) gebruiken. De methode ontbrak in het aanbod. Een directe verwijzing naar het oorspronkelijke canvas bespaart de lezer het doorzoeken van de publicatie en houdt de werkvorm bij de maker.
+
+In de browser leidden ‘TNO ethiek’ en ‘ELSA in a Box’ op 390 en 1280 pixels naar de kaart. De vaste materiaalpagina, het toetsenbord, de bronlinks en de licentievermelding zijn gecontroleerd, ook bij een breedte van 320 pixels. Of een onderwijsteam met dit instrument tot uitvoerbare afspraken komt, is onbekend. Ga bij een volgende proef na of een projectleider zonder de naam ELSA te kennen een passend werkblad vindt en kan aanwijzen waar de groep vervolgacties vastlegt.
+
 ## 14 december 2026 · Waar kan ik mij als externe deelnemer nog aanmelden?
 
 In de browser gaf wo 36 momenten, waaronder vier volle bijeenkomsten. Ook tussen de elf gratis momenten stonden bijeenkomsten met toegang via een instelling. Een docent of onderzoeker van buiten de instelling moest per aanbieder uitzoeken of aanmelden mogelijk was. Eén extra keuze in de agenda combineert daarom openbare toegang met een gecontroleerde inschrijving. Zo blijven ook betaalde, publiek toegankelijke bijeenkomsten vindbaar.

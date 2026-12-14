@@ -2188,6 +2188,34 @@
       "atlas_record_ids": [
         "nko-peil-digitale-geletterdheid-2028-2029"
       ]
+    },
+    {
+      "source_id": "tno-elsa-in-a-box-2026",
+      "title": "ELSA in a Box: A practical method to integrate Ethical, Legal, and Societal Aspects in the development and deployment of AI systems",
+      "author_or_organisation": "Marc Steen (TNO)",
+      "publication_date": "2026",
+      "url_or_doi": "https://repository.tno.nl/SingleDoc?docId=87099",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Publieke waarden en ethiek",
+        "Beleid en governance",
+        "Implementatie en adoptie"
+      ],
+      "jurisdiction": "Nederland, onderzoek en innovatie rond AI in de publieke veiligheid",
+      "claims_supported": [
+        "TNO beschrijft een workshop rond één toepassing met doorgaans 5 tot 8 deelnemers per groep en een duur van 1 tot 3 uur.",
+        "Het canvas ordent ethische, juridische, maatschappelijke en technische vragen en biedt ruimte voor bevindingen, vragen en acties."
+      ],
+      "reliability_notes": "Officiële whitepaper van Marc Steen bij TNO. Pagina 10 beschrijft de werkwijze, bijlage A op pagina 12 bevat het canvas en pagina 14 vermeldt het onderzoeksproject AI-MAPS.",
+      "limitations": "De workshopduur is een indicatie per sessie. Er is geen vaste voorbereidingstijd gegeven. De toepassing bij feedback op studentenwerk is een voorbeeld van de Atlas. De publicatie geeft geen bewijs van effectiviteit in het onderwijs.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-14",
+      "status": "active",
+      "atlas_record_ids": [
+        "tno-elsa-in-a-box"
+      ]
     }
   ]
 }
