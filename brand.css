@@ -733,6 +733,14 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
   border-radius: .3rem; background: white; width: 100%; min-width: 0; min-height: 44px;
 }
 .agenda-controls button { min-height: 44px; }
+.agenda-controls .agenda-open {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: .65rem;
+  min-height: 44px; cursor: pointer; line-height: 1.35;
+}
+.agenda-open input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--brand-bluegray-deep); }
+.agenda-note, .agenda-checked { font-size: .94rem; }
+.agenda-note { margin: .75rem 0 0; }
+.agenda-checked { color: var(--brand-olive-deep); }
 .agenda-controls button:disabled { opacity: .6; cursor: default; }
 .agenda-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem .75rem; margin: .45rem 0; }
 .agenda-summary button { min-height: 44px; padding: 0; font: inherit; color: var(--brand-bluegray-deep); text-decoration: underline; text-underline-offset: .2em; background: none; border: 0; cursor: pointer; }

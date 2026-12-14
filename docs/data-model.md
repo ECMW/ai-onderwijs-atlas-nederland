@@ -90,6 +90,45 @@ Bij losse edities moeten alle datums uit `startDates` ook in `sessions` staan.
 Vervolgdata mogen erbij. De agenda gebruikt `sessions` met voorrang op
 `startDates` en `startDate`, zodat elk moment maar één keer verschijnt.
 
+### Voor iedereen toegankelijk en inschrijving open
+
+Controleer bij elke agendaronde eerst welke openbare inschrijvingen binnenkort
+verlopen. Bezoek de officiële editie en de aanmeldroute tot en met het openbare
+formulier, zonder iets te versturen. Leg alleen een bevestiging vast als de
+organisator alle geïnteresseerden verwelkomt en aanmelding voor die datum
+mogelijk is. Onderbouw beide punten in de broncontrole of wijzigingshistorie.
+Een onderwijsdoelgroep als inhoudelijke focus sluit andere bezoekers niet uit.
+Een verplichte instelling, functie, kwalificatie, uitnodiging of lidmaatschap
+doet dat wel. Een algemeen verkrijgbaar account of deelnameprijs mag, mits de
+voorwaarden op de kaart staan. Neem geen wachtlijsten, volle groepen, directe
+deelnamelinks zonder inschrijving of onbevestigde vervolgdata op in de selectie.
+
+Gebruik bij `registration_required` in `trainingDetails` het optionele veld
+`publicRegistration`. Voor een reeks met één gezamenlijke registratie kan dit
+er zo uitzien.
+
+```json
+{
+  "checkedOn": "2026-12-14",
+  "dates": ["2027-01-21", "2027-02-18", "2027-03-18"],
+  "validBefore": "2027-01-21"
+}
+```
+
+`dates` bevat alleen gecontroleerde agendadata in oplopende volgorde. Laat weg
+wat nog niet open is. `checkedOn` is de dag waarop zowel toegang als registratie
+is bevestigd. Een controle van alleen de link of kaart verlengt deze datum niet.
+`validBefore` is de eerste dag waarop de bevestiging vervalt, bijvoorbeeld de
+sluitingsdag of bij één gezamenlijk formulier de eerste bijeenkomst. Laat dit
+veld weg als er geen eerdere grens is. Dit is geen door de organisator
+gepubliceerde deadline. De selectie vervalt ook op de dag van de bijeenkomst
+zelf en na 14 kalenderdagen inclusief de controledag, gerekend in Nederland.
+
+Hercontroleer uiterlijk voor het verstrijken van die termijn. Werk bij een
+gewijzigde reeks datums en bewijs samen bij. Verwijder bij sluiting, twijfel of
+een wachtlijst de betreffende datum of het hele veld als er niets overblijft.
+De gewone agenda blijft onafhankelijk van deze bevestiging werken.
+
 ## Vakgebied
 
 `subjects` is een optionele lijst met Nederlandse vaknamen, bijvoorbeeld `["Biologie", "Wiskunde"]`.

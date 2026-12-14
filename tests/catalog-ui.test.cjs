@@ -78,6 +78,47 @@ test('agenda separates sessions, independent starts and individual meetings in D
   assert.equal(api.agendaHref('onbekend','<tag>'), '#agenda');
 });
 
+test('public registration requires current session-specific evidence, not free access or a form alone', () => {
+  const day = '2027-01-14', later = '2027-01-21', checkedOn = '2027-01-01';
+  const proof = {dates:[day], checkedOn};
+  const item = (id, evidence, changes = {}) => ({...record(id), recordType:'training', accessType:'registration_required',
+    costType:'free', startDate:day, lastVerified:checkedOn, trainingDetails:{publicRegistration:evidence}, ...changes});
+  const api = load([
+    item('no-evidence', undefined), item('no-form', proof, {accessType:'public'}),
+    item('internal', proof, {accessType:'restricted'}), item('link-only', proof, {verificationStatus:'recently_checked'}),
+    item('stale', {...proof,checkedOn:'2026-12-17'}), item('invalid', {...proof,checkedOn:'2026-12-32'}),
+    item('future', {...proof,checkedOn:'2027-01-12'}, {lastVerified:'2027-01-12'}),
+    item('moved', {...proof, dates:[later]}), item('deadline', {...proof,validBefore:'2027-01-04'}),
+    item('paid', proof, {costType:'paid'}), item('series', proof, {trainingDetails:{
+      publicRegistration:proof, sessions:[{date:day,label:'Open'}, {date:later,label:'Vervolg'}]}})
+  ]);
+  const open = (today,sector='',cost='') => api.agendaEntries(today,sector,cost,true);
+  const names = entries => Array.from(entries, e => e.record.id);
+  assert.deepEqual(names(open('2027-01-04')), ['paid','series']);
+  assert.deepEqual(names(open('2027-01-04','HBO','Gratis')), ['series']);
+  assert.deepEqual(names(open('2027-01-04','HBO','Betaald')), ['paid']);
+  assert.deepEqual(names(open('2027-01-04','VO')), []);
+  assert.ok(names(open('2027-01-03')).includes('deadline'));
+  assert.deepEqual(names(open(day)), []);
+  assert.equal(api.agendaEntries('2027-01-04').length, 12);
+  assert.equal(api.agendaHref('', '', true), '#agenda?open=1');
+  assert.equal(api.agendaHref('HBO','Gratis',true), '#agenda?sector=HBO&cost=Gratis&open=1');
+  assert.match(api.agendaList(open('2027-01-04'), '2027-01-04', true), /Inschrijving gecontroleerd/);
+  assert.match(api.agendaList([], day, true), /Wis de filters/);
+});
+
+test('a later record check cannot renew an expired registration or open follow-up dates', () => {
+  const proof = {checkedOn:'2027-01-01', dates:['2027-02-01','2027-03-03'], validBefore:'2027-02-01'};
+  const api = load([{...record('webinars'),recordType:'training',accessType:'registration_required',
+    trainingDetails:{startDates:proof.dates,publicRegistration:proof}}]);
+  const count = day => api.agendaEntries(day,'','',true).length;
+  assert.equal(count('2027-01-14'),2);
+  assert.equal(count('2027-01-15'),0);
+  proof.checkedOn = '2027-01-31';
+  assert.equal(count('2027-01-31'),2);
+  assert.equal(count('2027-02-01'),0);
+});
+
 test('agenda uses stated start times within a day and keeps unknown times last', () => {
   const entries = ['15.30–16.30 uur', '09:00 tot 10:00 uur', 'Prijs € 12.50', '11.00 uur'].map((participation, i) =>
     ({...record(String(i)), recordType:'training', legacyType:'Training', startDate:'2027-01-14', trainingDetails:{participation}}));
