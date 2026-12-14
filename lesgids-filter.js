@@ -210,7 +210,7 @@
     const params = new URLSearchParams(raw);
     for (const [key, field] of Object.entries(fields)) {
       if (choices.includes(field)) readChoice(field, params.get(key) || '');
-      else field.value = (params.get(key) || '').slice(0, field === subjects ? 512 : 160);
+      else field.value = (params.get(key) || '').slice(0, field === subjects ? window.AtlasSearch.SUBJECT_LIMIT : 160);
     }
     if (advancedFields.some(field => field.value.trim())) advanced.open = true;
     update();

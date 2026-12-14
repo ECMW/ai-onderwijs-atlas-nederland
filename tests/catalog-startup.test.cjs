@@ -316,6 +316,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const everySubject = open(base + '#selectie?' + new URLSearchParams({vak:allSubjects}));
   assert.equal(everySubject.form.querySelector('[data-filter-subject]').value, allSubjects);
   assert.equal(await everySubject.share(), everySubject.location.href);
+  const manySubjects = Array.from({length:80}, (_, i) => 'Vakgebied' + i).join(',');
+  const longSelection = open(base + '#selectie?' + new URLSearchParams({vak:manySubjects}));
+  assert.equal(longSelection.form.querySelector('[data-filter-subject]').value, manySubjects);
+  assert.equal(await longSelection.share(), longSelection.location.href);
+  assert.match(template, /maxlength="1024" data-filter-subject/);
   combined.reset();
   assert.deepEqual(combined.visible(), cases.map(row => row[0]));
   assert.ok(combined.form.querySelector('[data-filter-sector]').children.every(option => !option.value.includes(',')));

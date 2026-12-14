@@ -1,4 +1,10 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
+## 14 december 2026 · Gedeelde vakken en een zoekvraag met een groepsnummer
+
+Bij de proef met vier nieuwe lessen in [voorstel 329](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/329) kwam een po-docent die ‘beslisboom groep 4’ zocht zonder exacte treffer uit bij de suggestie ‘groep’. Het extra lesplan maakte ‘beslisboom’ minder zeldzaam. De zoekhulp laat een aanduiding als ‘groep 4’ nu buiten de keuze van één vervangend trefwoord. De docent kan zelf verbreden binnen po. De Atlas suggereert daarmee geen geschiktheid voor groep 4.
+
+Een gedeelde selectie van alle vakken uit die proef telde 514 tekens. Op 390 en 1280 pixels kwamen er vóór de aanpassing 512 terug en erna alle 514. De lesgids en de terugweg vanaf een kaart gebruiken nu dezelfde grens van 1024 tekens. De test bewaakt ook de bovengrens. Het is onbekend hoe vaak iemand zoveel vakken deelt. Behoud van de selectie en van het lesonderwerp vraagt hier weinig onderhoud en helpt bij verdere groei in alle sectoren. Herhaal de proef na opname van de lessen en controleer dan ook de stap naar de maker.
+
 ## 14 december 2026 · Afzonderlijke lessen in een pakket vinden
 
 Een mbo-docent zoekt een oefening om in negen minuten een waarneming te leren verwoorden voor een zorgverslag. De lesgids bevatte al een module van acht minuten over het controleren van de uitwerking. De oefening voor het inspreken heeft een eigen opdracht, bron en tijd. Een losse kaart maakt die stap vindbaar terwijl de tijd van de bestaande module gelijk blijft.

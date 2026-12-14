@@ -131,5 +131,6 @@
     const extra = normalize(context).split(' ');
     return groupsMatch(groups, text, token => main(token) || wordMatches(extra, token, false));
   }
-  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  // A shared selection can contain several comma-separated subjects.
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
 })();
