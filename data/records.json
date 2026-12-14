@@ -47885,5 +47885,81 @@
       }
     ],
     "notes": "Het practicum heet “Transcribing Audio and Video files with Automated Speech Recognition”. Daniela Schneider schreef het practicum en publiceerde het oefenbestand."
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "enai-responsible-decision-making-ai-toolkit",
+    "title": "Responsible Decision-Making with AI – toolkit voor K-12",
+    "providerName": "Centre for Academic Integrity in the UAE (ENAI)",
+    "subtype": "Printbare kaartenset, werkbladen, spellen en docentchecklists",
+    "description": "Toolkit met dertien korte hulpmiddelen waarmee leerlingen en docenten vooraf bepalen welke AI-hulp past, beweringen en bronnen controleren, een keuze uitleggen en verantwoordelijkheid houden voor het eindwerk. De uitgave bevat afdrukbare kaarten, fictieve AI-antwoorden, ethische dilemma's, een beoordelingsrubric, docentantwoorden en offline alternatieven.",
+    "purpose": "Leerlingen controleerbaar laten uitleggen wat zij zelf deden, wat AI deed, welk bewijs zij controleerden en waarom zij een antwoord behouden, verbeteren of verwerpen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Schoolleiders"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "availabilityText": "Gratis Engelstalige pdf van 64 pagina's, zonder account. De maker geeft per hulpmiddel een leeftijdsniveau en tijdsduur. Veel opdrachten gebruiken een fictief AI-antwoord of een papieren alternatief; een leerlingaccount of AI-tool is dan niet nodig.",
+    "sourceUrls": [
+      {
+        "label": "Toolkit, inhoudsoverzicht en online spellen bij ENAI",
+        "url": "https://www.academicintegrity.eu/wp/responsible-decision-making-with-ai-educator-toolkit/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Volledige toolkit (pdf)",
+        "url": "https://www.academicintegrity.eu/wp/wp-content/uploads/2026/12/Responsible-Decision-Making-with-AI-Educator-Toolkit-1.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "verantwoord beslissen",
+      "AI-bewering controleren",
+      "menselijke verantwoordelijkheid",
+      "besliskaarten",
+      "ethische dilemma's",
+      "offline werkvorm",
+      "academische integriteit"
+    ],
+    "license": "Geen open licentie aangetroffen; de uitgave vermeldt © 2026 Centre for Academic Integrity in the UAE.",
+    "verificationNote": "Officiële landingspagina en de volledige pdf gecontroleerd. De inhoudsmatrix, leerlingkaarten, uitgewerkte groep-6-wetenschapscasus, jongere-leerlingenwerkblad, docentantwoorden en debriefprompts zijn inhoudelijk en visueel bekeken. De pdf bevat 13 hulpmiddelen, vijf classroom innovations en papieren alternatieven. De exacte publicatiedag en ruimere hergebruikrechten zijn niet vermeld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Officiële landingspagina en volledige toolkit gecontroleerd; leeftijdspaden, uitvoerbare werkbladen, docentantwoorden, offline alternatieven en niet-aangetoonde open licentie vastgelegd."
+      }
+    ],
+    "notes": "De voorbeelden zijn ontwikkeld met docenten in de Verenigde Arabische Emiraten. De Atlas duidt PO en VO af uit de expliciete K-12- en grades 4-12-indeling; aanpassing aan Nederlandse schoolafspraken en taal blijft nodig."
   }
 ]
