@@ -35492,9 +35492,9 @@
       "Lesgeven en leren met AI"
     ],
     "status": "available",
-    "availabilityText": "Het beschreven werkmateriaal is gratis openbaar toegankelijk.",
+    "availabilityText": "TeachEUR rekent meer dan 60 minuten voor deze werkvorm. Het stappenplan en de materialen zijn gratis openbaar toegankelijk.",
     "publicationDate": null,
-    "lastVerified": "2026-11-06",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -35529,6 +35529,11 @@
         "date": "2026-11-06",
         "type": "added",
         "summary": "Toegevoegd na controle van oorspronkelijke bronnen en vergelijking met bestaande Atlas-vermeldingen."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Bij Tijdsduur staat meer dan 60 minuten. De maker geeft geen vaste eindtijd voor de werkvorm."
       }
     ]
   },
@@ -36335,7 +36340,7 @@
     "subtype": "Les- en werkmateriaal",
     "organizationIds": [],
     "providerName": "CodeAI (voorheen Code.org)",
-    "description": "Interactieve introductieles waarin leerlingen afbeeldingen labelen en onderzoeken hoe trainingsvoorbeelden de classificatie beïnvloeden. Met een docentenhandleiding van ongeveer 45 minuten en gesprekken over bias.",
+    "description": "Leerlingen labelen afbeeldingen van vissen en afval. Ze testen welke voorwerpen het model herkent en bespreken hoe hun keuze van trainingsvoorbeelden de uitkomst beïnvloedt.",
     "purpose": "Leerlingen laten oefenen met trainen en testen en laten zien hoe menselijke labels modeluitkomsten beïnvloeden.",
     "audiences": [
       "Docenten",
@@ -36350,9 +36355,9 @@
       "Lesgeven en leren met AI"
     ],
     "status": "available",
-    "availabilityText": "Gecontroleerde start, eerste oefening en handleiding zijn gratis toegankelijk zonder account.",
+    "availabilityText": "De les duurt 45 minuten. De start, de eerste oefening en de docentenhandleiding zijn gratis toegankelijk zonder account.",
     "publicationDate": null,
-    "lastVerified": "2026-11-06",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -36392,8 +36397,17 @@
         "date": "2026-11-06",
         "type": "added",
         "summary": "Toegevoegd na controle van oorspronkelijke bronnen en vergelijking met bestaande Atlas-vermeldingen."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Op pagina 1 van de docentenhandleiding van Code.org staat 45 minuten voor AI for Oceans. De les over het trainen van een model is vindbaar bij digitale geletterdheid."
       }
-    ]
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 45
   },
   {
     "id": "rocva-f-werken-met-generatieve-ai-lespakket",
@@ -44144,7 +44158,7 @@
         "sourceType": "official"
       }
     ],
-    "availabilityText": "Engelstalige docentenhandleiding en presentatie. Het leerlingblad is op papier te gebruiken. De lespagina, slides en beide PDF’s openen zonder account.",
+    "availabilityText": "CodeHS geeft 45 minuten voor de hele les. Engelstalige docentenhandleiding en presentatie. Het leerlingblad is op papier te gebruiken. De lespagina, slides en beide PDF’s openen zonder account.",
     "notes": "CodeHS richt deze les op de eerste jaren van de basisschool. De leerlingen bedenken zelf de regel in deze papieren oefening.",
     "verificationNote": "De handleiding, het sorteerblad met zeven afbeeldingen en de publieke presentatie zijn bij CodeHS gecontroleerd.",
     "geographicScope": "Internationaal",
@@ -44156,7 +44170,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-12-07",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -44170,9 +44184,15 @@
         "date": "2026-12-07",
         "type": "added",
         "summary": "Opgenomen na controle van inhoud, herkomst en toegankelijkheid van het materiaal."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Op de lespagina staat 45 minuten bij de Hour of AI-versie van Sorting with Decision Trees, inclusief de zelfstandige oefening."
       }
     ],
-    "publicationDate": null
+    "publicationDate": null,
+    "sourceMinutes": 45
   },
   {
     "id": "npo-twijfelcheck-ai-in-programmas",
@@ -45645,7 +45665,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -45679,7 +45699,7 @@
     ],
     "description": "Wie is de maker van een kunstwerk dat met AI is gemaakt? De docent kiest een kunstvoorbeeld en leidt een gesprek met vragen uit de handleiding. Leerlingen onderbouwen hun oordeel met voorbeelden, luisteren naar klasgenoten en kunnen hun eerste oordeel herzien.",
     "purpose": "Bovenbouwleerlingen laten argumenteren over kunst, creativiteit en makerschap in een les CKV, kunst of maatschappijleer.",
-    "availabilityText": "Gratis pdf van 15 pagina’s. De docent kiest vooraf een kunstwerk en vragen. Voor het klassengesprek is geen AI-account nodig.",
+    "availabilityText": "De les duurt 50 minuten. Gratis pdf van 15 pagina’s. De docent kiest vooraf een kunstwerk en vragen. Voor het klassengesprek is geen AI-account nodig.",
     "verificationNote": "Lesdoelen, voorbereiding, startvraag, kunstvoorbeelden en vervolgvragen zijn in de docentengids gecontroleerd. De reeks vermeldt de bovenbouw van het voortgezet onderwijs.",
     "sourceUrls": [
       {
@@ -45698,8 +45718,14 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "Lesdoelen, voorbereiding, startvraag, kunstvoorbeelden en vervolgvragen zijn in de docentengids gecontroleerd. De reeks vermeldt de bovenbouw van het voortgezet onderwijs."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Pagina 2 van de docentengids noemt 50 minuten voor het onderwijsleergesprek over AI en kunst in de bovenbouw van havo en vwo."
       }
-    ]
+    ],
+    "sourceMinutes": 50
   },
   {
     "recordType": "guidance",
@@ -46295,7 +46321,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "commercial",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "parentIds": [],
@@ -46356,13 +46382,19 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "Het lesplan en de pdf van veertien pagina’s zijn geopend. De leerlinginstructie, de kleurcodes voor het oordeel, de zes dossierkaarten en de benodigde robot zijn gecontroleerd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De lespagina en het lesplan van Ozobot-Benelux noemen beide 45 minuten voor het Ethieklab in groep 5 tot en met 7."
       }
     ],
     "commercialEvidence": {
       "url": "https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/download/",
       "note": "Het lespakket vermeldt Ozobot-Benelux als onderdeel van TJM Supplies B.V. en schrijft voor de uitvoering een Ozobot Evo of Ari en kleurcodestiften voor. Het lesplan zelf is gratis te downloaden.",
       "checkedOn": "2026-12-12"
-    }
+    },
+    "sourceMinutes": 45
   },
   {
     "recordType": "guidance",
@@ -47328,7 +47360,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -47365,7 +47397,7 @@
     ],
     "description": "Een ingesproken melding en de automatisch uitgewerkte tekst blijken op twee punten te verschillen. Studenten vergelijken wat de medewerker zei met wat in de rapportage is beland. Ze wijzen de afwijkingen aan, benoemen het soort fout en openen de toelichting om hun antwoord te controleren.",
     "purpose": "Bij een spraakgestuurd zorgverslag kunnen onderscheiden wat verkeerd is verstaan en welke informatie zonder grond aan de tekst is toegevoegd.",
-    "availabilityText": "De Nederlandstalige casus en de uitklapbare uitwerking staan onderaan module 4. Ze zijn gratis in de browser te lezen, zonder account, microfoon of cliëntgegevens. Als de uitwerking bij de eerste klik gesloten blijft, open de knop nogmaals.",
+    "availabilityText": "AI Zorg Academy geeft 8 minuten voor de volledige module. De Nederlandstalige casus en de uitklapbare uitwerking staan onderaan module 4. Ze zijn gratis in de browser te lezen, zonder account, microfoon of cliëntgegevens. Als de uitwerking bij de eerste klik gesloten blijft, open de knop nogmaals.",
     "sourceUrls": [
       {
         "label": "Open de module en zoek de twee fouten in de rapportage",
@@ -47384,8 +47416,14 @@
         "date": "2026-12-13",
         "type": "added",
         "summary": "De fictieve melding, de uitgewerkte rapportage en beide verklaringen zijn gecontroleerd. De antwoordknop reageerde bij een verse browserlading op de tweede klik."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Bij de titel van module 4 staat 8 minuten voor de hele module over het controleren van spraakrapportages. De casus aan het eind heeft geen aparte tijd."
       }
-    ]
+    ],
+    "sourceMinutes": 8
   },
   {
     "recordType": "guidance",
@@ -47632,8 +47670,8 @@
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Opdracht en voorbeelden bij engineering.fit( )",
-        "url": "https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/",
+        "label": "Open de praktijkopdracht met de klantbriefing (les 3)",
+        "url": "https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/#lesson-aic-10-03",
         "sourceType": "official"
       },
       {
@@ -47672,8 +47710,14 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "Op de lespagina en in het werkblad de fictieve briefing, de opdracht voor twee concepten, de vergelijking op telefoonformaat, de ontwerpkeuze en het gevraagde wijzigingsvoorstel gecontroleerd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De hoofdlink opent nu les 3 van module 10. De maker vermeldt bij die praktijkopdracht 65 minuten. Het werkblad hoort bij dezelfde opdracht met twee beeldconcepten."
       }
-    ]
+    ],
+    "sourceMinutes": 65
   },
   {
     "recordType": "guidance",
@@ -48186,5 +48230,141 @@
         "summary": "EDDAI-toolbox toegevoegd na volledige inhoudelijke en visuele controle van de zes pagina's en de officiële kader- en licentiepagina's."
       }
     ]
+  },
+  {
+    "id": "flair-human-ai-task-delegation-lab",
+    "title": "Human-AI Task-Delegation Lab – wie doet welke onderzoekstaak?",
+    "providerName": "FLAIR Collaboration",
+    "subtype": "Werkcollege met voorbereiding en peerfeedback",
+    "description": "Studenten splitsen een klein onderzoeksproject op in taken. Ze testen een AI-tool en leggen per taak vast wat ze zelf doen, waarbij ze AI gebruiken en wat ze zouden uitbesteden. Andere groepjes beoordelen hun argumenten.",
+    "purpose": "Bij onderzoekstaken onderbouwen waar menselijk oordeel nodig is en wat AI kan overnemen.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "FLAIR rekent 90 minuten in totaal, waarvan ongeveer 45 minuten voorbereiding en 45 minuten samen. De Engelstalige instructie is vrij te lezen. Studenten hebben toegang tot een AI-tool en een gedeeld werkblad nodig.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de werkvorm en de docentstappen bij FLAIR",
+        "url": "https://learners-ai-readiness.org/learning-activities/human-ai-task-delegation-lab/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "onderzoeksvaardigheden",
+      "taakverdeling",
+      "onderzoeksproject",
+      "AI-gebruik verantwoorden",
+      "peerfeedback"
+    ],
+    "subjects": [
+      "Informatievaardigheden"
+    ],
+    "sourceMinutes": 90,
+    "notes": "De docent kiest vooraf een project en bespreekt de criteria voor de taakverdeling. De Atlas selecteerde de werkvorm voor gevorderde studenten in het hbo en wo.",
+    "verificationNote": "De tijd van 90 minuten bij de werkvorm omvat de voorbereiding en de gezamenlijke sessie. De instructies voor de taakverdeling, het testen, de feedback en de beoordeling zijn gecontroleerd.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De tijd van 90 minuten bij de werkvorm omvat de voorbereiding en de gezamenlijke sessie. De instructies voor de taakverdeling, het testen, de feedback en de beoordeling zijn gecontroleerd."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "flair-mapping-ai-support",
+    "title": "Mapping AI Support – bij welke stap in een schrijfopdracht helpt AI?",
+    "providerName": "FLAIR Collaboration",
+    "subtype": "Groepsopdracht met posterbespreking",
+    "description": "Studenten brengen de stappen van een schrijfopdracht in kaart. Ze bespreken per stap wanneer AI helpt en welke vaardigheid ze daardoor mogelijk minder oefenen. Op een poster presenteren ze hun adviezen en geven ze andere groepen feedback.",
+    "purpose": "Per stap in het schrijfproces beoordelen hoe AI het leren helpt of belemmert en keuzes toelichten.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "FLAIR geeft 120 minuten voor de hele werkvorm, verdeeld over twee of drie bijeenkomsten. De Engelstalige instructie en het voorbeeld met werkblad zijn vrij toegankelijk. Deelnemers hebben apparaten, toegang tot AI-tools en materiaal voor een poster nodig.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de werkvorm en de docentstappen bij FLAIR",
+        "url": "https://learners-ai-readiness.org/learning-activities/mapping-ai-support-in-multi-step-tasks/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "academisch schrijven",
+      "schrijfvaardigheid",
+      "essay",
+      "AI-gebruik",
+      "feedback geven",
+      "poster"
+    ],
+    "subjects": [
+      "Taalvaardigheid",
+      "Informatievaardigheden"
+    ],
+    "sourceMinutes": 120,
+    "notes": "De werkvorm is vakoverstijgend. Het uitgewerkte voorbeeld bij Work example gaat over academisch schrijven. De Atlas selecteerde deze variant voor gevorderde studenten in het hbo en wo.",
+    "verificationNote": "De tijd van 120 minuten staat bij de volledige werkvorm. De zeven stappen, de beoordeling, het voorbeeld over academisch schrijven en de reflectievragen van het werkblad zijn gecontroleerd.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De tijd van 120 minuten staat bij de volledige werkvorm. De zeven stappen, de beoordeling, het voorbeeld over academisch schrijven en de reflectievragen van het werkblad zijn gecontroleerd."
+      }
+    ],
+    "publicationDate": null
   }
 ]

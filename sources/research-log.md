@@ -248,3 +248,20 @@ In onderdeel 3.1 van het UBC-notebook staan de effectschattingen en standaardfou
 ## 2026-11-28 — Innovation PhD in Tübingen
 
 Het Tübingen AI Center beschrijft een driejarige promotiepilot voor kandidaten met een STEM-kwalificatie op masterniveau. Het aanmeldformulier vraagt om een cv en antwoorden over onder meer probleemkeuze en maatschappelijke betekenis. De programmapagina en het formulier geven geen sluitingsdatum. [Programmaopzet](https://transfer.tuebingen.ai/innovationPhd/) · [Aanmeldformulier](https://transfer.tuebingen.ai/innovationPhd/applications/application.php)
+
+## Lestijden op 14 december 2026
+
+De tijd hoort bij de volledige activiteit op de leskaart. Bij iedere vermelding is de tijd overgenomen van de maker.
+
+| Sector | Bron van de maker | Minuten | Afbakening |
+| --- | --- | ---: | --- |
+| po | [CodeHS, Sorting with Decision Trees](https://codehs.com/curriculum/elementary/sample/hour_of_ai_decision_trees) | 45 | De versie voor Hour of AI, inclusief zelfstandig oefenen. |
+| po | [Ozobot-Benelux, Ethieklab](https://lessen.ozobot-benelux.nl/les/ai-ethiek-bias/) | 45 | De lespagina en het lesplan voor groep 5 tot en met 7 geven dezelfde tijd. |
+| po, vo | [Code.org, AI for Oceans](https://lesson-plans.code.org/oceans/fallback/teacher-lesson-plans/AI-for-Oceans.pdf) | 45 | Het totaal op pagina 1 omvat de introductie en de activiteit. |
+| vo | [Radboud Universiteit, AI in de kunsten](https://www.ru.nl/sites/default/files/2025-04/onderwijsleergesprek-over-ai-in-de-kunsten_0.pdf) | 50 | Pagina 2 noemt de duur van het onderwijsleergesprek in de bovenbouw van havo en vwo. |
+| mbo | [AI Zorg Academy, Controleren en verantwoordelijkheid](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) | 8 | De tijd bij de titel geldt voor module 4, inclusief de casus. |
+| mbo | [engineering.fit, Practical](https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/#lesson-aic-10-03) | 65 | Les 3 heeft een eigen link, tijd en werkblad. De twee voorafgaande lessen vallen erbuiten. |
+| hbo, wo | [FLAIR, Human-AI Task-Delegation Lab](https://learners-ai-readiness.org/learning-activities/human-ai-task-delegation-lab/) | 90 | Het tabblad Duration geeft het totaal. Voorbereiding en gezamenlijke bijeenkomst duren elk ongeveer 45 minuten. |
+| hbo, wo | [FLAIR, Mapping AI Support](https://learners-ai-readiness.org/learning-activities/mapping-ai-support-in-multi-step-tasks/) | 120 | Het tabblad Duration geeft het totaal voor twee of drie bijeenkomsten. Het werkvoorbeeld gaat over academisch schrijven. |
+
+[TeachEUR](https://www.eur.nl/onderwijsinnovatie/teacheur/ai-assistent-bouwen) geeft alleen een ondergrens van meer dan 60 minuten. Bij de [VU](https://edubase.vu-edulab.nl/ai-literacy/ai-generated-summary-check/) staat een bereik van 20 tot 30 minuten. Deze informatie blijft in de toelichting. Bij [Which for What?](https://learners-ai-readiness.org/learning-activities/which-for-what/) geeft FLAIR 70 minuten voor de werkvorm en 50 voor het voorbeeld. Die variant is buiten de selectie gehouden.

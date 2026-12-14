@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Lestijden bij de makers gecontroleerd
+
+Een mbo-docent die zocht op mediavormgeving, beeldkeuze en 65 minuten, miste de opdracht met de klantbriefing. De tijd stond alleen in de toelichting en de link opende een module met drie lessen. De link opent nu de derde les, waarvoor de maker 65 minuten opgeeft.
+
+Zes bestaande vermeldingen hebben een vaste tijd gekregen. Twee uitgewerkte FLAIR-werkvormen vullen het aanbod voor hbo en wo aan. De [controle per bron](../sources/research-log.md#lestijden-op-14-december-2026) laat zien wat binnen de tijd valt. Het bestaande filter volstaat. Eén vaste tijd voor een hele verzameling zou docenten een onbetrouwbare selectie geven.
+
+Op 390 en 1280 pixels leverden elf combinaties van sector, vak, doel en tijd eerst geen van de gezochte lessen op. Na de aanvulling waren alle elf vindbaar op de opgegeven grens en verdween de betreffende les één minuut daaronder. De lesgids ging van 9 van 214 naar 17 van 216 unieke vermeldingen met een vaste tijd. Een les in twee sectoren telt hierin één keer.
+
+De tijd van de maker zegt nog niets over de feitelijke lestijd in een klas. Controleer bij de volgende ronde of meer afzonderlijke lessen uit pakketten een eigen link én een eigen tijd hebben. Houd varianten met en zonder nabespreking herkenbaar in de toelichting.
+
 ## 14 december 2026 · Vak, leerdoel en beschikbare lestijd combineren
 
 Een vo-docent wil in 45 minuten met biologie aan de slag met ‘dieren indelen’. De [les van The Tech Interactive](https://www.thetech.org/education/education-resources/lessons/machine-learning-unplugged/) noemt 45 minuten. Toch gaven zowel de zoekvraag op de startpagina als de combinatie van filters in de lesgids geen resultaat. De lesgids zocht letterlijk binnen het leerdoel en de leerlingvraag. Het leerdoel noemt een classificatieregel. Leerdoel en lestijd zaten bovendien achter ‘Meer filters’.
