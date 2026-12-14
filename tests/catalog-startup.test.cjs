@@ -138,7 +138,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
       const pupil = worksheet ? '<a class="pupil" href="./leerling/' + id + '/"></a>' : '';
       return '<article data-id="' + id + '"' + (worksheet ? ' data-worksheet' : '') + '><span data-directory-sectors="' + sector +
-        '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><span data-directory-subject></span><span data-directory-goal></span>' + pupil +
+        '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><dl><dt>Vakgebied</dt><dd data-directory-subject></dd><dt>Leerdoel</dt><dd data-directory-goal></dd></dl>' + pupil +
         '<a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
     });
     document.innerHTML = template.replace('$sector_options', ['VO', 'MBO', 'HBO'].map(id => '<option value="' + id + '"></option>').join(''))
@@ -162,6 +162,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const metadata = card.querySelector('[data-directory-language]');
       metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
       if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
+      if (card.dataset.id === 'oefenvragen') metadata.dataset.exercises = 'Hoeveel procent is het aantal fietsen gestegen?';
     }
     const fields = form.querySelectorAll('input,select');
     for (const field of fields) field.validity = {valid:true};
@@ -178,6 +179,13 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const subjectSearch = open(base + '#selectie?sector=VO&q=Biologie+voedselweb');
+  assert.deepEqual(subjectSearch.visible(), ['doelles']);
+  assert.deepEqual(open(await subjectSearch.share()).visible(), ['doelles']);
+  assert.deepEqual(open(base + '#selectie?q=VakgebiedBiologie').visible(), []);
+  assert.deepEqual(open(base + '#selectie?q=percentages+stijging').visible(), ['oefenvragen']);
+  assert.deepEqual(open(base + '#selectie?q=fietsen').visible(), []);
+  assert.deepEqual(open(base + '#selectie?q=percentages+daling').visible(), []);
   const energy = open(base + '#selectie?sector=VO&q=Les+over+stroom-+en+waterverbruik');
   assert.deepEqual(energy.visible(), ['doelles']);
   assert.deepEqual(open(await energy.share()).visible(), ['doelles']);

@@ -29,7 +29,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
-  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
+  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, worksheetMatches, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
 
   const THEME_RULES = {
     'AI-geletterdheid': ['ai geletterdheid', 'ai literacy', 'digitale geletterdheid'],
@@ -1861,13 +1861,16 @@
       'werkblad-klantmail': customerMail
     };
     const terms = topic.split(' ').filter(word => word && !QUERY_STOPWORDS.has(word) && !REQUEST_WORDS.has(word));
+    const groups = searchPlan(topic).lessonGroups;
     return worksheets.filter(([id, sheet]) => {
       if (subjects.length && !sheet.subjects.some(name => subjects.includes(normalize(name)))) return false;
       if (sectors.length && !sheet.sectors.some(sector => sectors.includes(sector))) return false;
       if (namedSectors.length && !sheet.sectors.some(sector => namedSectors.includes(sector))) return false;
       if (!topic || lessonRoute || intents[id]) return true;
-      const words = new Set(normalize([id, sheet.title, sheet.activity, sheet.goal, ...sheet.subjects, ...sheet.sectors].join(' ')).split(' '));
-      return terms.length > 0 && terms.every(word => words.has(word));
+      const text = normalize([id, sheet.title, sheet.level, sheet.activity, sheet.goal, ...sheet.subjects, ...sheet.sectors].join(' '));
+      const words = text.split(' ');
+      return terms.length > 0 && (terms.every(word => words.includes(word)) ||
+        worksheetMatches(groups, text, words, sheet.tasks?.join(' ')));
     }).map(([id, sheet]) => ({href:'#' + id, label:sheet.title, meta:sheet.level + ' · ' + sheet.activity}));
   }
   function isLessonSelection(criteria) {

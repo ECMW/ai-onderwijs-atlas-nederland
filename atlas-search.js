@@ -28,7 +28,12 @@
     ['klantbriefing', 'briefing van de klant', 'briefing van een klant', 'ontwerpbriefing'],
     ['recensie', 'recensies', 'review', 'reviews'],
     ['slechte recensie', 'negatieve recensie', 'kritische recensie', 'slechte review', 'negatieve review', 'kritische review'],
-    ['checken', 'controleren'], ['referentie', 'referenties'], ['bestaan', 'bestaat']
+    ['checken', 'controleren'], ['referentie', 'referenties'], ['bestaan', 'bestaat'],
+    ['schrijfles', 'schrijfvaardigheid'], ['burgerschapsles', 'burgerschap'],
+    ['geschiedenisles', 'geschiedenis'], ['rekenles', 'rekenen'],
+    ['vooroordeel', 'vooroordelen', 'vooringenomenheid'], ['bronnenonderzoek', 'brononderzoek'],
+    ['percentage', 'percentages', 'procenten', 'procentuele'],
+    ['stijging', 'toename', 'gestegen'], ['daling', 'gedaald']
   ];
   const QUESTION_WORDS = new Set(['met', 'bij', 'van', 'op', 'hun', 'mijn', 'te']);
 
@@ -58,12 +63,14 @@
     // Strip question framing only for lesson matches. Parse phrases (e.g.
     // 'briefing van de klant') before skipping prepositions in a question.
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
-      .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg) (?:ik |we |wij )?/, '')
+      .replace(/^hoe controleer (?:ik |we |wij )?/, 'controleren ')
+      .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg|maak) (?:ik |we |wij )?/, '')
       .replace(/^(?:ik zoek )?(?:een )?les over /, '').replace(/ in de klas$/, '');
     const question = topic !== normalized;
     if (question) {
       topic = topic.replace(/\buit hoe\b/g, ' ').replace(/\b(studenten|leerlingen) leren\b/g, '$1')
-        .replace(/\bleren herkennen\b/g, 'herkennen');
+        .replace(/\bleren herkennen\b/g, 'herkennen')
+        .replace(/\b(?:met de klas|op basis van)\b/g, ' ').trim();
     }
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
@@ -71,11 +78,14 @@
     for (const group of groups) {
       const word = group[0][0];
       if (word === 'oefenen') {
-        group.push(['oefening']);
+        group.push(['oefening'], ['oefenvragen']);
         if (question && groups.length > 1) group.push(['werkvorm']);
       }
       if (word === 'herkennen' && /\bnep(?:foto|stem|video|film|beeld)/.test(topic)) group.push(['controleren']);
       if (word === 'bijhouden' && /\bai gebruik\b/.test(topic)) group.push(['logboek']);
+      if (word === 'oude' && /\boude foto\b/.test(topic)) group.push(['historische'], ['archief']);
+      if (word === 'kiest' && /\beerlijk\b/.test(topic)) group.push(['beslissing'], ['besluit']);
+      if (word === 'opsporen' && /\bfouten\b/.test(topic)) group.push(['aanwijzen'], ['herkennen'], ['controleren']);
     }
     return groups;
   }
@@ -110,5 +120,14 @@
         ? phrasePresent(text, alternative.join(' '))
         : alternative.every(token => matchesToken(token))));
   }
-  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  // An example in an exercise can refine a subject match, never supply the
+  // entire match on its own (e.g. a maths exercise mentions a library).
+  function worksheetMatches(groups, text, words, tasks) {
+    const main = token => wordMatches(words, token, false);
+    if (groupsMatch(groups, text, main)) return true;
+    if (!tasks || !groups.some(group => groupsMatch([group], text, main))) return false;
+    const extra = normalize(tasks).split(' ');
+    return groupsMatch(groups, text, token => main(token) || wordMatches(extra, token, false));
+  }
+  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, worksheetMatches, levenshtein, phrasePresent, wordMatches, groupsMatch};
 })();

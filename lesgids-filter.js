@@ -9,7 +9,7 @@
     directory.focus({preventScroll:true});
     window.scrollTo({top:0, behavior:'instant'});
   };
-  const {normalize, lessonQueryGroups, groupsMatch, wordMatches} = window.AtlasSearch;
+  const {normalize, lessonQueryGroups, worksheetMatches, groupsMatch, wordMatches} = window.AtlasSearch;
   const query = form.querySelector('[data-filter-query]');
   const subjects = form.querySelector('[data-filter-subject]');
   const goals = form.querySelector('[data-filter-goal]');
@@ -42,10 +42,11 @@
     const section = card.closest('section');
     link.hidden = false;
     const metadata = card.querySelector('[data-directory-language]').dataset;
-    const text = normalize(card.textContent + ' ' + (metadata.searchContext || ''));
+    // textContent joins adjacent dt/dd values into words such as 'VakgebiedLogistiek'.
+    const text = content('h3, dd, p, summary, nav, .directory-card-link') + ' ' + normalize(metadata.searchContext);
     return {
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
-      material:card.dataset.material !== undefined, text, words:[...new Set(text.split(' '))], users:(metadata.gebruik || '').split(' '),
+      material:card.dataset.material !== undefined, text, words:[...new Set(text.split(' '))], tasks:metadata.exercises, users:(metadata.gebruik || '').split(' '),
       languages:card.querySelector('[data-directory-language]').dataset.directoryLanguage.split(','),
       cost:card.querySelector('[data-directory-cost]').dataset.directoryCost,
       sectors:card.querySelector('[data-directory-sectors]').dataset.directorySectors.split(' '),
@@ -138,7 +139,9 @@
       const matchesOtherFilters = !invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
         (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
         (!users.length || users.some(user => item.users.includes(user))) &&
-        groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) && (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity);
+        (groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) ||
+          (item.worksheet && worksheetMatches(keywords, item.text, item.words, item.tasks))) &&
+        (!subject.length || subject.some(words => matches(words, item.subject))) && matches(goal, item.goal) && matches(activity, item.activity);
       if (max !== null && matchesOtherFilters) withoutDuration.add(item.id);
       item.card.hidden = !matchesOtherFilters || (max !== null && (item.minutes === null || item.minutes > max));
       if (!item.card.hidden) {
