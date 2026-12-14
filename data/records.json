@@ -50345,5 +50345,239 @@
         "summary": "Coventry University vermeldt gratis online deelname voor leraren. Het aanmeldportaal bevestigt de Britse tijd en noemt ook leraren in opleiding. De sectoren po en vo zijn de Nederlandse vertaling van de doelgroep school teachers."
       }
     ]
+  },
+  {
+    "id": "higher-digital-transformed-live-ai-2027",
+    "title": "TRANSFORMED Live 2027 – AI en keuzes in het hoger onderwijs",
+    "providerName": "Higher Digital",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online congres",
+    "organizationIds": [],
+    "description": "Welke AI-projecten verdienen tijd en budget als je niet alles kunt uitvoeren? Bestuurders uit het hoger onderwijs bespreken hoe ze investeringen afwegen, welke resultaten ze verwachten en waarvoor ze ander werk uitstellen. Het programma bevat ook sessies over de digitale dienstverlening aan studenten.",
+    "purpose": "Een eigen investeringsvoorstel voor AI beoordelen op onderwijsdoel, onderbouwing, kosten en beschikbare mensen.",
+    "audiences": [
+      "Bestuurders",
+      "Informatiemanagers",
+      "Beleidsadviseurs",
+      "Projectleiders"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "availabilityText": "Gratis online congres op 6 januari 2027 van 17.00 tot 20.45 uur Nederlandse tijd. Engelstalig. Vooraf registreren via Zoom.",
+    "eligibility": "Voor leidinggevenden en andere beslissers in het hoger onderwijs. De organisator stelt deelname wereldwijd open.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 6 januari 2027 · 17.00–20.45 uur Nederlandse tijd · Online · Engels · Vooraf aanmelden"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de sessies en registreer bij Higher Digital",
+        "url": "https://higher.digital/events/transformed-live-2027/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Higher Digital bevestigt het programma voor het hoger onderwijs en gratis wereldwijde deelname. De Britse programmatijd is omgerekend naar Nederland. De Zoom-registratie bevestigt 17.00 uur in Amsterdam. De voorbeelden komen onder meer uit de VS en het VK.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "AI-investeringen",
+      "AI-beleid",
+      "prioriteiten",
+      "budget",
+      "besluitvorming",
+      "bestuur",
+      "hoger onderwijs",
+      "congres",
+      "Zoom",
+      "Engels"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Higher Digital bevestigt het programma voor het hoger onderwijs en gratis wereldwijde deelname. De Britse programmatijd is omgerekend naar Nederland. De Zoom-registratie bevestigt 17.00 uur in Amsterdam. De voorbeelden komen onder meer uit de VS en het VK."
+      }
+    ]
+  },
+  {
+    "id": "clear-ai-beginnende-lezers-2027",
+    "title": "AI & Early Literacy: Evidence, Practice, and Professional Learning",
+    "providerName": "Coalition for Literacy Education, Advocacy, and Research (CLEAR)",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinarserie",
+    "organizationIds": [],
+    "description": "Welke AI-toepassingen helpen bij het leren lezen? Drie Engelstalige webinars over onderzoek in de eerste schooljaren (21 januari), de keuze van hulpmiddelen voor beginnende lezers (18 februari) en de scholing van leraren (18 maart). Na aanmelding kun je de opnames tot en met 31 december 2027 terugkijken.",
+    "purpose": "Onderzoek naar beginnende geletterdheid gebruiken om AI-hulpmiddelen voor leesonderwijs te beoordelen en scholing voor het team te kiezen.",
+    "audiences": [
+      "Leraren",
+      "Lerarenopleiders",
+      "Onderzoekers",
+      "Onderwijsadviseurs"
+    ],
+    "sectors": [
+      "PO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Onderzoek",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-21",
+    "endDate": "2027-03-18",
+    "availabilityText": "Gratis online reeks van drie sessies van 90 minuten. Nederlandse starttijden in 2027 zijn 23.00 uur op 21 januari en 18 februari en 22.00 uur op 18 maart. Eén registratie voor alle sessies en opnames.",
+    "eligibility": "Voor iedereen toegankelijk na registratie bij de International Literacy Association. De voorbeelden gaan over de Amerikaanse groepen K–2. De voertaal is Engels.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 21 januari en 18 februari 2027 om 23.00 uur · 18 maart 2027 om 22.00 uur · Nederlandse tijd · Online · Terugkijken mogelijk"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Meld je aan voor de drie gratis webinars en opnames bij ILA",
+        "url": "https://www.pathlms.com/ila/courses/351443",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de onderwerpen van de drie sessies bij de International Literacy Association",
+        "url": "https://www.literacyworldwide.org/meetings-events/clear-webinar-series-ai-early-literacy",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De International Literacy Association bevestigt gratis toegang tot de reeks en opnames. De ILA-agenda vermeldt 90 minuten per sessie. De inschrijfpagina noemt EST voor januari en februari en EDT voor maart. Daarom verschilt de Nederlandse starttijd. De einddatum betreft het laatste live webinar.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "leren lezen",
+      "aanvankelijk lezen",
+      "leesonderwijs",
+      "beginnende geletterdheid",
+      "beginnende lezers",
+      "onderbouw",
+      "taal",
+      "leesvaardigheid",
+      "AI-tools kiezen",
+      "webinar",
+      "terugkijken",
+      "ILA"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De International Literacy Association bevestigt gratis toegang tot de reeks en opnames. De ILA-agenda vermeldt 90 minuten per sessie. De inschrijfpagina noemt EST voor januari en februari en EDT voor maart. Daarom verschilt de Nederlandse starttijd. De einddatum betreft het laatste live webinar."
+      }
+    ]
+  },
+  {
+    "id": "ukrio-generatieve-ai-kwalitatieve-analyse-2027",
+    "title": "Generatieve AI bij kwalitatieve data-analyse",
+    "providerName": "UK Research Integrity Office",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Wat betekent het gebruik van generatieve AI bij kwalitatieve analyse voor het vertrouwen van deelnemers? Onderzoekers van de University of Leicester bespreken ethiek, werving en inclusie. Denk bij onderwijsonderzoek bijvoorbeeld aan het analyseren van interviews. Voor deelname is een Zoom-account nodig.",
+    "purpose": "Afwegen welke gevolgen AI bij de analyse van kwalitatieve gegevens kan hebben voor onderzoeksdeelnemers.",
+    "audiences": [
+      "Onderzoekers",
+      "Docent-onderzoekers",
+      "Onderzoeksondersteuners"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-11",
+    "endDate": "2027-03-11",
+    "availabilityText": "Gratis Engelstalig webinar op 11 maart 2027 van 12.00 tot 13.00 uur Nederlandse tijd. Kies op de programmapagina bij Generative AI in Qualitative data analysis voor Register.",
+    "eligibility": "UKRIO stelt het webinar open voor iedereen. De Zoom-registratie vraagt om een Zoom-account.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 11 maart 2027 · 12.00–13.00 uur Nederlandse tijd · Online · Engels · Registratie met Zoom-account"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Kies Generative AI in Qualitative data analysis in de webinaragenda van UKRIO",
+        "url": "https://ukrio.org/events/expert-webinar-series/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "UKRIO bevestigt gratis deelname na registratie en de tijd van 11.00 tot 12.00 GMT. De registratiepagina bevestigt 12.00 uur in Amsterdam, het Zoom-account en de onderwerpen. De toepassing op interviews in onderwijsonderzoek is een voorbeeld van de Atlas.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "kwalitatief onderzoek",
+      "onderwijsonderzoek",
+      "data-analyse",
+      "interviews analyseren",
+      "onderzoeksethiek",
+      "onderzoeksmethoden",
+      "inclusie",
+      "webinar",
+      "kwalitatieve data",
+      "UKRIO",
+      "Zoom"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "UKRIO bevestigt gratis deelname na registratie en de tijd van 11.00 tot 12.00 GMT. De registratiepagina bevestigt 12.00 uur in Amsterdam, het Zoom-account en de onderwerpen. De toepassing op interviews in onderwijsonderzoek is een voorbeeld van de Atlas."
+      }
+    ]
   }
 ]
