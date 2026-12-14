@@ -1628,7 +1628,7 @@
   function renderPracticeGuide() {
     const routes = [
       ['lesmateriaal/', 'Een les voorbereiden', 'Vind een leerlingvraag, lesopdracht en werkblad bij uw vak.'],
-      ['thema/ai-en-toetsing/', 'Keuzegids: AI & Toetsing', 'Kies een bron voor toetsafspraken, toetsontwerp of beleid in uw opleiding.'],
+      [ASSESSMENT_GUIDE.href, ASSESSMENT_GUIDE.label, ASSESSMENT_GUIDE.meta],
       ['#toetsafspraak', 'Een toets aanpassen', 'Kies welke AI-hulp past en wat de leerling zelf moet laten zien.'],
       ['#ai-bij-mijn-opdracht?van=praktijkgids', 'Mag ik AI gebruiken bij mijn opdracht?', 'Vraag je docent wat mag of licht toe welke hulp je hebt gebruikt.'],
       ['#toolkeuze', 'Een AI-toepassing kiezen', 'Vergelijk de functie, voorwaarden en open vragen voor uw klas.'],
@@ -1903,6 +1903,27 @@
       meta:'Controleer de afspraken voor je opdracht en bepaal hoe je AI-gebruik vermeldt.', action:'Open keuzehulp'
     }
   };
+  const ASSESSMENT_GUIDE = {
+    href:'thema/ai-en-toetsing/', label:'Keuzegids AI en toetsing', countLabel:'1 keuzegids',
+    meta:'Vergelijk drie bronnen voor toetsafspraken, toetsontwerp en opleidingsbeleid in mbo, hbo en wo.',
+    filters:{...TASK_FILTERS, type:['materials','knowledge'], sector:['MBO','HBO','WO'], theme:['Toetsing en examinering'],
+      audience:['Docenten','Examencommissies','Onderwijsadviseurs','Onderwijsontwikkelaars','Toetsdeskundigen','Beleidsmakers']}
+  };
+  function searchGuide(topic, question = teacherQuestion(topic)) {
+    // Match the catalogue's effective query without turning title words into extra filters.
+    const sector = topic.match(/ (?:(?:voor|in) )?(?:het )?(mbo|hbo|wo)$/);
+    const subject = (sector ? topic.slice(0, sector.index) : topic).replace(/^keuzegids /, '');
+    if (/^(?:ai (?:(?:en|bij|in) )?toets(?:ing|en)|toets(?:ing|en) (?:en |met )?ai|toetsontwerp|toetsing)$/.test(subject)) {
+      if (!sector) return ASSESSMENT_GUIDE;
+      return {...ASSESSMENT_GUIDE, filters:{...ASSESSMENT_GUIDE.filters, sector:[sector[1].toUpperCase()]}};
+    }
+    if (['keuzegids', 'keuzegids ai en toetsing welke bron past bij jouw vraag', 'toetsgids', 'bestaande toets',
+      'hoe pas ik mijn bestaande toets aan', 'hoe pas ik mijn bestaande hbo toets aan',
+      'hoe maken we binnen de opleiding gezamenlijke afspraken',
+      'wat mogen studenten bij deze opdracht met ai doen en hoe leg ik dat uit'].includes(topic) ||
+      /^wat mogen mijn studenten (?:bij (?:deze|een) (?:toets|opdracht) )?met (?:ai|chatgpt)(?: doen)?$/.test(topic)) return ASSESSMENT_GUIDE;
+    return TASK_GUIDES[question];
+  }
   function sectorGuide(guide, criteria) {
     if (guide !== TASK_GUIDES.examCases) return guide;
     const sectors = filterValues('sector', criteria.sector);
@@ -1917,7 +1938,7 @@
     return activeFilters(criteria).every(([key, selected]) => selected.some(value => guide.filters[key]?.includes(value)));
   }
   function atlasFacetLabels() {
-    const guide = TASK_GUIDES[teacherQuestion(normalize(state.q))];
+    const guide = searchGuide(normalize(state.q));
     if (!guide && !matchingWorksheetRoutes({q: state.q, vak: state.vak, type: 'materials'}).length) return {};
     const counts = {};
     const facets = guide?.filters || {...WORKSHEET_FILTERS, sector: SECTORS};
@@ -1949,10 +1970,10 @@
       }
     }
     const question = teacherQuestion(topic);
-    const guide = sectorGuide(TASK_GUIDES[question], criteria);
+    const guide = sectorGuide(searchGuide(normalize(criteria.q), question), criteria);
     if (guide) {
       if (!taskGuideMatches(guide, criteria)) return [];
-      if (question === 'assignment' && AI_DISCLOSURE.test(topic)) return [{...guide, href:guide.href + '?stap=vermelden'}];
+      if (guide === TASK_GUIDES.assignment && AI_DISCLOSURE.test(topic)) return [{...guide, href:guide.href + '?stap=vermelden'}];
       return [guide];
     }
     switch (question) {
@@ -2020,7 +2041,7 @@
     return ranked[0] || null;
   }
   function relaxationSuggestions(currentSheets) {
-    const guide = TASK_GUIDES[teacherQuestion(normalize(state.q))];
+    const guide = searchGuide(normalize(state.q));
     return FILTER_KEYS.filter(key => values(key).length).map(key => {
       const criteria = { ...state, [key]: '' };
       const offers = recordsForCriteria(criteria).length;
@@ -3008,6 +3029,8 @@
     const catalog = panel.closest?.('.catalog');
     if (catalog) {
       catalog.classList.toggle('catalog-home', home);
+      const homeGuide = catalog.querySelector('[data-home-guide]');
+      if (homeGuide) homeGuide.hidden = !home;
       catalog.querySelector('.catalog-intro h1').textContent = home ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs';
     }
     const optionsOpen = panel.querySelector('.result-options')?.open;
@@ -3042,7 +3065,7 @@
       return primaryDifference || a.localeCompare(b, 'nl');
     });
     const results = resultsMarkup();
-    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p>${isHome ? '<a href="thema/ai-en-toetsing/">Keuzegids: AI &amp; Toetsing</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
+    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a></header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
     bindSearchPage();
     const view = resultView();
     if (restoring || view.focusId) {

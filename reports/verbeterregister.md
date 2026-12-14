@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · De keuzegids AI en toetsing vinden via het zoekvak
+
+Een docent die de titel uit een studiewijzer overneemt, verwacht de [keuzegids AI en toetsing](https://aionderwijsatlas.nl/thema/ai-en-toetsing/) terug te vinden. Op telefoon en desktop gaf de volledige titel nul resultaten. De zoekopdracht ‘AI en toetsing’ vond wel de losse vermeldingen. De vaste verwijzing boven het zoekvak bleef na het zoeken staan, ook bij een andere zoekvraag.
+
+De gids verschijnt nu in de zoeksuggesties en als afzonderlijke keuze bij de resultaten. De bestaande lijst blijft intact. Dezelfde selectie bepaalt of de gids past bij de filters en meetelt op de filterknop. Zo kan een docent vanuit de titel of de vraag ‘Hoe pas ik mijn bestaande toets aan?’ naar de [toolkit van De Haagse Hogeschool](https://communities.surf.nl/digitaal-toetsen/artikel/ai-en-toetsen-check-je-toetsen-met-de-toolkit-ai-in-je-toetsontwerp). Een extra aanbodrecord is overbodig.
+
+De zoekroute is voor en na vergeleken op 390 en 1280 pixels. Ook 320 pixels, 200% zoom, toetsenbord, de terugknop, herladen, de deelknop en de oorspronkelijke bron zijn gecontroleerd. De gids verschijnt bij mbo, hbo en wo. Bij po en vo blijft het aanbod voor die sector leidend. Wie vraagt of AI mag bij een eigen opdracht behoudt de keuzehulp voor studenten.
+
+De browserproef toont vindbaarheid. Hoe vaak docenten deze route gebruiken is onbekend. Laat bij een volgende proef een docent zonder de titel een bron kiezen voor een toetsaanpassing en een examencommissie een bron voor opleidingsafspraken. De bestaande telling van gidsopeningen maakt geen onderscheid tussen deze zoekroute en andere ingangen.
+
 ## 14 december 2026 · Direct een bron kiezen in de keuzegids AI en toetsing
 
 Een hbo-docent wil een bestaande toets herzien en de [toolkit van De Haagse Hogeschool](https://communities.surf.nl/digitaal-toetsen/artikel/ai-en-toetsen-check-je-toetsen-met-de-toolkit-ai-in-je-toetsontwerp) bekijken. In de browser bleek de naam in de keuzetabel geen link. De vraag opende de uitleg verderop. Op 320 pixels breed bedekte de vaste kop het begin van de uitleg en op 390 bij 844 pixels viel een deel van de derde keuze buiten beeld.
