@@ -48366,5 +48366,359 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "generation-ai-informatie-mediageletterdheid-6-8",
+    "title": "Informatie- en mediageletterdheid – zoeken met een spraakassistent",
+    "providerName": "Generation AI",
+    "subtype": "Lesplan voor 6- tot 8-jarigen",
+    "description": "Leerlingen bedenken vragen voor een spraakassistent. Hoe vraag je bijvoorbeeld wat een regenboog is? Met de leerkracht proberen ze verschillende vragen uit en bespreken ze de antwoorden. De afsluitende uitdaging gaat over een chatbot die vragen over zoogdieren beantwoordt.",
+    "purpose": "Gericht vragen stellen en beoordelen of het antwoord van een spraakassistent past bij de vraag.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "Generation AI geeft 120 minuten voor dit volledige lesplan. De Nederlandstalige handleiding, leerlingactiviteit en uitdaging zijn vrij te downloaden. De leerkracht bereidt een demonstratie met een spraakassistent voor en maakt vooraf de chatbot met Machine Learning for Kids en Scratch. Een computer met internet is nodig.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het lesplan en de drie downloads voor 6 tot 8 jaar",
+        "url": "https://www.elearning.generation-ai.eu/nl/lessons/information-media-literacy/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "spraakassistent",
+      "zoeken naar informatie",
+      "mediawijsheid",
+      "vragen stellen",
+      "chatbot",
+      "6 tot 8 jaar"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatievaardigheden"
+    ],
+    "sourceMinutes": 120,
+    "verificationNote": "De afzonderlijke lespagina geeft 120 minuten. Leeftijd, demonstratie, voorbeeldvragen en chatbotopdracht zijn in de drie bijbehorende pdf’s gecontroleerd.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "generation-ai-basislessen-6-8"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De afzonderlijke lespagina geeft 120 minuten. Leeftijd, demonstratie, voorbeeldvragen en chatbotopdracht zijn in de drie bijbehorende pdf’s gecontroleerd."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "id": "stanford-craft-energie-brein-ai",
+    "title": "How efficient is the human brain compared to AI? – energiegebruik van brein en AI",
+    "providerName": "Stanford CRAFT · Jacob Lawton, bewerkt door ’Joba Adisa",
+    "subtype": "Natuurkundeles met groepsgesprek voor de bovenbouw",
+    "description": "Leerlingen maken schattingen voor het energiegebruik, de tijd, de ruimte en de kosten van een taalmodel en het menselijk brein. Ze bespreken welke aannames hun uitkomsten bepalen en wanneer efficiëntie mag meewegen bij de keuze voor AI.",
+    "purpose": "Energiegebruik vergelijken met behulp van schattingen en de beperkingen van de vergelijking toelichten.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "availabilityText": "De Engelstalige les duurt 60 minuten. Open Teacher guide voor de lesopbouw en de verwijzingen naar vier werkbladen. De maker richt zich op grades 10–12. De berekeningen zijn bedoeld als schattingen.",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de Teacher guide bij Stanford CRAFT",
+        "url": "https://craft.stanford.edu/resource/is-ai-more-efficient-than-the-human-brain/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "energieverbruik",
+      "vermogen",
+      "taalmodel",
+      "menselijk brein",
+      "schattend rekenen",
+      "efficiëntie van AI"
+    ],
+    "subjects": [
+      "Natuurkunde",
+      "Burgerschap"
+    ],
+    "sourceMinutes": 60,
+    "verificationNote": "De lestijd van 60 minuten staat op de lespagina en op pagina 1 van de docentengids. De vier vergelijkingen en het afsluitende gesprek zijn in de gids gecontroleerd.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "stanford-craft-ai-lescollectie"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De lestijd van 60 minuten staat op de lespagina en op pagina 1 van de docentengids. De vier vergelijkingen en het afsluitende gesprek zijn in de gids gecontroleerd."
+      }
+    ],
+    "publicationDate": "2025-07-21"
+  },
+  {
+    "id": "ai-zorg-academy-goed-inspreken",
+    "title": "Goed inspreken – oefenen met drie zorgcasussen",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "subtype": "Oefenmodule over spraakgestuurd rapporteren",
+    "description": "Studenten oefenen hoe ze een gebeurtenis inspreken voor een zorgverslag. Ze onderscheiden wat ze hebben waargenomen van hun interpretatie, ordenen de informatie en vergelijken hun formulering met een voorbeelduitwerking.",
+    "purpose": "Een waarneming onderscheiden van een interpretatie en de informatie gestructureerd inspreken voor een zorgverslag.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "AI Zorg Academy geeft 9 minuten voor module 3 van de leerroute Spraakgestuurd rapporteren. De drie casussen en uitwerkingen zijn in het Nederlands vrij te lezen. Gebruik de voorbeelden uit de module.",
+    "sourceUrls": [
+      {
+        "label": "Open module 3 met de drie oefencasussen",
+        "url": "https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "spraakgestuurd rapporteren",
+      "mondeling rapporteren",
+      "SOEP",
+      "observeren",
+      "zorgdossier",
+      "inspreken"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Verpleegkunde",
+      "Taalvaardigheid"
+    ],
+    "sourceMinutes": 9,
+    "verificationNote": "Het leerrouteoverzicht en module 3 geven 9 minuten. De drie voorbeelduitwerkingen en het onderscheid tussen observatie en interpretatie zijn gecontroleerd. Module 4 gaat over de controle achteraf.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-zorg-academy-spraakrapportage-controleren"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Het leerrouteoverzicht en module 3 geven 9 minuten. De drie voorbeelduitwerkingen en het onderscheid tussen observatie en interpretatie zijn gecontroleerd. Module 4 gaat over de controle achteraf."
+      }
+    ],
+    "publicationDate": "2026-05-27"
+  },
+  {
+    "id": "flair-barnga-ai-edition",
+    "title": "BARNGA – AI Edition, communiceren met verschillende spelregels",
+    "providerName": "FLAIR Collaboration",
+    "subtype": "Kaartspel en nabespreking over communicatie met AI",
+    "description": "Studenten spelen in stilte een kaartspel en wisselen van tafel. De spelregels verschillen per tafel. Ze bespreken wat er misging en onderzoeken daarna welke aannames een gebruiker en een AI-assistent over elkaars instructies maken.",
+    "purpose": "Misverstanden verklaren vanuit onuitgesproken regels en een instructie aan een AI-assistent verduidelijken.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "FLAIR geeft in totaal 90 minuten voor twee bijeenkomsten met 15 tot 30 studenten. De instructie is Engelstalig. Zorg voor speelkaarten, de spelregels per tafel en voorbeelden van systeeminstructies. Onder Further resources staat de link naar het spelmateriaal.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de instructie en de link naar het spelmateriaal bij FLAIR",
+        "url": "https://learners-ai-readiness.org/learning-activities/barnga-ai-edition/",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Europa",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "BARNGA",
+      "kaartspel",
+      "prompten",
+      "instructies geven",
+      "impliciete aannames",
+      "samenwerken met AI"
+    ],
+    "subjects": [
+      "Communicatie",
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 90,
+    "verificationNote": "Het tabblad Duration noemt 90 minuten voor de AI-variant met kaartspel en bespreking. De twee delen, groepsgrootte en de spelregels in de gelinkte gids van de University of Michigan zijn gecontroleerd.",
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "flair-human-ai-task-delegation-lab"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Het tabblad Duration noemt 90 minuten voor de AI-variant met kaartspel en bespreking. De twee delen, groepsgrootte en de spelregels in de gelinkte gids van de University of Michigan zijn gecontroleerd."
+      }
+    ],
+    "publicationDate": "2026-04-16"
+  },
+  {
+    "id": "oecd-assessing-students-in-an-age-of-ai",
+    "title": "Assessing students in an age of AI – toetsing in het hoger onderwijs",
+    "providerName": "OECD",
+    "subtype": "OECD Education Spotlights, nr. 26",
+    "description": "Hoe stel je vast wat een student zelfstandig kan en waar AI bij mag helpen? De OESO bespreekt hoe een opleiding verschillende toetsvormen kan combineren. Een voorbeeld verbindt beslissingen tijdens veldwerk met een verslag en individuele vragen over de gevolgde redenering.",
+    "purpose": "Een toetsprogramma herzien en bepalen welke beslissingen studenten zelfstandig moeten kunnen toelichten, ook als zij AI mogen gebruiken.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Toetsmakers",
+      "Examencommissies",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Beleid en governance",
+      "AI-geletterdheid"
+    ],
+    "availabilityText": "Engelstalige beleidsnotitie van 14 pagina’s, vrij te downloaden. Op pagina 6 staat het voorbeeld van verschillende toetsmomenten. Pagina 7 gaat onder meer over duidelijke afspraken en de verantwoordelijkheid voor de beoordeling.",
+    "sourceUrls": [
+      {
+        "label": "Lees de beleidsnotitie van de OESO (pdf, 14 pagina’s)",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/assessing-students-in-an-age-of-ai_582ce3a0/880142bc-en.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "OESO",
+      "OECD",
+      "assessing students in the age of AI",
+      "toetsontwerp",
+      "toetsprogramma",
+      "beoordelen",
+      "examinering",
+      "toetsbeleid",
+      "mondelinge toelichting",
+      "zelfstandig werk",
+      "generatieve AI",
+      "10.1787/880142bc-en"
+    ],
+    "verificationNote": "Titel, publicatiedatum en DOI 10.1787/880142bc-en zijn bij de OESO gecontroleerd. Pagina’s 6 en 7 bespreken toetsontwerp en verantwoordelijkheid. De publicatie biedt afwegingen voor het hoger onderwijs en schrijft geen toetsvorm voor.",
+    "offerCategory": "knowledge",
+    "recordType": "policy_document",
+    "legacyType": "Beleidsdocument",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "oecd-systematic-genai-adoption-higher-education"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Titel, publicatiedatum en DOI 10.1787/880142bc-en zijn bij de OESO gecontroleerd. Pagina’s 6 en 7 bespreken toetsontwerp en verantwoordelijkheid. De publicatie biedt afwegingen voor het hoger onderwijs en schrijft geen toetsvorm voor."
+      }
+    ],
+    "publicationDate": "2026-12-14"
   }
 ]
