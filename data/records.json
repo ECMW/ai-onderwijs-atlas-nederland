@@ -48994,5 +48994,349 @@
       }
     ],
     "publicationDate": "2026-04-28"
+  },
+  {
+    "id": "uu-genai-verantwoord-onderzoek",
+    "title": "Verantwoord werken met generatieve AI in onderzoek",
+    "providerName": "Universiteit Utrecht",
+    "subtype": "Richtlijn voor onderzoekers en onderzoeksondersteuners",
+    "description": "Hoe ga je om met onderzoeksgegevens als je generatieve AI wilt gebruiken? Deze Utrechtse richtlijn bespreekt onder meer literatuuronderzoek, data-analyse en programmeren. De bijlage laat zien hoe je het gebruik van AI kunt toelichten in een publicatie.",
+    "purpose": "Vooraf beoordelen welke gegevens je kunt invoeren, de uitvoer controleren en in een publicatie uitleggen welke stappen je met AI hebt gezet.",
+    "audiences": [
+      "Onderzoekers",
+      "Onderzoeksondersteuners",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Privacy en AVG"
+    ],
+    "availabilityText": "Engelstalige richtlijn voor medewerkers van de Universiteit Utrecht, bijgewerkt op 23 april 2026. Wie elders werkt, kan de vragen naast de eigen instellingsafspraken en de eisen van de uitgever leggen.",
+    "sourceUrls": [
+      {
+        "label": "Lees de richtlijn van de Universiteit Utrecht (pdf)",
+        "url": "https://www.uu.nl/sites/default/files/UU-Guideline-AI-in-research.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk Generatieve AI in Onderzoek bij de Universiteit Utrecht",
+        "url": "https://www.uu.nl/onderzoek/data-science-en-artificial-intelligence/onderzoek/generatieve-ai-in-onderzoek",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "onderzoeksintegriteit",
+      "literatuuronderzoek",
+      "onderzoek met AI",
+      "onderzoeksdata",
+      "AI verantwoorden",
+      "onderzoeksondersteuning",
+      "data-analyse",
+      "GenAI",
+      "AI disclosure",
+      "Guidelines for responsible use of GenAI for UU employees"
+    ],
+    "verificationNote": "De UU-richtlijn bespreekt privacy, controle van uitkomsten en transparantie. De datum boven de tekst is een revisiedatum. De adviezen hebben de context van de UU.",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "uu-genai-citeren-wetenschappelijk-werk"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De UU-richtlijn bespreekt privacy, controle van uitkomsten en transparantie. De datum boven de tekst is een revisiedatum. De adviezen hebben de context van de UU."
+      }
+    ],
+    "publicationDate": null,
+    "offerCategory": "knowledge",
+    "commercialStatus": "unknown"
+  },
+  {
+    "id": "aied-2027-call-for-papers",
+    "title": "AIED 2027 – Call for Papers over AI in het onderwijs",
+    "providerName": "AIED 2027",
+    "subtype": "Oproep voor wetenschappelijke artikelen",
+    "description": "Onderzoekers kunnen een kort of volledig artikel voorbereiden voor de hoofdtrack van de internationale conferentie over AI in het onderwijs in Adelaide. Eerst is de samenvatting aan de beurt. De organisatoren kondigen de indienlink nog aan.",
+    "purpose": "Plan eerst de samenvatting en daarna het artikel voor de hoofdtrack over AI in het onderwijs. De organisatoren kondigen de indienlink nog aan.",
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Docent-onderzoekers"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Lesgeven en leren met AI"
+    ],
+    "availabilityText": "Samenvatting uiterlijk 22 januari 2027 om 23.59 uur AoE, artikel uiterlijk 1 februari om 23.59 uur AoE. In Nederland is dat respectievelijk 23 januari en 2 februari om 12.59 uur. Controleer de indienlink op de conferentiepagina.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de Call for Papers en de indieninstructies van AIED 2027",
+        "url": "https://www.aied-conference.org/2027/call-for-papers/main-track",
+        "sourceType": "official"
+      },
+      {
+        "label": "Controleer de data bij AIED 2027",
+        "url": "https://www.aied-conference.org/2027/important-dates",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "call for papers",
+      "AIED",
+      "onderwijsonderzoek",
+      "artikel indienen",
+      "onderzoek publiceren",
+      "abstract",
+      "conferentie",
+      "artificial intelligence in education",
+      "main track"
+    ],
+    "verificationNote": "De hoofdtrack en de kalender vermelden beide deadlines in Anywhere on Earth (UTC−12). De eerste deadline geldt voor de samenvatting. Op 14 december stond de indienlink nog niet op de pagina.",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "organizationIds": [],
+    "status": "planned",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De hoofdtrack en de kalender vermelden beide deadlines in Anywhere on Earth (UTC−12). De eerste deadline geldt voor de samenvatting. Op 14 december stond de indienlink nog niet op de pagina."
+      }
+    ],
+    "publicationDate": null,
+    "callStatus": "forthcoming",
+    "applicationDeadline": "2027-01-22",
+    "applicationDeadlineAt": "2027-01-22T23:59:00-12:00",
+    "applicationOpenDate": null,
+    "fundingAmount": "Oproep voor artikelen. Aan deze inzending is geen subsidie verbonden.",
+    "eligibility": "De eerste deadline geldt voor de samenvatting. In Nederland sluit die op 23 januari 2027 om 12.59 uur. Het artikel volgt uiterlijk 2 februari om 12.59 uur Nederlandse tijd. Anonieme inzending van maximaal 8 pagina’s voor een kort artikel of 14 voor een volledig artikel, inclusief referenties. Voor elk geaccepteerd artikel is een afzonderlijke auteursregistratie en een presentatie ter plaatse in Adelaide nodig.",
+    "applicantTypes": [
+      "Onderzoekers",
+      "Promovendi"
+    ],
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "recurrence": null,
+    "startDate": null,
+    "endDate": null,
+    "fundingDeadline": "2027-01-22",
+    "notes": "De conferentie vindt plaats van 18 tot en met 23 juli 2027. Houd rekening met registratie en reizen."
+  },
+  {
+    "id": "sia-lint-lectoraten-instituten-2027",
+    "title": "L.INT – Lectoraten en instituten 2027",
+    "providerName": "Regieorgaan SIA",
+    "subtype": "Subsidie voor een gezamenlijk lectoraat",
+    "description": "Een bekostigde hogeschool en een onderzoeksinstituut kunnen samen een lectoraat opzetten met minstens twee partners uit de beroepspraktijk. De regeling is breed. Voor AI in het onderwijs moet de onderzoekslijn passen bij de bestaande expertise en de praktijkvraag van de partners.",
+    "purpose": "Controleer eerst of het instituut al is toegelaten. Voor een nieuw te toetsen instituut moet de documentatie op 27 april 2027 vóór 14.00 uur CEST binnen zijn.",
+    "audiences": [
+      "Onderzoekers",
+      "Lectoren",
+      "Hogescholen",
+      "Onderzoeksinstellingen"
+    ],
+    "sectors": [
+      "HBO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Subsidies en financiering"
+    ],
+    "availabilityText": "Open sinds 8 december 2026. Voor een nieuw te toetsen instituut moet de documentatie op 27 april 2027 vóór 14.00 uur CEST binnen zijn. Dien de aanvraag via ISAAC in vóór 8 juni 2027 om 14.00 uur CEST.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de voorwaarden en de aanvraagroute voor L.INT bij SIA",
+        "url": "https://regieorgaan-sia.nl/calls/lint-lectoraten-en-instituten-2027",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de volledige oproep van SIA (pdf)",
+        "url": "https://regieorgaan-sia.nl/sites/sia/files/media-files/call_for_proposals_l.int-lectoraten_en_instituten_juni_2027.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "L.INT",
+      "LINT",
+      "lectoraat",
+      "praktijkgericht onderzoek",
+      "lectoren",
+      "hogeschool",
+      "onderwijsonderzoek",
+      "instituut",
+      "onderzoekssubsidie",
+      "cofinanciering"
+    ],
+    "verificationNote": "De SIA-pagina en hoofdstuk 3 van de oproep bevestigen de twee termijnen, de consortiumpartners, de afzonderlijke bijdragen en het subsidieplafond. De mogelijke aansluiting bij AI in het onderwijs is een redactionele afweging.",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "organizationIds": [
+      "org-regieorgaan-sia"
+    ],
+    "status": "open_call",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De SIA-pagina en hoofdstuk 3 van de oproep bevestigen de twee termijnen, de consortiumpartners, de afzonderlijke bijdragen en het subsidieplafond. De mogelijke aansluiting bij AI in het onderwijs is een redactionele afweging."
+      }
+    ],
+    "publicationDate": null,
+    "callStatus": "open_call",
+    "applicationDeadline": "2027-06-08",
+    "applicationDeadlineAt": "2027-06-08T14:00:00+02:00",
+    "applicationOpenDate": "2026-12-08",
+    "fundingAmount": "Maximaal € 400.000 per lectoraat. De hogeschool en het instituut dragen elk ten minste € 200.000 bij in geld of in natura.",
+    "eligibility": "Een bekostigde hogeschool vraagt aan met een toegelaten instituut en ten minste twee mkb-bedrijven of publieke organisaties uit de beroepspraktijk. Universiteiten, umc’s en mbo-instellingen kunnen de rol van instituut niet vervullen. De aanvraag moet via ISAAC binnen zijn vóór de vermelde sluitingstijd.",
+    "applicantTypes": [
+      "Bekostigde hogescholen met een toegelaten instituut"
+    ],
+    "fundingMin": null,
+    "fundingMax": 400000,
+    "totalBudget": 2000000,
+    "recurrence": null,
+    "startDate": null,
+    "endDate": null,
+    "fundingDeadline": "2027-06-08",
+    "notes": "Ga in paragraaf 3.2 na of het instituut vooraf getoetst moet worden. Het programma moet aansluiten bij maatschappelijke vraagstukken uit het Kennis- en Innovatieconvenant."
+  },
+  {
+    "id": "nko-peil-digitale-geletterdheid-2028-2029",
+    "title": "Peil.Digitale geletterdheid bo, sbo en so 2028-2029",
+    "providerName": "Nationaal Kennisinstituut Onderwijs",
+    "subtype": "Aanbesteding voor peilingsonderzoek",
+    "description": "Het NKO zoekt een uitvoerder voor onderzoek naar digitale geletterdheid in groep 8 van het basisonderwijs en het laatste leerjaar van het speciaal basisonderwijs en speciaal onderwijs. Het onderzoek gaat over leerlingresultaten en de relatie met het onderwijs.",
+    "purpose": "Het NKO besteedt onderzoek aan naar digitale geletterdheid in groep 8 van het basisonderwijs en het laatste leerjaar van het speciaal basisonderwijs en speciaal onderwijs. Dien de Nederlandstalige inschrijving in via TenderNed.",
+    "audiences": [
+      "Onderzoekers",
+      "Onderzoeksinstellingen"
+    ],
+    "sectors": [
+      "PO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Toetsing en examinering"
+    ],
+    "availabilityText": "Open aanbesteding. Dien de Nederlandstalige inschrijving via TenderNed in, uiterlijk 11 januari 2027 om 11.00 uur Nederlandse tijd. De onderzoeksperiode 2028-2029 staat los van deze deadline.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de onderzoeksopdracht en ga via het NKO naar TenderNed",
+        "url": "https://www.nko.nl/calls/aanbesteding-peildigitale-geletterdheid-bo-sbo-en-so-2028-2029",
+        "sourceType": "official"
+      },
+      {
+        "label": "Controleer de Europese aankondiging 708054-2026 (pdf)",
+        "url": "https://ted.europa.eu/nl/notice/708054-2026/pdf",
+        "sourceType": "official"
+      }
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "peilingsonderzoek",
+      "onderwijsonderzoek",
+      "digitale geletterdheid",
+      "groep 8",
+      "speciaal onderwijs",
+      "sbo",
+      "onderzoeksopdracht",
+      "aanbesteding",
+      "TenderNed",
+      "NKO"
+    ],
+    "verificationNote": "De aankondiging van het NKO en de Europese publicatie 708054-2026 bevestigen de procedure en het bedrag. TED vermeldt 11 januari 2027 om 11.00 uur UTC+01. Het onderzoek betreft digitale geletterdheid in brede zin.",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "organizationIds": [
+      "org-nro"
+    ],
+    "status": "open_call",
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De aankondiging van het NKO en de Europese publicatie 708054-2026 bevestigen de procedure en het bedrag. TED vermeldt 11 januari 2027 om 11.00 uur UTC+01. Het onderzoek betreft digitale geletterdheid in brede zin."
+      }
+    ],
+    "publicationDate": null,
+    "callStatus": "open_call",
+    "applicationDeadline": "2027-01-11",
+    "applicationDeadlineAt": "2027-01-11T11:00:00+01:00",
+    "applicationOpenDate": null,
+    "fundingAmount": "Geraamde opdrachtwaarde € 565.000 exclusief btw. Dit bedrag is voor de uitvoering van het onderzoek.",
+    "eligibility": "Controleer de eisen voor deelname in de aanbestedingsstukken op TenderNed onder nummer 444194.",
+    "applicantTypes": [
+      "Geïnteresseerde partijen die aan de aanbestedingseisen voldoen"
+    ],
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "recurrence": null,
+    "startDate": null,
+    "endDate": null,
+    "fundingDeadline": "2027-01-11",
+    "notes": "Het onderzoek wordt aanbesteed door het NKO en betreft digitale geletterdheid in brede zin."
   }
 ]
