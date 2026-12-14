@@ -18,19 +18,64 @@
   ];
   const QUERY_STOPWORDS = new Set(['ik', 'ben', 'wij', 'zijn', 'zoek', 'zoeken', 'iets', 'over', 'voor', 'de', 'het', 'een', 'en', 'of', 'naar', 'graag', 'wil', 'willen', 'nodig', 'informatie', 'in']);
 
-  const synonyms = SYNONYMS.flatMap(group => group.map(term => ({tokens: normalize(term).split(' '), group})))
+  // Only lesson searches use classroom phrasing. Keep provider, book and other
+  // catalogue searches literal, and keep every remaining concept mandatory.
+  const LESSON_TERMS = [
+    ['nepfoto', 'nepfotos', 'nepfoto s'], ['nepstem', 'nepstemmen'],
+    ['nepvideo', 'nepvideo s', 'nepvideos', 'nepfilmpje', 'nepfilmpjes'],
+    ['voorspelt', 'voorspellen'], ['stroomverbruik', 'elektriciteitsverbruik', 'energieverbruik'],
+    ['ai plaatjes', 'ai plaatje', 'ai afbeeldingen', 'ai afbeelding', 'ai beelden', 'ai beeld'],
+    ['klantbriefing', 'briefing van de klant', 'briefing van een klant', 'ontwerpbriefing'],
+    ['recensie', 'recensies', 'review', 'reviews'],
+    ['slechte recensie', 'negatieve recensie', 'kritische recensie', 'slechte review', 'negatieve review', 'kritische review'],
+    ['checken', 'controleren'], ['referentie', 'referenties'], ['bestaan', 'bestaat']
+  ];
+  const QUESTION_WORDS = new Set(['met', 'bij', 'van', 'op', 'hun', 'mijn', 'te']);
+
+  const indexTerms = groups => groups.flatMap(group => group.map(term => ({tokens: normalize(term).split(' '), group})))
     .sort((a, b) => b.tokens.length - a.tokens.length);
-  function queryGroups(normalized) {
+  const synonyms = indexTerms(SYNONYMS);
+  const lessonSynonyms = indexTerms([...SYNONYMS, ...LESSON_TERMS]);
+  function queryGroups(normalized, terms = synonyms, question = false) {
     const tokens = normalized.split(' ').filter(Boolean), groups = [];
     for (let i = 0; i < tokens.length;) {
-      const synonym = synonyms.find(item => item.tokens.every((token, offset) => tokens[i + offset] === token));
+      const synonym = terms.find(item => item.tokens.every((token, offset) => tokens[i + offset] === token));
       if (synonym) { groups.push(synonym.group.map(term => normalize(term).split(' '))); i += synonym.tokens.length; }
-      else { if (!QUERY_STOPWORDS.has(tokens[i])) groups.push([[tokens[i]]]); i++; }
+      else {
+        if (!QUERY_STOPWORDS.has(tokens[i]) && !(question && QUESTION_WORDS.has(tokens[i]))) groups.push([[tokens[i]]]);
+        i++;
+      }
     }
     if (!groups.length && normalized) groups.push([tokens]);
     if (tokens.includes('ai') && tokens.includes('vermelden')) {
       const group = groups.find(alternatives => alternatives.some(words => words.join(' ') === 'vermelden'));
       if (group) group.push(['transparantie']);
+    }
+    return groups;
+  }
+
+  function lessonQueryGroups(normalized) {
+    // Strip question framing only for lesson matches. Parse phrases (e.g.
+    // 'briefing van de klant') before skipping prepositions in a question.
+    let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
+      .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg) (?:ik |we |wij )?/, '')
+      .replace(/^(?:ik zoek )?(?:een )?les over /, '').replace(/ in de klas$/, '');
+    const question = topic !== normalized;
+    if (question) {
+      topic = topic.replace(/\buit hoe\b/g, ' ').replace(/\b(studenten|leerlingen) leren\b/g, '$1')
+        .replace(/\bleren herkennen\b/g, 'herkennen');
+    }
+    topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
+    if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
+    const groups = queryGroups(topic || normalized, lessonSynonyms, question);
+    for (const group of groups) {
+      const word = group[0][0];
+      if (word === 'oefenen') {
+        group.push(['oefening']);
+        if (question && groups.length > 1) group.push(['werkvorm']);
+      }
+      if (word === 'herkennen' && /\bnep(?:foto|stem|video|film|beeld)/.test(topic)) group.push(['controleren']);
+      if (word === 'bijhouden' && /\bai gebruik\b/.test(topic)) group.push(['logboek']);
     }
     return groups;
   }
@@ -65,5 +110,5 @@
         ? phrasePresent(text, alternative.join(' '))
         : alternative.every(token => matchesToken(token))));
   }
-  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  window.AtlasSearch = {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch};
 })();

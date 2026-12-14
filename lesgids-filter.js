@@ -9,7 +9,7 @@
     directory.focus({preventScroll:true});
     window.scrollTo({top:0, behavior:'instant'});
   };
-  const {normalize, queryGroups, groupsMatch, wordMatches} = window.AtlasSearch;
+  const {normalize, lessonQueryGroups, groupsMatch, wordMatches} = window.AtlasSearch;
   const query = form.querySelector('[data-filter-query]');
   const subjects = form.querySelector('[data-filter-subject]');
   const goals = form.querySelector('[data-filter-goal]');
@@ -127,7 +127,7 @@
     const visible = new Set(), sections = new Set();
     const withoutDuration = new Set();
     const materials = new Set(), lessons = new Set();
-    const keywords = queryGroups(normalize(query?.value));
+    const keywords = lessonQueryGroups(normalize(query?.value));
     let worksheetCount = 0;
     for (const item of cards) {
       const group = '&groep=' + encodeURIComponent(item.group);

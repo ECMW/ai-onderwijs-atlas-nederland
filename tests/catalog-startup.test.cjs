@@ -161,7 +161,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     for (const card of document.querySelectorAll('article')) {
       const metadata = card.querySelector('[data-directory-language]');
       metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
-      if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged';
+      if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
     }
     const fields = form.querySelectorAll('input,select');
     for (const field of fields) field.validity = {valid:true};
@@ -178,6 +178,10 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const energy = open(base + '#selectie?sector=VO&q=Les+over+stroom-+en+waterverbruik');
+  assert.deepEqual(energy.visible(), ['doelles']);
+  assert.deepEqual(open(await energy.share()).visible(), ['doelles']);
+  assert.deepEqual(open(base + '#selectie?sector=MBO&q=Les+over+stroomverbruik').visible(), []);
   const limited = open(base + '#selectie?sector=VO&gebruik=klas&q=zonder+computer');
   const minutes = limited.form.querySelector('[data-filter-minutes]');
   minutes.value = '15';
