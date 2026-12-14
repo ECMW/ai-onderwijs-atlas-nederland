@@ -1107,6 +1107,23 @@
       "last_reviewed": "2026-12-14",
       "time_sensitive": true,
       "review_by": "2027-01-11"
+    },
+    {
+      "claim_id": "tno-elsa-workshop-opzet",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "tno-elsa-in-a-box",
+        "field": "availabilityText"
+      },
+      "claim": "TNO beschrijft voor één bijeenkomst doorgaans 1 tot 3 uur met 5 tot 8 deelnemers per groep. Het workshopcanvas staat op pagina 12.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "tno-elsa-in-a-box-2026"
+      ],
+      "assessment": "De werkwijze en groepsindeling staan op pagina 10. De tijdsaanduiding geldt voor één workshop en laat de voorbereiding en eventuele vervolgbijeenkomsten buiten beschouwing.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
     }
   ]
 }
