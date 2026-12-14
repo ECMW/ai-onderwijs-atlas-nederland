@@ -3023,6 +3023,15 @@ test('the practice guide connects each teaching stage to published material and 
   const main = {querySelectorAll:() => []};
   const api = load(records, '#praktijkgids', {document:{querySelector:selector => selector === 'main' ? main : null}});
   api.renderPracticeGuide();
+  assert.match(main.innerHTML, /<h1 tabindex="-1">Hulp bij AI-vragen<\/h1>/);
+  const groups = Array.from(main.innerHTML.matchAll(/<section class="guide-group"><h2>([^<]+)<\/h2>/g), m => m[1]);
+  assert.deepEqual(groups, ['Les en toetsing', 'AI op school', 'Onderzoek en financiering']);
+  const questions = Array.from(main.innerHTML.matchAll(/<a class="practice-link" href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span>/g));
+  assert.equal(questions.length, 12);
+  assert.equal(new Set(questions.map(m => m[1])).size, 12);
+  assert.ok(questions.every(m => m[2].endsWith('?')));
+  assert.match(questions.find(m => m[1] === 'thema/ai-en-toetsing/')[3], /Vergelijk drie bronnen/);
+  assert.match(questions.find(m => m[1] === '#toetsafspraak')[3], /Maak een toetsafspraak/);
   const ids = new Set(records.map(record => record.id));
   const linkedIds = Array.from(main.innerHTML.matchAll(/href="#item\/([^"]+)"/g), match => match[1]);
   for (const id of linkedIds) assert.ok(ids.has(id), id);
@@ -3032,6 +3041,14 @@ test('the practice guide connects each teaching stage to published material and 
   for (const href of ['lesmateriaal/', '#toetsafspraak', '#toolkeuze', '#regels-in-de-praktijk', '#wat-werkt']) {
     assert.ok(main.innerHTML.includes(`href="${href}"`), href);
   }
+});
+
+test('help only links to resources available in this edition', () => {
+  const main = {querySelectorAll:() => []};
+  const api = load([], '#praktijkgids', {document:{querySelector:() => main}});
+  api.renderPracticeGuide();
+  assert.doesNotMatch(main.innerHTML, /#item\/(microsoft-hax-workbook|data-maatschappij-data-collection-bias-assessment)/);
+  assert.equal(main.innerHTML.match(/class="practice-link"/g).length, 10);
 });
 
 test('students can copy each edited assignment template and recover when their clipboard is unavailable', async () => {
@@ -3078,7 +3095,7 @@ test('minute-taking practice copies the visitor’s own corrections and keeps an
   const clipboard = {writeText: async value => { copied.push(value); }};
   const api = load([], '#notulen-controleren?van=praktijkgids', {document:{querySelector:() => main}, navigator:{clipboard}});
   api.renderMinutesCheck();
-  assert.match(main.innerHTML, /href="#praktijkgids">Terug naar de praktijkgids/);
+  assert.match(main.innerHTML, /href="#praktijkgids">Terug naar Hulp bij AI-vragen/);
   assert.match(main.innerHTML, /data-minutes-copy disabled/);
   const answer = controls.get('#minutes-answer'), copy = controls.get('[data-minutes-copy]');
   const fallback = controls.get('.lesson-copy');

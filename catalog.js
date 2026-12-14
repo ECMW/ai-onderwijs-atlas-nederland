@@ -1761,18 +1761,33 @@
       ${materials.length && (!activeGroup || activeGroup === 'materials') ? `<section id="boeken-materialen" class="book-group"><div class="section-title"><div><h2 tabindex="-1">Les- en werkmaterialen</h2><p>${materials.length} Nederlandstalige materialen voor lessen, AI-geletterdheid en toetsing.</p></div><a href="#zoeken?type=materials">Bekijk alle les- en werkmaterialen →</a></div><div class="result-list">${materials.map(record => simpleCard(record)).join('')}</div></section>` : ''}<p class="listing-notice">${LISTING_NOTICE}</p></section>`;
   }
   function renderPracticeGuide() {
-    const routes = [
-      ['lesmateriaal/', 'Een les voorbereiden', 'Vind een leerlingvraag, lesopdracht en werkblad bij uw vak.'],
-      [ASSESSMENT_GUIDE.href, ASSESSMENT_GUIDE.label, ASSESSMENT_GUIDE.meta],
-      ['#toetsafspraak', 'Een toets aanpassen', 'Kies welke AI-hulp past en wat de leerling zelf moet laten zien.'],
-      ['#ai-bij-mijn-opdracht?van=praktijkgids', 'Mag ik AI gebruiken bij mijn opdracht?', 'Vraag je docent wat mag of licht toe welke hulp je hebt gebruikt.'],
-      ['#toolkeuze', 'Een AI-toepassing kiezen', 'Vergelijk de functie, voorwaarden en open vragen voor uw klas.'],
-      ['#pilotbesluit', 'Besluiten over een AI-proef', 'Leg met schoolleiding en ICT vast wie beslist, wat u toetst en wanneer u stopt.'],
-      ['#notulen-controleren?van=praktijkgids', 'Een conceptverslag controleren', 'Vergelijk de notulen met wat tijdens een schooloverleg is afgesproken.'],
-      ['#regels-in-de-praktijk', 'Leerlingwerk of lesmateriaal gebruiken', 'Controleer gegevens, licentie en afspraken op uw school.'],
-      ['#wat-werkt', 'Beoordelen wat werkt', 'Bekijk wat leerlingen met hulp presteerden en wat ze daarna zelf konden.'],
-      [criteriaHref(FUNDING_CRITERIA), 'Subsidies en calls vinden', 'Controleer wie kan aanvragen en wanneer de ronde sluit.']
+    const groups = [
+      ['Les en toetsing', [
+        ['lesmateriaal/', 'Welke AI-les past bij mijn vak?', 'Zoek in de lesgids op vak, leerdoel en beschikbare lestijd.'],
+        [ASSESSMENT_GUIDE.href, 'Hoe toets ik als studenten AI gebruiken?', 'Vergelijk drie bronnen voor toetsontwerp, afspraken en beleid.'],
+        ['#toetsafspraak', 'Hoe leg ik uit welke AI-hulp is toegestaan?', 'Maak een toetsafspraak en kopieer die naar uw opdracht.'],
+        ['#ai-bij-mijn-opdracht?van=praktijkgids', 'Mag ik AI gebruiken bij mijn opdracht?', 'Vraag je docent wat mag of leg uit hoe je AI hebt gebruikt.']
+      ]],
+      ['AI op school', [
+        ['#regels-in-de-praktijk', 'Mag ik leerlingwerk of lesmateriaal delen met AI?', 'Controleer persoonsgegevens, auteursrecht en schoolafspraken.'],
+        ['#pilotbesluit', 'Wanneer gaan we door met een AI-proef?', 'Leg vast wie beslist, wat het team toetst en wanneer de proef stopt.'],
+        ['#toolkeuze', 'Hoe zet ik spraak om in tekst?', 'Vergelijk dicteren met het uitschrijven van een opname.'],
+        ['#notulen-controleren?van=praktijkgids', 'Kloppen de notulen die AI heeft gemaakt?', 'Controleer besluiten en actiepunten aan de hand van het overleg.']
+      ]],
+      ['Onderzoek en financiering', [
+        ['#wat-werkt', 'Wat leren leerlingen als ze AI gebruiken?', 'Vergelijk prestaties met AI en wat leerlingen daarna zelfstandig kunnen.'],
+        [criteriaHref(FUNDING_CRITERIA), 'Welke subsidies en onderzoeksoproepen zijn er?', 'Bekijk wie kan aanvragen en wanneer de ronde sluit.'],
+        ['#item/data-maatschappij-data-collection-bias-assessment', 'Wie ontbreekt er in mijn onderzoeksdata?', 'Toets uw steekproef met een invulbaar formulier (Engels).'],
+        ['#item/microsoft-hax-workbook', 'Hoe kan een gebruiker fouten van AI herstellen?', 'Onderzoek het ontwerp met het HAX Workbook (Engels).']
+      ]]
     ];
+    const choices = groups.map(([heading, links]) => {
+      const available = links.filter(([href]) => !href.startsWith('#item/') || publicRecordsById.has(href.slice(6)));
+      return `<section class="guide-group"><h2>${escapeHtml(heading)}</h2>
+        <div class="practice-links guide-routes">${available.map(([href, question, hint]) =>
+          `<a class="practice-link" href="${escapeHtml(href)}"><strong>${escapeHtml(question)}</strong><span>${escapeHtml(hint)}</span></a>`).join('')}</div>
+      </section>`;
+    }).join('');
     const practices = [
       ['PO · digitale geletterdheid', 'digiduck-ai-lespakket-groep-7-8', 'Leg uit hoe voorbeelden de voorspelling van een model beïnvloeden.',
         'Sorteer met de klas kaartjes op een zelfgekozen kenmerk. Laat een ander een nieuw kaartje indelen. Welke extra voorbeelden zouden de regel duidelijker maken?',
@@ -1793,16 +1808,27 @@
         <p>${escapeHtml(task)}</p><p><strong>Waar let u op?</strong> ${escapeHtml(check)}</p>
         ${record ? `<p><a href="#item/${encodeURIComponent(id)}">Lesmateriaal: ${escapeHtml(record.title)}</a></p>` : ''}</details>`;
     }).join('');
+    document.title = 'Hulp bij AI-vragen | ' + atlasTitle;
     main.innerHTML = `<article class="new-offers practice-guide"><header class="page-intro">
-      <h1 tabindex="-1">Praktijkgids voor AI in het onderwijs</h1><p>Waar werkt u aan?</p></header>
-      <nav class="practice-links guide-routes" aria-label="Kies een werkvraag">${routes.map(([href, title, description]) =>
-        `<a class="practice-link" href="${escapeHtml(href)}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></a>`).join('')}</nav>
+      <h1 tabindex="-1">Hulp bij AI-vragen</h1></header>
+      <nav aria-label="Kies uw vraag">
+        <div class="guide-jumps">${groups.slice(1).map(([heading], i) =>
+          `<button type="button" data-guide-jump="${i + 1}">${escapeHtml(heading)} <span aria-hidden="true">↓</span></button>`).join('')}</div>
+        ${choices}
+      </nav>
       <section class="guide-section"><h2>AI-geletterdheid in mijn les</h2>
         <p>Kies een onderwijssector voor een leerdoel, opdracht en voorbeeld van wat u kunt beoordelen. De Atlas werkte deze voorbeelden uit bij bestaand lesmateriaal.</p>
         ${cards}
         <p>Kies voor uw leerlijn een leerdoel uit het <a href="#item/unesco-ai-competency-framework-students">UNESCO-kader voor leerlingen</a>. Bepaal met het <a href="#item/unesco-ai-competency-framework-teachers">docentenkader</a> of <a href="#item/ai-go-in-actie">AI-GO in Actie voor mbo, hbo en wo</a> wat docenten zelf moeten kunnen om het oefenen te begeleiden.</p>
         <p>Vergelijkt uw team kaders? UNESCO IITE onderzocht 36 kaders voor leraren die op 10 april 2025 beschikbaar waren. Gebruik de vergelijking om na te gaan wie de vaardigheid onderwijst, waar deze terugkomt in het curriculum en welk werk laat zien dat iemand haar beheerst. De analyse beschrijft inhoud en invoering. Of leerlingen hierdoor meer leren, is niet onderzocht. <a href="https://iite.unesco.org/publications/analytical-report-teacher-ai-competency-frameworks/">Vergelijking en checklist van UNESCO IITE</a>.</p></section>
       ${practiceCasesMarkup()}</article>`;
+    const headings = main.querySelectorAll('.guide-group h2');
+    main.querySelectorAll('[data-guide-jump]').forEach(button => button.onclick = () => {
+      const heading = headings[button.dataset.guideJump];
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    });
     main.querySelectorAll('a[href^="#item/"]').forEach(link => link.onclick = () => sessionSet('atlas.lastSearch', '#praktijkgids'));
   }
 
@@ -3310,7 +3336,7 @@
       <textarea id="pilot-${key}" data-pilot-field="${key}" rows="2" aria-describedby="pilot-help-${key}" autocomplete="off"></textarea></div>`).join('');
     main.innerHTML = `<article class="assessment-page pilot-page"><nav class="detail-back" aria-label="Verder in de Atlas">
       ${fromSearch ? `<a data-pilot-back href="${escapeHtml(back)}">${fromAgreements ? 'Terug naar AI-afspraken' : 'Terug naar zoeken'}</a> · ` : ''}
-      <a href="#praktijkgids">Naar de praktijkgids</a> · <a href="#toolkeuze">Naar de toepassing voor mijn les</a></nav>
+      <a href="#praktijkgids">Naar Hulp bij AI-vragen</a> · <a href="#toolkeuze">Naar de toepassing voor mijn les</a></nav>
       <header><h1 tabindex="-1">Besluiten over een AI-proef</h1>
         <p>Wil een team een AI-toepassing gaan gebruiken? Vul samen met schoolleiding, onderwijs en ICT of privacy één besluitblad in. Benoem wie volgens de afspraken van uw instelling mag besluiten en wie het besluit later kan herzien.</p></header>
       <div class="assessment-layout"><section class="assessment-form" aria-labelledby="pilot-sheet"><h2 id="pilot-sheet">Uw besluitblad</h2>
@@ -3353,7 +3379,7 @@
     const fromGuide = new URLSearchParams(location.hash.split('?')[1]).get('van') === 'praktijkgids';
     const back = fromGuide ? '#praktijkgids' : /^#zoeken(?:\?|$)/.test(previous) ? previous : '#zoeken';
     main.innerHTML = `<article class="assessment-page">
-      <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar de praktijkgids' : 'Terug naar zoeken'}</a>
+      <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar Hulp bij AI-vragen' : 'Terug naar zoeken'}</a>
       <header><h1 tabindex="-1">Controleer een AI-conceptverslag</h1>
         <p>Vergelijk de vier regels uit de conceptnotulen met het fictieve schooloverleg. Welke afspraak klopt? Verbeter de andere regels met wat er werkelijk is gezegd.</p></header>
       <div class="assessment-layout">
@@ -3449,7 +3475,7 @@
     const previous = sessionGet('atlas.lastSearch');
     const back = fromGuide ? '#praktijkgids' : /^#zoeken(?:\?|$)/.test(previous) ? previous : '#zoeken';
     main.innerHTML = `<article class="assessment-page student-assignment">
-      <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar de praktijkgids' : 'Terug naar zoeken'}</a>
+      <a href="${escapeHtml(back)}">${fromGuide ? 'Terug naar Hulp bij AI-vragen' : 'Terug naar zoeken'}</a>
       <header><h1 tabindex="-1">Mag ik AI gebruiken bij mijn opdracht?</h1>
         <p>Pak de instructie van je opdracht of toets erbij. Wat moet je zelf doen? Welke hulp mag je gebruiken? Kies hieronder wat bij jou past.</p></header>
       <details class="assessment-custom" name="student-situatie"><summary>Ik twijfel of ik AI hiervoor mag gebruiken</summary>
@@ -3867,7 +3893,7 @@
     const fromAgenda = lastSearch.split('?')[0] === '#agenda';
     const backLabel = fromAgenda ? '← Terug naar de agenda' : fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
       : lastSearch.split('?')[0] === '#boeken' ? '← Terug naar uw boekenlijst' : fromNewOffers ? '← Terug naar Nieuw aanbod'
-      : lastSearch === '#praktijkgids' ? '← Terug naar de praktijkgids'
+      : lastSearch === '#praktijkgids' ? '← Terug naar Hulp bij AI-vragen'
       : lastSearch.startsWith('#vergelijken?') ? 'Terug naar vergelijking' : '← Terug naar resultaten';
     const alternatives = (source.materialAlternatives?.[record.id] || []).filter(entry => publicRecordsById.has(entry.id));
     const alternativeIds = new Set(alternatives.map(entry => entry.id));

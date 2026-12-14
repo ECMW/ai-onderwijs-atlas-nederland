@@ -711,11 +711,35 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .detail-hero .atlas-sheet-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 901px) {
-  .site-header nav { gap: .75rem; margin-inline-start: 1rem; }
+  .site-header nav { gap: .5rem; margin-inline-start: .7rem; }
 }
 @media (min-width: 901px) and (max-width: 1279px) {
   .site-header { flex-wrap: wrap; padding-block: .4rem; }
   .site-header nav { width: 100%; margin: .25rem 0 0; justify-content: space-between; gap: .45rem; }
+}
+.practice-guide .page-intro { margin: 0 0 1.2rem; }
+.practice-guide .page-intro h1 { margin: 0; font-size: clamp(1.75rem,4vw,2.7rem); }
+.guide-jumps { display: none; }
+.guide-group + .guide-group { margin-top: 1.6rem; }
+.guide-group :is(h2, a) { scroll-margin-block-start: 8rem; }
+.guide-group h2 { margin: 0 0 .55rem; font-size: 1.25rem; color: var(--brand-olive-deep); }
+.guide-group .guide-routes { border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; }
+.guide-group .practice-link { display: grid; align-items: center; overflow-wrap: anywhere; }
+.guide-group .practice-link > span { display: block; font-size: .94rem; line-height: 1.4; }
+.guide-group .practice-link::after {
+  content: ""; grid-column: 2; grid-row: 1 / span 2; width: .45rem; height: .45rem;
+  border: solid var(--brand-olive-deep); border-width: 2px 2px 0 0; transform: rotate(45deg);
+}
+@media (max-width: 680px) {
+  .practice-guide { padding-top: 1.1rem; }
+  .practice-guide .page-intro { margin-bottom: .35rem; }
+  .guide-jumps { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: .6rem; }
+  .guide-jumps button {
+    background: none; border: 0; padding: 0; min-height: 44px; font-size: .94rem;
+    color: var(--brand-bluegray-deep); text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+  }
+  .guide-group .guide-routes { grid-template-columns: 1fr; }
+  .guide-group .practice-link { gap: .25rem .75rem; padding: .9rem 1rem; }
 }
 .catalog:not(.catalog-home) .agenda-home { display: none; }
 .catalog-home .agenda-home { margin-inline-start: .9rem; font-weight: 650; }

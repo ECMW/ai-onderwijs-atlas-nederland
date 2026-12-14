@@ -280,7 +280,7 @@ Zij verlaagt nooit branchbescherming, omzeilt geen checks en mergeert geen exter
 blijft de PR ongemerged en vermeldt het runrapport de exacte blokkade. Wanneer geen betrouwbare wijziging
 beschikbaar is, maakt zij geen lege commit of PR.
 
-### Praktijkgids bijhouden in dezelfde ronde
+### Hulp bij AI-vragen bijhouden in dezelfde ronde
 
 Pas vóór publicatie van een lesstart of werkblad de [toelatingsregel voor bruikbaar materiaal](editorial-policy.md#bruikbaar-les--en-werkmateriaal) toe. Leg vast hoe de vakinhoud, doelgroep en uitvoerbaarheid van het concrete materiaal zijn gecontroleerd. Beschrijf gedocumenteerde leservaring alleen als die beschikbaar is.
 
@@ -288,7 +288,7 @@ Open bij een gewijzigde lesstart ook het leerlingblad vanuit de lesgids. Control
 
 Gebruik het [verbeterregister](../reports/verbeterregister.md) voor productverbeteringen. Begin bij de laatst gepubliceerde editie en de open PR's. Werk bij een afgeronde verbetering de oorspronkelijke taak, het aangetoonde resultaat, de resterende aanname en de volgende controle bij. Het register bevat publieke productbevindingen. Individuele meldingen en privéstatistieken blijven in hun bestaande omgeving.
 
-Controleer bij een gewijzigde bron ook de bijbehorende lesvraag, toetsopdracht of onderzoekssamenvatting in de praktijkgids. De bron- en claimkoppelingen in `sources/` leggen vast op welke uitkomst, doelgroep of gebruiksvoorwaarde de tekst berust. Geef bij lesduur aan welke concrete bronles de aanbieder heeft getimed. Houd een ervaring van één instelling herkenbaar als praktijkverslag.
+Controleer bij een gewijzigde bron ook de bijbehorende lesvraag, toetsopdracht of onderzoekssamenvatting in [Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids). De bron- en claimkoppelingen in `sources/` leggen vast op welke uitkomst, doelgroep of gebruiksvoorwaarde de tekst berust. Geef bij lesduur aan welke concrete bronles de aanbieder heeft getimed. Houd een ervaring van één instelling herkenbaar als praktijkverslag.
 
 Gebruik bij herhaalde zoekacties zonder resultaat de bestaande geaggregeerde tellers en vrijwillig gemelde voorbeelden. De telling bevat geen zoekwoorden. Controleer een concrete verbetering met een zoekvraag, een passend lesmateriaal en de oorspronkelijke bron. De beslisregels hierboven blijven gelden voor wijzigingen in de reikwijdte en voor privacykeuzes.
 

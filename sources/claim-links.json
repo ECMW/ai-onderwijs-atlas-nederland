@@ -1124,6 +1124,74 @@
       "assessment": "De werkwijze en groepsindeling staan op pagina 10. De tijdsaanduiding geldt voor één workshop en laat de voorbereiding en eventuele vervolgbijeenkomsten buiten beschouwing.",
       "last_reviewed": "2026-12-14",
       "time_sensitive": false
+    },
+    {
+      "claim_id": "5rights-children-ai-design-code-gebruik",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "5rights-children-ai-design-code",
+        "field": "description"
+      },
+      "claim": "De fictieve schoolcasus beschrijft hoe een systeem voor aanwezigheidsregistratie ook gedrag en prestaties kan voorspellen.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "5rights-children-ai-design-code-2025"
+      ],
+      "assessment": "De schoolcasus op pdf-pagina 39 behandelt meerdere gebruiksdoelen van hetzelfde systeem.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "prodemos-algoritmes-vijf-casussen-gebruik",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "prodemos-algoritmes-vijf-casussen",
+        "field": "sourceMinutes"
+      },
+      "claim": "De volledige werkvorm met de video en vijf casussen duurt volgens de docentenhandleiding 50 minuten.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "prodemos-algoritmes-vijf-casussen-2020"
+      ],
+      "assessment": "Het tijdfilter volgt de duur voor de hele werkvorm in de handleiding. De vermelding op de website blijft zichtbaar.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "pianoo-inkoop-algoritmes-ai-gebruik",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "pianoo-inkoop-algoritmes-ai",
+        "field": "availabilityText"
+      },
+      "claim": "De leidraad begint bij de inkoopbehoefte en de alternatieven. Pagina 14–16 behandelt het formuleren en controleren van eisen.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "pianoo-inkoop-algoritmes-ai-2025"
+      ],
+      "assessment": "Het onderwijsvoorbeeld verandert de beoogde doelgroep van de leidraad niet.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "microsoft-hax-workbook-gebruik",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "microsoft-hax-workbook",
+        "field": "availabilityText"
+      },
+      "claim": "Voor de korte werkvorm kiest ieder teamlid vooraf drie tot vijf richtlijnen uit het HAX Workbook.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "microsoft-hax-workbook-2021"
+      ],
+      "assessment": "De selectie vooraf geldt voor de korte variant op dia 9.",
+      "last_reviewed": "2026-12-14",
+      "time_sensitive": false
     }
   ]
 }

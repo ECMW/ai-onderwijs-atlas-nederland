@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Welke hulp past bij mijn AI-vraag?
+
+De naam Praktijkgids was onduidelijk volgens een melding. Bij de browserproef op 390 pixels ontbraken alle tien toelichtingen. Een docent moest op basis van korte labels kiezen tussen het vergelijken van bronnen over toetsing en het opstellen van een toetsafspraak.
+
+[Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids) groepeert twaalf vragen over les en toetsing, AI op school en onderzoek en financiering. Elke vraag benoemt de volgende stap. Op de telefoon kunnen teams en onderzoekers direct naar hun onderdeel. De tien bestaande bestemmingen en gedeelde links blijven werken. Twee vragen leiden naar de kaarten voor steekproeven en het herstellen van AI-fouten uit [#353](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/353). De Atlas gebruikt hiervoor de bestaande kaarten van de makers. Zo blijven bronlinks en voorwaarden op één plek te onderhouden.
+
+De vergelijking bij 390 en 1280 pixels liet na de wijziging alle twaalf toelichtingen zien. In beide formaten zijn de twaalf routes en de terugweg doorlopen, waaronder de keuzegids met drie bronnen, de toolkit voor toetsontwerp en het formulier voor een toetsafspraak. Ook de mobiele snelkoppelingen, toetsenbordfocus, 320 pixels breedte en 200% tekstgrootte zijn gecontroleerd. De lesgids op de startpagina leidde naar de mbo-picklijst. De eerdere toetsafspraak en de voor 21 december geselecteerde toepassing voor spraak naar tekst werkten inclusief kopiëren. De geplande keuze blijft staan.
+
+Of bezoekers meteen de juiste vraag herkennen, is nog onbekend. Laat bij de volgende proef een docent zonder bronnaam een toets herontwerpen en daarna een instructie voor studenten maken. Controleer of een onderzoeker zonder productnaam het formulier voor de steekproef vindt. Vereenvoudig bij een verkeerde eerste keuze eerst de formulering.
+
 ## 14 december 2026 · Een AI-toepassing met betrokkenen beoordelen
 
 Een projectleider die met gebruikers wil bespreken wat er aan een AI-systeem moet veranderen, kan het [workshopcanvas van TNO](https://aionderwijsatlas.nl/aanbod/tno-elsa-in-a-box/) gebruiken. De methode ontbrak in het aanbod. Een directe verwijzing naar het oorspronkelijke canvas bespaart de lezer het doorzoeken van de publicatie en houdt de werkvorm bij de maker.
