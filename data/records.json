@@ -48109,5 +48109,82 @@
         "summary": "Open werkboek en workshop toegevoegd na bron-, inhouds- en visuele controle van versie 1.3, inclusief oefeningen, risicoregister en projectchecklists."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "AI-geletterdheid",
+      "Curriculumontwikkeling",
+      "Professionalisering"
+    ],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "id": "eddai-toolbox-klinisch-redeneren",
+    "title": "TOOLBOX werkvormen EDDAI",
+    "providerName": "Mirjam Straver-Kramer",
+    "subtype": "Didactisch ontwerpkader met 41 werkvormen",
+    "description": "Nederlandstalige toolbox voor gezondheidszorgonderwijs waarin studenten een casus eerst zelfstandig analyseren, daarna GenAI als sparringpartner gebruiken, claims aan richtlijnen en patiëntcontext toetsen en hun bijstellingen verantwoorden. De vijf fasen bevatten 41 korte werkvormen met doel, instructie, AI-rol, opbrengst, feedback en varianten.",
+    "purpose": "Docenten laten ontwerpen voor kritisch AI-gebruik zonder het klinisch redeneren en professionele oordeel van studenten uit te besteden.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Opleiders"
+    ],
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Verpleegkunde",
+      "Zorg en gezondheid"
+    ],
+    "availabilityText": "Gratis openbare Nederlandstalige pdf van zes liggende A4-pagina's, zonder account. De toolbox geeft werkvormen en instructies; de docent levert zelf een passende casus, vakbronnen, richtlijnen en institutioneel toegestane AI-omgeving.",
+    "sourceUrls": [
+      {
+        "label": "Toolbox, toepassing en download bij EDDAI",
+        "url": "https://www.eddai.nl/toepassingen-toolbox",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vijf fasen van het didactisch ontwerpkader",
+        "url": "https://www.eddai.nl/didactisch-ontwerpkader",
+        "sourceType": "official"
+      }
+    ],
+    "keywords": [
+      "EDDAI",
+      "Eerst Denken Dan AI",
+      "klinisch redeneren",
+      "verpleegkunde",
+      "cognitieve offloading",
+      "AI-output controleren",
+      "professioneel oordeel"
+    ],
+    "license": "CC BY-NC-ND 4.0.",
+    "notes": "De voorbeelden en begrippen zijn vooral uitgewerkt voor verpleegkunde en klinisch redeneren. De toolbox is geen kant-en-klare patiëntcasus en bevat geen bewijs dat de aanpak leer- of zorguitkomsten verbetert; uitvoering vraagt eigen bronmateriaal, patiëntcontext en docentbegeleiding.",
+    "verificationNote": "De officiële homepage, het volledige ontwerpkader en de toolboxpagina zijn gelezen. De download is een onversleutelde pdf zonder scripts; alle zes pagina's en alle 41 werkvormen zijn tekstueel en visueel gecontroleerd op fasering, instructies, rol van AI, opbrengst, feedback en licentie. De wetenschappelijke onderbouwing en onderwijseffectiviteit zijn niet onafhankelijk gevalideerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "EDDAI-toolbox toegevoegd na volledige inhoudelijke en visuele controle van de zes pagina's en de officiële kader- en licentiepagina's."
+      }
+    ]
   }
 ]
