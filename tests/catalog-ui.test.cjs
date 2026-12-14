@@ -126,6 +126,8 @@ test('merged detail links redirect only to a present public record', () => {
 
 test('lesson detail returns fresh tabs to the local directory selection and rejects foreign or unknown return targets', () => {
   for (const [context, expected] of [
+    ['van=lesgids&vak=' + 'a'.repeat(1024), 'lesmateriaal/#selectie?vak=' + 'a'.repeat(1024)],
+    ['van=lesgids&vak=' + 'a'.repeat(1025), '#zoeken'],
     ['van=lesgids&sector=VO&vak=Biologie&doel=poolvos', 'lesmateriaal/#selectie?sector=VO&amp;vak=Biologie&amp;doel=poolvos'],
     ['van=lesgids&sector=VO&groep=vo', 'lesmateriaal/#selectie?sector=VO&amp;groep=vo&amp;kaart=les-een'],
     ['van=lesgids&sector=MBO%2CVO&groep=vo', 'lesmateriaal/#selectie?sector=MBO%2CVO&amp;groep=vo&amp;kaart=les-een'],
@@ -3340,6 +3342,15 @@ test('language can be combined with sector and is preserved in task links and th
   assert.match(api.resultsMarkup(), /<dt>Taal<\/dt><dd>Nederlands, Engels<\/dd>/);
   assert.match(api.meetingSheetMarkup(), /<dt>Taal<\/dt><dd>Nederlands<\/dd>/);
   assert.match(api.stateHref(), /language=nl/);
+});
+
+test('a numbered school year cannot displace the lesson topic as the catalogue grows', () => {
+  for (const year of ['groep', 'klas', 'leerjaar']) {
+    const records = ['Beslisboom maken', 'Beslisboom testen', 'Samen in een ' + year].map((title,i) =>
+      ({...record('les-' + i), title, sectors:['PO']}));
+    const html = load(records, '#zoeken?sector=PO&q=beslisboom+' + year + '+4').resultsMarkup();
+    assert.match(html, /class="alternative" href="[^"]*q=beslisboom&amp;sector=PO"/);
+  }
 });
 
 test('ordinary Dutch material queries find the maker and preserve sector when broadening', () => {
