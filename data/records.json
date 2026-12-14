@@ -21794,7 +21794,7 @@
     "fundingMin": null,
     "fundingMax": null,
     "totalBudget": null,
-    "eligibility": null,
+    "eligibility": "De webinars zijn gericht op leraren. Iedereen kan zich per datum aanmelden. De inschrijving sluit bij 150 deelnemers.",
     "applicantTypes": [],
     "callStatus": null,
     "recurrence": null,
@@ -21824,10 +21824,15 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De verouderde verwijzing naar de algemene agenda vervangen door drie specifieke webinarpagina’s van de Radboud Universiteit, met data en aanmeldroutes."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De openbare inschrijving voor januari, maart en mei is per webinar gecontroleerd. De kaart vermeldt de grens van 150 deelnemers."
       }
     ],
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De afzonderlijke agendapagina’s van NOLAI bevestigen de drie online bijeenkomsten met gratis aanmelding en tijd. De oude verwijzing kwam uit op een algemene agenda.",
+    "verificationNote": "De drie agendapagina’s van NOLAI verwijzen naar afzonderlijke Teams-evenementen. Alle drie vermelden dat iedereen kan deelnemen. De registratieformulieren openen zonder instellingslogin. NOLAI noemt een grens van 150 deelnemers per webinar.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Online · 14 januari, 11 maart of 13 mei 2027 · 15.30–16.30 uur · Gratis na aanmelding",
@@ -21844,7 +21849,15 @@
           "date": "2027-05-13",
           "label": "Online · 15.30–16.30 uur · Meld u aan per webinar"
         }
-      ]
+      ],
+      "publicRegistration": {
+        "checkedOn": "2026-12-14",
+        "dates": [
+          "2027-01-14",
+          "2027-03-11",
+          "2027-05-13"
+        ]
+      }
     }
   },
   {
