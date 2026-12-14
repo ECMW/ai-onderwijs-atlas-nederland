@@ -8175,16 +8175,21 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief. De titel volgt de Engelstalige cursuspagina. De Nederlandse titel blijft als zoekterm beschikbaar."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De agenda toont de centrale financiering door de UvA bij de cursusdatum. Een eventuele eigen bijdrage is niet bekend."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 17 november 2026 en 3 maart 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "verificationNote": "De cursuspagina van de UvA bevestigt bij de aanmelding dat de universiteit de cursus centraal financiert. Een bedrag of vrijstelling voor deelnemers staat er niet bij. Deelname is instellingsgebonden.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
       "sessions": [
         {
           "date": "2027-03-03",
-          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+          "label": "13.30–16.30 uur · UvA-docenten · Engels · Centraal gefinancierd door de UvA · Eigen bijdrage niet vermeld"
         }
       ]
     },
@@ -8350,16 +8355,21 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief. De titel volgt de Engelstalige cursuspagina. De Nederlandse titel blijft als zoekterm beschikbaar."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De agenda toont de centrale financiering door de UvA bij de cursusdatum. Een eventuele eigen bijdrage is niet bekend."
       }
     ],
-    "verificationNote": "Officiele pagina voor GenAI and Assessment 1 bevestigt UvA-docenten, instellingsgebonden aanmelding en sessies op 28 oktober 2026 en 7 april 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "verificationNote": "De cursuspagina van de UvA bevestigt bij de aanmelding dat de universiteit de cursus centraal financiert. Een bedrag of vrijstelling voor deelnemers staat er niet bij. Deelname is instellingsgebonden.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
       "sessions": [
         {
           "date": "2027-04-07",
-          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+          "label": "13.30–16.30 uur · UvA-docenten · Engels · Centraal gefinancierd door de UvA · Eigen bijdrage niet vermeld"
         }
       ]
     },
@@ -8549,16 +8559,21 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De agenda toont de centrale financiering door de UvA bij de cursusdatum. Een eventuele eigen bijdrage is niet bekend."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-medewerkers als doelgroep, instellingsgebonden aanmelding en sessies op 26 oktober 2026 en 16 maart 2027. Geen algemeen publiek toegankelijk aanbod. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld.",
+    "verificationNote": "De cursuspagina van de UvA bevestigt bij de aanmelding dat de universiteit de cursus centraal financiert. Een bedrag of vrijstelling voor deelnemers staat er niet bij. Deelname is instellingsgebonden.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
       "sessions": [
         {
           "date": "2027-03-16",
-          "label": "13.00–15.00 uur · UvA-medewerkers"
+          "label": "13.00–15.00 uur · UvA-medewerkers · Centraal gefinancierd door de UvA · Eigen bijdrage niet vermeld"
         }
       ]
     },
@@ -8642,16 +8657,21 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De agenda toont de centrale financiering door de UvA bij de cursusdatum. Een eventuele eigen bijdrage is niet bekend."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, basiskennis van generatieve AI, instellingsgebonden aanmelding en sessies op 6 oktober 2026 en 11 mei 2027. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld.",
+    "verificationNote": "De cursuspagina van de UvA bevestigt bij de aanmelding dat de universiteit de cursus centraal financiert. Een bedrag of vrijstelling voor deelnemers staat er niet bij. Deelname is instellingsgebonden.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
       "sessions": [
         {
           "date": "2027-05-11",
-          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+          "label": "13.30–16.30 uur · UvA-docenten · Engels · Centraal gefinancierd door de UvA · Eigen bijdrage niet vermeld"
         }
       ]
     },
@@ -12803,16 +12823,21 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De agenda toont de centrale financiering door de UvA bij de cursusdatum. Een eventuele eigen bijdrage is niet bekend."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 3 november 2026 en 24 maart 2027. Openbare toegang vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "verificationNote": "De cursuspagina van de UvA bevestigt bij de aanmelding dat de universiteit de cursus centraal financiert. Een bedrag of vrijstelling voor deelnemers staat er niet bij. Deelname is instellingsgebonden.",
     "trainingDetails": {
       "format": "Met begeleider",
       "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
       "sessions": [
         {
           "date": "2027-03-24",
-          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+          "label": "13.30–16.30 uur · UvA-docenten · Engels · Centraal gefinancierd door de UvA · Eigen bijdrage niet vermeld"
         }
       ]
     },
