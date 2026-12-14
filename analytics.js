@@ -110,7 +110,7 @@
       const link = action.target.closest?.('a');
       if (!link || !sources.has(link) || sources.get(link) !== link.href) return;
       sourceCounted = true;
-      onChoose();
+      onChoose(link);
     }
     window.addEventListener('click', chooseSource);
     window.addEventListener('auxclick', chooseSource);
@@ -124,7 +124,7 @@
     const notice = document.createElement('p');
     notice.textContent = 'Deze Atlas telt bezoeken met GoatCounter, zonder cookies. ' +
       (materialPage ? 'Bij materiaalpagina’s tellen de openbare materiaalcode en, als die herkenbaar is, LinkedIn of WhatsApp mee. Ook tellen we of vanuit zo’n deellink een bron bij de maker wordt geopend. ' : '') +
-      (assessmentGuide ? 'Voor de keuzegids AI en toetsing tellen we het openen van de gids en de eerste rechtstreekse klik op een bron bij de maker. ' : '') +
+      (assessmentGuide ? 'Bij de keuzegids AI en toetsing tellen we openingen, de eerste gekozen Atlas-kaart en de eerste klik naar een maker. Bij de herkenbare LinkedIn-link tellen we ook openingen en of een kaart of maker wordt gekozen. ' : '') +
       (updateLink ? 'Bij de gedeelde LinkedIn-updatelink tellen we ook een opening en hoogstens één bronkeuze, bezoek aan de lesgids of gestarte bibliografiedownload binnen dit document. ' : '') +
       (withinPilot() && materialPage ? 'Tot en met 19 december 2026 tellen ook de globale herkomst en de titel van het gekozen materiaal mee. ' : '') +
       (withinPilot() && !materialPage && !assessmentGuide ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
@@ -143,8 +143,22 @@
     if (assessmentGuide) {
       if (freshNavigation) {
         send({p:'gids-toetsing-open', t:'Keuzegids AI en toetsing geopend', e:'1'});
+        const linkedin = via.length === 1 && via[0] === 'linkedin';
+        let linkedinChoice = false;
+        if (linkedin) send({p:'gids-toetsing-linkedin-open', t:'Keuzegids via LinkedIn-link geopend', e:'1'});
+        function countChoice(path, title) {
+          send({p:path, t:title, e:'1'});
+          if (linkedin && !linkedinChoice) {
+            linkedinChoice = true;
+            send({p:'gids-toetsing-linkedin-keuze', t:'Kaart of maker gekozen via LinkedIn-link', e:'1'});
+          }
+        }
         onFirstSource(assessmentGuide.querySelectorAll('a[data-assessment-source]'), () =>
-          send({p:'gids-toetsing-bron', t:'Bron uit keuzegids AI en toetsing gekozen', e:'1'}));
+          countChoice('gids-toetsing-bron', 'Bron uit keuzegids AI en toetsing gekozen'));
+        const cards = new Map(Array.from(assessmentGuide.querySelectorAll('a[data-assessment-card]'),
+          link => [link, link.dataset.assessmentCard]).filter(([, key]) => ['waaier', 'toolkit', 'visie'].includes(key)));
+        onFirstSource(cards.keys(), link =>
+          countChoice('gids-toetsing-kaart-' + cards.get(link), 'Eerste Atlas-kaart gekozen uit keuzegids'));
       }
       return;
     }

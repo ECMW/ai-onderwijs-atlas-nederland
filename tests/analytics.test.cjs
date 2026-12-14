@@ -468,7 +468,9 @@ test('the lesson guide compares document loads with its verified source activati
 test('the assessment guide counts fresh openings and a single direct maker choice after the earlier pilot', () => {
   const href = 'https://aionderwijsatlas.nl/thema/ai-en-toetsing/';
   const maker = {href:'https://example.org/toets'};
-  const assessmentGuide = {querySelectorAll:() => [maker]};
+  const cards = ['waaier','toolkit','visie'].map(key =>
+    ({href:'https://aionderwijsatlas.nl/aanbod/'+key+'/', dataset:{assessmentCard:key}}));
+  const assessmentGuide = {querySelectorAll:selector => selector === 'a[data-assessment-card]' ? cards : [maker]};
   const app = run({href:href+'?secret=PRIVATE', assessmentGuide, status:null});
   const click = link => app.fire('click',{button:0,isTrusted:true,target:{closest:()=>link}});
   click({href:'https://aionderwijsatlas.nl/aanbod/test/'});
@@ -476,6 +478,21 @@ test('the assessment guide counts fresh openings and a single direct maker choic
   click(maker);
   click(maker);
   assert.deepEqual(app.events(), ['gids-toetsing-open','gids-toetsing-bron']);
+  for (const card of cards) {
+    const tagged = run({href:href+'?via=linkedin',assessmentGuide});
+    const clickCard = (link, attrs={}) => tagged.fire('click',{button:0,isTrusted:true,target:{closest:()=>link},...attrs});
+    clickCard(card, {isTrusted:false});
+    clickCard(card, {defaultPrevented:true});
+    assert.deepEqual(tagged.events(), ['gids-toetsing-open','gids-toetsing-linkedin-open']);
+    clickCard(card);
+    clickCard(cards[0]);
+    clickCard(maker);
+    assert.deepEqual(tagged.events(), ['gids-toetsing-open','gids-toetsing-linkedin-open',
+      'gids-toetsing-kaart-'+card.dataset.assessmentCard,'gids-toetsing-linkedin-keuze','gids-toetsing-bron']);
+  }
+  click(cards[2]);
+  assert.deepEqual(app.events(), ['gids-toetsing-open','gids-toetsing-bron','gids-toetsing-kaart-visie']);
+  assert.deepEqual(run({href:href+'?via=linkedin&via=PRIVATE',assessmentGuide}).events(), ['gids-toetsing-open']);
   assert.ok(app.requests.every(request => !/PRIVATE|example\.org/.test(request.url)));
   assert.deepEqual(run({href,assessmentGuide,navigation:{type:'reload'}}).events(), []);
   assert.equal(run({href:href+'?atlas-no-count=1',assessmentGuide}).requests.length, 0);

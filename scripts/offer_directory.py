@@ -327,7 +327,7 @@ def write_assessment_guide(site, records_by_id, template, body):
         url = sources[0]["url"]
         citations.append(url)
         links[key] = (f'<a data-assessment-source href="{escape(url)}">{action}</a> · '
-                      f'<a href="../../aanbod/{identifier}/">Bekijk de Atlas-kaart '
+                      f'<a data-assessment-card="{key}" href="../../aanbod/{identifier}/">Bekijk de Atlas-kaart '
                       f'voor {escape(record["title"])}</a>')
     content = Template(body.read_text(encoding="utf-8")).substitute(title=escape(title), **links)
     path = site / ASSESSMENT_PATH / "index.html"
