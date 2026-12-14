@@ -49,6 +49,34 @@ class DataTests(unittest.TestCase):
   for dates in [['2027-02-30'], ['2027-05-14', '2027-02-19'], ['2027-05-14'] * 2, [], '2027-05-14']:
    with self.subTest(dates=dates):
     self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(details, startDates=dates))))
+ def test_training_sessions_are_real_ordered_days_with_labels(self):
+  one = {'date': '2028-02-29', 'label': 'Eerste bijeenkomst'}
+  two = {'date': '2028-03-01', 'label': 'Vervolg'}
+  details = {'format': 'Met begeleider', 'participation': 'Online', 'sessions': [one, two]}
+  course = {'recordType': 'training', 'trainingDetails': details}
+  self.assertTrue(valid_training_details(course))
+  for sessions in [None, [], one, '2028-02-29', [None], ['2028-02-29'], [{}], [{'date': one['date']}],
+                   [dict(one, label='  ')], [dict(one, label=1)], [dict(one, extra=True)],
+                   [dict(one, date=None)], [dict(one, date=[])], [dict(one, date='2027-02-29')],
+                   [dict(one, date='20280229')], [dict(one, date='2028-W09-2')], [two, one],
+                   [one, dict(one, label='Andere titel')]]:
+   with self.subTest(sessions=sessions):
+    self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(details, sessions=sessions))))
+  for mode in ['Zelfstudie', 'Zelf een teamsessie geven']:
+   self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(details, format=mode))))
+ def test_training_sessions_respect_period_and_cover_separate_starts(self):
+  sessions = [{'date': day, 'label': 'Online'} for day in ['2027-02-19', '2027-02-26', '2027-05-14']]
+  details = {'format': 'Met begeleider', 'participation': 'Inschrijven', 'sessions': sessions}
+  course = {'recordType': 'training', 'trainingDetails': details}
+  self.assertTrue(valid_training_details(dict(course, startDate='2027-02-19', endDate='2027-05-14')))
+  self.assertTrue(valid_training_details(dict(course, startDate='2026-10-01', endDate='2027-06-01')))
+  for bounds in [{'startDate': '2027-02-20'}, {'endDate': '2027-05-13'},
+                 {'startDate': '2026-02-29'}, {'endDate': '2027-05-32'}]:
+   with self.subTest(bounds=bounds):
+    self.assertFalse(valid_training_details(dict(course, **bounds)))
+  editions = dict(details, startDates=['2027-02-19', '2027-05-14'])
+  self.assertTrue(valid_training_details(dict(course, trainingDetails=editions)))
+  self.assertFalse(valid_training_details(dict(course, trainingDetails=dict(editions, sessions=sessions[:-1]))))
  def test_book_isbns_are_valid_and_unique(self):
   books=[x for x in D if x.get('recordType')=='book']; isbns=[x.get('isbn') for x in books]
   self.assertTrue(all(x.get('legacyType')=='Boek' for x in books))

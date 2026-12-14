@@ -58,6 +58,38 @@ regeling horen tussenliggende ophaalmomenten en een eventueel subsidieplafond in
 `availabilityText`. Gebruik een ophaalmoment uitsluitend als einddeadline als de
 verstrekker die datum ook uitdrukkelijk als einde van de ronde noemt.
 
+## Bijeenkomsten in de agenda
+
+Bij een training met één startmoment gebruikt de agenda standaard `startDate`.
+Voor afzonderlijke edities bevat `trainingDetails.startDates` de losse startdata
+in oplopende volgorde, zonder herhaling. Laat bij die edities `startDate` en
+`endDate` op recordniveau leeg. Uit een einddatum volgt geen extra bijeenkomst.
+
+Gebruik bij `trainingDetails.format` gelijk aan `Met begeleider` desgewenst
+`trainingDetails.sessions` voor de momenten die de organisator bevestigt.
+Elke bijeenkomst heeft een geldige kalenderdatum en een korte, niet-lege
+Nederlandse tekst voor de agenda. Benoem bij een vervolg of losse inschrijving
+mogelijk is als de organisator dat expliciet vermeldt.
+
+```json
+{
+  "format": "Met begeleider",
+  "participation": "Inschrijven voor de hele reeks",
+  "sessions": [
+    {"date": "2027-02-19", "label": "Online introductie"},
+    {"date": "2027-02-26", "label": "Vervolgsessie voor deelnemers aan de reeks"}
+  ]
+}
+```
+
+De lijst bevat minimaal één datum in `JJJJ-MM-DD`. De datums zijn uniek
+en staan in oplopende volgorde. Als `startDate` of `endDate` is opgegeven,
+vallen alle bijeenkomsten binnen die grenzen, inclusief de grensdagen.
+Bij een lopende reeks volstaan de bevestigde, nog komende momenten.
+Bij losse edities moeten alle datums uit `startDates` ook in `sessions` staan.
+Vervolgdata mogen erbij. De agenda gebruikt `sessions` met voorrang op
+`startDates` en `startDate`, zodat elk moment maar één keer verschijnt.
+
 ## Vakgebied
 
 `subjects` is een optionele lijst met Nederlandse vaknamen, bijvoorbeeld `["Biologie", "Wiskunde"]`.
