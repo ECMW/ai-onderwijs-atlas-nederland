@@ -8099,7 +8099,7 @@
   },
   {
     "id": "uva-introductie-ai-voor-docenten",
-    "title": "Introductie AI voor docenten",
+    "title": "Introduction to AI for teachers",
     "recordType": "training",
     "legacyType": "Training",
     "subtype": null,
@@ -8123,7 +8123,7 @@
     "startDate": "2026-11-17",
     "endDate": "2027-03-03",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8156,7 +8156,8 @@
       "workshop",
       "generatieve AI",
       "prompting",
-      "docenten"
+      "docenten",
+      "Introductie AI voor docenten"
     ],
     "notes": null,
     "changeHistory": [
@@ -8169,9 +8170,25 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 17 november 2026 en 3 maart 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief. De titel volgt de Engelstalige cursuspagina. De Nederlandse titel blijft als zoekterm beschikbaar."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 17 november 2026 en 3 maart 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 17 november 2026 en 3 maart 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
+      "sessions": [
+        {
+          "date": "2027-03-03",
+          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "uva-ai-literacy-docenten-elearning",
@@ -8256,7 +8273,7 @@
   },
   {
     "id": "uva-generatieve-ai-in-toetsing",
-    "title": "Generatieve AI in toetsing",
+    "title": "GenAI and Assessment 1 – Understanding the Impact",
     "recordType": "training",
     "legacyType": "Training",
     "subtype": null,
@@ -8281,7 +8298,7 @@
     "startDate": "2026-10-28",
     "endDate": "2027-04-07",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8314,7 +8331,8 @@
       "toetsing",
       "workshop",
       "GenAI",
-      "toetsontwerp"
+      "toetsontwerp",
+      "Generatieve AI in toetsing"
     ],
     "notes": null,
     "changeHistory": [
@@ -8327,9 +8345,25 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele pagina voor GenAI and Assessment 1 bevestigt UvA-docenten, instellingsgebonden aanmelding en sessies op 28 oktober 2026 en 7 april 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief. De titel volgt de Engelstalige cursuspagina. De Nederlandse titel blijft als zoekterm beschikbaar."
       }
     ],
-    "verificationNote": "Officiele pagina voor GenAI and Assessment 1 bevestigt UvA-docenten, instellingsgebonden aanmelding en sessies op 28 oktober 2026 en 7 april 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+    "verificationNote": "Officiele pagina voor GenAI and Assessment 1 bevestigt UvA-docenten, instellingsgebonden aanmelding en sessies op 28 oktober 2026 en 7 april 2027. Openbare toegang en Direct beschikbaar vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
+      "sessions": [
+        {
+          "date": "2027-04-07",
+          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "uva-bko-plus-responsible-ai",
@@ -8435,7 +8469,7 @@
     "startDate": "2026-10-26",
     "endDate": "2027-03-16",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8482,9 +8516,25 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele cursuspagina bevestigt UvA-medewerkers als doelgroep, instellingsgebonden aanmelding en sessies op 26 oktober 2026 en 16 maart 2027. Geen algemeen publiek toegankelijk aanbod. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-medewerkers als doelgroep, instellingsgebonden aanmelding en sessies op 26 oktober 2026 en 16 maart 2027. Geen algemeen publiek toegankelijk aanbod. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld."
+    "verificationNote": "Officiele cursuspagina bevestigt UvA-medewerkers als doelgroep, instellingsgebonden aanmelding en sessies op 26 oktober 2026 en 16 maart 2027. Geen algemeen publiek toegankelijk aanbod. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
+      "sessions": [
+        {
+          "date": "2027-03-16",
+          "label": "13.00–15.00 uur · UvA-medewerkers"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "uva-smarter-or-dependent",
@@ -8513,7 +8563,7 @@
     "startDate": "2026-10-06",
     "endDate": "2027-05-11",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -8559,9 +8609,25 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, basiskennis van generatieve AI, instellingsgebonden aanmelding en sessies op 6 oktober 2026 en 11 mei 2027. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, basiskennis van generatieve AI, instellingsgebonden aanmelding en sessies op 6 oktober 2026 en 11 mei 2027. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld."
+    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, basiskennis van generatieve AI, instellingsgebonden aanmelding en sessies op 6 oktober 2026 en 11 mei 2027. Beschikbare plaatsen en succesvolle inschrijving niet getest; kosten niet opnieuw vastgesteld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
+      "sessions": [
+        {
+          "date": "2027-05-11",
+          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "eu-ai-competent-teacher",
@@ -12608,7 +12674,7 @@
     "startDate": "2026-11-03",
     "endDate": "2027-03-24",
     "publicationDate": null,
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -12654,9 +12720,25 @@
         "date": "2026-09-09",
         "type": "updated",
         "summary": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 3 november 2026 en 24 maart 2027. Openbare toegang vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De UvA bevestigt het tijdstip van de komende sessie en centrale financiering. De aanbieder vermeldt geen deelnemerstarief."
       }
     ],
-    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 3 november 2026 en 24 maart 2027. Openbare toegang vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld."
+    "verificationNote": "Officiele cursuspagina bevestigt UvA-docenten als doelgroep, instellingsgebonden aanmelding en sessies op 3 november 2026 en 24 maart 2027. Openbare toegang vervangen; beschikbare plaatsen en succesvolle inschrijving niet getest. Kosten niet opnieuw vastgesteld.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Centraal gefinancierd door de UvA · Geen deelnemerstarief vermeld · Vooraf aanmelden",
+      "sessions": [
+        {
+          "date": "2027-03-24",
+          "label": "13.30–16.30 uur · UvA-docenten · Engels"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review"
   },
   {
     "id": "uva-toetsing-herzien-met-genai",
