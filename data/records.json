@@ -50924,5 +50924,403 @@
         "summary": "UKRIO bevestigt gratis deelname na registratie en de tijd van 11.00 tot 12.00 GMT. De registratiepagina bevestigt 12.00 uur in Amsterdam, het Zoom-account en de onderwerpen. De toepassing op interviews in onderwijsonderzoek is een voorbeeld van de Atlas."
       }
     ]
+  },
+  {
+    "id": "uva-hva-library-academy-ai-2027",
+    "title": "Library Academy 2027 – Vernieuw je onderwijs met AI",
+    "providerName": "Bibliotheek UvA/HvA",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Workshopdagen",
+    "organizationIds": [
+      "universiteit-van-amsterdam",
+      "hogeschool-van-amsterdam"
+    ],
+    "description": "Docenten van de UvA en de HvA kiezen uit acht Nederlandstalige workshops. Op 19 januari gaat het over AI-agents, het leerklimaat, auteursrecht en het beoordelen van AI-antwoorden. Op 20 januari staan literatuur zoeken, leesvaardigheid, veilig AI-gebruik en het maken van leermateriaal centraal. Elke workshop duurt 80 minuten.",
+    "purpose": "Een werkvorm kiezen om bijvoorbeeld met studenten de betrouwbaarheid van een AI-antwoord te beoordelen.",
+    "audiences": [
+      "Docenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-19",
+    "endDate": "2027-01-20",
+    "availabilityText": "Op 19 en 20 januari 2027 beginnen de workshops om 09.30, 11.00, 13.30 en 15.00 uur. Meld u aan voor één of meer workshops. De locatie in Amsterdam verschilt per dag.",
+    "eligibility": "Voor docenten van de Universiteit van Amsterdam en de Hogeschool van Amsterdam. De organisator vermeldt geen tarief.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "19 en 20 januari 2027 · Amsterdam · Voor docenten van UvA en HvA · Kies per workshop · Kosten onbekend",
+      "sessions": [
+        {
+          "date": "2027-01-19",
+          "label": "09.30–16.20 uur · UvA, Bibliotheek Universiteitskwartier, Ruyszaal D2.08 · Voor UvA- en HvA-docenten · Kies per workshop"
+        },
+        {
+          "date": "2027-01-20",
+          "label": "09.30–16.20 uur · HvA, Kohnstammhuis, KSH 02A11 · Voor UvA- en HvA-docenten · Kies per workshop"
+        }
+      ]
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het programma van beide dagen en meld u aan bij de Bibliotheek UvA/HvA",
+        "url": "https://uba.uva.nl/evenement/2027/01/library-academy-2027",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de workshop Van AI-antwoord naar eigen oordeel",
+        "url": "https://uba.uva.nl/evenement/2027/van-ai-antwoord-naar-eigen-oordeel",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de workshop over AI-agents in het hoger onderwijs",
+        "url": "https://uba.uva.nl/evenement/2027/agentic-ai-in-het-hoger-onderwijs-oplossing-of-ramp",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het dagprogramma vermeldt per locatie vier workshops van 80 minuten. De laatste workshop eindigt om 16.20 uur. De aanmeldpagina bevestigt de voertaal en de keuze per workshop. Op de programmapagina staat geen prijs.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Library Academy",
+      "AI-agents",
+      "kritisch denken",
+      "bronbeoordeling",
+      "literatuur zoeken",
+      "leesvaardigheid",
+      "auteursrecht",
+      "leermateriaal maken",
+      "Amsterdam",
+      "workshop"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Het dagprogramma vermeldt per locatie vier workshops van 80 minuten. De laatste workshop eindigt om 16.20 uur. De aanmeldpagina bevestigt de voertaal en de keuze per workshop. Op de programmapagina staat geen prijs."
+      }
+    ]
+  },
+  {
+    "id": "ai-hub-noord-onderwijs-praktijk-groningen-2027",
+    "title": "AI in het onderwijs en de praktijk",
+    "providerName": "AI-hub Noord-Nederland, Rijksuniversiteit Groningen en Openbaar Onderwijs Groningen",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Netwerkbijeenkomst",
+    "organizationIds": [
+      "rijksuniversiteit-groningen"
+    ],
+    "description": "Docenten en adviseurs delen in korte sessies hoe zij AI gebruiken in hun onderwijs. Bezoekers kunnen werkvormen en hulpmiddelen voor hun eigen praktijk vergelijken. Wie zelf een voorbeeld wil presenteren, kan via hetzelfde formulier een sessie van ongeveer twintig minuten voorstellen.",
+    "purpose": "Aan de hand van voorbeelden van collega’s bepalen welke AI-toepassing in de eigen les bruikbaar is.",
+    "audiences": [
+      "Docenten",
+      "Leraren",
+      "Onderwijsadviseurs"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Praktijkvoorbeelden",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "availabilityText": "20 januari 2027 van 13.30 tot 17.30 uur in het House of Connections, Grote Markt 21 in Groningen. Kies bij vraag 2 ‘nee’ voor een bezoek of ‘ja’ voor een presentatievoorstel.",
+    "eligibility": "Voor docenten en adviseurs van po tot en met wo. Bezoekers betalen € 25. Sprekers nemen gratis deel.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 25 voor bezoekers · 20 januari 2027 · 13.30–17.30 uur · House of Connections, Groningen · Gratis voor sprekers"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de bijeenkomst en meld u aan als bezoeker of spreker bij de RUG",
+        "url": "https://www.rug.nl/jantina-tammes-school/calendar/2027/ai-in-het-onderwijs-en-de-praktijk",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De RUG bevestigt de tijd, locatie, organisatoren en het onderscheid tussen bezoekers en sprekers. Het gekoppelde aanmeldformulier noemt uitdrukkelijk po tot en met wo. Het bezoekerstarief bepaalt de kostenfilter.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Groningen",
+      "praktijkvoorbeelden",
+      "werkvormen",
+      "AI in de les",
+      "ervaringen uitwisselen",
+      "presenteren",
+      "netwerkbijeenkomst"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De RUG bevestigt de tijd, locatie, organisatoren en het onderscheid tussen bezoekers en sprekers. Het gekoppelde aanmeldformulier noemt uitdrukkelijk po tot en met wo. Het bezoekerstarief bepaalt de kostenfilter."
+      }
+    ]
+  },
+  {
+    "id": "ecis-coaching-ai-into-the-classroom-2027",
+    "title": "Coaching AI Into the Classroom",
+    "providerName": "ECIS",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Hoe ziet u in de klas of AI een leerling helpt om iets te leren of het denkwerk overneemt? De sprekers laten in zeven stappen zien hoe een coach en een leraar die vraag kunnen onderzoeken. Ze demonstreren hulpmiddelen voor het gesprek met collega’s, waaronder de CARE Cards.",
+    "purpose": "Schoolafspraken over AI vertalen naar de begeleiding van leraren in de klas.",
+    "audiences": [
+      "Leraren",
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijscoaches"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2027-02-04",
+    "endDate": "2027-02-04",
+    "availabilityText": "Gratis online op 4 februari 2027 van 13.30 tot 14.30 uur Nederlandse tijd. Kies Register Here op de ECIS-pagina om u via Zoom aan te melden.",
+    "eligibility": "Voor coaches, leraren en schoolleiders. De voertaal is Engels.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 4 februari 2027 · 13.30–14.30 uur Nederlandse tijd · Online · Engels · Aanmelden via Zoom"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het gratis webinar en meld u via ECIS aan",
+        "url": "https://ecis.org/event/islecisloft-coaching-ai-into-the-classroom/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "ECIS bevestigt gratis deelname en 12.30 tot 13.30 uur Londense tijd. De Zoom-pagina bevestigt de start om 13.30 uur in Amsterdam. De Atlas deelt de schoolgerichte coaching voor leraren en schoolleiding in bij po en vo.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "coaching",
+      "lesbezoek",
+      "AI-beleid",
+      "schoolafspraken",
+      "leerproces",
+      "teamontwikkeling",
+      "webinar",
+      "ECIS",
+      "ISLECISLoft"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "ECIS bevestigt gratis deelname en 12.30 tot 13.30 uur Londense tijd. De Zoom-pagina bevestigt de start om 13.30 uur in Amsterdam. De Atlas deelt de schoolgerichte coaching voor leraren en schoolleiding in bij po en vo."
+      }
+    ]
+  },
+  {
+    "id": "docentenbijscholing-ai-proof-opdrachten-2027",
+    "title": "AI-proof opdrachten maken voor docenten",
+    "providerName": "Docentenbijscholing",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Praktijktraining",
+    "organizationIds": [],
+    "description": "Hoe ziet u welke keuzes een leerling zelf heeft gemaakt? Leraren uit het po en vo passen eigen opdrachten aan zodat leerlingen hun aanpak en denkstappen laten zien. De training gebruikt voorbeelden uit beide sectoren.",
+    "purpose": "Een bestaande opdracht zo aanpassen dat ook de redenering van de leerling zichtbaar wordt.",
+    "audiences": [
+      "Leraren",
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-11",
+    "endDate": "2027-03-11",
+    "availabilityText": "Op 11 maart 2027 van 09.15 tot 12.15 uur in Amsterdam. De training gaat door bij voldoende deelnemers. Selecteer in het inschrijfformulier de datum in maart.",
+    "eligibility": "Voor leraren in het primair en voortgezet onderwijs. Het standaardtarief is € 195 per persoon.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 195 p.p. · 11 maart 2027 · 09.15–12.15 uur · Amsterdam · Bij voldoende deelnemers"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de training en kies de editie van 11 maart bij Docentenbijscholing",
+        "url": "https://www.docentenbijscholing.nl/training-ai-proof-opdrachten-maken-docenten/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De aanbieder bevestigt de doelgroep, het standaardtarief en de voorwaarde van voldoende deelnemers. De datum, tijd en plaats van de komende editie staan ook op het gekoppelde inschrijfformulier.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "opdrachten aanpassen",
+      "toetsontwerp",
+      "denkproces",
+      "eigen werk",
+      "beoordelen",
+      "AI-proof",
+      "Amsterdam"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De aanbieder bevestigt de doelgroep, het standaardtarief en de voorwaarde van voldoende deelnemers. De datum, tijd en plaats van de komende editie staan ook op het gekoppelde inschrijfformulier."
+      }
+    ]
+  },
+  {
+    "id": "next-level-mbo-examencommissies-ai-2027",
+    "title": "Congres voor examencommissies MBO – twee AI-werksessies",
+    "providerName": "Next Level MBO",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Congres met keuzeworkshops",
+    "organizationIds": [],
+    "description": "Het congres voor mbo-examencommissies biedt twee AI-werksessies. In de eerste staat een kennisassistent op basis van eigen reglementen en beleidsstukken centraal. De tweede gaat over toezicht op de beoordeling van examens en het bouwen van een kleine toepassing met AI. In beide rondes kunt u een sessie kiezen.",
+    "purpose": "Onderzoeken hoe een examencommissie AI kan gebruiken bij toezicht en zelf de afweging blijft maken.",
+    "audiences": [
+      "Examencommissies",
+      "Toetsdeskundigen"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Beleid en governance"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-11",
+    "endDate": "2027-03-11",
+    "availabilityText": "11 maart 2027 in Theater Orpheus, Apeldoorn. Inloop vanaf 09.00 uur. De keuzerondes zijn van 11.45 tot 12.45 en van 13.45 tot 14.45 uur. De AI-sessies hebben beperkte capaciteit.",
+    "eligibility": "Voor mbo-examencommissies. Het tarief geldt voor het hele congres. Inschrijving verplicht tot betaling. De organisator vermeldt dat er beeldopnamen worden gemaakt.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€ 595 p.p. excl. btw voor het congres · 11 maart 2027 · 09.45–16.30 uur inclusief borrel · Theater Orpheus, Apeldoorn · Kies de AI-sessies bij inschrijving"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het congres en de inschrijving bij Next Level MBO",
+        "url": "https://nextlevelmbo.nl/congrespagina/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vergelijk de twee AI-werksessies voor examencommissies",
+        "url": "https://nextlevelmbo.nl/sessies-congres-2027/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de tijden van beide keuzerondes",
+        "url": "https://nextlevelmbo.nl/dagprogramma/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Next Level MBO bevestigt datum, locatie en het congresbedrag exclusief btw. Het dagprogramma vermeldt twee keuzerondes van een uur. Het inschrijfformulier biedt beide AI-sessies in beide rondes aan met beperkte capaciteit.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "mbo",
+      "examencommissie",
+      "kennisassistent",
+      "toezicht",
+      "examens beoordelen",
+      "vibe coding",
+      "examenreglement",
+      "Apeldoorn",
+      "congres"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Next Level MBO bevestigt datum, locatie en het congresbedrag exclusief btw. Het dagprogramma vermeldt twee keuzerondes van een uur. Het inschrijfformulier biedt beide AI-sessies in beide rondes aan met beperkte capaciteit."
+      }
+    ]
   }
 ]
