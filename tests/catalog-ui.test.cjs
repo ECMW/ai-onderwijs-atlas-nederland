@@ -3354,6 +3354,70 @@ test('ordinary Dutch material queries find the maker and preserve sector when br
   assert.match(html, /href="(?=[^"]*sector=PO)(?=[^"]*q=beslisboom(?:&amp;|"))[^"]*">Zoek alleen op/);
 });
 
+test('teacher questions and short searches find existing materials in all five sectors', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  const cases = [
+    ['PO', 'veiligonline-werkblad-echt-of-nep',
+      'Hoe laat ik groep 8 nepfoto’s en nepstemmen herkennen?', 'nepfoto’s herkennen'],
+    ['PO', 'ai-slim-bekeken-het-volgende-woord',
+      'Hoe leg ik groep 7 uit hoe een chatbot het volgende woord voorspelt?', 'chatbot volgende woord'],
+    ['VO', 'schooltv-nepvideos-en-deepfake',
+      'Hoe bespreek ik nepvideo’s en nagemaakte stemmen in de klas?', 'nepfilmpjes'],
+    ['VO', 'goethe-hidden-cost-ai-energie-grondstoffen',
+      'Les over het stroom- en waterverbruik van AI', 'AI stroomverbruik'],
+    ['MBO', 'engineering-fit-ai-beelden-klantbriefing',
+      'Hoe laat ik studenten twee AI-plaatjes vergelijken met een klantbriefing?', 'AI-afbeeldingen klantbriefing'],
+    ['MBO', 'ecbo-reageren-op-gastreviews',
+      'Hoe laat ik studenten reageren op een slechte recensie van een restaurantgast?', 'horeca recensies'],
+    ['HBO', 'european-ai-tools-ai-bronnen-controleren-oefening',
+      'Hoe laat ik studenten cijfers van Eurostat checken?', 'Eurostat cijfers controleren'],
+    ['HBO', 'eddai-toolbox-klinisch-redeneren',
+      'Hoe oefen ik klinisch redeneren met AI bij verpleegkunde?', 'klinisch redeneren'],
+    ['WO', 'flair-ai-source-checking-lab',
+      'Hoe laat ik studenten checken of de literatuurverwijzingen van AI echt bestaan?', 'verzonnen referenties'],
+    ['WO', 'goettingen-ai-tools-research-disclosure-log',
+      'Hoe kunnen studenten hun AI-gebruik bij een scriptie bijhouden?', 'AI logboek scriptie']
+  ];
+  for (const [sector, id, question, keywords] of cases) {
+    for (const q of [question, keywords]) {
+      const state = api.criteriaForQuery(q, {sector, sort:'relevant'});
+      assert.equal(state.sector, sector);
+      api.setState(state);
+      const hits = api.sortRecords(api.recordsForCriteria(state));
+      assert.ok(hits.slice(0, 3).some(row => row.id === id), sector + ' / ' + q);
+    }
+  }
+});
+
+test('classroom phrasing keeps conditions, numbers and unrelated catalog searches intact', () => {
+  const api = load([]);
+  const lesson = title => ({...record('lesson', undefined, title), offerCategory:'materials'});
+  const energy = lesson('AI energieverbruik en waterverbruik');
+  const question = 'Ik zoek een les over stroom- en waterverbruik van AI';
+  assert.ok(api.queryMatches(energy, question));
+  assert.ok(!api.queryMatches(lesson('AI energieverbruik'), question));
+  assert.ok(!api.queryMatches(lesson('AI waterverbruik'), question));
+  assert.ok(!api.queryMatches({...energy, offerCategory:'training'}, question));
+  assert.ok(!api.queryMatches(energy, question + ' zonder computer'));
+  assert.ok(!api.queryMatches(energy, question + ' 2027'));
+  const photos = lesson('Groep 7 nepfoto controleren');
+  assert.ok(api.queryMatches(photos, "Hoe leer ik groep 7 nepfoto's herkennen?"));
+  assert.ok(api.queryMatches(photos, 'Hoe kan ik groep 7 nepfoto’s leren herkennen?'));
+  assert.ok(!api.queryMatches(photos, 'Hoe leer ik groep 8 nepfoto’s herkennen?'));
+  assert.ok(!api.queryMatches(photos, 'Hoe leer ik groep 7 nepfoto’s en nepstemmen herkennen?'));
+  assert.ok(api.queryMatches(lesson('AI-beelden vergelijken klantbriefing'),
+    'Hoe kan ik AI-afbeeldingen vergelijken met de briefing van de klant?'));
+  assert.ok(!api.queryMatches(lesson('AI-beelden vergelijken'), 'AI-plaatjes klantbriefing'));
+  assert.ok(!api.queryMatches(lesson('Review van een gast'), 'slechte recensie'));
+  const practice = 'Hoe kan ik klinisch redeneren oefenen bij verpleegkunde?';
+  assert.ok(api.queryMatches(lesson('Werkvormen verpleegkunde klinisch redeneren'), practice));
+  assert.ok(!api.queryMatches(lesson('Werkvormen voor het team'), 'oefenen'));
+  assert.ok(!api.queryMatches(lesson('Nieuws over klinisch redeneren in de verpleegkunde'), practice));
+  assert.ok(!api.queryMatches(lesson('Nieuws over klinisch redeneren'), 'Hoe oefen ik klinisch redeneren?'));
+});
+
 test('a replacement query drops inferred choices and keeps manually selected values', () => {
   const api = load([]);
   const first = api.criteriaForQuery('privacy leerlingwerk', {sector:'VO'});

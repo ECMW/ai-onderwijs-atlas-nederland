@@ -1,5 +1,23 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Lesmateriaal zoeken in de woorden van docenten
+
+De vraag ‘Hoe laat ik studenten twee AI-plaatjes vergelijken met een klantbriefing?’ gaf op telefoon en desktop nul resultaten. De [opdracht van engineering.fit](https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/) stond al in de Atlas. De zoekfunctie verwachtte onder meer het woord ‘laat’ en herkende ‘plaatjes’ niet als ‘beelden’.
+
+Voor elk van de vijf sectoren zijn twee bestaande materialen gezocht met een volledige docentenvraag en met korte trefwoorden. De proefvragen zijn voor deze controle opgesteld. Het zijn geen opgeslagen zoekopdrachten van bezoekers.
+
+| Sector | Eerste zoektaak | Tweede zoektaak |
+|---|---|---|
+| po | [Nepfoto’s en stemmen controleren](https://veiligonline.nl/lespakketten/echt-of-nep/#werkblad) | [Voorspellen welk woord volgt](https://www.lessonup.com/nl/lesson/Jjno8dB7etWAxjrbL) |
+| vo | [Nepfilmpjes bespreken](https://schooltv.nl/video-item/tegenlicht-in-de-klas-nepvideos-en-deepfake) | [Stroom- en waterverbruik van AI verkennen](https://www.goethe.de/resources/files/pdf359/sff2026_the-hidden-cost-of-ai-v6.pdf) |
+| mbo | [Twee beelden vergelijken met een klantbriefing](https://learninglabs.engineering-fit.org/ai-content-creation/modules/10/) | [Reageren op een slechte recensie](https://ecbo.nl/wp-content/uploads/Onderwijs-aan-de-hand-van-de-nieuwe-taaleisen-mbo-Voorbeelden-sep-2026.pdf#page=28) |
+| hbo | [Eurostat-cijfers checken](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/#broncheck-oefening) | [Klinisch redeneren oefenen](https://www.eddai.nl/toepassingen-toolbox) |
+| wo | [Controleren of literatuurverwijzingen bestaan](https://learners-ai-readiness.org/learning-activities/ai-source-checking-lab/) | [AI-gebruik bij een scriptie bijhouden](https://aicards.uni-goettingen.de/ai-tools-for-research/) |
+
+Op 390 en 1280 pixels vonden het zoekvak en de lesgids met sectorfilter vooraf het bedoelde materiaal bij nul van de tien volledige vragen en vijf van de tien korte zoekopdrachten. Na de wijziging lukte dat in beide routes bij alle twintig. De zoekfunctie herkent bij materiaal nu enkele vaste vraagvormen en woordvarianten. Deze gedeelde aanpak voorkomt extra trefwoorden per kaart. Groepsnummers, sectorfilters en aanvullende voorwaarden blijven meetellen. De proef met de klantbriefing omvatte ook 320 pixels, 200% zoom, toetsenbord, teruggaan, herladen, een gedeelde lesselectie en de bron bij de maker.
+
+Of docenten deze formuleringen gebruiken en de juiste les kiezen, blijft open. Laat bij de volgende proef een docent zonder voorbeeldvraag een les zoeken en bij de maker controleren of de werkvorm past. Breid de woordenlijst pas uit bij een aantoonbare misser. De uitgelichte lesgids en de vorige toetsvraag werkten op beide schermen. Voor 21 december blijft de keuzehulp voor AI-toepassingen staan. De proefvragen geven geen aanleiding om de volgorde te veranderen.
+
 ## 14 december 2026 · De keuzegids AI en toetsing vinden via het zoekvak
 
 Een docent die de titel uit een studiewijzer overneemt, verwacht de [keuzegids AI en toetsing](https://aionderwijsatlas.nl/thema/ai-en-toetsing/) terug te vinden. Op telefoon en desktop gaf de volledige titel nul resultaten. De zoekopdracht ‘AI en toetsing’ vond wel de losse vermeldingen. De vaste verwijzing boven het zoekvak bleef na het zoeken staan, ook bij een andere zoekvraag.

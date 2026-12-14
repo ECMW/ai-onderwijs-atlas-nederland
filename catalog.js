@@ -29,7 +29,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
-  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
+  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
 
   const THEME_RULES = {
     'AI-geletterdheid': ['ai geletterdheid', 'ai literacy', 'digitale geletterdheid'],
@@ -501,7 +501,8 @@
     const assignmentRules = tokens.some(token => ASSIGNMENT_RULE_TERMS.has(token)) && studentAssignmentQuestion(normalized);
     const learnerAudiences = assignmentRules ? ['Studenten', 'Leerlingen'].filter(role =>
       tokens.includes(normalize(role)) || tokens.includes(normalize(personaLabel(role)))) : [];
-    const plan = {normalized, isbn, groups, assignmentRules, learnerAudiences, sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
+    const plan = {normalized, isbn, groups, lessonGroups:lessonQueryGroups(normalized), assignmentRules, learnerAudiences,
+      sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
     if (searchPlans.size >= 50) searchPlans.delete(searchPlans.keys().next().value);
     searchPlans.set(cacheKey, plan);
     return plan;
@@ -528,7 +529,8 @@
     }
     const tokenMatches = (token, fuzzy) => plan.assignmentRules && ASSIGNMENT_RULE_TERMS.has(token)
       ? indexed.ruleTopic : wordMatches(words, token, fuzzy);
-    const allGroupsMatch = fuzzy => groupsMatch(plan.groups, text, token => tokenMatches(token, fuzzy));
+    const groups = record.offerCategory === 'materials' || record.lessonStart ? plan.lessonGroups : plan.groups;
+    const allGroupsMatch = fuzzy => groupsMatch(groups, text, token => tokenMatches(token, fuzzy));
     const sectorMatch = plan.sectors.some(sector => (record.sectors || []).includes(sector));
     const score = phrasePresent(text, plan.normalized) ? 3 : sectorMatch || allGroupsMatch(false) ? 2 : allGroupsMatch(true) ? 1 : 0;
     plan.scores.set(record, score);
