@@ -610,13 +610,18 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory [hidden] { display: none !important; }
 .lesson-directory [data-directory-filter] { margin: 1.2rem 0 .8rem; }
 .directory-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem 1rem; }
+.directory-fields + .directory-fields { margin-top: .7rem; }
+.lesson-directory #source-duration-hint { margin: .4rem 0 0; font-size: .94rem; }
 .directory-fields label { display: flex; flex-direction: column; justify-content: end; gap: .35rem; font-weight: 650; }
 .directory-fields input, .directory-fields select, .lesson-directory [data-copy-fallback] input { box-sizing: border-box; min-height: 44px; width: 100%; padding: .45rem .6rem; font: inherit; border: 1px solid var(--brand-bluegray-deep); border-radius: .25rem; }
 .directory-filter-status { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
 .directory-filter-status button { min-height: 44px; padding: .35rem .7rem; color: var(--brand-bluegray-deep); }
+.directory-filter-status [data-go-lessons], .directory-filter-status [data-extend-duration] { color: white; background: var(--brand-bluegray-deep); border: 1px solid var(--brand-bluegray-deep); border-radius: .25rem; padding-inline: .85rem; }
+.directory-filter-status :is([data-go-lessons], [data-extend-duration]):hover { background: var(--brand-ink); }
 .lesson-directory .directory-filter-status p { font-weight: 650; }
 .directory-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lesson-shortcut { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.btn.timed-lesson { display: inline-flex; align-items: center; min-height: 44px; margin-block: .5rem; }
 .lesson-shortcut > a { display: inline-flex; align-items: center; min-height: 44px; }
 .work-sheet { max-width: 49rem; margin: 0 auto; padding: 1.3rem 1rem 3rem; }
 .work-sheet header { border-bottom: 1px solid var(--line); padding-block: .5rem; }

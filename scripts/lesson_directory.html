@@ -33,29 +33,36 @@
   </header>
   <main id="inhoud" class="lesson-directory" data-atlas-lesson-directory tabindex="-1">
     <header><h1>$guide_title</h1>
-      <p>Vind beschikbaar lesmateriaal bij de maker, een lesstart of een werkblad voor uw klas.</p>
+      <p>Kies een vak en leerdoel. Vul eventueel in hoeveel minuten u hebt.</p>
       $sector_guides
       <a class="material-proposal-link" href="../#bijdragen">Lesmateriaal voorstellen</a>
       <form data-directory-filter role="search" aria-label="Lesmateriaal filteren" autocomplete="off" hidden>
         <p data-directory-choices hidden></p>
         <div class="directory-fields">
           <label>Onderwijssector<select data-filter-sector><option value="">Alle sectoren</option>$sector_options</select></label>
-          <label>Wie gaat ermee werken?<select data-filter-use><option value="">Alle materialen</option><option value="klas">Mijn klas (leerlingen of studenten)</option><option value="team">Mijn team of organisatie</option></select></label>
           <label>Lesvraag, titel of maker<input type="search" maxlength="160" data-filter-query placeholder="Bijv. rekenles procenten"></label>
+        </div>
+        <div class="directory-fields">
           <label>Vakgebied<input type="search" maxlength="512" data-filter-subject list="lesson-subjects" placeholder="Typ of kies een vak"></label>
           <datalist id="lesson-subjects">$subject_options</datalist>
+          <label>Leerdoel of leerlingvraag<input type="search" maxlength="160" data-filter-goal placeholder="Bijv. dieren indelen"></label>
+          <label data-duration-field hidden>Beschikbare lestijd (minuten)<input type="number" min="1" step="1" inputmode="numeric" data-filter-minutes placeholder="Geen maximum" aria-describedby="source-duration-hint"></label>
         </div>
+        <p id="source-duration-hint" hidden>Met een tijdslimiet telt alleen de vaste duur die de maker opgeeft.</p>
         <details data-more-filters><summary>Meer filters<span data-more-count></span></summary>
           <div class="directory-fields">
+            <label>Wie gaat ermee werken?<select data-filter-use><option value="">Alle materialen</option><option value="klas">Mijn klas (leerlingen of studenten)</option><option value="team">Mijn team of organisatie</option></select></label>
             <label>Materiaaltaal<select data-filter-language><option value="">Alle talen</option>$language_options</select></label>
             <label>Kosten<select data-filter-cost><option value="">Alle kosten</option>$cost_options</select></label>
-            <label>Leerdoel of leerlingvraag<input type="search" maxlength="160" data-filter-goal></label>
             <label>Activiteit of opdracht<input type="search" maxlength="160" data-filter-activity></label>
-            <label data-duration-field hidden>Maximale duur bronles (minuten)<input type="number" min="1" step="1" inputmode="numeric" data-filter-minutes aria-describedby="source-duration-hint"></label>
           </div>
-          <p id="source-duration-hint" hidden>Met een tijdslimiet ziet u alleen materiaal waarvoor de maker een exacte duur opgeeft. Een geschatte duur vindt u bij de praktische informatie als die bekend is.</p>
         </details>
-        <div class="directory-filter-status"><button type="button" data-go-lessons>Naar de resultaten</button><p role="status" aria-atomic="true"></p><button type="button" data-clear-duration hidden></button></div>
+        <div class="directory-filter-status">
+          <button type="button" data-go-lessons>Naar de resultaten</button>
+          <p role="status" aria-atomic="true"></p>
+          <button type="button" data-extend-duration hidden></button>
+          <button type="button" data-clear-duration hidden></button>
+        </div>
         <a data-catalog-search hidden></a>
         <div class="directory-filter-status" data-selection-actions hidden><button type="button" data-share-lessons>Kopieer selectielink</button><button type="reset">Wis filters</button></div>
         <p data-copy-feedback aria-live="polite"></p>

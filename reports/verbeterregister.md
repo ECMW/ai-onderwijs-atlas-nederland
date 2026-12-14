@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 14 december 2026 · Vak, leerdoel en beschikbare lestijd combineren
+
+Een vo-docent wil in 45 minuten met biologie aan de slag met ‘dieren indelen’. De [les van The Tech Interactive](https://www.thetech.org/education/education-resources/lessons/machine-learning-unplugged/) noemt 45 minuten. Toch gaven zowel de zoekvraag op de startpagina als de combinatie van filters in de lesgids geen resultaat. De lesgids zocht letterlijk binnen het leerdoel en de leerlingvraag. Het leerdoel noemt een classificatieregel. Leerdoel en lestijd zaten bovendien achter ‘Meer filters’.
+
+De lesgids toont de drie velden nu naast elkaar op een breed scherm en onder elkaar op de telefoon. Het leerdoel herkent woordvarianten. Het doel van het bronmateriaal kan een overeenkomst met de lesvraag of het leerdoel aanvullen. Een zoekopdracht die begint met een vak en eindigt met een aantal minuten krijgt een link naar de ingevulde lesgids. De catalogus blijft op tekst zoeken. De tijdslimiet geldt in de lesgids.
+
+Op 390 en 1280 pixels is voor po, vo, mbo, hbo en wo gezocht met tien zelf opgestelde combinaties bij bestaand materiaal met een vaste tijd. Vooraf was het beoogde materiaal vier keer vindbaar, daarna tien keer. Bij 44 minuten bleef de biologieles buiten de selectie tot de docent zelf verruimde naar 45 minuten. Toetsenbord, 320 pixels, dubbele vergroting, herladen, de gekopieerde selectie en de oorspronkelijke bron zijn gecontroleerd.
+
+Bij negen van de 214 verschillende materialen, lesstarts en werkbladen in deze editie is een vaste duur vastgelegd. De Atlas leidt geen lestijd af uit losse getallen of schattingen. Bij [Echt of nep?](https://veiligonline.nl/lespakketten/echt-of-nep/#werkblad) betreft 15 minuten het werkblad binnen een les van 45 minuten. Bij [de logistiekopdracht](https://siemsworld.nl/ai-leren/ai-werkplaats) verschilt de duur met en zonder nabespreking. Onbekende duur en een te korte tijdslimiet krijgen ieder een eigen uitleg. Het hergebruik van de bestaande tijdvelden voorkomt een tweede registratie.
+
+De proef zegt niets over de feitelijke lestijd of het gebruik door docenten. Controleer in een volgende materiaalronde bij de maker waar meer vaste tijden voor afzonderlijke opdrachten zijn vast te stellen. Volg voor eventuele aanvullingen de gegevensroute.
+
 ## 14 december 2026 · Zoeken op een vak en een lesvraag
 
 Bij ‘logistiek order controleren’ verdween [de bestelling van Siem’s World](https://siemsworld.nl/ai-leren/ai-werkplaats) uit de lesgids. De browser las het label en de waarde van opeenvolgende velden als één woord, bijvoorbeeld ‘VakgebiedLogistiek’. Bij het intypen van de 36 vaknamen ontbrak de bijbehorende kaart in 62 van de 173 combinaties van een kaart en een vermeld vak. Eén kaart kan meerdere vakken hebben.
