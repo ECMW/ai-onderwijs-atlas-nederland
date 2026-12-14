@@ -49967,5 +49967,383 @@
         "summary": "De SURF-agenda bevestigt gratis deelname, doelgroep en locatie. Het beschreven middagprogramma eindigt om 16.30 uur, het agendablok om 17.00 uur. Npuls biedt inschrijving zonder instellingslogin. De eerdere oproep voor sprekers betrof een andere taak."
       }
     ]
+  },
+  {
+    "id": "wur-studiekeuze-ai-baankansen-2027",
+    "title": "Studiekeuze, AI en baankansen",
+    "providerName": "Wageningen University & Research",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Hoe weeg je de invloed van AI op toekomstig werk mee bij je studiekeuze? Leerlingen uit de bovenbouw van havo en vwo en hun ouders kunnen samen aansluiten. Een studiekeuze-expert geeft tips en studenten vertellen over hun ervaringen.",
+    "purpose": "Bespreken welke vragen over AI, opleidingen en toekomstig werk je wilt stellen voordat je een studie kiest.",
+    "audiences": [
+      "Leerlingen",
+      "Ouders"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "availabilityText": "Gratis online op 20 januari 2027 van 20.00 tot ongeveer 21.00 uur. De eindtijd hangt af van de vragen. Inschrijvers krijgen na afloop de opname en presentatie.",
+    "eligibility": "Voor studiekiezers uit havo 4 en 5 en vwo 4, 5 en 6 en hun ouders of verzorgers. Kies in het formulier het webinar van 20 januari.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 20 januari 2027 · 20.00 tot circa 21.00 uur · Online · Vooraf aanmelden"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het studiekeuzewebinar bij Wageningen University & Research",
+        "url": "https://www.wur.nl/nl/activiteit/webinar-studiekeuze-ai-en-baankansen",
+        "sourceType": "official"
+      },
+      {
+        "label": "Kies Studiekeuze, AI en baankansen op het inschrijfformulier",
+        "url": "https://www.wur.nl/nl/onderwijs/bachelor/inschrijfformulier-thema-webinars-voor-studiekiezers-en-oudersverzorgers",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "WUR vermeldt doelgroep, datum en gratis toegang. Het inschrijfformulier biedt dit webinar op 20 januari aan en bevestigt de globale eindtijd en de mogelijkheid om terug te kijken. De paginadatum is niet als publicatiedatum van deze editie gebruikt.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "studiekeuze",
+      "baankansen",
+      "loopbaanoriëntatie",
+      "LOB",
+      "beroepen",
+      "havo",
+      "vwo",
+      "ouders",
+      "verzorgers",
+      "decaan",
+      "webinar"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "WUR vermeldt doelgroep, datum en gratis toegang. Het inschrijfformulier biedt dit webinar op 20 januari aan en bevestigt de globale eindtijd en de mogelijkheid om terug te kijken. De paginadatum is niet als publicatiedatum van deze editie gebruikt."
+      }
+    ]
+  },
+  {
+    "id": "steinerscholen-ai-klaspraktijk-opdrachten-2027",
+    "title": "AI in de klaspraktijk – Toekomstbestendige opdrachten",
+    "providerName": "Federatie Steinerscholen",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online lerend netwerk",
+    "organizationIds": [],
+    "description": "Hoe pas je een opdracht én de beoordeling aan nu leerlingen AI kunnen gebruiken? In dit online lerend netwerk wisselen leraren tips uit voor de klaspraktijk. De nadruk ligt op leerjaar 7 tot en met 12 van de Vlaamse steinerscholen. Ook andere geïnteresseerden zijn welkom.",
+    "purpose": "Ideeën voor de eigen opdrachten en beoordeling uitwisselen met andere leraren in het voortgezet onderwijs.",
+    "audiences": [
+      "Docenten",
+      "Leraren"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-25",
+    "endDate": "2027-01-25",
+    "availabilityText": "Gratis online op 25 januari 2027 van 15.30 tot 17.00 uur. Schrijf je vooraf in. De deelnamelink komt enkele dagen voor de bijeenkomst per e-mail.",
+    "eligibility": "Iedereen is welkom. Het inschrijfformulier heeft ook de optie ‘Ik ben een geïnteresseerde’. Vooraf inschrijven is verplicht.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 25 januari 2027 · 15.30–17.00 uur · Online · Inschrijven verplicht"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het lerend netwerk en schrijf je in bij de Federatie Steinerscholen",
+        "url": "https://steinerscholen.be/vormingen/ai-in-de-klaspraktijk-toekomstbestendige-opdrachten/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De federatie bevestigt datum, gratis deelname en de verplichte inschrijving. Het formulier heeft een optie voor overige geïnteresseerden. De Atlas koppelt de genoemde leerjaren 7 tot en met 12 aan het Nederlandse vo.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Vlaanderen",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "opdrachten aanpassen",
+      "beoordelen",
+      "evalueren",
+      "toetsing",
+      "lerend netwerk",
+      "vrijeschool",
+      "middenbouw",
+      "bovenbouw",
+      "AI in de klas"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De federatie bevestigt datum, gratis deelname en de verplichte inschrijving. Het formulier heeft een optie voor overige geïnteresseerden. De Atlas koppelt de genoemde leerjaren 7 tot en met 12 aan het Nederlandse vo."
+      }
+    ]
+  },
+  {
+    "id": "bookwidgets-werkbladen-ai-assistent-2027",
+    "title": "Van papieren werkblad naar interactieve oefening met de BookWidgets AI-Assistent",
+    "providerName": "BookWidgets",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Hoe maak je van een bestaand werkblad in Word of pdf een interactieve oefening? Bekijk welke prompts je daarvoor in BookWidgets kunt gebruiken. Je moet al een werkblad of quiz in BookWidgets kunnen maken, delen en nakijken. Het webinar is gratis. Voor gebruik van de AI-Assistent gelden aparte productvoorwaarden.",
+    "purpose": "Een bestaande oefening leren omzetten in een digitaal werkblad met de AI-Assistent van BookWidgets.",
+    "audiences": [
+      "Leraren",
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-02-03",
+    "endDate": "2027-02-03",
+    "availabilityText": "Gratis webinar via Zoom op 3 februari 2027 van 16.00 tot 17.00 uur. De aanbieder noemt daarnaast ruimte voor vragen. Vooraf registreren.",
+    "eligibility": "Voor leraren die al met de widgets Werkblad of Quiz werken. Een licentie of AI-credits kunnen apart kosten met zich meebrengen.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 3 februari 2027 · 16.00–17.00 uur · Online via Zoom · Voorkennis van BookWidgets nodig"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de vereiste voorkennis en registreer voor het webinar",
+        "url": "https://bookwidgets.odoo.com/nl/event/transformeer-je-papieren-werkbladen-naar-interactieve-oefeningen-met-de-bookwidgets-ai-assistent-176/register",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de gratis Nederlandstalige webinars van BookWidgets",
+        "url": "https://www.bookwidgets.com/nl/webinars",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De evenementpagina bevestigt datum, tijd, Zoom, voorkennis en het gratis ticket. De aanbieder noemt een uur plus vragen. De indeling po en vo betreft de bruikbaarheid voor leraren die al met digitale werkbladen werken. Alleen de deelname is als gratis aangemerkt.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Europa",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "werkblad maken",
+      "quiz",
+      "digitale oefening",
+      "interactief werkblad",
+      "Word",
+      "pdf",
+      "prompts",
+      "AI-assistent",
+      "BookWidgets",
+      "webinar"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De evenementpagina bevestigt datum, tijd, Zoom, voorkennis en het gratis ticket. De aanbieder noemt een uur plus vragen. De indeling po en vo betreft de bruikbaarheid voor leraren die al met digitale werkbladen werken. Alleen de deelname is als gratis aangemerkt."
+      }
+    ]
+  },
+  {
+    "id": "rotterdam-netwerk-ai-onderwijs-2027",
+    "title": "Netwerkbijeenkomst AI in het onderwijs in Rotterdam",
+    "providerName": "Netwerk AI & Onderwijs Rotterdam en Thomas More Academie",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Netwerkbijeenkomst",
+    "organizationIds": [],
+    "description": "Welke AI-toepassingen zijn bruikbaar in je dagelijkse werk en welke keuzes maak je samen als schoolteam? Rotterdamse onderwijsprofessionals vergelijken hun ervaringen en verkennen actuele praktijkvragen. De bijeenkomst is bij het Grafisch Lyceum Rotterdam en omvat een gezamenlijke maaltijd.",
+    "purpose": "Leren van de keuzes van andere scholen in de regio en bepalen welke vragen je binnen je eigen team wilt bespreken.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsadviseurs"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2027-02-18",
+    "endDate": "2027-02-18",
+    "availabilityText": "Gratis op 18 februari 2027 van 16.00 tot 20.30 uur bij het Grafisch Lyceum Rotterdam, Heer Bokelweg 255. Inclusief gezamenlijke maaltijd. Aanmelden via de Onderwijsregio.",
+    "eligibility": "Gericht op onderwijsprofessionals uit Rotterdam. De organisator geeft geen uitsluitsel over deelname van buiten de regio.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 18 februari 2027 · 16.00–20.30 uur · Grafisch Lyceum Rotterdam · Voor Rotterdamse onderwijsprofessionals · Aanmelden"
+    },
+    "publicationDate": "2026-09-11",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de netwerkbijeenkomst bij Onderwijsregio Rotterdam vo-mbo",
+        "url": "https://www.onderwijsregiorotterdamvombo.nl/agenda/netwerkbijeenkomst-netwerk-ai-onderwijs-rotterdam/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het aanmeldformulier voor 18 februari",
+        "url": "https://www.onderwijsregiorotterdamvombo.nl/aanmeldformulier-ai-bijeenkomst-18-februari-2027/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De Onderwijsregio Rotterdam vo-mbo vermeldt de regionale doelgroep, kosteloze deelname, locatie en tijden. De praktische informatie en het formulier bevestigen 18 februari ondanks een spatie in de lopende datumtekst. De publicatiedatum volgt uit de paginagegevens.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "netwerkbijeenkomst",
+      "AI in het onderwijs",
+      "professionalisering",
+      "schoolteam",
+      "praktijkvoorbeelden",
+      "Rotterdam",
+      "regionaal netwerk",
+      "Thomas More Academie"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "De Onderwijsregio Rotterdam vo-mbo vermeldt de regionale doelgroep, kosteloze deelname, locatie en tijden. De praktische informatie en het formulier bevestigen 18 februari ondanks een spatie in de lopende datumtekst. De publicatiedatum volgt uit de paginagegevens."
+      }
+    ]
+  },
+  {
+    "id": "coventry-introduction-ai-teachers-2027",
+    "title": "An introduction to Artificial Intelligence for teachers",
+    "providerName": "Coventry University – National Institute of Teaching and Education",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Waar kan AI helpen bij lesvoorbereiding, nakijken en differentiëren? Dit Engelstalige webinar voor leraren en leraren in opleiding bespreekt ook de risico’s bij het aanpassen van opdrachten aan verschillende leerlingen en bij het analyseren van gegevens.",
+    "purpose": "Voor een eigen onderwijstaak afwegen wat je aan AI kunt overlaten en waarop je als leraar moet letten.",
+    "audiences": [
+      "Leraren",
+      "Docenten",
+      "Leraren in opleiding"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-08",
+    "endDate": "2027-03-08",
+    "availabilityText": "Gratis online op 8 maart 2027 van 17.00 tot 18.00 uur Nederlandse tijd. De Britse agenda vermeldt 16.00 tot 17.00 uur. Vooraf aanmelden.",
+    "eligibility": "Engelstalige introductie voor geïnteresseerde leraren, leraren in opleiding en teamleiders. Aanmelden via de knop Book your place.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 8 maart 2027 · 17.00–18.00 uur Nederlandse tijd · Online · Engels · Vooraf aanmelden"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de introductie voor leraren en meld je aan bij Coventry University",
+        "url": "https://www.coventry.ac.uk/nite/events/2027/introduction-to-ai-for-teachers/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-14",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Coventry University vermeldt gratis online deelname voor leraren. Het aanmeldportaal bevestigt de Britse tijd en noemt ook leraren in opleiding. De sectoren po en vo zijn de Nederlandse vertaling van de doelgroep school teachers.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Verenigd Koninkrijk",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "lesvoorbereiding",
+      "lesplanning",
+      "nakijken",
+      "differentiëren",
+      "differentiatie",
+      "opdrachten aanpassen",
+      "basiscursus",
+      "webinar",
+      "Engels",
+      "AI voor beginners"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-14",
+        "type": "added",
+        "summary": "Coventry University vermeldt gratis online deelname voor leraren. Het aanmeldportaal bevestigt de Britse tijd en noemt ook leraren in opleiding. De sectoren po en vo zijn de Nederlandse vertaling van de doelgroep school teachers."
+      }
+    ]
   }
 ]
