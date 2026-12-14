@@ -18381,7 +18381,7 @@
     "startDate": "2026-09-17",
     "endDate": "2027-06-10",
     "publicationDate": "2026-07-02",
-    "lastVerified": "2026-12-11",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -18433,12 +18433,33 @@
         "date": "2026-12-11",
         "type": "updated",
         "summary": "De begeleide workshops en de afzonderlijke webinars op de kalender onderscheiden. De inschrijving voor Dordrecht is bij NOLAI gecontroleerd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De kalender van NOLAI bevestigt drie komende workshops met thema, locatie en tijd. De online webinars hebben een eigen kaart."
       }
     ],
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis workshop van 2 uur op locatie · NOLAI adviseert om met minstens twee collega’s te komen"
-    }
+      "participation": "Gratis workshop van 2 uur op locatie · NOLAI adviseert om met minstens twee collega’s te komen",
+      "sessions": [
+        {
+          "date": "2027-02-11",
+          "label": "Workshop Leren leren · Dordrecht · 14.30–16.30 uur"
+        },
+        {
+          "date": "2027-04-08",
+          "label": "Workshop Techniekonderwijs · Veenendaal · 14.30–16.30 uur"
+        },
+        {
+          "date": "2027-06-10",
+          "label": "Workshop Uitvallers · Zwolle · 14.30–16.30 uur"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De kalender van NOLAI bevestigt drie komende workshops met thema, locatie en tijd. De online webinars hebben een eigen kaart."
   },
   {
     "id": "fontys-ai-voor-onderwijs-basis",
@@ -18657,7 +18678,7 @@
     "startDate": "2027-03-11",
     "endDate": "2027-04-22",
     "publicationDate": null,
-    "lastVerified": "2026-07-30",
+    "lastVerified": "2026-12-14",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -18703,8 +18724,33 @@
         "date": "2026-07-30",
         "type": "added",
         "summary": "Toegevoegd na controle van programma, doelgroep, bijeenkomsten, prijs en inschrijfdeadline op de officiële Radboud-pagina."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De Radboud Docenten Academie bevestigt drie bijeenkomsten van één masterclass voor vo-docenten. Data, tijden, locatie en prijs voor de reeks gecontroleerd."
       }
-    ]
+    ],
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Nijmegen · 11 maart, 1 en 22 april 2027 · 15.30–17.30 uur · € 395 voor de reeks",
+      "sessions": [
+        {
+          "date": "2027-03-11",
+          "label": "Bijeenkomst 1 van 3 · Nijmegen · 15.30–17.30 uur · Aanmelden voor de hele reeks"
+        },
+        {
+          "date": "2027-04-01",
+          "label": "Bijeenkomst 2 van 3 · Nijmegen · 15.30–17.30 uur · Aanmelden voor de hele reeks"
+        },
+        {
+          "date": "2027-04-22",
+          "label": "Bijeenkomst 3 van 3 · Nijmegen · 15.30–17.30 uur · Aanmelden voor de hele reeks"
+        }
+      ]
+    },
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De Radboud Docenten Academie bevestigt drie bijeenkomsten van één masterclass voor vo-docenten. Data, tijden, locatie en prijs voor de reeks gecontroleerd."
   },
   {
     "id": "hogeschool-van-arnhem-en-nijmegen",
@@ -49533,7 +49579,53 @@
     "eligibility": "Geen technische voorkennis nodig. De startbijeenkomst duurt van 16.00 tot 17.00 uur en de webinars van 16.00 tot 17.30 uur. Deelnemers kunnen de opnames zes maanden terugkijken. Met het basiscertificaat kun je voor € 349 doorstromen naar de vijf extra webinars vanaf 18 mei. Een uiterste inschrijfdatum is niet vermeld.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Online vanaf 2 maart 2027. Basis tot en met 13 april (5 webinars, circa 16 uur, € 350). Gevorderd tot en met 22 juni (10 webinars, circa 31 uur, € 699). Uren inclusief zelfstudie. Prijzen per persoon, volgens de aanbieder vrijgesteld van btw."
+      "participation": "Online vanaf 2 maart 2027. Basis tot en met 13 april (5 webinars, circa 16 uur, € 350). Gevorderd tot en met 22 juni (10 webinars, circa 31 uur, € 699). Uren inclusief zelfstudie. Prijzen per persoon, volgens de aanbieder vrijgesteld van btw.",
+      "sessions": [
+        {
+          "date": "2027-03-02",
+          "label": "Gezamenlijke start · 16.00–17.00 uur · Inschrijving per traject"
+        },
+        {
+          "date": "2027-03-09",
+          "label": "Basis van generatieve AI · 16.00–17.30 uur · Basis en Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-03-23",
+          "label": "AI als assistent van de docent · 16.00–17.30 uur · Basis en Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-03-30",
+          "label": "AI-ready toetsen · 16.00–17.30 uur · Basis en Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-04-06",
+          "label": "AI en het leerproces · 16.00–17.30 uur · Basis en Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-04-13",
+          "label": "Risico’s en kaders · 16.00–17.30 uur · Basis en Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-05-18",
+          "label": "AI invoeren op school · 16.00–17.30 uur · Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-05-25",
+          "label": "Eigen onderwijstools maken · 16.00–17.30 uur · Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-06-01",
+          "label": "Feedback geven met AI · 16.00–17.30 uur · Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-06-15",
+          "label": "AI-geletterdheid · 16.00–17.30 uur · Gevorderd · Inschrijving per traject"
+        },
+        {
+          "date": "2027-06-22",
+          "label": "De toekomst van AI in het onderwijs · 16.00–17.30 uur · Gevorderd · Inschrijving per traject"
+        }
+      ]
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -49575,6 +49667,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "Programma, veelgestelde vragen en inschrijfformulieren bevestigen de twee trajecten en de doorstroomoptie. De startdatum is die van de gezamenlijke opening en de einddatum die van het laatste gevorderde webinar. De studiebelasting omvat zelfstudie. Een publicatiedatum is niet vastgesteld."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "De start en tien webinaronderwerpen zijn per datum en tijd uit het programma overgenomen. Inschrijving geldt voor een traject."
       }
     ]
   },
@@ -49613,7 +49710,17 @@
     "eligibility": "Voor medewerkers van bij SURF aangesloten onderwijs- en onderzoeksinstellingen. Geen voorkennis nodig. Controleer de beschikbare momenten na de instellingslogin.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 15 december 2026 of 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext"
+      "participation": "Gratis · 15 december 2026 of 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext",
+      "sessions": [
+        {
+          "date": "2026-12-15",
+          "label": "Online over compliance · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Online vragenuur · 13.00–14.00 uur · Aanmelden via SURFconext"
+        }
+      ]
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -49652,6 +49759,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "De SURF-agenda bevestigt beide data, tijd, gratis deelname en de aandacht voor compliance op 15 december. De inschrijfroute vraagt om SURFconext. Beschikbaarheid na inloggen is niet gecontroleerd."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Beide losse vragenuurtjes zijn met hun eigen datum vastgelegd volgens de agenda van SURF."
       }
     ]
   },
@@ -50459,7 +50571,21 @@
     "eligibility": "Voor iedereen toegankelijk na registratie bij de International Literacy Association. De voorbeelden gaan over de Amerikaanse groepen K–2. De voertaal is Engels.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 21 januari en 18 februari 2027 om 23.00 uur · 18 maart 2027 om 22.00 uur · Nederlandse tijd · Online · Terugkijken mogelijk"
+      "participation": "Gratis · 21 januari en 18 februari 2027 om 23.00 uur · 18 maart 2027 om 22.00 uur · Nederlandse tijd · Online · Terugkijken mogelijk",
+      "sessions": [
+        {
+          "date": "2027-01-21",
+          "label": "Onderzoek naar beginnende lezers · 23.00 uur · Engels · Ook terug te kijken"
+        },
+        {
+          "date": "2027-02-18",
+          "label": "Hulpmiddelen kiezen voor leesonderwijs · 23.00 uur · Engels · Ook terug te kijken"
+        },
+        {
+          "date": "2027-03-18",
+          "label": "Scholing van leraren · 22.00 uur · Engels · Ook terug te kijken"
+        }
+      ]
     },
     "publicationDate": null,
     "sourceUrls": [
@@ -50507,6 +50633,11 @@
         "date": "2026-12-14",
         "type": "added",
         "summary": "De International Literacy Association bevestigt gratis toegang tot de reeks en opnames. De ILA-agenda vermeldt 90 minuten per sessie. De inschrijfpagina noemt EST voor januari en februari en EDT voor maart. Daarom verschilt de Nederlandse starttijd. De einddatum betreft het laatste live webinar."
+      },
+      {
+        "date": "2026-12-14",
+        "type": "updated",
+        "summary": "Alle drie live webinars staan op hun eigen datum met Nederlandse starttijd. De terugkijktermijn telt niet als bijeenkomst."
       }
     ]
   },
