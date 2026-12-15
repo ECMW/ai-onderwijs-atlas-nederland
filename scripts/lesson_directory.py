@@ -32,6 +32,9 @@ LANGUAGES = {"nl": "Nederlands", "en": "Engels", "de": "Duits", "fr": "Frans", "
 
 
 COST_LABELS = {"free": "Gratis", "paid": "Betaald", "freemium": "Gratis en betaald"}
+ACCESS_LABELS = {"public": "Publiek toegankelijk", "registration_required": "Registratie nodig",
+                 "registration": "Registratie nodig",
+                 "paid": "Betaalde toegang", "restricted": "Beperkte toegang"}
 
 
 TEAM_AUDIENCES = {
@@ -59,11 +62,27 @@ def filter_attributes(record, *, classroom=False):
             f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"')
 
 
-def duration_fact(minutes):
-    if type(minutes) is not int or minutes < 1:
-        return ""
-    unit = "minuut" if minutes == 1 else "minuten"
-    return f'<strong class="lesson-time"><data value="{minutes}" data-directory-minutes>{minutes} {unit}</data> volgens de maker</strong>'
+def access_labels(record):
+    """Keep cost and any access condition consistent with the title index."""
+    cost, access = record.get("costType"), record.get("accessType")
+    labels = [COST_LABELS.get(cost, "Kosten onbekend")]
+    if access != "public" and not (access == "paid" and cost == "paid"):
+        labels.append(ACCESS_LABELS.get(access, "Toegang niet vastgesteld"))
+    return labels
+
+
+def card_context(record, minutes, action, heading):
+    """Keep the visible control short and its search text independent of the card title."""
+    conditions = " · ".join(access_labels(record))
+    duration = duration_html = ""
+    if type(minutes) is int and minutes > 0:
+        duration = f"{minutes} " + ("minuut" if minutes == 1 else "minuten")
+        duration_html = f'<data value="{minutes}" data-directory-minutes>{duration}</data> volgens de maker · '
+    facts = f'<strong class="lesson-time">{duration_html}{conditions}</strong>'
+    description = " · ".join(filter(None, (duration, conditions)))
+    summary = (f'<summary aria-label="{action} bij {escape(heading)}" '
+               f'aria-description="{description}">{action}</summary>')
+    return facts, summary
 
 
 def lesson_card(record, sector_group=None):
@@ -95,12 +114,13 @@ def lesson_card(record, sector_group=None):
         material_attributes = f' data-atlas-item-id="{escape(public_id)}" data-atlas-item-title="{escape(title)}"'
     provider = escape(record.get("providerName") or "")
     attribution = f' van {provider}' if provider else ''
+    context, summary = card_context(record, minutes, "Voorbereiding en nabespreking", lesson["question"])
     return f"""<article>
   <h3>{escape(lesson['question'])}</h3>
-  {duration_fact(minutes)}
+  {context}
   <p data-directory-task>{escape(lesson['task'])}</p>
   <dl {filter_attributes(record, classroom=True)} data-goal-context="{escape(record.get('purpose') or '')}">{''.join(facts)}</dl>
-  <details><summary>Voorbereiding en nabespreking</summary>
+  <details>{summary}
     <p><strong>Voorbereiding</strong> {escape(lesson['preparation'])}</p>
     <p><strong>Nabespreking</strong> {escape(lesson['reflection'])}</p>
   </details>
@@ -117,12 +137,13 @@ def material_card(record, sectors, sources):
     maker = escape(record.get("providerName", ""))
     goal = escape(record.get("purpose") or "")
     practical = record.get("availabilityText")
-    practical_note = (f'<details><summary>Praktische informatie</summary><p>{escape(practical)}</p></details>'
+    context, summary = card_context(record, record.get("sourceMinutes"), "Praktische informatie", record["title"])
+    practical_note = (f'<details>{summary}<p>{escape(practical)}</p></details>'
                       if practical and practical != record.get("description") else "")
     links = [f'<a href="{escape(source["url"])}">{escape(source.get("label") or "Open de bron")}</a>' for source in sources]
     return f"""<article data-material data-source-goal="{goal}">
   <h3>{title}</h3>
-  {duration_fact(record.get("sourceMinutes"))}
+  {context}
   <p data-directory-activity>{escape(record.get("description", ""))}</p>
   <dl {filter_attributes(record)}><div><dt>Maker</dt><dd>{maker}</dd></div>
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
@@ -139,6 +160,7 @@ def worksheet_card(identifier, sheet):
     title = escape(sheet["title"])
     return f"""<article data-worksheet>
   <h3>{title}</h3>
+  <strong class="lesson-time">Gratis</strong>
   <dl data-gebruik="klas" data-directory-language="nl" data-directory-cost="Gratis"
       data-exercises="{escape(' '.join(sheet.get('tasks', [])))}">
     <div><dt>Niveau</dt><dd data-directory-sectors="{escape(' '.join(sheet['sectors']))}">{escape(sheet['level'])}</dd></div>

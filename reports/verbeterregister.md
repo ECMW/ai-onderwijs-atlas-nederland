@@ -1,5 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Kan ik deze opdracht meteen gebruiken?
+
+**Browserproef.** Een mbo-docent vergelijkt [een spraakrapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) met [een verslag inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/). Bij het doorlopen met Tab gaf de browser twee keer ‘Praktische informatie’ door, zonder de naam of de duur van de opdracht. Bij [Barefoot AI Explorers](https://www.barefootcomputing.org/resources/ai-explorers-level-1) voor het po was pas na uitklappen te zien dat een gratis download registratie vraagt.
+
+**Keuze.** Onder de titel staan de kosten en eventuele toegangsvoorwaarden naast de bekende brontijd. De lesgids en de titelindex gebruiken hiervoor dezelfde labels. Onbekende kosten blijven zichtbaar. Een openbare pagina garandeert geen gebruik zonder account. Lange instructies blijven uitklapbaar. De toegankelijke naam begint met de zichtbare tekst en noemt ook de titel of lesvraag. De beschrijving geeft de bekende lestijd en toegangsgegevens mee. Dit helpt ook bij het vergelijken van voorbereidingen in het vo, hbo en wo. Er komen geen extra knoppen of handmatig onderhouden samenvattingen bij.
+
+**Controle en vervolg.** Voor en na op 360 en 1280 pixels breed. De twee zorgopdrachten zijn met het toetsenbord te onderscheiden en te openen. De browser geeft ook zonder JavaScript de namen en beschrijvingen door. De proef omvatte ook het werkblad voor het po en vo en de Eurostat-oefening voor hbo en wo. De weergave in de toegankelijkheidsstructuur zegt nog niets over de feitelijke voorlezing. Laat bij een volgende gebruiksproef een docent met een schermlezer vaststellen welke opdracht zonder registratie bruikbaar is en waar extra instructies staan.
+
 ## 15 december 2026 · Terug naar de tweede opdracht in de lesgids
 
 **Gecontroleerd in de browser.** Via ‘Les kiezen’ en ‘Korte opdrachten’ vergelijkt een mbo-docent twee zorgopdrachten. Na het openen van [Goed inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) stond de toetsenbordfocus bij browser-Terug weer op de eerste titel. De eigen teruglink werkte wel. Het aantal resultaten en de gekozen filters stonden bij deze sprong op de telefoon buiten beeld.
