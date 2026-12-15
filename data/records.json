@@ -54237,5 +54237,401 @@
         "summary": "De openbare presentatie van Universiteit Antwerpen is op dia 4 gecontroleerd. Het voorbeeld voor de gevorderde cursus in het schakelprogramma bevat twee correctierondes, voorbeeldprompts en een eigen analyse. Dit is een afzonderlijk voorbeeld van de universiteit."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "pixelbureau-beelden-liegen-soms",
+    "title": "Beelden liegen soms",
+    "providerName": "Brecht Corbeel · Het Pixelbureau",
+    "subtype": "Werkboek met leesverhaal, tekenopdracht en keuzemomenten",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Mediawijsheid",
+      "Beeldende vorming"
+    ],
+    "keywords": [
+      "groep 7",
+      "groep 8",
+      "bovenbouw",
+      "begrijpend lezen",
+      "deepfake",
+      "nepfilmpje",
+      "nepfoto",
+      "foto bijsnijden",
+      "beeldvorming",
+      "doorsturen",
+      "klassenapp",
+      "bron controleren",
+      "Schoolium"
+    ],
+    "description": "Stuur je een filmpje van een dansende directeur door? Leerlingen kiezen hoe ze reageren in de groepschat en lezen wat er daarna gebeurt. Ze tekenen ook dezelfde speelplaats twee keer en onderzoeken hoe de uitsnede bepaalt wat de kijker denkt.",
+    "purpose": "Leren onderscheiden wat buiten beeld is gelaten, wat is bewerkt en wat met AI is nagemaakt. Leerlingen onderbouwen hun keuze om een beeld te delen of iemand te waarschuwen.",
+    "availabilityText": "Het verhaal en de keuzes zijn gratis te lezen. Het werkboek telt 16 pagina’s. Voor de tekenopdracht volstaan papier en potlood. Leerlingen hoeven geen eigen foto te uploaden.",
+    "notes": "Dit is dossier 3 van Het Pixelbureau. De oorspronkelijke doelgroep is het vijfde en zesde leerjaar van het Vlaamse lager onderwijs.",
+    "sourceUrls": [
+      {
+        "label": "Lees het verhaal en bekijk de keuzes bij Schoolium",
+        "url": "https://schoolium.me/courselink/api/courses/mediawijsheid/lessons/les-4/content",
+        "sourceType": "official"
+      },
+      {
+        "label": "Print het werkboek (pdf)",
+        "url": "https://schoolium.me/courselink/api/courses/mediawijsheid/lessons/les-4/pdf/Mediawijsheid_03_Beelden-liegen-soms_A4.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De makerspagina en het werkboek van 16 pagina’s zijn gecontroleerd op de tekenopdracht, de keuzes bij het filmpje en de gevolgen. KlasCement 237827 vermeldt de maker en het vijfde en zesde leerjaar. PO-groep 7 en 8 is de redactionele vertaling.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De makerspagina en het werkboek van 16 pagina’s zijn gecontroleerd op de tekenopdracht, de keuzes bij het filmpje en de gevolgen. KlasCement 237827 vermeldt de maker en het vijfde en zesde leerjaar. PO-groep 7 en 8 is de redactionele vertaling."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "airbus-fair-enough-ai-disinformation",
+    "title": "FAIR ENOUGH – AI & Disinformation",
+    "providerName": "Airbus Foundation",
+    "subtype": "Engelstalige factcheckles met voorbeeldartikelen en antwoordmodel",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Engels",
+      "Mediawijsheid",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "desinformatie",
+      "nepnieuws",
+      "nieuwsbericht",
+      "factchecken",
+      "feiten controleren",
+      "bronnen controleren",
+      "beweringen beoordelen",
+      "AI-tekst",
+      "Engelse les",
+      "14 tot 17 jaar",
+      "journalistiek"
+    ],
+    "description": "Welke beweringen in een door AI geschreven nieuwsartikel kloppen? Leerlingen van 14 tot 17 jaar vergelijken hun eerste indruk met wat ze in andere bronnen vinden. In tweetallen leggen ze per bewering vast wat bevestigd, weerlegd of nog onzeker is.",
+    "purpose": "Bewijs uit verschillende bronnen wegen en uitleggen waarom je over sommige beweringen nog geen uitspraak kunt doen.",
+    "availabilityText": "Les 3 duurt 55 minuten, inclusief de aflevering. Het Engelstalige lesplan begint op bladzijde 18 (pdf-pagina 10). Print één voorbeeldartikel per duo en zorg voor internet en een apparaat per tweetal. Houd de antwoorden op bladzijde 34 apart voor de docent.",
+    "notes": "De interactieve serie is ook beschikbaar in het Nederlands. De gecontroleerde artikelen en lesinstructie zijn Engelstalig. Voor het onderzoeken van de artikelen is geen AI-account nodig.",
+    "sourceUrls": [
+      {
+        "label": "Open les 3 en de voorbeeldartikelen (pdf, p. 10)",
+        "url": "https://www.foundation.airbus.com/sites/default/files/2025-07/teachers_ai_pack_en.pdf#page=10",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de afleveringen en lespresentaties bij Airbus Foundation",
+        "url": "https://www.foundation.airbus.com/en/inspire/fair-enough",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 55,
+    "verificationNote": "Het pakket voor leraren bevestigt doelgroep, werkwijze, voorbeeldteksten, sleutel en 55 minuten voor de hele les. De interactieve aflevering is niet doorgespeeld. KlasCement 213845 verwijst naar de serie. De sector volgt de leeftijd en onderwijscontext van de maker.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Het pakket voor leraren bevestigt doelgroep, werkwijze, voorbeeldteksten, sleutel en 55 minuten voor de hele les. De interactieve aflevering is niet doorgespeeld. KlasCement 213845 verwijst naar de serie. De sector volgt de leeftijd en onderwijscontext van de maker."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "org-mbo-mediawijs"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "mbomediawijs-presenteren-met-ai",
+    "title": "AI verkennen 3 – Presenteren met AI",
+    "providerName": "Practoraat Mediawijsheid & Burgerschap",
+    "subtype": "Presentatieopdracht met feedbackformulier voor mbo 3 en 4",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Communicatie",
+      "Mediawijsheid"
+    ],
+    "keywords": [
+      "eigen beroep",
+      "presenteren",
+      "presentatie maken",
+      "toekomstig werk",
+      "ambities",
+      "loopbaan",
+      "beroepsbeeld",
+      "peerfeedback",
+      "feedback geven",
+      "AI-gebruik verantwoorden",
+      "mbo niveau 3",
+      "mbo niveau 4",
+      "Mbomediawijs"
+    ],
+    "description": "Wat heeft AI toegevoegd aan jouw presentatie over je toekomstige beroep? Studenten beschrijven eerst hun eigen ambities en vaardigheden. Ze vragen ChatGPT naar ontwikkelingen in het vak en gebruiken gegenereerd beeld. Een medestudent beoordeelt de proefpresentatie en het gebruik van AI. Daarna verbeteren ze hun verhaal.",
+    "purpose": "Leren toelichten welke suggesties bij een eigen beroepsbeeld passen en feedback verwerken in een presentatie.",
+    "availabilityText": "De les duurt 60 minuten. Op pagina 1 staat de opdracht en op pagina 2 het feedbackformulier. De les veronderstelt ervaring met tekst en beeld genereren en een apparaat per student. Het materiaal is gratis. Voor de AI-diensten kan een account of betaling nodig zijn.",
+    "notes": "Les 3 uit AI verkennen van Jana van Mierlo, Mediacollege Amsterdam. De les begint met een quiz van 15 minuten. Voor de uitvoering staat 40 minuten en voor de terugblik 5 minuten.",
+    "sourceUrls": [
+      {
+        "label": "Open de opdracht en het feedbackformulier (pdf)",
+        "url": "https://mbomediawijs.nl/wp-content/uploads/Les-3-Presenteren-met-ai.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de lesopbouw en benodigdheden bij Mbomediawijs",
+        "url": "https://mbomediawijs.nl/openleermaterialen/ai-verkennen-les-3/",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 60,
+    "publicationDate": "2023-06-09",
+    "verificationNote": "Het lesplan en de twee pagina’s van de opdracht zijn gecontroleerd. De maker noemt mbo-niveau 3 en 4 en 60 minuten. De les is bijgewerkt op 4 februari 2026. KlasCement 101989 verwijst naar de collectie.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Het lesplan en de twee pagina’s van de opdracht zijn gecontroleerd. De maker noemt mbo-niveau 3 en 4 en 60 minuten. De les is bijgewerkt op 4 februari 2026. KlasCement 101989 verwijst naar de collectie."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderwijsontwikkelaars",
+      "Toetsdeskundigen"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "paideia-baickward-design",
+    "title": "bAIckward design – een les en beoordeling ontwerpen met AI",
+    "providerName": "PAIDEIA",
+    "subtype": "Interactief ontwerpmodel voor leraren en lerarenopleiders",
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "lerarenopleiding",
+      "pabo",
+      "les ontwerpen",
+      "lesontwerp",
+      "toets ontwerpen",
+      "toetsontwerp",
+      "leerdoelen",
+      "leeractiviteiten",
+      "backward design",
+      "didactiek",
+      "beoordeling",
+      "met en zonder AI",
+      "UCLL"
+    ],
+    "description": "Wat moeten leerlingen zelf kunnen laten zien als ze AI gebruiken? Leraren in opleiding kiezen eerst een leerdoel en bepalen welke rol AI daarbij mag spelen. Vervolgens kiezen ze hoe leerlingen hun beheersing aantonen en welke oefening en begeleiding daarbij passen.",
+    "purpose": "Leerdoel, beoordeling en lesactiviteit op elkaar afstemmen. Het model geeft voorbeelden zoals een interview, een korte pitch en een groeidagboek.",
+    "availabilityText": "Het Nederlandstalige model is gratis te openen zonder inschrijving. Voor de interactieve weergave is JavaScript nodig. Kies een laag van de boom om de ontwerpvragen te bekijken.",
+    "notes": "Ontwikkeld door Bart Boelen, Gwen Cams, Katrien Dehaese en Katrien Dewaele. Het model is los te gebruiken van de online cursus.",
+    "sourceUrls": [
+      {
+        "label": "Verken de drie ontwerpstappen van PAIDEIA",
+        "url": "https://view.genially.com/69131010ea60f89f93146c99",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting voor lerarenopleidingen bij UCLL",
+        "url": "https://research-expertise.ucll.be/nl/projecten/leraren-voorbereiden-op-de-ontwikkeling-van-ai-het-onderwijs-als-een-innovatieve-troef",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De projectpagina van UCLL en de Nederlandse tekst bij het interactieve model bevestigen de doelgroep, makers, stappen en voorbeelden. Het losse model is openbaar. KlasCement 237459 beschrijft de bredere cursus.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De projectpagina van UCLL en de Nederlandse tekst bij het interactieve model bevestigen de doelgroep, makers, stappen en voorbeelden. Het losse model is openbaar. KlasCement 237459 beschrijft de bredere cursus."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Toetsdeskundigen"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "uantwerpen-genai-meerkeuzevragen",
+    "title": "Gebruik van GenAI voor het opstellen van meerkeuzevragen",
+    "providerName": "Universiteit Antwerpen",
+    "subtype": "Stappenplan voor toetsvragen met afleiders",
+    "sectors": [
+      "WO",
+      "HBO"
+    ],
+    "subjects": [
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "meerkeuzevragen maken",
+      "meerkeuzetoets",
+      "multiple choice",
+      "tentamenvragen",
+      "examenvragen",
+      "afleiders",
+      "antwoordopties controleren",
+      "toetsontwerp",
+      "toetskwaliteit",
+      "moeilijkheidsgraad",
+      "ECHO"
+    ],
+    "description": "Waarom is een fout antwoord toch geloofwaardig? Docenten laten AI bijvoorbeeld vijf onjuiste antwoordopties voorstellen en selecteren er drie die bij de vraag passen. Ze controleren de uitleg bij elk antwoord en vergelijken de nieuwe vragen met bestaande toetsvragen.",
+    "purpose": "Controleren of een meerkeuzevraag het leerdoel toetst, voldoende uitdaagt en bruikbare afleiders heeft.",
+    "availabilityText": "De acht stappen en het overzicht op één A4 zijn gratis te bekijken. Voor het aanvullende praktijkvoorbeeld is een personeelsaccount van Universiteit Antwerpen nodig.",
+    "notes": "De onderwijstip van het Expertisecentrum Hoger Onderwijs verscheen in mei 2026. De docent beoordeelt de inhoud van de vraag en de antwoorden.",
+    "sourceUrls": [
+      {
+        "label": "Lees de acht stappen bij Universiteit Antwerpen",
+        "url": "https://www.uantwerpen.be/nl/centra/expertisecentrum-hoger-onderwijs/didactische-info/onderwijstips-chronologisch/2025-2026/meerkeuze-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het overzicht op één A4 (pdf)",
+        "url": "https://medialibrary.uantwerpen.be/files/53980/ec818fa0-42ea-4f2d-9523-0f5365cbf76b.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De ECHO-onderwijstip en het overzicht zijn gecontroleerd op vraagontwerp, afleiders, toelichting en evaluatie. De aparte praktijkcasus voor medewerkers is niet beoordeeld. De sectoren volgen de doelgroep hoger onderwijs.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De ECHO-onderwijstip en het overzicht zijn gecontroleerd op vraagontwerp, afleiders, toelichting en evaluatie. De aparte praktijkcasus voor medewerkers is niet beoordeeld. De sectoren volgen de doelgroep hoger onderwijs."
+      }
+    ]
   }
 ]
