@@ -1470,6 +1470,38 @@ test('the compact catalogue keeps order, detail links, funding deadlines and che
   assert.doesNotMatch(list, /class="offer-facts"|class="description"/);
 });
 
+test('materials show format, access and the time of the linked resource on cards and compact results', () => {
+  const item = {...record('lesson'), offerCategory:'materials', subtype:'Werkblad & <antwoorden>',
+    accessType:'public', costType:'free', sourceMinutes:15, providerName:'Maker & team'};
+  const api = load([item]);
+  const list = value => load([value], '#zoeken?sort=az', {
+    sessionStorage:{getItem:key => key === 'atlas.resultLayout' ? 'list' : null}
+  }).resultsMarkup();
+  const heading = value => api.simpleCard(value).split('<h2>')[0];
+  const lesson = {...item, sourceMinutes:undefined, lessonStart:{
+    sourceUrl:item.sourceUrls[0].url, sourceMinutes:70, sectors:['HBO']
+  }};
+  const pack = {...lesson, sourceUrls:[{url:'https://example.org/package', sourceType:'official'}, ...item.sourceUrls]};
+  assert.match(api.simpleCard(item), /class="material-maker"><dt>Aanbieder<\/dt><dd>Maker &amp; team/);
+  for (const show of [heading, list]) {
+    assert.match(show(item), /15 min volgens de maker · Gratis materiaal/);
+    assert.match(show(item), /Werkblad &amp; &lt;antwoorden&gt;/);
+    assert.match(show(lesson), /70 min volgens de maker/);
+    assert.doesNotMatch(show(pack), /70 min/);
+    assert.doesNotMatch(show({...item,sourceMinutes:0}), /min volgens/);
+    assert.doesNotMatch(show({...item,sourceMinutes:undefined,availabilityText:'Het inleiden kost 5 minuten.'}), /5 min/);
+    assert.doesNotMatch(show({...item,offerCategory:'knowledge'}), /min volgens|Gratis materiaal/);
+    for (const accessType of ['registration_required','registration','restricted','unknown']) {
+      assert.doesNotMatch(show({...item,accessType}), /Gratis materiaal/);
+    }
+    assert.doesNotMatch(show({...item,costType:'unknown'}), /Gratis materiaal/);
+    assert.doesNotMatch(show({...item,status:'pilot'}), /min volgens|Gratis materiaal/);
+  }
+  assert.match(list({...item,accessType:'registration'}), /Gratis · Registratie nodig/);
+  assert.match(list({...item,costType:'paid',accessType:'paid'}), /Betaald/);
+  assert.match(heading({...item,subtype:null}), /Les- en werkmaterialen/);
+});
+
 test('the description precedes offer facts, actions and the comparison control', () => {
   const item = {...record('workshop', '2026-10-05'), recordType:'training', legacyType:'Training',
     description:'Beschrijving met <persoonlijke> keuze.', language:['nl'], costType:'free', sectors:['HBO','WO'],

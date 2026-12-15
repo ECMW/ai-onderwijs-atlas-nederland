@@ -78,7 +78,7 @@
     'Beleidsmakers', 'IT-professionals', 'Privacyprofessionals', 'Ondersteunend personeel', 'Onderzoekers', 'Studenten', 'Leerlingen'];
   const SECTORS = ['PO', 'VO', 'MBO', 'HBO', 'WO', 'Onderzoek', 'Overheid'];
   const ACCESS_LABELS = {
-    public: 'Publiek toegankelijk', registration_required: 'Registratie nodig',
+    public: 'Publiek toegankelijk', registration_required: 'Registratie nodig', registration: 'Registratie nodig',
     paid: 'Betaalde toegang', restricted: 'Beperkte toegang', unknown: 'Toegang niet vastgesteld'
   };
   const LANGUAGE_LABELS = {
@@ -1528,12 +1528,41 @@
     const action = escapeHtml(sourceActionLabel(record));
     return `<a class="card-cta primary" href="${escapeHtml(source.url)}"${sourceUsage(record)} target="_blank" rel="noopener noreferrer" aria-label="${action}: ${escapeHtml(record.title)}">${action}&nbsp;↗</a>`;
   }
+  function materialPreview(record, compact = false) {
+    if (record.offerCategory !== 'materials') return [];
+    const facts = [];
+    const url = primarySource(record)?.url;
+    const available = url && effectiveStatus(record) === 'available';
+    if (available) {
+      // A time for a lesson inside a package only belongs to that lesson.
+      const lesson = record.lessonStart;
+      const minutes = record.sourceMinutes ?? (lesson?.sourceUrl === url ? lesson.sourceMinutes : null);
+      if (Number.isInteger(minutes) && minutes > 0) facts.push(`${minutes} min volgens de maker`);
+    }
+    if (available && record.costType === 'free' && record.accessType === 'public') {
+      facts.push('Gratis materiaal');
+    } else if (compact) {
+      facts.push(costLabel(record));
+      if (record.accessType !== 'paid' || record.costType !== 'paid') facts.push(accessLabel(record));
+    }
+    return facts;
+  }
+  function cardHeading(record) {
+    const category = offerLabel(record);
+    if (record.offerCategory !== 'materials') return `<span class="type-label">${escapeHtml(category)}</span>`;
+    const facts = materialPreview(record);
+    return `<div class="material-overview">
+      ${facts.length ? `<span class="material-quick-facts">${escapeHtml(facts.join(' · '))}</span>` : ''}
+      <span class="material-kind">${escapeHtml(record.subtype || category)}</span>
+    </div>`;
+  }
   function catalogueResult(record) {
     if (!compactResults) return simpleCard(record, true);
     const sectors = (record.sectors || []).filter(sector => sector !== 'VSO').join(', ');
-    const context = [record.providerName, sectors, languageList(record)];
+    const material = record.offerCategory === 'materials';
+    const context = [...materialPreview(record, true), material && record.subtype, record.providerName, sectors, languageList(record)];
     if (!isFunding(record) && record.status !== 'available') context.push(displayStatus(record));
-    if (['restricted', 'paid', 'registration_required'].includes(record.accessType)) context.push(accessLabel(record));
+    if (!material && ['restricted', 'paid', 'registration_required', 'registration'].includes(record.accessType)) context.push(accessLabel(record));
     if (state.sort === 'added' || isPublicationSort()) {
       const added = state.sort === 'added';
       const date = added ? addedDate(record) : publicationDate(record);
@@ -1572,11 +1601,12 @@
     const audienceFact = cardFact('Voor wie', escapeHtml(factValue((record.audiences || []).join(', '))));
     const ordinaryAccess = material && record.accessType === 'public' && record.costType === 'free';
     return `<article class="result-card" data-record-id="${escapeHtml(record.id)}" data-offer-card>
-      <div class="card-body"><span class="type-label">${escapeHtml(offerLabel(record))}</span>
+      <div class="card-body">${cardHeading(record)}
         <h2><a href="#item/${escapeHtml(record.id)}">${escapeHtml(record.title)}</a></h2>
         <p class="description">${escapeHtml(cardSummary(record))}</p>
         <dl class="offer-facts">${dateFact}
-          ${cardFact('Aanbieder', escapeHtml(factValue(record.providerName)))}
+          ${material ? `<div class="material-maker"><dt>Aanbieder</dt><dd>${escapeHtml(factValue(record.providerName))}</dd></div>` :
+            cardFact('Aanbieder', escapeHtml(factValue(record.providerName)))}
           ${record.trainingDetails?.participation ? cardFact('Deelname', escapeHtml(record.trainingDetails.participation)) : ''}
           ${material && record.status === 'available' ? '' : cardFact('Status', `<span class="status-text ${trustTone(record)}">${escapeHtml(displayStatus(record))}</span>`)}
           ${opening ? cardFact('Aanvragen vanaf', `<time datetime="${opening}">${escapeHtml(dateLabel(opening))}</time>`) : ''}

@@ -256,6 +256,30 @@ footer a{color:#fff}.site-header nav a[href="#mijn-atlas"]::before{content:'☆'
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+.material-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .7rem;
+  font-size: .9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.material-quick-facts {
+  padding: .18rem .5rem;
+  background: var(--brand-mist);
+  color: var(--brand-bluegray-deep);
+  font-weight: 750;
+  border-radius: .3rem;
+}
+.material-kind { color: var(--brand-olive-deep); font-weight: 650; }
+.offer-facts .material-maker { grid-column: 1 / -1; }
+.offer-facts:has(.material-maker) :is(dt, dd) { white-space: normal; }
+.card-body:has(.material-overview) { container-type: inline-size; }
+@container (min-width: 34rem) {
+  .offer-facts:has(.material-maker) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offer-facts .material-maker { grid-column: auto; }
+}
 .offer-facts dt { color: var(--muted); font-weight: 700; }
 .offer-facts dd, .offer-facts .commercial-label { margin: 0; }
 .offer-facts .sector-chips { flex-wrap: wrap; }
@@ -297,6 +321,12 @@ footer a{color:#fff}.site-header nav a[href="#mijn-atlas"]::before{content:'☆'
   align-items: center;
   justify-content: start;
   gap: .75rem;
+}
+.result-card:has(.material-overview) :is(.offer-main-actions, .offer-secondary-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+  min-width: 0;
 }
 .offer-main-actions > .primary { overflow-wrap: anywhere; }
 .offer-secondary-actions { display: grid; justify-items: start; }

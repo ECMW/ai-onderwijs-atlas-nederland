@@ -72,6 +72,14 @@ class OfferDirectoryTests(unittest.TestCase):
         page, _ = offer_content(book, "Studieboek")
         self.assertIn("A &amp; B · 2024 · ISBN 9789001053420", page.split("</header>")[0])
 
+    def test_free_registration_still_requires_an_account(self):
+        material = {"id": "les", "title": "Les", "providerName": "Maker", "offerCategory": "materials",
+                    "status": "available", "accessType": "registration", "costType": "free",
+                    "sourceUrls": [{"url": "https://example.org/les", "sourceType": "official"}]}
+        page, _ = offer_content(material, "Opdracht")
+        self.assertIn("<dt>Toegang</dt><dd>Registratie nodig</dd>", page)
+        self.assertIn("<dt>Kosten</dt><dd>Gratis</dd>", page)
+
     def test_closed_training_shows_last_session_and_current_search(self):
         training = {"id": "cursus", "title": "Cursus", "providerName": "Maker", "recordType": "training",
                     "sectors": ["MBO", "HBO"], "status": "available", "startDate": "2020-06-02", "endDate": "2020-06-10",

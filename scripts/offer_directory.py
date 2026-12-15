@@ -20,6 +20,7 @@ BASE_URL = CATALOGUE_URL.removesuffix("aanbod/")
 GENERATED_MARKER = '<meta name="generator" content="Atlas aanbodcatalogus">'
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ACCESS_LABELS = {"public": "Publiek toegankelijk", "registration_required": "Registratie nodig",
+                 "registration": "Registratie nodig",
                  "paid": "Betaalde toegang", "restricted": "Beperkte toegang"}
 MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split()
 
