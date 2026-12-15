@@ -52332,10 +52332,10 @@
       "AI Act en wetgeving",
       "Onderzoek"
     ],
-    "status": "planned",
+    "status": "archived",
     "startDate": "2026-12-15",
     "endDate": "2026-12-15",
-    "availabilityText": "Online op 15 december 2026 van 13.30 tot 14.30 uur CET. De openbare aankondiging verwijst naar een Microsoft Forms-inschrijving; een tarief en inschrijfdeadline zijn niet vermeld.",
+    "availabilityText": "Afgelopen op 15 december 2026 om 14.30 uur CET. De openbare aankondiging blijft bereikbaar; een vrij beschikbare opname is niet aangekondigd.",
     "eligibility": "Voor professionals rond hoger onderwijs, universitair-medische centra en onderzoek die Europese AI-regels en testfaciliteiten willen verbinden aan hun werk. De organisator vermeldt geen formele deelnamebeperking.",
     "trainingDetails": {
       "format": "Met begeleider",
@@ -52352,7 +52352,7 @@
     "lastVerified": "2026-12-15",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De aankondiging van Neth-ER bevestigt datum, tijdzone, programma, Europese spreker, organiserende partijen en de koppeling met hoger onderwijs en onderzoek. De gekoppelde Microsoft Forms-pagina was op 15 december bereikbaar en bevatte een verzendmogelijkheid; er is niets ingevuld of verstuurd. Kosten, deadline en voertaal zijn niet vermeld.",
+    "verificationNote": "De aankondiging van Neth-ER bevestigt datum, tijdzone, programma, Europese spreker, organiserende partijen en de koppeling met hoger onderwijs en onderzoek. De bijeenkomst eindigde op 15 december 2026 om 14.30 uur CET en is daarna gearchiveerd. Een vrij beschikbare opname is niet aangekondigd.",
     "parentIds": [],
     "childIds": [],
     "relatedIds": [],
@@ -52380,6 +52380,11 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "Datum, programma, doelgroepcontext en bereikbare inschrijfroute gecontroleerd bij Neth-ER; kosten, deadline en voertaal blijven onbekend."
+      },
+      {
+        "date": "2026-12-15",
+        "type": "archived",
+        "summary": "Na het bevestigde eindtijdstip van 14.30 uur CET uit de actuele agenda gehaald; er is geen vrij beschikbare opname aangekondigd."
       }
     ]
   },
@@ -52650,6 +52655,255 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "Het kwaliteitskader, de twee overzichten en de routekaart gecontroleerd in de openbare pdf van het kernteam op de Npuls-community."
+      }
+    ]
+  },
+  {
+    "id": "rug-ai-aware-assessment-planning-2027",
+    "title": "AI-Aware Assessment Planning",
+    "providerName": "Rijksuniversiteit Groningen · Centre for Teaching and Learning",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Tweedelige workshopreeks",
+    "organizationIds": [],
+    "description": "Docenten vergelijken modellen voor GenAI-bewust toetsen en herontwerpen daarna hun eigen toetsplan met de 3R-aanpak: remove, revise en replace. De workshop richt zich zowel op toetsvormen waarin GenAI kan worden gebruikt als op vormen die zonder GenAI betrouwbaar moeten blijven.",
+    "purpose": "Een bestaand toetsplan op cursus- of opleidingsniveau herontwerpen zodat leeruitkomsten en zelfstandig studenthandelen controleerbaar blijven.",
+    "audiences": [
+      "Docenten",
+      "Toetsmakers",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": null,
+    "endDate": null,
+    "availabilityText": "Gratis Engelstalige workshop op locatie bij University College Groningen. Kies de reeks van 21 en 28 januari of die van 6 en 13 april 2027; deelname aan beide sessies van de gekozen reeks is vereist.",
+    "eligibility": "Voor docenten met basiskennis van AI die hun toetsontwerp proactief willen herzien. Neem een overzicht van de huidige toetsvormen van de cursus of opleiding mee. De officiële pagina noemt geen instellingsbeperking; externe toelating is niet afzonderlijk bevestigd.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · Twee bijeenkomsten van 2 uur · University College Groningen · Engels · Vooraf aanmelden",
+      "startDates": [
+        "2027-01-21",
+        "2027-04-06"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-21",
+          "label": "Start januarireeks · 13.00–15.00 uur · University College Groningen · Trainer Tracy Poelzer"
+        },
+        {
+          "date": "2027-01-28",
+          "label": "Vervolg januarireeks · 13.00–15.00 uur · University College Groningen · Deelname aan beide sessies vereist"
+        },
+        {
+          "date": "2027-04-06",
+          "label": "Start aprilreeks · 13.00–15.00 uur · University College Groningen · Trainer Pauline Bakker"
+        },
+        {
+          "date": "2027-04-13",
+          "label": "Vervolg aprilreeks · 13.00–15.00 uur · University College Groningen · Deelname aan beide sessies vereist"
+        }
+      ]
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de workshop en open het inschrijfformulier bij de RUG",
+        "url": "https://www.rug.nl/corporate-academy/courses/ai-aware-assessment-planning?lang=en",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële cursuspagina bevestigt inhoud, doelgroep, voorbereiding, beide tweedelige reeksen, tijden, locatie, taal en gratis deelname en vermeldt 8 december 2026 alleen als laatste wijzigingsdatum. Het openbare Google-formulier opende zonder account, bevatte beide reeksen en vereiste aanwezigheid bij beide sessies; er is niets ingevuld of verstuurd. De oorspronkelijke publicatiedatum, beschikbare plaatsen en externe toelating zijn niet vastgesteld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "western-ai-aware-assessment-strategies"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://www.rug.nl/corporate-academy/courses/ai-aware-assessment-planning?lang=en",
+      "checkedOn": "2026-12-15",
+      "note": "De Rijksuniversiteit Groningen vermeldt Course fee: Free of charge."
+    },
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "AI-aware assessment",
+      "toetsplan",
+      "toetsontwerp",
+      "3R",
+      "remove revise replace",
+      "GenAI-bestendig toetsen",
+      "learning outcomes",
+      "academic integrity",
+      "University College Groningen"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Inhoud, voorbereiding, twee volledige workshopreeksen, gratis deelname en de openbare aanmeldroute gecontroleerd bij de Rijksuniversiteit Groningen."
+      }
+    ]
+  },
+  {
+    "id": "expertisepunt-lerarendag-ai-geletterdheid-po-2027",
+    "title": "Lerarendag digitale en AI-geletterdheid – primair onderwijs",
+    "providerName": "Expertisepunt Digitale Geletterdheid",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Landelijke congresdag",
+    "organizationIds": [],
+    "description": "Leerkrachten en andere betrokkenen bij digitale geletterdheid verbinden de nieuwe kerndoelen aan lessen, curriculum en schoolbrede samenwerking. Het aangekondigde programma combineert onderzoek, beleid, praktijkvoorbeelden en interactieve workshops over digitale en AI-geletterdheid.",
+    "purpose": "Met het schoolteam bepalen welke volgende stap digitale en AI-geletterdheid in lessen en curriculum krijgt.",
+    "audiences": [
+      "Leraren",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-24",
+    "endDate": "2027-03-24",
+    "availabilityText": "Save the date voor 24 maart 2027 van 09.30 tot 16.30 uur. Aanmelden is nog niet mogelijk; locatie, kosten en start van de kaartverkoop zijn voor de PO-dag nog niet bekendgemaakt.",
+    "eligibility": "Voor iedereen die zich bezighoudt met digitale geletterdheid in het primair onderwijs.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "24 maart 2027 · 09.30–16.30 uur · Locatie en kosten nog te bepalen · Inschrijving nog niet geopend"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de save the date voor het primair onderwijs",
+        "url": "https://www.expertisepuntdigitalegeletterdheid.nl/agenda/lerarendag-digitale-en-ai-geletterdheid-po/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële detailpagina bevestigt datum, tijd, PO-doelgroep, programma-opzet en dat aanmelden nog niet mogelijk is. Locatie, kosten, inschrijfstart en beschikbare plaatsen zijn niet bekendgemaakt.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "expertisepunt-lerarendag-ai-geletterdheid-vo-2027"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "unknown",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "digitale geletterdheid",
+      "AI-geletterdheid",
+      "nieuwe kerndoelen",
+      "curriculum",
+      "schoolontwikkeling",
+      "lerarendag",
+      "primair onderwijs"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Save the date, PO-doelgroep, programma-opzet en ontbrekende praktische gegevens gecontroleerd bij het Expertisepunt Digitale Geletterdheid."
+      }
+    ]
+  },
+  {
+    "id": "expertisepunt-lerarendag-ai-geletterdheid-vo-2027",
+    "title": "Lerarendag digitale en AI-geletterdheid – voortgezet onderwijs",
+    "providerName": "Expertisepunt Digitale Geletterdheid",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Landelijke congresdag",
+    "organizationIds": [],
+    "description": "Docenten en andere betrokkenen bij digitale geletterdheid verbinden de nieuwe kerndoelen aan lessen, curriculum en schoolbrede samenwerking. Het aangekondigde programma combineert onderzoek, beleid, praktijkvoorbeelden en interactieve workshops over digitale en AI-geletterdheid.",
+    "purpose": "Met het schoolteam bepalen welke volgende stap digitale en AI-geletterdheid in lessen en curriculum krijgt.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-03-25",
+    "endDate": "2027-03-25",
+    "availabilityText": "Save the date voor 25 maart 2027 van 09.30 tot 16.30 uur bij Beeld & Geluid in Hilversum. De kaartverkoop start op 4 januari 2027; aanmelden is nu nog niet mogelijk.",
+    "eligibility": "Voor iedereen die zich bezighoudt met digitale geletterdheid in het voortgezet onderwijs.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "25 maart 2027 · 09.30–16.30 uur · Beeld & Geluid, Hilversum · € 90 per persoon of € 225 voor 3 personen · Kaartverkoop vanaf 4 januari"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de save the date voor het voortgezet onderwijs",
+        "url": "https://www.expertisepuntdigitalegeletterdheid.nl/agenda/lerarendag-digitale-geletterdheid-van-visie-naar-klaslokaal/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële detailpagina bevestigt datum, tijd, locatie, VO-doelgroep, programma-opzet, prijs en 4 januari 2027 als start van de kaartverkoop. Aanmelden was op 15 december nog niet mogelijk; beschikbare plaatsen zijn niet vastgesteld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "expertisepunt-lerarendag-ai-geletterdheid-po-2027"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "unknown",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "digitale geletterdheid",
+      "AI-geletterdheid",
+      "nieuwe kerndoelen",
+      "curriculum",
+      "schoolontwikkeling",
+      "lerarendag",
+      "voortgezet onderwijs",
+      "Hilversum"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Save the date, VO-doelgroep, locatie, prijs en kaartverkoopdatum gecontroleerd bij het Expertisepunt Digitale Geletterdheid."
       }
     ]
   }
