@@ -1490,6 +1490,13 @@
       "decision": "rejected",
       "decidedAt": "2026-12-15T08:40:00+01:00",
       "reason": "De SURF Denktank Digital Transition biedt strategische denkrichtingen in een artikel en magazine, maar geen afgerond instrument waarmee een onderwijsgebruiker een concrete stap uitvoert."
+    },
+    {
+      "proposalId": "proposal-8e688e4ff8fb2aad",
+      "evidenceHash": "f3654dd91fc1e2d81e5cf581aba21ece5ef32658b8940e80c715fe7c430664a9",
+      "decision": "rejected",
+      "decidedAt": "2026-12-15T14:33:00+01:00",
+      "reason": "De Kennisnet-homepage roteerde een nieuwslink weg, maar het oorspronkelijke artikel is rechtstreeks bereikbaar en er is geen gekoppeld Atlas-record dat correctie vraagt."
     }
   ]
 }
