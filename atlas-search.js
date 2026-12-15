@@ -61,9 +61,7 @@
     return groups;
   }
 
-  function lessonQueryGroups(normalized, {goal = false} = {}) {
-    // Strip question framing only for lesson matches. Parse phrases (e.g.
-    // 'briefing van de klant') before skipping prepositions in a question.
+  function lessonQuestionTopic(normalized) {
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
       .replace(/^hoe (?:controleer|check) (?:ik |we |wij )?/, 'controleren ')
       .replace(/^hoe (?:beoordeel ik|beoordelen (?:we|wij)) /, 'beoordelen ')
@@ -81,6 +79,12 @@
         .replace(/\bleren herkennen\b/g, 'herkennen')
         .replace(/\b(?:met de klas|op basis van)\b/g, ' ').trim();
     }
+    return topic;
+  }
+  function lessonQueryGroups(normalized, {goal = false} = {}) {
+    // Parse phrases before skipping prepositions in a question.
+    let topic = lessonQuestionTopic(normalized);
+    const question = topic !== normalized;
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
     const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
@@ -142,5 +146,5 @@
     return groupsMatch(groups, text, token => main(token) || wordMatches(extra, token, false));
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
 })();

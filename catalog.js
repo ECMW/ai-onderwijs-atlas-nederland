@@ -29,7 +29,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
-  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
+  const {normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch} = window.AtlasSearch;
 
   const THEME_RULES = {
     'AI-geletterdheid': ['ai geletterdheid', 'ai literacy', 'digitale geletterdheid'],
@@ -1133,11 +1133,15 @@
     if (found.type.includes('Subsidie of call,Subsidie')) {
       found.theme = found.theme.filter(theme => theme !== 'Subsidies en financiering');
     }
-    const rest = residual.trim().split(/\s+/).filter(token => token && !QUERY_STOPWORDS.has(token) &&
+    // Keep the question intact until the lesson parser has seen "hoe kan ik ... laten".
+    const structured = Object.values(found).some(items => items.length);
+    const remainingQuery = residual.trim();
+    const topic = structured && !practice && remainingQuery.startsWith('hoe ')
+      ? lessonQuestionTopic(remainingQuery) : remainingQuery;
+    const rest = topic.split(/\s+/).filter(token => token && !QUERY_STOPWORDS.has(token) &&
       !REQUEST_WORDS.has(token) && !(practice && token === 'ai'));
     if (practice?.keyword) rest.push(practice.keyword);
     if (!rest.length && practice?.fallback) rest.push(practice.fallback);
-    const structured = Object.values(found).some(items => items.length);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
   }
   const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'vak', 'scholingsvorm'];

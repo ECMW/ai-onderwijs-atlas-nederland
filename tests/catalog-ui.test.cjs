@@ -3605,6 +3605,32 @@ test('teacher questions and short searches find existing materials in all five s
   }
 });
 
+test('lesson questions keep their task when the catalogue extracts a sector or theme', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  for (const [sector, id, question] of [
+    ['PO', 'futurenl-de-computerkunstenaar', 'Hoe kan ik leerlingen in het po een poes laten tekenen?'],
+    ['VO', 'schooltv-nepvideos-en-deepfake', 'Hoe bespreek ik in het vo nepvideo’s en nagemaakte stemmen?'],
+    ['MBO', 'engineering-fit-ai-beelden-klantbriefing', 'Hoe kan ik studenten in het mbo twee AI-beelden laten vergelijken met een klantbriefing?'],
+    ['HBO', 'european-ai-tools-ai-bronnen-controleren-oefening', 'Hoe kan ik studenten in het hbo de cijfers van Eurostat laten controleren?'],
+    ['WO', 'flair-ai-source-checking-lab', 'Hoe kunnen we studenten in het wo de literatuurverwijzingen van AI laten controleren?'],
+    ['', 'surf-pec-praatplaat-ai-en-privacy', 'Hoe bespreek ik privacy met een praatplaat?'],
+    ['', 'surf-pec-fg-gesprekskaart-ai-algoritmen', 'Hoe bespreek ik privacy met de FG?']
+  ]) {
+    const state = api.criteriaForQuery(question, {});
+    if (sector) assert.equal(state.sector, sector);
+    else assert.equal(state.theme, 'Privacy en AVG');
+    assert.ok(api.recordsForCriteria(state).some(row => row.id === id), question);
+  }
+  const search = q => api.criteriaForQuery(q, {});
+  assert.equal(search('Hoe kan ik studenten in het hbo cijfers laten controleren zonder computer?').q, 'studenten cijfers controleren zonder computer');
+  assert.equal(search('Hoe bespreek ik in het vo twee foto’s uit 2025?').q, 'twee foto s uit 2025');
+  assert.equal(search('Hoe kan ik in het mbo de keuze aan studenten laten?').q, 'keuze studenten laten');
+  assert.equal(search('bespreek privacy met een praatplaat').q, 'bespreek privacy met een praatplaat');
+  assert.equal(search('Hoe bespreek ik privacy met een praatplaat?').q, 'praatplaat');
+});
+
 test('classroom phrasing keeps conditions, numbers and unrelated catalog searches intact', () => {
   const api = load([]);
   const lesson = title => ({...record('lesson', undefined, title), offerCategory:'materials'});
