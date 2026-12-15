@@ -52959,8 +52959,8 @@
     ],
     "description": "Hoe ziet een dokter eruit als je er zonder uitleg een tekent? Leerlingen vergelijken hun eerste indrukken en onderzoeken hoe vooroordelen in de voorbeelden waarmee AI leert, kunnen doorwerken in de uitkomst. In ArtBot trainen ze zelf een model.",
     "purpose": "Uitleggen hoe de keuze van trainingsvoorbeelden de uitkomst van een AI-systeem beïnvloedt.",
-    "availabilityText": "De handleiding, presentatie en het werkblad zijn gratis te downloaden. De vijf minuten gelden alleen voor het werkblad. Voor de afsluitende opdracht in ArtBot is een computer nodig.",
-    "notes": "Bij de eerste opdracht wijzen leerlingen op basis van een foto iemand als verdachte aan. Bespreek expliciet waarom je dat uit iemands uiterlijk niet kunt afleiden.",
+    "availabilityText": "De handleiding, presentatie en het werkblad zijn gratis te downloaden. De vijf minuten gelden alleen voor het werkblad. Bespreek bij de eerste opdracht waarom je aan iemands uiterlijk niet kunt zien of diegene iets strafbaars heeft gedaan. Voor ArtBot is een computer nodig.",
+    "notes": "De handleiding maakt onderscheid tussen de eerste indruk van leerlingen en de voorbeelden waarmee een AI-systeem is getraind.",
     "sourceUrls": [
       {
         "label": "Open de les met handleiding, presentatie en werkblad",
@@ -52985,6 +52985,11 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "Lespagina, handleiding voor groep 7 en 8, werkblad, download van de presentatie en de apparaatvereiste bij ArtBot gecontroleerd. De maker geeft geen duur voor de hele les."
+      },
+      {
+        "date": "2026-12-15",
+        "type": "updated",
+        "summary": "De praktische aanwijzing is ook op de vaste materiaalpagina bij de beschrijving gezet."
       }
     ]
   },
@@ -53045,8 +53050,8 @@
     ],
     "description": "Mag een docent AI het nakijkwerk laten doen en cijfers laten invoeren? Op kaart 4 bespreken leerlingen wat ze eerlijk vinden en wie verantwoordelijk blijft. Daarna kiezen ze tussen een betoog over een wereld zonder AI en een toekomstscenario waarin mensen de controle verliezen.",
     "purpose": "Bij een dilemma over AI een standpunt onderbouwen met argumenten en waarden.",
-    "availabilityText": "Open kaart 4 op bladzijde 17 van de handleiding. Wie al op hoofdlijnen weet hoe AI werkt, kan met pen en papier beginnen. De RUG biedt ook een introductievideo en dia’s in LessonUp.",
-    "notes": "De RUG noemt vo en mbo. Het colofon staat vrij educatief gebruik in het Nederlandse vo toe. Voor overname of verspreiding daarbuiten verwijst de maker naar de Scholierenacademie voor toestemming.",
+    "availabilityText": "Open kaart 4 op bladzijde 17 van de handleiding. Wie al op hoofdlijnen weet hoe AI werkt, kan met pen en papier beginnen. De RUG noemt vo en mbo. Voor overname of verspreiding buiten het Nederlandse vo vraagt het colofon toestemming van de Scholierenacademie.",
+    "notes": "De RUG biedt ook een introductievideo en dia’s in LessonUp.",
     "sourceUrls": [
       {
         "label": "Open kaart 4 in de docentenhandleiding (pdf)",
@@ -53071,6 +53076,11 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "De RUG-pagina, het colofon van versie 3 uit 2026, kaart 4 op pdf-pagina 19 en de bijbehorende dia’s zijn gecontroleerd. De timer geldt voor een deelopdracht. De publicatiedag van deze versie is onbekend."
+      },
+      {
+        "date": "2026-12-15",
+        "type": "updated",
+        "summary": "De praktische aanwijzing is ook op de vaste materiaalpagina bij de beschrijving gezet."
       }
     ]
   },
@@ -53129,8 +53139,8 @@
     ],
     "description": "Studenten bedenken een fotoserie over duurzame kleding voor Gen Z. Dan legt de opdrachtgever één AI-beeld voor. Studenten zoeken beeldfouten, vergelijken de foto met hun eigen concept en onderbouwen of de winkel het beeld kan gebruiken.",
     "purpose": "Een AI-beeld beoordelen op visuele fouten en op de vraag of het past bij de doelgroep en de opdracht.",
-    "availabilityText": "De briefing en het AI-beeld staan op pagina 2 en 3. Gebruik pagina 4 en 5 om de antwoorden in te vullen. De voorbeeldantwoorden staan in hetzelfde bestand op pagina 6 en 7. Er is geen beeldgenerator nodig.",
-    "notes": "Deze gratis opdracht hoort bij de voorlichting over de mbo-opleiding Fotograaf van Capabel. De antwoorden geven één mogelijke beoordeling.",
+    "availabilityText": "De gratis opdracht hoort bij de voorlichting over de betaalde mbo-opleiding Fotograaf. Deel pagina 2 en 3 met de briefing en de foto uit, samen met de invulbladen op pagina 4 en 5. De voorbeeldantwoorden staan in hetzelfde bestand op pagina 6 en 7. Er is geen beeldgenerator nodig.",
+    "notes": "De voorbeeldantwoorden geven één mogelijke beoordeling van het beeld.",
     "sourceUrls": [
       {
         "label": "Open de klantbriefing, foto en invulbladen (pdf)",
@@ -53150,6 +53160,11 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "De opleiding, klantvraag, foto met twee modellen, invulbladen en voorbeelduitwerking zijn in de zeven pagina’s van de pdf gecontroleerd. De maker vermeldt geen lesduur of publicatiedatum."
+      },
+      {
+        "date": "2026-12-15",
+        "type": "updated",
+        "summary": "De praktische aanwijzing is ook op de vaste materiaalpagina bij de beschrijving gezet."
       }
     ],
     "commercialEvidence": {
@@ -53209,8 +53224,8 @@
     ],
     "description": "Hoe open je een gesprek met bezorgde ouders van een volwassen bewoner? Studenten bepalen eerst wat ze met de ouders mogen delen. Ze controleren de feiten, de volgorde van gebeurtenissen en de toon in het voorstel van AI en kiezen hun eigen woorden.",
     "purpose": "Een door AI voorgestelde gespreksopbouw toetsen aan een concrete situatie en het eigen professionele oordeel.",
-    "availabilityText": "AI Zorg Academy rekent 12 minuten voor deze module. De casus, voorbeeldprompt, uitgewerkte antwoorden en drie kennisvragen zijn vrij te bekijken. Voor het voorbeeld is geen chatbot nodig.",
-    "notes": "Werk met de fictieve situatie uit de module en laat echte cliëntgegevens buiten de oefening.",
+    "availabilityText": "AI Zorg Academy rekent 12 minuten voor deze module. De voorbeeldprompt, uitgewerkte antwoorden en drie kennisvragen zijn vrij te bekijken. Gebruik de fictieve casus zonder echte cliëntgegevens. Voor het voorbeeld is geen chatbot nodig.",
+    "notes": "De casus laat ook zien hoe de begeleider de volwassen bewoner bij de voorbereiding betrekt.",
     "sourceUrls": [
       {
         "label": "Open de casus en de drie kennisvragen",
@@ -53226,6 +53241,11 @@
         "date": "2026-12-15",
         "type": "added",
         "summary": "Bij module 3 van AI in de praktijk zijn de casus, de controle op feiten en toon, de kennisvragen en de door de maker genoemde 12 minuten gecontroleerd."
+      },
+      {
+        "date": "2026-12-15",
+        "type": "updated",
+        "summary": "De praktische aanwijzing is ook op de vaste materiaalpagina bij de beschrijving gezet."
       }
     ]
   },
@@ -53367,8 +53387,8 @@
     ],
     "description": "Hoeveel relevante artikelen kan een AI-tool bij de selectie missen? Cochrane laat zien hoe onderzoekers vooraf criteria vastleggen, de herkomst van de data en de validatie beoordelen en besluiten wanneer ze de selectie zelf blijven doen.",
     "purpose": "Voor een systematische literatuurreview bepalen of de prestaties van een AI-tool voldoende zijn voor een specifieke onderzoekstaak.",
-    "availabilityText": "Het Engelstalige artikel is vrij te lezen. Onder Expectation 1 staan vijf beoordelingspunten en redenen om te stoppen. Expectation 2 laat zien hoe het project CESAR vooraf grenzen stelt aan fouten.",
-    "notes": "Het voorbeeld komt uit gezondheidsonderzoek. De grenswaarden gelden voor dat project. Stel voor een onderwijskundige review eigen eisen aan de selectie van studies.",
+    "availabilityText": "Het Engelstalige artikel is vrij te lezen. Onder Expectation 1 staan vijf beoordelingspunten en redenen om te stoppen. De grenswaarden onder Expectation 2 horen bij het gezondheidsproject CESAR.",
+    "notes": "Stel voor een onderwijskundige review eigen eisen aan de selectie van studies.",
     "sourceUrls": [
       {
         "label": "Lees de afwegingen en het voorbeeld bij Cochrane",
@@ -53377,12 +53397,12 @@
       }
     ],
     "publicationDate": "2026-06-15",
-    "verificationNote": "Het artikel van Ella Flemyng van 15 juni 2026 is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR.",
+    "verificationNote": "Het artikel van Ella Flemyng (15 juni 2026) is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR.",
     "changeHistory": [
       {
         "date": "2026-12-15",
         "type": "added",
-        "summary": "Het artikel van Ella Flemyng van 15 juni 2026 is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR."
+        "summary": "Het artikel van Ella Flemyng (15 juni 2026) is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR."
       }
     ]
   }
