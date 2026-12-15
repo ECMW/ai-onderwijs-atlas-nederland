@@ -52479,5 +52479,98 @@
         "summary": "Programma, twee cursusdagen, prijs, doelgroep en openbaar inschrijfformulier gecontroleerd bij B&T."
       }
     ]
+  },
+  {
+    "id": "kennisnet-aan-de-slag-met-innovatie-onderwijs",
+    "title": "Aan de slag met innovatie in het onderwijs",
+    "providerName": "Kennisnet",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Stappenplan",
+    "organizationIds": [
+      "org-kennisnet"
+    ],
+    "description": "Stappenplan voor schoolteams die een technologische vernieuwing, zoals een AI-agent, AI-tutor of robot, willen volgen, onderzoeken of beproeven. Het plan helpt eerst een concrete onderwijs- of organisatievraag af te bakenen en daarna een pilot op te zetten met onderzoeksvragen, gegevensverzameling, nulmeting, publieke waarden, middelen en een expliciet vervolg- of stopbesluit.",
+    "purpose": "Een AI- of technologiepilot klein, onderzoeksmatig en bestuurbaar opzetten en op basis van bewijs besluiten over vervolg.",
+    "audiences": [
+      "Schoolleiders",
+      "Bestuurders",
+      "Beleidsmakers",
+      "Onderwijsprofessionals"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "Implementatie en adoptie",
+      "Beleid en governance",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Het Nederlandstalige stappenplan staat zonder account op de website van Kennisnet. De gekoppelde Techwijzer en het Ethiekkompas zijn eveneens openbaar bereikbaar.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-11",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Kennisnet: stappenplan voor innovatie in het onderwijs",
+        "url": "https://www.kennisnet.nl/technologische-innovatie/aan-de-slag-met-innovatie-in-het-onderwijs/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Kennisnet: Techwijzer",
+        "url": "https://www.kennisnet.nl/technologische-innovatie/techwijzer/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "kennisnet-ethiekkompas"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "commercialEvidence": null,
+    "fundingAmount": null,
+    "fundingDeadline": null,
+    "applicationOpenDate": null,
+    "applicationDeadline": null,
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": null,
+    "applicantTypes": [],
+    "callStatus": null,
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "technologische innovatie",
+      "AI-pilot",
+      "onderzoeksplan",
+      "nulmeting",
+      "publieke waarden",
+      "Techwijzer",
+      "stopbesluit",
+      "schoolontwikkeling"
+    ],
+    "notes": "Het stappenplan behandelt technologische innovatie breder dan AI, maar gebruikt AI-agents, AI-tutoren en robots als expliciete toepassingen. Openbare toegang is geen bewijs van een open hergebruiklicentie; kosten en commerciële status zijn niet afzonderlijk vermeld.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De volledige officiële pagina, de gekoppelde Techwijzer en de route naar het al opgenomen Ethiekkompas zijn op 15 december 2026 gecontroleerd. De bron vermeldt PO, VO en MBO, een bijgewerkdatum van 11 december 2026 en concrete eisen voor een onderzoeksplan. Er is geen onafhankelijk effectonderzoek vastgesteld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Stappenplan, sectorlabels, AI-toepassingen, Techwijzer en pilotcriteria gecontroleerd bij Kennisnet; kosten en hergebruiklicentie blijven onbekend."
+      }
+    ],
+    "offerCategory": "materials"
   }
 ]
