@@ -3558,28 +3558,44 @@ test('teacher questions and short searches find existing materials in all five s
   const api = load(materials);
   const cases = [
     ['PO', 'veiligonline-werkblad-echt-of-nep',
-      'Hoe laat ik groep 8 nepfoto’s en nepstemmen herkennen?', 'nepfoto’s herkennen'],
+      'Hoe laat ik groep 8 nepfoto’s en nepstemmen herkennen?', 'nepfoto’s herkennen',
+      'Hoe kan ik groep 8 nepfoto’s laten herkennen?'],
     ['PO', 'ai-slim-bekeken-het-volgende-woord',
       'Hoe leg ik groep 7 uit hoe een chatbot het volgende woord voorspelt?', 'chatbot volgende woord'],
     ['VO', 'schooltv-nepvideos-en-deepfake',
-      'Hoe bespreek ik nepvideo’s en nagemaakte stemmen in de klas?', 'nepfilmpjes'],
+      'Hoe bespreek ik nepvideo’s en nagemaakte stemmen in de klas?', 'nepfilmpjes',
+      'Hoe kan ik leerlingen nepvideo’s en nagemaakte stemmen laten bespreken?'],
     ['VO', 'goethe-hidden-cost-ai-energie-grondstoffen',
       'Les over het stroom- en waterverbruik van AI', 'AI stroomverbruik'],
     ['MBO', 'engineering-fit-ai-beelden-klantbriefing',
-      'Hoe laat ik studenten twee AI-plaatjes vergelijken met een klantbriefing?', 'AI-afbeeldingen klantbriefing'],
+      'Hoe laat ik studenten twee AI-plaatjes vergelijken met een klantbriefing?', 'AI-afbeeldingen klantbriefing',
+      'Hoe kan ik studenten twee AI-plaatjes laten vergelijken met een klantbriefing?'],
     ['MBO', 'ecbo-reageren-op-gastreviews',
       'Hoe laat ik studenten reageren op een slechte recensie van een restaurantgast?', 'horeca recensies'],
     ['HBO', 'european-ai-tools-ai-bronnen-controleren-oefening',
-      'Hoe laat ik studenten cijfers van Eurostat checken?', 'Eurostat cijfers controleren'],
+      'Hoe laat ik studenten cijfers van Eurostat checken?', 'Eurostat cijfers controleren',
+      'Hoe kan ik studenten de cijfers van Eurostat laten controleren?'],
     ['HBO', 'eddai-toolbox-klinisch-redeneren',
       'Hoe oefen ik klinisch redeneren met AI bij verpleegkunde?', 'klinisch redeneren'],
     ['WO', 'flair-ai-source-checking-lab',
-      'Hoe laat ik studenten checken of de literatuurverwijzingen van AI echt bestaan?', 'verzonnen referenties'],
+      'Hoe laat ik studenten checken of de literatuurverwijzingen van AI echt bestaan?', 'verzonnen referenties',
+      'Hoe kan ik studenten laten checken of de literatuurverwijzingen van AI echt bestaan?',
+      'Hoe controleer ik of de bronnen van AI echt bestaan?'],
     ['WO', 'goettingen-ai-tools-research-disclosure-log',
-      'Hoe kunnen studenten hun AI-gebruik bij een scriptie bijhouden?', 'AI logboek scriptie']
+      'Hoe kunnen studenten hun AI-gebruik bij een scriptie bijhouden?', 'AI logboek scriptie'],
+    ['HBO', 'shb-ukb-checklist-genai-content',
+      'Hoe beoordeel ik een AI-tekst voor mijn scriptie?'],
+    ['MBO', 'ai-zorg-academy-familiegesprek-voorbereiden',
+      'Hoe bereid ik een familiegesprek voor met AI?'],
+    ['WO', 'cochrane-ai-selectie-literatuuronderzoek',
+      'Hoe selecteer ik artikelen met AI voor mijn literatuuronderzoek?'],
+    ['MBO', 'capabel-fotograaf-ai-beeld-kledingcampagne',
+      'Hoe beoordeel ik een AI-beeld met een klantbriefing?'],
+    ['HBO', 'hogeschool-rotterdam-beter-leren-schrijven-met-ai',
+      'Hoe kan ik studenten een tekst laten herschrijven met AI-feedback?']
   ];
-  for (const [sector, id, question, keywords] of cases) {
-    for (const q of [question, keywords]) {
+  for (const [sector, id, ...queries] of cases) {
+    for (const q of queries) {
       const state = api.criteriaForQuery(q, {sector, sort:'relevant'});
       assert.equal(state.sector, sector);
       api.setState(state);
@@ -3609,6 +3625,20 @@ test('classroom phrasing keeps conditions, numbers and unrelated catalog searche
     'Hoe kan ik AI-afbeeldingen vergelijken met de briefing van de klant?'));
   assert.ok(!api.queryMatches(lesson('AI-beelden vergelijken'), 'AI-plaatjes klantbriefing'));
   assert.ok(!api.queryMatches(lesson('Review van een gast'), 'slechte recensie'));
+  const task = 'Hoe kan ik groep 7 nepfoto’s laten herkennen';
+  assert.ok(api.queryMatches(photos, task));
+  assert.ok(!api.queryMatches({...photos, offerCategory:'training'}, task));
+  assert.ok(!api.queryMatches(photos, 'nepfoto laten herkennen'));
+  assert.ok(!api.queryMatches(photos, task.replace('7', '8')));
+  for (const condition of [' zonder computer', ' in 15 minuten', ' zonder account', ' met nepstemmen']) {
+    assert.ok(!api.queryMatches(photos, task + condition), condition);
+  }
+  assert.ok(!api.queryMatches(photos, task.replace('laten', 'niet laten')));
+  assert.ok(!api.queryMatches(photos, task.replace('laten herkennen', 'laten beoordelen')));
+  const references = lesson('AI literatuurverwijzingen controleren op bestaan');
+  assert.ok(api.queryMatches(references, 'Hoe controleer ik of de bronnen van AI echt bestaan?'));
+  assert.ok(!api.queryMatches(references, 'Hoe controleer ik bronnen van AI?'));
+  assert.ok(!api.queryMatches(lesson('Familiegesprek met AI'), 'Hoe bereid ik een familiegesprek voor met AI?'));
   const practice = 'Hoe kan ik klinisch redeneren oefenen bij verpleegkunde?';
   assert.ok(api.queryMatches(lesson('Werkvormen verpleegkunde klinisch redeneren'), practice));
   assert.ok(!api.queryMatches(lesson('Werkvormen voor het team'), 'oefenen'));
