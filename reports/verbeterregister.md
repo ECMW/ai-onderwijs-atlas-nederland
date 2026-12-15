@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Terug naar de tweede opdracht in de lesgids
+
+**Gecontroleerd in de browser.** Via ‘Les kiezen’ en ‘Korte opdrachten’ vergelijkt een mbo-docent twee zorgopdrachten. Na het openen van [Goed inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) stond de toetsenbordfocus bij browser-Terug weer op de eerste titel. De eigen teruglink werkte wel. Het aantal resultaten en de gekozen filters stonden bij deze sprong op de telefoon buiten beeld.
+
+**Aanpak.** De lesgids onthoudt de kaart en de rubriek in de geschiedenis van het huidige tabblad. Bij terugkeer krijgt de juiste titel focus. Een compacte regel bij die kaart toont de positie en filters. ‘Filters wijzigen’ gaat terug naar het formulier. Een gedeelde selectie houdt haar eigen adres. Wanneer hetzelfde materiaal in twee rubrieken voorkomt, toont de gids het aantal unieke resultaten zonder een dubbelzinnig volgnummer.
+
+**Proef.** Voor en na op 360 en 1280 pixels breed. Browser-Terug, Vooruit en ‘Terug naar uw lesselectie’ geprobeerd, ook na wisselen tussen de twee opdrachten. Met Shift+Tab en Enter terug naar de filters, de maximumduur verkort en de lijst heropend. Bij een les die zowel bij de maker als bij het vo staat, bleef de juiste rubriek behouden. Met 200% tekstgrootte krijgt de titel voorrang als de hele samenvatting er niet bij past.
+
+**Afweging.** Dit helpt docenten en studenten bestaande bronnen vergelijken zonder een apart vergelijkvenster of nieuwe opslagdienst. Het is nog onbekend of de beschrijving bij de titel in een schermlezer prettig wordt voorgelezen. Volgende proef met een schermlezer en een docent die twee opdrachten wil vergelijken.
+
 ## 15 december 2026 · Ik heb een kwartier. Welke opdracht past bij mijn vak?
 
 Een docent verpleegkunde wil studenten in het mbo een ingesproken rapportage laten controleren. Op de startpagina leidde de ingang voor lesvoorbereiding naar een brede lijst. In de browser bleek ook dat ‘bij Engels factchecken binnen 55 minuten’ voor het vo geen les opleverde in de lesgids. De vrije zoekterm werd als een verplicht leerdoel doorgegeven. Een vraag over presenteren bij Nederlands in het mbo verloor de ingang naar de lesgids.

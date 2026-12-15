@@ -83,6 +83,7 @@ class Element {
   closest(selector) { return this.matches(selector) ? this : this.parent?.closest(selector) || null; }
   contains(other) { return Boolean(other && (other === this || this.contains(other.parent))); }
   getAttribute(name) { return this.attributes[name] ?? null; }
+  hasAttribute(name) { return name in this.attributes; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   removeAttribute(name) { delete this.attributes[name]; }
   addEventListener() {}
@@ -132,7 +133,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     ['ander-vak', 'VO', 'Aardrijkskunde', 'Voedselweb tekenen'], ['ander-doel', 'VO', 'Biologie', 'Planten herkennen'],
     ['kiemproef', 'VO', 'Biologie', 'Een eerlijke vergelijking bij kieming'], ['oefenvragen', '', 'Wiskunde', 'Procenten berekenen']
   ];
-  function open(href, timed = false, shortcut = '') {
+  function open(href, timed = false, shortcut = '', savedState = null) {
     const location = new URL(href), document = new Element('document'), events = new EventTarget();
     const cards = cases.map(([id, sector]) => {
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
@@ -156,6 +157,12 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       option.remove = () => { select.children = select.children.filter(other => other !== option); };
     };
     document.querySelectorAll('article').forEach((card, i) => {
+      card.prepend = child => {
+        child.parent.children = child.parent.children.filter(item => item !== child);
+        child.parent = card;
+        card.children.unshift(child);
+        child.scrollIntoView = () => { document.scrolledCard = card.dataset.id; };
+      };
       card.querySelector('[data-directory-subject]').textContent = cases[i][2];
       card.querySelector('[data-directory-goal]').textContent = cases[i][3];
       card.querySelector('h3').scrollIntoView = () => { document.scrolledCard = card.dataset.id; };
@@ -176,10 +183,14 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     form.reportValidity = () => true;
     let copied;
     const window = new EventTarget();
-    vm.runInNewContext(script, {document, location, URLSearchParams, window,
-      history:{replaceState:(_, __, url) => { location.href = new URL(url, location).href; }},
+    const history = {state:savedState, replaceState(state, _, url) {
+      this.state = state;
+      if (url !== undefined) location.href = new URL(url, location).href;
+    }};
+    vm.runInNewContext(script, {document, location, URLSearchParams, window, history,
       navigator:{clipboard:{writeText:async url => { copied = url; }}}, requestAnimationFrame:callback => callback()});
-    return {form, location, events, document, skip:() => checkSkipLink(document, location, window),
+    return {form, location, events, document, history, show:() => window.dispatchEvent(new Event('pageshow')),
+      skip:() => checkSkipLink(document, location, window),
       visible:() => document.querySelectorAll('article').filter(card => !card.hidden).map(card => card.dataset.id),
       share:async () => { await form.querySelector('[data-share-lessons]').onclick(); return copied; },
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
@@ -252,6 +263,28 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.equal(reopened.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'), '../aanbod/doelles/');
   assert.equal(reopened.form.querySelector('[role="status"]').textContent, '2 werkbladen en 4 lesstarts');
   const selected = open(base + '#selectie?sector=VO&vak=biologie');
+  const route = selected.location.href + '&toon=resultaten';
+  const list = open(route, false, '', {other:'preserved'});
+  const directory = list.document.querySelector('main');
+  const target = directory.querySelector('[data-id="ander-doel"] .directory-card-link');
+  directory.onclick({target, ctrlKey:true});
+  assert.equal(list.history.state.lessonReturn, undefined);
+  directory.onclick({target, button:0});
+  assert.equal(list.location.href, route);
+  assert.equal(list.history.state.other, 'preserved');
+  for (const back of [list, open(route, false, '', list.history.state)]) {
+    back.show();
+    assert.equal(back.document.scrolledCard, 'ander-doel');
+    assert.equal(back.document.activeElement, back.document.querySelector('[data-id="ander-doel"] h3'));
+    assert.equal(back.document.activeElement.getAttribute('aria-describedby'), 'lesson-position');
+    assert.match(back.document.querySelector('#lesson-position').textContent, /2 van 3.*VO.*biologie/);
+    assert.equal(await back.share(), selected.location.href);
+  }
+  assert.equal(open(route).document.scrolledCard, 'doelles');
+  list.reset();
+  assert.equal(list.history.state.lessonReturn, undefined);
+  assert.equal(list.history.state.other, 'preserved');
+  assert.equal(list.document.querySelector('[data-result-context]').hidden, true);
   assert.equal(selected.form.querySelector('[role="status"]').textContent, '1 werkblad en 2 lesstarts');
   const sheet = selected.document.querySelector('[data-id="kiemproef"]');
   assert.equal(sheet.querySelector('.pupil').getAttribute('href'), './leerling/kiemproef/');
