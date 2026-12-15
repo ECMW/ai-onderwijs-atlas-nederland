@@ -95,6 +95,7 @@ class LessonDirectoryTests(unittest.TestCase):
         card = worksheet_card('werkblad-biologiepracticum', sheet)
         self.assertIn('data-exercises="Vergelijk &quot;droog&quot; &amp; &quot;nat&quot;. Tel de kiemplantjes."', card)
         self.assertIn('<article data-worksheet>', card)
+        self.assertIn('<strong class="lesson-time">Gratis</strong>', card)
         self.assertIn('<dd data-directory-sectors="VO">', card)
         self.assertIn('Tellen &amp; vergelijken', card)
         self.assertNotIn('data-directory-minutes', card)
@@ -189,21 +190,49 @@ class LessonDirectoryTests(unittest.TestCase):
                 primary = Links(lesson_card({**record, **fields})).links[0]
                 self.assertEqual(primary, {'href': record['lessonStart']['sourceUrl'], 'data-atlas-usage': 'lesson-open'})
 
+    def test_cost_and_conditions_visible_before_opening_each_card(self):
+        source = {'url': 'https://example.org/les'}
+        for cost, access, expected in [
+            ('free', 'public', 'Gratis'),
+            ('free', 'registration_required', 'Gratis · Registratie nodig'),
+            ('free', 'registration', 'Gratis · Registratie nodig'),
+            ('paid', 'paid', 'Betaald'),
+            ('freemium', 'restricted', 'Gratis en betaald · Beperkte toegang'),
+            ('unknown', 'unknown', 'Kosten onbekend · Toegang niet vastgesteld'),
+        ]:
+            with self.subTest(cost=cost, access=access):
+                record = {'title': 'Kijk "kritisch" & <kies>', 'id': 'voorbeeld', 'costType': cost,
+                          'accessType': access, 'availabilityText': 'Lees de instructies.'}
+                card = material_card(record, ['MBO'], [source])
+                self.assertIn(f'<strong class="lesson-time">{expected}</strong>', card.split('<details>')[0])
+                self.assertIn('aria-label="Praktische informatie bij Kijk &quot;kritisch&quot; &amp; &lt;kies&gt;"', card)
+                self.assertIn(f'aria-description="{expected}"', card)
+                self.assertNotIn('data-directory-minutes', card)
+                self.assertIn('>Praktische informatie</summary>', card)
+        record.pop('availabilityText')
+        self.assertNotIn('<details>', material_card(record, ['MBO'], [source]))
+
     def test_duration_belongs_to_the_linked_lesson(self):
         record = next(r for r in json.loads((ROOT / "data/records.json").read_text(encoding="utf-8"))
                       if r["id"] == "thetech-machine-learning-unplugged")
         source = record["sourceUrls"][0]
         record = {**record, "sourceMinutes": 45, "lessonStart": {**record["lessonStart"], "sourceUrl": source["url"]}}
         record["lessonStart"].pop("sourceMinutes", None)
+        record.update(costType='free', accessType='public', availabilityText='Lesbrief met werkblad.')
         for card, task in ((material_card(record, ["PO"], [source]), 'data-directory-activity'),
                            (lesson_card(record), 'data-directory-task')):
             self.assertEqual(card.count('value="45" data-directory-minutes'), 1)
             self.assertLess(card.index('data-directory-minutes'), card.index(task))
             self.assertLess(card.index(task), card.index('<dl'))
+            self.assertIn('aria-description="45 minuten · Gratis"', card)
+        self.assertIn('aria-label="Voorbereiding en nabespreking bij ' + escape(record["lessonStart"]["question"]) + '"',
+                      lesson_card(record))
         record["lessonStart"]["sourceUrl"] = "https://example.org/ander-onderdeel"
         self.assertNotIn("data-directory-minutes", lesson_card(record))
+        self.assertIn('aria-description="Gratis"', lesson_card(record))
         record["lessonStart"]["sourceMinutes"] = 20
         self.assertIn('value="20" data-directory-minutes', lesson_card(record))
+        self.assertIn('aria-description="20 minuten · Gratis"', lesson_card(record))
 
     def test_cards_omit_unknown_durations_and_do_not_infer_goals_or_activities(self):
         record = next(row for row in json.loads((ROOT / 'data/records.json').read_text(encoding='utf-8')) if row.get('lessonStart'))

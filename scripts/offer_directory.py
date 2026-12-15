@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 from catalogue_feed import CATALOGUE_URL, FUNDING_TYPES, official_sources, record_description, write_catalogue_feed
 from contribution_quality import commercial_field_errors
-from lesson_directory import COST_LABELS, LANGUAGES, SECTOR_GUIDES, guide_materials
+from lesson_directory import ACCESS_LABELS, COST_LABELS, LANGUAGES, SECTOR_GUIDES, access_labels, guide_materials
 from public_assets import versioned_html
 from validate_data import valid_lesson_start
 
@@ -20,9 +20,6 @@ from validate_data import valid_lesson_start
 BASE_URL = CATALOGUE_URL.removesuffix("aanbod/")
 GENERATED_MARKER = '<meta name="generator" content="Atlas aanbodcatalogus">'
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-ACCESS_LABELS = {"public": "Publiek toegankelijk", "registration_required": "Registratie nodig",
-                 "registration": "Registratie nodig",
-                 "paid": "Betaalde toegang", "restricted": "Beperkte toegang"}
 MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split()
 
 
@@ -73,10 +70,7 @@ def directory_facts(record):
         minutes = record.get("sourceMinutes")
         if material and isinstance(minutes, int) and minutes > 0:
             labels.append(f"{minutes} min")
-        labels.append(COST_LABELS.get(record.get("costType"), "Kosten onbekend"))
-        access = record.get("accessType")
-        if access != "public" and not (access == "paid" and record.get("costType") == "paid"):
-            labels.append(ACCESS_LABELS.get(access, "Toegang niet vastgesteld"))
+        labels.extend(access_labels(record))
     if record.get("commercialStatus") == "commercial" and not commercial_field_errors(record):
         labels.append("Commercieel aanbod")
     state = {"closed_call": "Aanvraag gesloten", "archived": "Gearchiveerd",
