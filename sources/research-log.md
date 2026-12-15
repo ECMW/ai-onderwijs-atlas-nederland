@@ -1,5 +1,11 @@
 # Onderzoekslog bronbasis
 
+## 15 december 2026 · Wie maakt afspraken over AI bij mbo-examens?
+
+Het [kwaliteitskader van het kernteam](https://community-data-ai.npuls.nl/attachment/entity/a925f675-8cb3-46be-a812-0d84c2578a35) staat bij de [materialen van de landelijke werkbijeenkomst](https://community-data-ai.npuls.nl/groups/view/781f4910-87c0-4030-a1d7-c477ebf6ea34/toetsing-en-examinering/blog/view/8f5a9352-c366-499a-95ad-922af5b7194f/goodiebag-landelijke-werkbijeenkomst-ai-en-toetsing-examinering-in-het-mbo-2026). De vier pagina’s zijn zonder account te openen. De datum van de bijeenkomst en de bestandsnaam geven geen zekerheid over de eerste publicatiedag.
+
+Pagina 2 beschrijft de rollen binnen de instelling. Pagina 3 noemt onder meer afstemming met de beroepspraktijk en het melden van wijzigingen door leveranciers. Op pagina 4 gaat de jaarlijkse evaluatie over de werking van afspraken. De instelling bepaalt zelf hoe zij die afspraken inricht. De landelijke richtlijn uit 2025 over toegestaan AI-gebruik en de bijbehorende gedragscodes blijft een afzonderlijke bron.
+
 ## 8 december 2026 · Hergebruik van materiaal
 
 MBO Mediawijs noemt op de les over verantwoord gebruik en in zijn lessenoverzicht CC BY-NC-SA 4.0 voor het eigen open leermateriaal. De gekoppelde licentievoorwaarden en de publicatiemetadata van de les zijn gecontroleerd. De homepage van Tintara vermeldt de voorwaarden voor de eigen materialen. De bron staat eenmaal bij de aanbieder, zodat materiaalkaarten naar dezelfde verklaring kunnen verwijzen. Bij het AI-Zonespel is de formulering ook aan die bron getoetst.

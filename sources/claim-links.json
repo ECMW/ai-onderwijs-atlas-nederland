@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-15",
   "claims": [
     {
       "claim_id": "vo-lichtbreking-ai-uitleg-controleren",
@@ -1191,6 +1191,40 @@
       ],
       "assessment": "De selectie vooraf geldt voor de korte variant op dia 9. De twee richtlijnen staan op rij 11 en 12 van Guidelines Workbook.",
       "last_reviewed": "2026-12-14",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "kernteam-ai-examinering-mbo-kwaliteitskader-2026-rollen",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "integraal-kwaliteitskader-ai-en-examinering-mbo",
+        "field": "description"
+      },
+      "claim": "Het kader combineert een samenwerkingsmodel voor de instelling en een overzicht van externe partijen met een routekaart in vijf fasen. Het werkveld stemt het AI-gebruik bij examens in de beroepspraktijk af. Leveranciers van AI-tools communiceren wijzigingen en risico’s.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "kernteam-ai-examinering-mbo-kwaliteitskader-2026"
+      ],
+      "assessment": "Pagina 2 beschrijft de interne taakverdeling. Pagina 3 beschrijft de bijdragen van het werkveld en van leveranciers. Pagina 4 verbindt de onderdelen in een routekaart.",
+      "last_reviewed": "2026-12-15",
+      "time_sensitive": false
+    },
+    {
+      "claim_id": "kernteam-ai-examinering-mbo-kwaliteitskader-2026-afspraken",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "integraal-kwaliteitskader-ai-en-examinering-mbo",
+        "field": "purpose"
+      },
+      "claim": "De routekaart laat instellingen hun eigen taakverdeling vergelijken met het model, afspraken maken over het contact met externe partijen en jaarlijks evalueren of de afspraken werken.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "kernteam-ai-examinering-mbo-kwaliteitskader-2026"
+      ],
+      "assessment": "Pagina 4 noemt het opsporen van hiaten en overlap in fase 1, het contact met externe partijen in fase 3 en de jaarlijkse evaluatie van afspraken in fase 5.",
+      "last_reviewed": "2026-12-15",
       "time_sensitive": false
     }
   ]

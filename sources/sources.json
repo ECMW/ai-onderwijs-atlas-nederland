@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-15",
   "verification_window_days": 90,
   "sources": [
     {
@@ -2320,6 +2320,33 @@
       "status": "active",
       "atlas_record_ids": [
         "microsoft-hax-workbook"
+      ]
+    },
+    {
+      "source_id": "kernteam-ai-examinering-mbo-kwaliteitskader-2026",
+      "title": "Integraal kwaliteitskader AI & examinering mbo",
+      "author_or_organisation": "Kernteam AI & examinering mbo",
+      "publication_date": "2026",
+      "url_or_doi": "https://community-data-ai.npuls.nl/attachment/entity/a925f675-8cb3-46be-a812-0d84c2578a35",
+      "source_type": "official_guidance",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Toetsing en examinering",
+        "Beleid en governance"
+      ],
+      "jurisdiction": "Nederland, middelbaar beroepsonderwijs",
+      "claims_supported": [
+        "Het kader combineert een samenwerkingsmodel voor de instelling en een overzicht van externe partijen met een routekaart in vijf fasen. Het werkveld stemt het AI-gebruik bij examens in de beroepspraktijk af. Leveranciers van AI-tools communiceren wijzigingen en risico’s.",
+        "De routekaart laat instellingen hun eigen taakverdeling vergelijken met het model, afspraken maken over het contact met externe partijen en jaarlijks evalueren of de afspraken werken."
+      ],
+      "reliability_notes": "De vier pagina’s zijn gecontroleerd via de Npuls-community. Pagina 1 vermeldt de werkbijeenkomst van 20 november 2026. De datum van die bijeenkomst is niet de publicatiedatum van het kader.",
+      "limitations": "Het kader geeft richting. De instelling vertaalt de rollen naar de eigen praktijk. De jaarlijkse evaluatie betreft de afspraken. Het kader specificeert geen termijn voor een nieuwe beoordeling na een wijziging van een AI-model.",
+      "legal_effect": "non_binding",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-15",
+      "status": "active",
+      "atlas_record_ids": [
+        "integraal-kwaliteitskader-ai-en-examinering-mbo"
       ]
     }
   ]
