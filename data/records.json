@@ -53769,5 +53769,91 @@
         "summary": "Het openbare artikel bij Boom van 19 juni 2025 is afzonderlijk gecontroleerd op voorbeelden van procesbeoordeling, conceptversies en mondelinge toelichting. Sectorindeling op basis van de voorbeelden. Aanleiding was KlasCement 220687 over een ander artikel van dezelfde auteur."
       }
     ]
+  },
+  {
+    "id": "han-ixperium-event-ai-onderwijs-2027",
+    "title": "iXperium Event – AI in het onderwijs",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Workshops en lectorale rede",
+    "organizationIds": [
+      "hogeschool-van-arnhem-en-nijmegen"
+    ],
+    "providerName": "HAN University of Applied Sciences – iXperium",
+    "description": "Tijdens twee workshoprondes kunnen deelnemers onder meer de simulatie iXpeditie AI ervaren. Daarin bekijken zij vanuit verschillende organisatierollen dezelfde onderwijssituatie en bespreken zij dilemma’s en een gedeelde richting voor AI in het onderwijs. Andere sessies gaan over digitale geletterdheid in mbo en hbo, digitaal welzijn en immersieve technologie.",
+    "purpose": "Onderwijsprofessionals en onderzoekers laten onderzoeken hoe verschillende rollen tot een gedeeld en bestuurbaar perspectief op AI in het onderwijs kunnen komen.",
+    "audiences": [
+      "Docenten",
+      "Onderzoekers",
+      "Onderwijsontwikkelaars",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Onderzoek"
+    ],
+    "status": "planned",
+    "availabilityText": "Gratis op 21 januari 2027 bij HAN Campus Nijmegen. Het iXperium Event duurt van 12.00 tot 14.45 uur; daarna volgt de afzonderlijk te kiezen lectorale installatie. Aanmelden kan via het openbare HAN-formulier.",
+    "startDate": "2027-01-21",
+    "endDate": "2027-01-21",
+    "publicationDate": null,
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het programma van het iXperium Event bij HAN",
+        "url": "https://www.han.nl/agenda/2027/01/installatie-heleen-pennings-en-ixperium-event/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "eligibility": "Het openbare formulier vraagt naam, e-mailadres, organisatie en functie en laat kiezen voor alleen het iXperium Event, alleen de installatie of de hele middag. De organisator noemt geen instellingseis, lidmaatschap of uitnodigingsvereiste.",
+    "applicantTypes": [],
+    "callStatus": null,
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "iXperium Event",
+      "iXpeditie AI",
+      "AI in het onderwijs",
+      "gedeeld kompas",
+      "organisatierollen",
+      "digitale geletterdheid",
+      "lerarenopleiding"
+    ],
+    "notes": "AI is één van vier thema’s tijdens het iXperium Event; niet iedere parallelsessie gaat over AI. De bron beschrijft iXpeditie AI als een lopende simulatie binnen de Academie Educatie en rapporteert geen zelfstandig effectonderzoek van de bijeenkomst.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële HAN-agendapagina en het volledige programma zijn gelezen. Datum, tijden, locatie, gratis deelname, de aparte AI-workshop, de mbo/hbo-sessie en de keuze tussen het iXperium Event en de installatie zijn gecontroleerd. Het openbare formulier op het HAN-domein opent zonder account; niets is ingevuld of verstuurd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Toegevoegd na controle van het officiële programma en het openbare aanmeldformulier van HAN."
+      }
+    ],
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis op locatie · kies het iXperium Event van 12.00–14.45 uur in het openbare formulier",
+      "sessions": [
+        {
+          "date": "2027-01-21",
+          "label": "HAN Campus Nijmegen · 12.00–14.45 uur · Gratis na aanmelding"
+        }
+      ]
+    }
   }
 ]
