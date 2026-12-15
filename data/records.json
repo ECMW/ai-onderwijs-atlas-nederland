@@ -53405,5 +53405,375 @@
         "summary": "Het artikel van Ella Flemyng (15 juni 2026) is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "vub-slim-met-ai",
+    "title": "Slim met AI?!",
+    "providerName": "VUB Kinderuniversiteit",
+    "subtype": "Lespakket met online leerpad en klassengesprek",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Mediawijsheid"
+    ],
+    "keywords": [
+      "groep 7",
+      "groep 8",
+      "bovenbouw",
+      "10 tot 12 jaar",
+      "AI trainen",
+      "prompts schrijven",
+      "tekening vergelijken",
+      "Ada",
+      "AI en ethiek",
+      "KlasCement"
+    ],
+    "description": "Wat tekenen leerlingen als ze precies dezelfde opdracht krijgen als een beeldgenerator? In dit lespakket voor 10- tot 12-jarigen vergelijken ze hun tekening met het AI-beeld van de leerkracht. Ze trainen ook een eenvoudig model en bespreken wat AI wel en niet kan.",
+    "purpose": "Leerlingen laten onderzoeken hoe voorbeelden en de woorden in een prompt het resultaat beïnvloeden.",
+    "availabilityText": "De VUB rekent voor het hele pakket ongeveer 100 minuten, verdeeld over twee aansluitende lesuren. Het gratis leerpad en de lesvoorbereiding staan bij de VUB. Leerlingen werken alleen of in tweetallen op een computer met internet.",
+    "notes": "De lesvoorbereiding noemt 20 minuten voor Train AI! en 10 minuten voor Prompt vs. foto. Ada begeleidt het leerpad met vooraf geschreven antwoorden in Scratch.",
+    "sourceUrls": [
+      {
+        "label": "Open het leerpad en de lesvoorbereiding bij de VUB",
+        "url": "https://wetenschapbrussel.be/vub-kinderuniversiteit/lespakketten/slim-met-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het lespakket op KlasCement",
+        "url": "https://www.klascement.net/downloadbaar-lesmateriaal/231089/slim-met-ai-lespakket/",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 100,
+    "verificationNote": "De VUB-lesvoorbereiding (p. 1–2) bevestigt leeftijd, circa 100 minuten en de onderdelen. De technische handleiding (p. 3) licht Ada en de tekenopdracht toe. De tijd in de handleiding is leidend boven de 90 minuten bij VAIA. KlasCement 231089.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De VUB-lesvoorbereiding (p. 1–2) bevestigt leeftijd, circa 100 minuten en de onderdelen. De technische handleiding (p. 3) licht Ada en de tekenopdracht toe. De tijd in de handleiding is leidend boven de 90 minuten bij VAIA. KlasCement 231089."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "wulgaert-aeneas-latijnse-inscripties",
+    "title": "Voorspel het verleden met AI en Aeneas",
+    "providerName": "Robbe Wulgaert",
+    "subtype": "Lesbundel met oefeningen en uitwerkingen",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Latijn",
+      "Geschiedenis"
+    ],
+    "keywords": [
+      "bovenbouw",
+      "gymnasium",
+      "klassieke talen",
+      "epigrafie",
+      "inscriptie herstellen",
+      "bronnen beoordelen",
+      "ontbrekende letters",
+      "voorspellingen vergelijken",
+      "KlasCement"
+    ],
+    "description": "Welke letters zijn nog te lezen op een beschadigde Latijnse inscriptie? Leerlingen vergelijken mogelijke aanvullingen van het AI-model Aeneas. Met aanwijzingen uit de tekst onderbouwen ze welke aanvulling ze het aannemelijkst vinden.",
+    "purpose": "Een waarneming in een historische bron onderscheiden van een voorspelling van het model.",
+    "availabilityText": "Gratis Nederlandstalige lesbundel voor de bovenbouw. De oefeningen op pagina 38–41 kunnen op papier. De uitwerkingen beginnen op pagina 45.",
+    "notes": "Voor deze vergelijking is geen programmeeromgeving nodig. Verderop in de bundel komt Google Colab aan bod. Daarvoor kan een Google-account nodig zijn.",
+    "sourceUrls": [
+      {
+        "label": "Open de lesbundel bij de inscripties (pdf, p. 38)",
+        "url": "https://raw.githubusercontent.com/RobbeW/aiindeklas/main/aeneas/syllabus/NL_Syllabus_Epigrafie_Aenaes.pdf#page=38",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de toelichting van Robbe Wulgaert",
+        "url": "https://www.robbewulgaert.be/onderwijs/voorspel-het-verleden-aeneas",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Lesbundel en toelichting van de maker gecontroleerd. De opgaven op p. 38–41, uitwerkingen vanaf p. 45 en het latere Colab-onderdeel zijn onderscheiden. VO-bovenbouw is de Atlas-indeling bij de Vlaamse derde graad doorstroom op KlasCement 232899.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Lesbundel en toelichting van de maker gecontroleerd. De opgaven op p. 38–41, uitwerkingen vanaf p. 45 en het latere Colab-onderdeel zijn onderscheiden. VO-bovenbouw is de Atlas-indeling bij de Vlaamse derde graad doorstroom op KlasCement 232899."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "org-mbo-mediawijs"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "mbomediawijs-chatgpt-beroepspraktijk",
+    "title": "ChatGPT inzetten in beroepspraktijk",
+    "providerName": "Practoraat Mediawijsheid & Burgerschap",
+    "subtype": "Les met praktijkopdrachten en klassengesprek",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Mediavormgeving",
+      "Marketing en communicatie"
+    ],
+    "keywords": [
+      "mbo niveau 3",
+      "mbo niveau 4",
+      "mediavormgever",
+      "e-commerce designer",
+      "ontwerptaken",
+      "prompts vergelijken",
+      "argumenten voor en tegen",
+      "ChatGPT gebruiken",
+      "Mbomediawijs"
+    ],
+    "description": "Bij welke ontwerptaak zou je ChatGPT inzetten? Studenten vergelijken de antwoorden op twee prompts, kiezen twee eigen schoolopdrachten en proberen een prompt uit. In tweetallen bedenken ze twee argumenten voor of tegen AI-gebruik in hun opleiding.",
+    "purpose": "Studenten laten onderbouwen wanneer ChatGPT iets toevoegt aan hun werk als ontwerper.",
+    "availabilityText": "Openbaar lesplan van 80 minuten voor mbo-niveau 3 en 4. De les gaat uit van een apparaat en een ChatGPT-account per student.",
+    "notes": "Ontwikkeld voor Mediavormgever en E-commerce designer aan het Mediacollege Amsterdam. De les bestaat uit 20 minuten introductie, 50 minuten aan de slag en 10 minuten terugkijken.",
+    "sourceUrls": [
+      {
+        "label": "Open het lesplan en de voorbeeldprompts bij Mbomediawijs",
+        "url": "https://mbomediawijs.nl/openleermaterialen/chatgpt-inzetten-in-beroepspraktijk/",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 80,
+    "verificationNote": "De les bij Mbomediawijs bevestigt doelgroep, opdrachten, account, duur en tijdverdeling. KlasCement 101989 verwijst naar de collectie. Deze les over taakselectie staat los van ChatGPT als mentor.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De les bij Mbomediawijs bevestigt doelgroep, opdrachten, account, duur en tijdverdeling. KlasCement 101989 verwijst naar de collectie. Deze les over taakselectie staat los van ChatGPT als mentor."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "artevelde-schrijven-met-ai-taalvragen",
+    "title": "Schrijven met AI (hoger onderwijs) – opdrachten",
+    "providerName": "Arteveldehogeschool",
+    "subtype": "Schrijfopdracht voor de lerarenopleiding Nederlands",
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Taalvaardigheid",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "lerarenopleiding",
+      "taalvraag",
+      "informatieve tekst",
+      "non-fictie",
+      "schrijfvaardigheid",
+      "bronnenonderzoek",
+      "AI-sandwich",
+      "AI-tekst beoordelen",
+      "feedback geven",
+      "KlasCement"
+    ],
+    "description": "Klinkt een varken in elke taal hetzelfde? Studenten Nederlands kiezen zelf een taalvraag en onderzoeken eerst het leerplan en de bronnen. Daarna bevragen ze een taalmodel, beoordelen het antwoord en schrijven een eigen tekst voor hun toekomstige leerlingen.",
+    "purpose": "Leraren in opleiding laten verantwoorden hoe ze vakkennis, eigen onderzoek en AI combineren bij het schrijven.",
+    "availabilityText": "De stappen staan openbaar op KlasCement. Voor de opdrachtenbundel in Word is een gratis KlasCement-account nodig. Studenten gebruiken een taalmodel.",
+    "notes": "De individuele opdracht eindigt met een terugblik op het schrijfproces. Feedback geven op het werk van een medestudent is een mogelijke uitbreiding.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de opdracht van Arteveldehogeschool op KlasCement",
+        "url": "https://www.klascement.net/downloadbaar-lesmateriaal/233547/schrijven-met-ai-hoger-onderwijs-opdrachten/",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": "2026-06-19",
+    "verificationNote": "Op KlasCement 233547 beschrijft Arteveldehogeschool de volledige aanpak voor de lerarenopleiding secundair onderwijs. De openbare stappen en de aanwezigheid van de Word-download na aanmelding zijn gecontroleerd. De bijlage is niet inhoudelijk beoordeeld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Op KlasCement 233547 beschrijft Arteveldehogeschool de volledige aanpak voor de lerarenopleiding secundair onderwijs. De openbare stappen en de aanwezigheid van de Word-download na aanmelding zijn gecontroleerd. De bijlage is niet inhoudelijk beoordeeld."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Toetsdeskundigen",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "barend-last-toetsing-in-tijden-van-ai",
+    "title": "Toetsing in tijden van AI – praktische tips",
+    "providerName": "Barend Last · Boom",
+    "subtype": "Handreiking voor het aanpassen van schrijfopdrachten",
+    "sectors": [
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "toets aanpassen",
+      "bestaande toets aanpassen",
+      "toetsontwerp",
+      "beoordelen",
+      "mondelinge verdediging",
+      "scriptie",
+      "essay",
+      "profielwerkstuk",
+      "conceptversies",
+      "denkproces",
+      "procesbeoordeling"
+    ],
+    "description": "Hoe pas je een toets aan als studenten AI gebruiken voor een essay of scriptie? Barend Last beschrijft hoe je tussentijds conceptversies bespreekt en studenten mondeling hun keuzes laat toelichten. Een andere optie is om juist te beoordelen hoe ze een eerste AI-versie verbeteren.",
+    "purpose": "Bepalen welk deel van het denkwerk je tijdens het schrijven wilt zien en welke vragen je daarover kunt stellen.",
+    "availabilityText": "Het artikel met voorbeelden en vragen voor een voortgangsgesprek is gratis te lezen bij Boom, zonder account.",
+    "notes": "De voorbeelden lopen van profielwerkstuk tot scriptie en van stage tot beroepspraktijk. De tips helpen bij het aanpassen van een bestaande opdracht.",
+    "sourceUrls": [
+      {
+        "label": "Lees de praktische toetstips van Barend Last bij Boom",
+        "url": "https://www.boom.nl/actueel-item/80-4633_Toetsing-in-tijden-van-AI-praktische-tips",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": "2025-06-19",
+    "verificationNote": "Het openbare artikel bij Boom van 19 juni 2025 is afzonderlijk gecontroleerd op voorbeelden van procesbeoordeling, conceptversies en mondelinge toelichting. Sectorindeling op basis van de voorbeelden. Aanleiding was KlasCement 220687 over een ander artikel van dezelfde auteur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Het openbare artikel bij Boom van 19 juni 2025 is afzonderlijk gecontroleerd op voorbeelden van procesbeoordeling, conceptversies en mondelinge toelichting. Sectorindeling op basis van de voorbeelden. Aanleiding was KlasCement 220687 over een ander artikel van dezelfde auteur."
+      }
+    ]
   }
 ]
