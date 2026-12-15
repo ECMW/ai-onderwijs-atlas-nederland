@@ -80,6 +80,29 @@ class OfferDirectoryTests(unittest.TestCase):
         self.assertIn("<dt>Toegang</dt><dd>Registratie nodig</dd>", page)
         self.assertIn("<dt>Kosten</dt><dd>Gratis</dd>", page)
 
+    def test_available_material_shows_its_escaped_purpose_after_the_source_links(self):
+        material = {"id": "les", "title": "Werkblad", "providerName": "Maker", "offerCategory": "materials",
+                    "status": "available", "purpose": "  Herkomst van tekst & <beeld> controleren.  ",
+                    "sourceUrls": [{"url": "https://example.org/les", "sourceType": "official"},
+                                   {"url": "https://example.org/blad", "sourceType": "official"}]}
+        page, _ = offer_content(material, "Opdracht")
+        goal = "<section><h2>Doel en gebruik</h2><p>Herkomst van tekst &amp; &lt;beeld&gt; controleren.</p></section>"
+        self.assertEqual(page.count(goal), 1)
+        self.assertLess(page.index('href="https://example.org/blad"'), page.index(goal))
+        self.assertLess(page.index(goal), page.index('class="material-share"'))
+
+    def test_material_purpose_skips_placeholders_repeated_text_and_unavailable_offers(self):
+        material = {"id": "les", "title": "Werkblad", "providerName": "Maker", "offerCategory": "materials",
+                    "status": "available", "purpose": "Herkomst controleren.", "availabilityText": "Open het werkblad.",
+                    "sourceUrls": [{"url": "https://example.org/les", "sourceType": "official"}]}
+        for variant in ({"purpose": None}, {"purpose": "  "}, {"purpose": " Nog niet ingevuld. "},
+                        {"purpose": "Niet vastgesteld"}, {"purpose": "Onbekend"}, {"purpose": "Werkblad"},
+                        {"purpose": "  OPEN het werkblad "}, {"purpose": "de afzender  zoeken."},
+                        {"status": "archived"}, {"status": "pilot"}, {"offerCategory": "knowledge"}):
+            with self.subTest(variant=variant):
+                page, _ = offer_content({**material, **variant}, "De afzender zoeken")
+                self.assertNotIn("<h2>Doel en gebruik</h2>", page)
+
     def test_closed_training_shows_last_session_and_current_search(self):
         training = {"id": "cursus", "title": "Cursus", "providerName": "Maker", "recordType": "training",
                     "sectors": ["MBO", "HBO"], "status": "available", "startDate": "2020-06-02", "endDate": "2020-06-10",
@@ -144,6 +167,10 @@ class OfferDirectoryTests(unittest.TestCase):
         self.assertNotIn(link, offer_content(dict(lesson, status="archived"), "")[0])
         missing = dict(lesson, lessonStart=dict(lesson["lessonStart"], sourceUrl="https://example.org/anders"))
         self.assertNotIn(link, offer_content(missing, "")[0])
+        for item, expected in ((lesson, 0), (missing, 1)):
+            page, _ = offer_content(dict(item, offerCategory="materials", purpose="Vergelijk."), "Opdracht")
+            self.assertEqual(page.count("<h2>Doel en gebruik</h2>"), expected)
+            self.assertEqual(page.count("Vergelijk."), 1)
 
     def test_public_directory_details_and_sitemap_share_one_projection(self):
         projection = read_public_projection(ROOT)

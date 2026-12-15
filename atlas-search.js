@@ -65,10 +65,17 @@
     // Strip question framing only for lesson matches. Parse phrases (e.g.
     // 'briefing van de klant') before skipping prepositions in a question.
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
-      .replace(/^hoe controleer (?:ik |we |wij )?/, 'controleren ')
+      .replace(/^hoe (?:controleer|check) (?:ik |we |wij )?/, 'controleren ')
+      .replace(/^hoe (?:beoordeel ik|beoordelen (?:we|wij)) /, 'beoordelen ')
+      .replace(/^hoe (?:selecteer ik|selecteren (?:we|wij)) /, 'selecteren ')
+      .replace(/^hoe (?:bereid ik|bereiden (?:we|wij)) (.+) voor\b/, 'voorbereiden $1')
       .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg|maak) (?:ik |we |wij )?/, '')
       .replace(/^(?:ik zoek )?(?:een )?les over /, '').replace(/ in de klas$/, '');
     const question = topic !== normalized;
+    // In a teacher question, keep the activity after the auxiliary "laten".
+    if (/^hoe (?:kan ik|kunnen (?:we|wij)) /.test(normalized)) {
+      topic = topic.replace(/\blaten (?=[a-z]{2,}en\b)/, '');
+    }
     if (question) {
       topic = topic.replace(/\buit hoe\b/g, ' ').replace(/\b(studenten|leerlingen) leren\b/g, '$1')
         .replace(/\bleren herkennen\b/g, 'herkennen')
@@ -79,6 +86,9 @@
     const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
     for (const group of groups) {
       const word = group[0][0];
+      if (word === 'bronnen' && /\b(?:bestaan|bestaat)\b/.test(topic)) {
+        group.push(['literatuurverwijzingen'], ['referenties']);
+      }
       if (word === 'oefenen') {
         group.push(['oefening'], ['oefenvragen']);
         if (question && groups.length > 1) group.push(['werkvorm']);

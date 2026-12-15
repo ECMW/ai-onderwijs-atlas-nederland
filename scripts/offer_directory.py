@@ -119,6 +119,27 @@ def availability_notice(record):
     return f'<p class="training-notice"><strong>{label}</strong> · <a href="../../#zoeken?{escape(urlencode(search))}">Bekijk actuele scholing</a></p>'
 
 
+def material_purpose(record, description, lesson=None):
+    if record.get("offerCategory") != "materials" or record.get("status") != "available":
+        return ""
+    purpose = record.get("purpose")
+    if not isinstance(purpose, str):
+        return ""
+
+    def key(text):
+        return " ".join((text or "").split()).casefold().rstrip(".!?")
+
+    goal = key(purpose)
+    if goal in {"", "nog niet ingevuld", "niet vastgesteld", "onbekend"}:
+        return ""
+    shown = [record["title"], record.get("subtype"), description, record.get("availabilityText")]
+    if lesson:
+        shown.extend([lesson["question"], lesson["task"]])
+    if any(key(text) == goal for text in shown):
+        return ""
+    return f'<section><h2>Doel en gebruik</h2><p>{escape(purpose.strip())}</p></section>'
+
+
 def offer_content(record, description, provider_terms=None, alternatives=(), *, in_assessment_guide=False):
     sources = official_sources(record)
     if not sources:
@@ -147,6 +168,7 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
         practical = f"""<section><h2>Opdracht voor de klas</h2><p>{escape(lesson['question'])}</p>
           <nav aria-label="Klasopdracht"><a href="../../#leerlingblad?item={record['id']}">Open leerlingblad</a></nav>
           <details><summary>Lees de opdracht</summary><p>{escape(lesson['task'])}</p></details></section>"""
+    purpose = material_purpose(record, description, lesson if practical and not funding else None)
     reuse = ""
     if record.get("offerCategory") == "materials":
         source = next((s for s in sources if "licentie bij de maker" in s.get("label", "").lower()), None)
@@ -198,7 +220,7 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
       {sources_section if show_training_source else ""}
       <p>{escape(description)}</p>{f'<p>{escape(availability)}</p>' if availability and availability != description else ''}</header>
     {reuse}{practical if funding else ""}
-    {"" if show_training_source else sources_section}{comparison}
+    {"" if show_training_source else sources_section}{comparison}{purpose}
     {share_material(record["id"]) if material else ""}
     {other_lessons}
     {practical if not funding else ""}

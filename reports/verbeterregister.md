@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Hoe kan ik studenten de cijfers van Eurostat laten controleren?
+
+In de browser gaf deze vraag geen resultaat. Zonder ‘laten’ was de oefening er wel. Bij elf zelf geformuleerde vragen voor po, vo, mbo, hbo en wo bleef de zoekpagina leeg. Ook het herkennen van nepfoto’s, bespreken van nepvideo’s, vergelijken van beelden met een klantbriefing en controleren van literatuurverwijzingen liepen hierop vast. Dit is een herhaalbare zoekproef. Hoe vaak bezoekers deze formuleringen gebruiken is onbekend.
+
+De zoekfunctie en de lesgids herkennen nu meer vraagvormen. In ‘Hoe kan ik … laten …?’ mag het hulpwerkwoord voor een passend werkwoord wegvallen. Een leerjaar, ontkenning of eis als ‘zonder computer’ blijft meetellen. Wie een vaste materiaallink opent ziet na de bronlinks ook het bestaande doel, mits het iets toevoegt. Bij [FLAIR](https://aionderwijsatlas.nl/aanbod/flair-ai-source-checking-lab/) staat nu waarop studenten de literatuurlijst controleren. Dat helpt ook studenten en onderwijsontwikkelaars die de link van een collega krijgen. Voor deze route volstaat één gedeelde zoekregel met de bestaande beschrijvingen. Extra themapagina’s en nieuwe teksten per sector vergen meer onderhoud.
+
+Voor en na vergeleken op 390 en 1280 pixels. Alle elf vragen geven in de kandidaat het beoogde materiaal bij de eerste twee resultaten en ook met het sectorfilter in de lesgids. Met het toetsenbord van de [checklist](https://aionderwijsatlas.nl/aanbod/shb-ukb-checklist-genai-content/) via vergelijkbaar lesmateriaal naar de [oefening](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/) gegaan. Ook grotere tekst, afdruk en de bronlinks gecontroleerd. De uitlichting brengt de mbo-docent bij de picklijst en de vorige editie bij de toetsafspraak. Voor 21 december blijft de keuze van een AI-tool staan. De proef met het besluitblad en de terugweg naar de lesgids slaagt op beide breedtes. Een actuele aanwijzing voor een andere keuze ontbreekt.
+
+Volgende proef met een anders geformuleerde lesvraag en een extra voorwaarde, bijvoorbeeld een maximale lestijd. Beoordeel vertoningen en klikken vanuit zoeken afzonderlijk van doorklikken naar de maker. Geen van deze signalen toont aan dat de les is gegeven of dat leerlingen meer leerden.
+
 ## 15 december 2026 · Past deze opdracht in een kwartier?
 
 Een mbo-docent zoekt een korte oefening over gespreksvoering in de zorg. Bij [AI Zorg Academy](https://aizorgacademy.nl/ai-in-de-praktijk/familiegesprek-voorbereiden/) duurt het familiegesprek voorbereiden 12 minuten. De zoekkaart liet de duur weg. Ook bij de eerdere proef met de werkvorm van ProDemos was de 50 minuten pas na doorklikken te zien. Op de telefoon brak de naam van de zorgopleider voortijdig af. Dit is in de browser vastgesteld. Of bezoekers daardoor afhaakten is onbekend.
