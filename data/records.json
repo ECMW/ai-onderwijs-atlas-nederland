@@ -41094,17 +41094,22 @@
       "Onderzoek",
       "Professionalisering"
     ],
-    "status": "planned",
-    "availabilityText": "Het Europese indienloket opent op 15 december 2026. Dien in vóór de deadline van 13 april 2027 om 17.00 uur Nederlandse tijd.",
+    "status": "open_call",
+    "availabilityText": "De ronde is geopend op 15 december 2026. Dien het voorstel in vóór 13 april 2027 om 17.00 uur Nederlandse tijd.",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-15",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Europees indienloket voor Staff Exchanges 2027",
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MSCA-2027-SE-01-01",
+        "sourceType": "official"
+      },
+      {
+        "label": "Europese Commissie – openstelling op 15 december 2026",
+        "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/whats-new/news/msca-opens-eur95-million-call-for-staff-exchanges",
         "sourceType": "official"
       },
       {
@@ -41151,7 +41156,7 @@
       "Onderzoeksinstellingen",
       "Publieke en private organisaties"
     ],
-    "callStatus": "forthcoming",
+    "callStatus": "open_call",
     "recurrence": null,
     "language": [
       "en"
@@ -41168,11 +41173,16 @@
         "date": "2026-11-23",
         "type": "added",
         "summary": "Openstelling en indieningstijd gecontroleerd in het herziene werkprogramma. De programmapagina en CORDIS onderbouwen de deelnamevoorwaarden en het eerdere onderwijsproject."
+        },
+        {
+          "date": "2026-12-15",
+          "type": "updated",
+          "summary": "De Europese Commissie bevestigt de openstelling. De oproepcode en de kalender van het uitvoerend agentschap zijn gecontroleerd. De deadline blijft 13 april 2027."
       }
     ],
     "applicationDeadlineAt": "2027-04-13T17:00:00+02:00",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Het herziene werkprogramma en de kalender van de Europese uitvoerder noemen beide 13 april 2027. Het eerdere project HUMAN-AI illustreert de thematische ruimte; projectvoorstellen worden afzonderlijk beoordeeld."
+    "verificationNote": "De Europese Commissie bevestigt de openstelling op 15 december 2026. Het uitvoerend agentschap vermeldt voor HORIZON-MSCA-2027-SE-01-01 dezelfde start en de deadline van 13 april 2027. Het herziene werkprogramma vermeldt het tijdstip. HUMAN-AI is een voorbeeld uit een eerdere ronde."
   },
   {
     "id": "ecio-ai-en-studentbegeleiding",
