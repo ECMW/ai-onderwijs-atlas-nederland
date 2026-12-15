@@ -44,7 +44,7 @@
     link.hidden = false;
     const metadata = card.querySelector('[data-directory-language]').dataset;
     // textContent joins adjacent dt/dd values into words such as 'VakgebiedLogistiek'.
-    const text = content('h3, dd, p, summary, nav, .directory-card-link') + ' ' + normalize(metadata.searchContext);
+    const text = content('h3, dd, p, summary, nav, .directory-card-link, [data-directory-minutes]') + ' ' + normalize(metadata.searchContext);
     const goal = content('[data-directory-goal], h3') + ' ' + normalize(card.dataset.sourceGoal);
     return {
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
@@ -58,6 +58,26 @@
     };
   });
   if (!cards.length) return;
+  const terms = value => normalize(value).split(' ').filter(Boolean);
+  const matches = (words, text) => words.every(word => text.includes(word));
+  const matchesKeywords = (item, keywords) =>
+    groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) ||
+    (item.worksheet && matchesWithContext(keywords, item.text, item.words, item.tasks));
+  const quick = directory.querySelector('[data-quick-lessons]');
+  if (quick) {
+    // Hide a shortcut if the published lessons no longer support it.
+    const links = [...quick.querySelectorAll('a')];
+    for (const link of links) {
+      const preset = new URLSearchParams(link.getAttribute('href').slice('#selectie?'.length));
+      const keywords = lessonQueryGroups(normalize(preset.get('q')));
+      const subject = terms(preset.get('vak'));
+      const sectors = preset.get('sector').split(',');
+      const limit = Number(preset.get('minuten'));
+      link.hidden = !sectors.every(code => cards.some(item => item.minutes && item.minutes <= limit &&
+        item.sectors.includes(code) && matches(subject, item.subject) && matchesKeywords(item, keywords)));
+    }
+    quick.hidden = !links.some(link => !link.hidden);
+  }
   const groups = [...directory.querySelectorAll('section[aria-labelledby]')].map(section => ({
     section, link: directory.querySelector('nav a[href="#' + section.getAttribute('aria-labelledby') + '"]')
   }));
@@ -100,7 +120,6 @@
     selectionActions.hidden = reset.hidden && !advanced.open;
   }
   function update(save = false) {
-    const terms = value => normalize(value).split(' ').filter(Boolean);
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
     const goalGroups = lessonQueryGroups(normalize(goals.value), {goal:true});
@@ -109,7 +128,6 @@
     const summary = form.querySelector('[data-directory-choices]');
     summary.hidden = !languages.length && !costs.length && !users.length;
     summary.textContent = [sectorChoices.join(' of '), users.map(code => choiceLabels.get(use).get(code)).join(' of '), languages.map(code => choiceLabels.get(language).get(code)).join(' of '), costs.join(' of ')].filter(Boolean).join(' · ');
-    const matches = (words, text) => words.every(word => text.includes(word));
     const invalid = !duration.validity.valid;
     const max = invalid || !duration.value ? null : duration.valueAsNumber;
     duration.setAttribute('aria-invalid', String(invalid));
@@ -144,8 +162,7 @@
       const matchesOtherFilters = !invalid && !invalidChoices.size && (!languages.length || languages.some(code => item.languages.includes(code))) &&
         (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
         (!users.length || users.some(user => item.users.includes(user))) &&
-        (groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) ||
-          (item.worksheet && matchesWithContext(keywords, item.text, item.words, item.tasks))) &&
+        matchesKeywords(item, keywords) &&
         (!subject.length || subject.some(words => matches(words, item.subject))) &&
         (matches(goal, item.goal) || matchesWithContext(goalGroups, item.goal, item.goalWords, item.goalContext)) &&
         matches(activity, item.activity);
@@ -219,6 +236,9 @@
       const target = cards.find(item => !item.card.hidden && item.group === params.get('groep') &&
         item.id === (item.worksheet ? '../#' + slug : '../aanbod/' + slug + '/'));
       if (target) focusHeading(target.card.querySelector('h3'));
+    } else if (params.get('toon') === 'resultaten' && selection().size) {
+      if (quick) quick.open = false;
+      goToResults();
     }
   }
   function focusHeading(element) {

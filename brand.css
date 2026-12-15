@@ -597,6 +597,10 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory h2 { scroll-margin-top: 6rem; margin: 1.8rem 0 .65rem; }
 .lesson-directory h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
 .lesson-directory h3[tabindex="-1"] { scroll-margin-top: 6rem; }
+@media (max-width: 560px), (max-height: 480px) {
+  body:has(.lesson-directory) .directory-header { position: static; }
+  .lesson-directory :is(h2, h3[tabindex="-1"]) { scroll-margin-top: 1.5rem; }
+}
 .lesson-directory p { max-width: 74ch; margin: .65rem 0; }
 .lesson-directory nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .lesson-directory nav a, .directory-card-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -741,8 +745,19 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
   .guide-group .guide-routes { grid-template-columns: 1fr; }
   .guide-group .practice-link { gap: .25rem .75rem; padding: .9rem 1rem; }
 }
-.catalog:not(.catalog-home) .agenda-home { display: none; }
-.catalog-home .agenda-home { margin-inline-start: .9rem; font-weight: 650; }
+.catalog:not(.catalog-home) :is(.agenda-home, .lesson-home) { display: none; }
+.catalog-home .catalog-intro a {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem;
+}
+.catalog-home .lesson-home { margin-inline-end: .5rem; font-weight: 650; }
+.lesson-directory [data-quick-lessons]:not([hidden]) {
+  margin-block: .75rem; padding: 0 .85rem; border-inline-start: .25rem solid var(--brand-olive);
+  background: #e9ede4; color: var(--brand-bluegray-deep);
+}
+.lesson-directory [data-quick-lessons] a[hidden] { display: none; }
+.lesson-directory [data-quick-lessons] a { padding-block: .4rem; }
+.lesson-directory .lesson-time { display: block; color: var(--brand-bluegray-deep); font-size: .94rem; }
+.catalog-home .agenda-home { margin-inline-start: .5rem; font-weight: 650; }
 .agenda-page { max-width: 62rem; margin: auto; padding: 1.65rem 1.25rem 3rem; color: var(--brand-ink); }
 .agenda-page h1 { margin: 0; font-size: clamp(2rem,4vw,2.7rem); }
 .agenda-page header p { margin: .25rem 0 1.1rem; }

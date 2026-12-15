@@ -62,7 +62,8 @@ def filter_attributes(record, *, classroom=False):
 def duration_fact(minutes):
     if type(minutes) is not int or minutes < 1:
         return ""
-    return f'<div><dt>Duur bronles</dt><dd><data value="{minutes}" data-directory-minutes>{minutes} minuten</data></dd></div>'
+    unit = "minuut" if minutes == 1 else "minuten"
+    return f'<strong class="lesson-time"><data value="{minutes}" data-directory-minutes>{minutes} {unit}</data> volgens de maker</strong>'
 
 
 def lesson_card(record, sector_group=None):
@@ -85,7 +86,6 @@ def lesson_card(record, sector_group=None):
         sources = official_sources(record)
         if sources and sources[0]["url"] == lesson["sourceUrl"]:
             minutes = record["sourceMinutes"]
-    facts.append(duration_fact(minutes))
     public_id = record["id"]
     record_id = quote(public_id, safe="")
     title = record["title"]
@@ -97,8 +97,9 @@ def lesson_card(record, sector_group=None):
     attribution = f' van {provider}' if provider else ''
     return f"""<article>
   <h3>{escape(lesson['question'])}</h3>
-  <dl {filter_attributes(record, classroom=True)} data-goal-context="{escape(record.get('purpose') or '')}">{''.join(facts)}</dl>
+  {duration_fact(minutes)}
   <p data-directory-task>{escape(lesson['task'])}</p>
+  <dl {filter_attributes(record, classroom=True)} data-goal-context="{escape(record.get('purpose') or '')}">{''.join(facts)}</dl>
   <details><summary>Voorbereiding en nabespreking</summary>
     <p><strong>Voorbereiding</strong> {escape(lesson['preparation'])}</p>
     <p><strong>Nabespreking</strong> {escape(lesson['reflection'])}</p>
@@ -121,11 +122,12 @@ def material_card(record, sectors, sources):
     links = [f'<a href="{escape(source["url"])}">{escape(source.get("label") or "Open de bron")}</a>' for source in sources]
     return f"""<article data-material data-source-goal="{goal}">
   <h3>{title}</h3>
+  {duration_fact(record.get("sourceMinutes"))}
   <p data-directory-activity>{escape(record.get("description", ""))}</p>
   <dl {filter_attributes(record)}><div><dt>Maker</dt><dd>{maker}</dd></div>
     <div><dt>Sector</dt><dd data-directory-sectors="{escape(' '.join(sectors))}">{escape(', '.join(sectors))}</dd></div>
     <div><dt>Vakgebied</dt><dd data-directory-subject>{subjects}</dd></div>
-    <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div>{duration_fact(record.get("sourceMinutes"))}</dl>
+    <div><dt>Materiaaltaal</dt><dd>{languages}</dd></div></dl>
   {practical_note}
   <p>{' · '.join(links)}</p>
   <a class="directory-card-link" href="../aanbod/{record_id}/">Bekijk de leskaart<span class="directory-sr"> bij {title}</span></a>

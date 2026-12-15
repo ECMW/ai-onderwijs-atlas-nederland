@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Ik heb een kwartier. Welke opdracht past bij mijn vak?
+
+Een docent verpleegkunde wil studenten in het mbo een ingesproken rapportage laten controleren. Op de startpagina leidde de ingang voor lesvoorbereiding naar een brede lijst. In de browser bleek ook dat ‘bij Engels factchecken binnen 55 minuten’ voor het vo geen les opleverde in de lesgids. De vrije zoekterm werd als een verplicht leerdoel doorgegeven. Een vraag over presenteren bij Nederlands in het mbo verloor de ingang naar de lesgids.
+
+**Keuze voor de lesgids.** Via ‘Les kiezen’ en ‘Korte opdrachten’ staan drie voorbeelden klaar. Het gaat om [een werkblad voor groep 7 en 8, met aanpassingen voor de brugklas](https://veiligonline.nl/lespakketten/echt-of-nep/#werkblad), [rapportages controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) of [inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) in het mbo en [cijfers controleren met Eurostat](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/) in hbo en wo. De tijd geldt per onderdeel. Bij ‘Echt of nep?’ duurt het werkblad 15 minuten binnen een les van 45 minuten. De tijd van de maker en de opdracht staan boven de overige kenmerken.
+
+Dit gebruikt de bestaande filters en tijden. Een voorbeeld verdwijnt zodra er voor een genoemde sector geen passende opdracht meer is. De vrije zoekvraag blijft apart van een zelf ingevuld leerdoel. Vanuit Hulp bij AI-vragen en de keuzegids over toetsing zijn er ook directe selecties. Voor toetsdeskundigen, schoolleiding, ICT en privacy blijven de bredere routes beschikbaar. Een tweede zoekformulier op de startpagina zou dubbel onderhoud geven.
+
+**Browserproef.** Voor en na vergeleken op 360 en 1280 pixels breed. Drie tikken vanaf de startpagina geven de twee zorgopdrachten van 8 en 9 minuten. Met 8 minuten blijft er één over, met 7 geen. Getest met toetsenbord, grotere letters, terugnavigatie en een gekopieerde selectie. Engels en Nederlands leveren nu elk een passende les op bij respectievelijk 55 en 60 minuten. Eén minuut minder sluit die les uit. Uitgelicht blijft in de gewone volgorde bij gebrek aan een sterker signaal voor 21 december.
+
+**Volgende proef.** Kan een docent zonder titel zelfstandig de opdracht kiezen en zien wat verdere voorbereiding vraagt? Test dit ook bij een ander vak voordat er meer voorbeelden bijkomen. De browserproef bewijst geen tijdwinst, gebruik of leerwinst.
+
 ## 15 december 2026 · Kan ik dit materiaal meteen gebruiken?
 
 Een leerkracht kent de titel van [Barefoot AI Explorers](https://www.barefootcomputing.org/resources/ai-explorers-level-1). In de titelindex stonden alleen de naam en de maker. Pas op de vaste pagina bleek dat het gratis Engelstalige materiaal voor het po registratie vereist. De gemelde onduidelijkheid was ook te zien bij onderzoek. Bij dertien oproepen ontbrak in de index de vermelding dat de aanvraagronde gesloten was. De opening van [Staff Exchanges 2027](https://rea.ec.europa.eu/funding-and-grants/horizon-europe-marie-sklodowska-curie-actions/msca-staff-exchanges_en) is apart verwerkt in [#372](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/372).

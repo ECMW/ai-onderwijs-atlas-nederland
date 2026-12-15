@@ -1861,7 +1861,8 @@
         ${cards}
         <p>Kies voor uw leerlijn een leerdoel uit het <a href="#item/unesco-ai-competency-framework-students">UNESCO-kader voor leerlingen</a>. Bepaal met het <a href="#item/unesco-ai-competency-framework-teachers">docentenkader</a> of <a href="#item/ai-go-in-actie">AI-GO in Actie voor mbo, hbo en wo</a> wat docenten zelf moeten kunnen om het oefenen te begeleiden.</p>
         <p>Vergelijkt uw team kaders? UNESCO IITE onderzocht 36 kaders voor leraren die op 10 april 2025 beschikbaar waren. Gebruik de vergelijking om na te gaan wie de vaardigheid onderwijst, waar deze terugkomt in het curriculum en welk werk laat zien dat iemand haar beheerst. De analyse beschrijft inhoud en invoering. Of leerlingen hierdoor meer leren, is niet onderzocht. <a href="https://iite.unesco.org/publications/analytical-report-teacher-ai-competency-frameworks/">Vergelijking en checklist van UNESCO IITE</a>.</p></section>
-      ${practiceCasesMarkup()}</article>`;
+      ${practiceCasesMarkup()}
+      <p class="guide-section"><a href="lesmateriaal/#selectie?gebruik=klas&amp;minuten=15&amp;toon=resultaten">Opdrachten voor de klas van maximaal 15 minuten</a></p></article>`;
     const headings = main.querySelectorAll('.guide-group h2');
     main.querySelectorAll('[data-guide-jump]').forEach(button => button.onclick = () => {
       const heading = headings[button.dataset.guideJump];
@@ -2930,7 +2931,7 @@
       <nav aria-label="Aanvraagstatus">${links.join('')}</nav><p><a href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Ik zoek een promotieplaats</a></p></section>`;
   }
   function lessonDirectoryLink(timed = null) {
-    const sectors = values('sector'), subjects = timed?.subjects || values('vak');
+    const sectors = timed?.sectors || values('sector'), subjects = timed?.subjects || values('vak');
     const params = new URLSearchParams();
     if (sectors.length) params.set('sector', sectors.join(','));
     if (subjects.length) params.set('vak', subjects.join(','));
@@ -2938,7 +2939,8 @@
     if (languages.length) params.set('language', languages.join(','));
     if (costs.length) params.set('cost', costs.join(','));
     if (timed) {
-      if (timed.goal) params.set('doel', timed.goal);
+      // Free text can describe an activity or a topic, not just a learning goal.
+      if (timed.query) params.set('q', timed.query);
       params.set('minuten', timed.minutes);
       return `<a class="btn timed-lesson" href="lesmateriaal/#selectie?${escapeHtml(params.toString())}">Zoek in de lesgids (max. ${timed.minutes} min)</a>`;
     }
@@ -2953,15 +2955,25 @@
     if (!match || /\d|\b(?:minimaal|minstens|precies|langer|meer|ten minste)\b/i.test(match[1])) return '';
     if (activeFilters(state).some(([key, selected]) => key === 'type'
       ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return '';
-    const topic = normalize(match[1]);
-    const name = [...subjectNames.keys()].filter(key => topic === key || topic.startsWith(key + ' '))
+    let topic = normalize(match[1]);
+    const sectors = [...values('sector')];
+    const suffix = topic.match(/ (?:in (?:het )?)?(po|vo|mbo|hbo|wo)$/);
+    if (suffix) {
+      const code = suffix[1].toUpperCase();
+      if (sectors.length && !sectors.includes(code)) return '';
+      if (!sectors.length) sectors.push(code);
+      topic = topic.slice(0, suffix.index);
+    }
+    const learners = topic.match(/^(?:studenten|leerlingen) /)?.[0] || '';
+    const task = topic.slice(learners.length);
+    const name = [...subjectNames.keys()].filter(key => task === key || task.startsWith(key + ' '))
       .sort((a, b) => b.length - a.length)[0];
     const subjects = values('vak');
     if (name && subjects.length && !subjects.includes(subjectNames.get(name))) return '';
     if (!subjects.length && !name) return '';
-    const goal = name ? topic.slice(name.length).trim() : topic;
-    if (goal.length > 160) return '';
-    return lessonDirectoryLink({subjects: name ? [subjectNames.get(name)] : subjects, goal, minutes:match[2]});
+    const query = name ? (learners + task.slice(name.length).trim()).trim() : topic;
+    if (query.length > 160) return '';
+    return lessonDirectoryLink({sectors, subjects: name ? [subjectNames.get(name)] : subjects, query, minutes:match[2]});
   }
   function practiceNavigation() {
     const context = { sector: state.sector, vak: state.vak, audience: state.audience, language: state.language };
@@ -3297,7 +3309,7 @@
       return primaryDifference || a.localeCompare(b, 'nl');
     });
     const results = resultsMarkup();
-    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a>${isHome ? ' <a class="agenda-home" href="#agenda">Agenda</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
+    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a class="lesson-home" href="lesmateriaal/">Les kiezen</a> <a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a>${isHome ? ' <a class="agenda-home" href="#agenda">Agenda</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
     bindSearchPage();
     const view = resultView();
     if (restoring || view.focusId) {

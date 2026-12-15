@@ -3107,6 +3107,7 @@ test('the practice guide connects each teaching stage to published material and 
   assert.match(questions.find(m => m[1] === 'thema/ai-en-toetsing/')[3], /Vergelijk drie bronnen/);
   assert.match(questions.find(m => m[1] === '#toetsafspraak?van=praktijkgids')[3], /Maak een toetsafspraak/);
   const ids = new Set(records.map(record => record.id));
+  assert.ok(main.innerHTML.includes('href="lesmateriaal/#selectie?gebruik=klas&amp;minuten=15&amp;toon=resultaten"'));
   const linkedIds = Array.from(main.innerHTML.matchAll(/href="#item\/([^"]+)"/g), match => match[1]);
   for (const id of linkedIds) assert.ok(ids.has(id), id);
   for (const id of ['digiduck-ai-lespakket-groep-7-8','stanford-craft-ai-ecosystemen','mbo-mediawijs-open-ai-leermaterialen','vu-ai-wijs-informatie-zoeken-beoordelen-2026']) {
@@ -3712,8 +3713,8 @@ test('a timed subject search links to the lesson guide without counting a result
   };
   const empty = search('Biologie dieren indelen binnen 45 minuten', {sector:'VO', language:'nl', type:'materials'});
   assert.match(empty, /0 resultaten voor/);
-  assert.match(empty, /href="lesmateriaal\/#selectie\?sector=VO&amp;vak=Biologie&amp;language=nl&amp;doel=dieren\+indelen&amp;minuten=45"/);
-  assert.match(search('dieren indelen 45 min', {vak:'Biologie'}), /vak=Biologie&amp;doel=dieren\+indelen&amp;minuten=45/);
+  assert.match(empty, /href="lesmateriaal\/#selectie\?sector=VO&amp;vak=Biologie&amp;language=nl&amp;q=dieren\+indelen&amp;minuten=45"/);
+  assert.match(search('dieren indelen 45 min', {vak:'Biologie'}), /vak=Biologie&amp;q=dieren\+indelen&amp;minuten=45/);
   for (const q of ['Biologie 0 minuten', 'Biologie 15-45 minuten', 'Biologie minimaal 45 minuten',
       'Biologie 45 minuten per week', 'Training 45 minuten', 'Biologie 4,5 minuten']) {
     assert.doesNotMatch(search(q), /timed-lesson/, q);
@@ -3721,6 +3722,26 @@ test('a timed subject search links to the lesson guide without counting a result
   for (const filters of [{vak:'Nederlands'}, {type:'Training'}, {organization:'Voorbeeld'}, {audience:'Docenten'}]) {
     assert.doesNotMatch(search('Biologie 45 minuten', filters), /timed-lesson/);
   }
+});
+
+test('lesson handoff keeps the free search separate from a chosen learning goal', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  for (const [q, sector, subject, term, time] of [
+    ['Hoe kan ik in het vo bij Engels factchecken binnen 55 minuten?', 'VO', 'Engels', 'factchecken', '55'],
+    ['Engels factchecken in het vo binnen 55 minuten', 'VO', 'Engels', 'factchecken', '55'],
+    ['Hoe kan ik studenten in het mbo bij Nederlands laten presenteren binnen 60 minuten?', 'MBO', 'Nederlands', 'studenten presenteren', '60'],
+    ['Nederlands presenteren mbo 60 minuten', 'MBO', 'Nederlands', 'presenteren', '60']
+  ]) {
+    api.setState(api.criteriaForQuery(q, {}));
+    const url = api.resultsMarkup().match(/class="btn timed-lesson" href="([^"]+)"/);
+    assert.ok(url, q);
+    const params = new URLSearchParams(url[1].split('?')[1].replaceAll('&amp;', '&'));
+    assert.deepEqual(Object.fromEntries(params), {sector, vak:subject, q:term, minuten:time});
+  }
+  api.setState({q:'Engels factchecken in het vo binnen 55 minuten', sector:'MBO'});
+  assert.doesNotMatch(api.resultsMarkup(), /timed-lesson/);
 });
 
 test('worksheet search can refine the subject with exercise text without matching an incidental detail alone', () => {

@@ -132,7 +132,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     ['ander-vak', 'VO', 'Aardrijkskunde', 'Voedselweb tekenen'], ['ander-doel', 'VO', 'Biologie', 'Planten herkennen'],
     ['kiemproef', 'VO', 'Biologie', 'Een eerlijke vergelijking bij kieming'], ['oefenvragen', '', 'Wiskunde', 'Procenten berekenen']
   ];
-  function open(href, timed = false) {
+  function open(href, timed = false, shortcut = '') {
     const location = new URL(href), document = new Element('document'), events = new EventTarget();
     const cards = cases.map(([id, sector]) => {
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
@@ -147,6 +147,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       .replace('$cost_options', '<option value="Gratis">Gratis</option><option value="Betaald">Betaald</option>')
       .replace('$sections', '<section aria-labelledby="vo">' + cards.slice(0, 4).join('') +
       '</section><section aria-labelledby="werkbladen">' + cards.slice(4).join('') + '</section>');
+    if (shortcut) document.querySelector('[data-quick-lessons] a').setAttribute('href', shortcut);
     const form = document.querySelector('[data-directory-filter]');
     document.createElement = name => new Element(name);
     const select = form.querySelector('[data-filter-sector]');
@@ -279,6 +280,15 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   selected.events.dispatchEvent(new Event('input'));
   assert.equal(selected.visible().length, 0);
   const conditions = base + '#selectie?sector=VO&vak=Biologie&doel=voedselweb+checken';
+  const shortcut = open(conditions + '&minuten=45&toon=resultaten', true);
+  assert.equal(shortcut.document.scrolledCard, 'doelles');
+  assert.equal(await shortcut.share(), conditions + '&minuten=45');
+  assert.equal(shortcut.document.querySelector('[data-quick-lessons]').hidden, true);
+  const biology = '#selectie?sector=VO&vak=Biologie&q=voedselweb&minuten=45&toon=resultaten';
+  const offered = href => !open(base, true, href).document.querySelector('[data-quick-lessons]').hidden;
+  assert.equal(offered(biology), true);
+  assert.equal(offered(biology.replace('45', '44')), false);
+  assert.equal(offered(biology.replace('VO', 'VO%2CHBO')), false);
   const short = open(conditions + '&minuten=44', true);
   assert.deepEqual(short.visible(), []);
   assert.match(short.form.querySelector('[role="status"]').textContent, /45 minuten/);
