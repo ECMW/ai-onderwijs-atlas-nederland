@@ -53855,5 +53855,387 @@
         }
       ]
     }
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "futurenl-de-computerkunstenaar",
+    "title": "De computerkunstenaar",
+    "providerName": "Stichting FutureNL",
+    "subtype": "Tekenles met lesbrief en docentenhandleiding",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Beeldende vorming",
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "groep 4",
+      "groep 5",
+      "middenbouw",
+      "tekenen",
+      "tekenopdracht",
+      "AI en kunst",
+      "kunstles",
+      "een poes tekenen",
+      "aanwijzingen geven",
+      "op papier",
+      "zonder AI-account",
+      "Digi-doener"
+    ],
+    "description": "Kan een computer een kunstenaar zijn? In groep 4 en 5 speelt een klasgenoot de computer. Die tekent een poes aan de hand van aanwijzingen en getekende details. De kinderen leggen de tekeningen naast elkaar en bespreken welke keuzes de tekenaar zelf maakte.",
+    "purpose": "Met een tekenopdracht onderzoeken hoeveel ruimte een instructie laat voor een eigen invulling.",
+    "availabilityText": "De les duurt 60 minuten. Leerlingen werken met papier en tekenspullen, zonder beeldgenerator. De leerkracht gebruikt de geprinte lesbrief en een digibord met internet. Dit is les vijf uit de reeks Digitale kunst.",
+    "notes": "FutureNL adviseert de volgorde van de reeks te volgen. Deze les heeft een eigen introductie en nabespreking.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de les en de filmpjes bij FutureNL",
+        "url": "https://www.lessonup.com/nl/lesson/r6MPyAcGYpAjMTJQw",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de docentenhandleiding (pdf)",
+        "url": "https://api.lessonup.com/v1/media/btam6PkBoJWw7df5R",
+        "sourceType": "official"
+      },
+      {
+        "label": "Print de lesbrief voor leerlingen (pdf)",
+        "url": "https://api.lessonup.com/v1/media/YhtcQZkcPnYfdrAyo",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 60,
+    "verificationNote": "De lespagina, handleiding en lesbrief bevestigen groep 4 en 5, de tekenopdracht en 60 minuten verdeeld over vier onderdelen. De filmpjes zijn niet afgespeeld. Vindplaats van de collectie Digi-doener is KlasCement 193195.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De lespagina, handleiding en lesbrief bevestigen groep 4 en 5, de tekenopdracht en 60 minuten verdeeld over vier onderdelen. De filmpjes zijn niet afgespeeld. Vindplaats van de collectie Digi-doener is KlasCement 193195."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "dwengo-beslissingsbomen-in-de-zorgsector",
+    "title": "AI in de Zorg – Beslissingsbomen in de zorgsector",
+    "providerName": "Dwengo",
+    "subtype": "Leerlingencursus met een oefening over logica",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Wiskunde",
+      "Informatica",
+      "Zorg en gezondheid"
+    ],
+    "keywords": [
+      "beslisboom",
+      "beslissingsboom",
+      "beslisbomen",
+      "beslissingsbomen",
+      "logische uitdrukking",
+      "logica",
+      "routes vergelijken",
+      "classificatie",
+      "algoritme uitleggen",
+      "AI in de zorg",
+      "op papier",
+      "zonder computer"
+    ],
+    "description": "Hoe kunnen verschillende routes door een beslisboom dezelfde uitkomst geven? Leerlingen markeren in een voorbeeld over griep de paden naar de middelste risicoklasse. Daarna schrijven ze de voorwaarden voor die uitkomst als één logische uitdrukking.",
+    "purpose": "Leren uitleggen hoe een beslisboom tot een indeling komt. Het gaat om een rekenvoorbeeld uit de zorg.",
+    "availabilityText": "Open oefening 4.3.1 op bladzijde 59 (pdf-pagina 60). Het uitgewerkte voorbeeld begint een bladzijde eerder. De opdracht kan op papier. Controleer bij het afdrukken de leesbaarheid van de gele vakken.",
+    "notes": "Nederlandstalige leerlingencursus voor de Vlaamse doorstroomfinaliteit. De auteurs zijn Natacha Gesquière, Tom Neutens en Francis wyffels. Het project bevat ook een aparte kaartenset over ethiek.",
+    "sourceUrls": [
+      {
+        "label": "Ga naar oefening 4.3.1 in de leerlingencursus (pdf, p. 60)",
+        "url": "https://www.dwengo.org/assets/files/care/AIindeZorg_doorstroom_eerstedruk.pdf#page=60",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Hoofdstuk 4 van de Dwengo-cursus uit 2023 gecontroleerd, met de uitleg op blz. 58, de opdracht en de bijbehorende figuur op blz. 59. De maker noemt de tweede graad secundair onderwijs als ingang. Afzonderlijke cursus naast de kaartenset uit hetzelfde project, gevonden via KlasCement 174777.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Hoofdstuk 4 van de Dwengo-cursus uit 2023 gecontroleerd, met de uitleg op blz. 58, de opdracht en de bijbehorende figuur op blz. 59. De maker noemt de tweede graad secundair onderwijs als ingang. Afzonderlijke cursus naast de kaartenset uit hetzelfde project, gevonden via KlasCement 174777."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "org-mbo-mediawijs"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Privacy en AVG"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "mbomediawijs-gezichtsherkenning-concert",
+    "title": "Gezichtsherkenning bij een concert",
+    "providerName": "Practoraat Mediawijsheid & Burgerschap",
+    "subtype": "Burgerschapsles met groepsopdracht voor mbo 2, 3 en 4",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Burgerschap",
+      "Nederlands",
+      "Communicatie"
+    ],
+    "keywords": [
+      "gezichtsherkenning",
+      "privacy",
+      "concert organiseren",
+      "evenementen organiseren",
+      "bezoekers",
+      "biometrie",
+      "biometrische gegevens",
+      "publiekscommunicatie",
+      "argumenteren",
+      "mbo niveau 2",
+      "mbo niveau 3",
+      "mbo niveau 4",
+      "Mbomediawijs"
+    ],
+    "description": "Hoe bespreek je privacy bij een concert? Een artiest wil gezichtsherkenning inzetten. Studenten zoeken als organisatoren een oplossing die ook rekening houdt met de bezoekers. Ze schrijven een bericht voor de artiest en een voor het publiek en beantwoorden een kritische vraag van klasgenoten.",
+    "purpose": "Botsende belangen afwegen en dezelfde keuze voor twee verschillende doelgroepen onderbouwen.",
+    "availabilityText": "De les duurt 60 minuten. De groepsopdracht van 35 minuten staat volledig op de pagina. De les gebruikt een apparaat per student, een video en een podcast. Bespreek het voorval uit 2018 als historische casus. De juridische toelichting kan verouderd zijn.",
+    "notes": "De docent kan voor de inleiding een fragment van de podcast kiezen. De introductie duurt 20 minuten en de terugblik 5 minuten.",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de concertopdracht bij Mbomediawijs",
+        "url": "https://mbomediawijs.nl/openleermaterialen/gezichtsherkenning/",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 60,
+    "publicationDate": "2019-12-04",
+    "verificationNote": "Bij Mbomediawijs zijn het niveau, de twee doelgroepen, de lesopbouw en de tijdverdeling gecontroleerd. De publicatie van 4 december 2019 is bijgewerkt op 11 november 2025. De verwijzingen zijn historisch en geven geen actuele juridische duiding. KlasCement 101989 beschrijft de collectie.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Bij Mbomediawijs zijn het niveau, de twee doelgroepen, de lesopbouw en de tijdverdeling gecontroleerd. De publicatie van 4 december 2019 is bijgewerkt op 11 november 2025. De verwijzingen zijn historisch en geven geen actuele juridische duiding. KlasCement 101989 beschrijft de collectie."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "futurenl-pabo-machine-en-deep-learning",
+    "title": "Digi-doener! Pabo – Machine en deep learning",
+    "providerName": "Stichting FutureNL",
+    "subtype": "Paboles met een verkeersdilemma en een didactische nabespreking",
+    "sectors": [
+      "HBO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica",
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "pabo",
+      "lerarenopleiding basisonderwijs",
+      "zelfrijdende auto",
+      "verkeersdilemma",
+      "algoritme bedenken",
+      "beslisboom",
+      "beslisregels",
+      "digitale didactiek",
+      "computational thinking",
+      "machine learning"
+    ],
+    "description": "Welke regel moet een zelfrijdende auto volgen als er plotseling iets op de weg ligt? Pabostudenten bedenken ieder een verkeersdilemma en schrijven in tweetallen een stappenplan voor de auto. Bij dia 21 herontwerpen ze een lesonderdeel voor hun eigen leerlingen en lichten ze hun keuze toe.",
+    "purpose": "Een keuze vertalen naar een algoritme en bespreken hoe je dit aan basisschoolleerlingen uitlegt. Gebruik de didactische opdrachten uit 2019 en bekijk de uitleg over de betrouwbaarheid van AI kritisch.",
+    "availabilityText": "Les voor het eerste en tweede jaar van de pabo. FutureNL vermeldt 100 minuten op LessonUp. De handleiding reserveert anderhalf tot twee uur. Voor de duo-opdracht heb je dia 16 en de lesbrief op pagina 2–3 nodig.",
+    "notes": "De docent gebruikt een digibord met internet en geluid. Studenten hebben een eigen apparaat nodig. Op pagina 4 van de lesbrief staat een extra tekenopdracht met een beslisboom.",
+    "sourceUrls": [
+      {
+        "label": "Open de les, handleiding en lesbrief bij FutureNL",
+        "url": "https://www.lessonup.com/nl/channel/futurenl/lesson/pGcm29PBammKB6H6f",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 100,
+    "verificationNote": "Bij FutureNL zijn de doelgroep, de dia’s met de verkeerssituaties en de instructie voor tweetallen gecontroleerd. Lesbrief p. 2–4 en handleiding p. 6–8 bevestigen de opdracht en het herontwerp. De 100 minuten op de lespagina vallen binnen de tijd uit de handleiding. De filmpjes zijn niet afgespeeld. Gevonden via de collectie Digi-doener op KlasCement 193195.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Bij FutureNL zijn de doelgroep, de dia’s met de verkeerssituaties en de instructie voor tweetallen gecontroleerd. Lesbrief p. 2–4 en handleiding p. 6–8 bevestigen de opdracht en het herontwerp. De 100 minuten op de lespagina vallen binnen de tijd uit de handleiding. De filmpjes zijn niet afgespeeld. Gevonden via de collectie Digi-doener op KlasCement 193195."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl",
+      "fr"
+    ],
+    "geographicScope": "Vlaanderen",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "uantwerpen-chatgpt-taalcoach-frans",
+    "title": "ChatGPT als taalcoach voor gevorderd Frans",
+    "providerName": "UAntwerpen",
+    "subtype": "Schrijfopdracht met twee Franse voorbeeldprompts",
+    "sectors": [
+      "WO"
+    ],
+    "subjects": [
+      "Frans",
+      "Taalvaardigheid",
+      "Communicatie"
+    ],
+    "keywords": [
+      "Universiteit Antwerpen",
+      "Franse taalvaardigheid",
+      "professionele communicatie",
+      "Franse tekst verbeteren",
+      "schrijfvaardigheid",
+      "feedback beoordelen",
+      "taalfouten",
+      "woordkeuze",
+      "grammatica",
+      "stijl",
+      "herschrijven",
+      "AI-feedback"
+    ],
+    "description": "Welke verbeteringen van ChatGPT maken je Franse tekst echt beter? Studenten vragen eerst feedback op grammatica en woordkeuze en daarna een stilistische herziening. Ze leveren de AI-reactie in met een overzicht van fouten, bruikbare correcties en hun eigen analyse.",
+    "purpose": "Beargumenteren welke taaladviezen bij een eigen Franse tekst passen en welke je naast je neerlegt.",
+    "availabilityText": "Dia 4 van de gratis presentatie Gebruik GenAI in master MPC bevat de opdracht en twee Franse voorbeeldprompts. Studenten hebben een eigen eerste tekstversie en toegang tot ChatGPT nodig.",
+    "notes": "De opdracht komt uit de gevorderde cursus Franse taalvaardigheid van het schakelprogramma professionele communicatie. De toelichting is in het Nederlands.",
+    "sourceUrls": [
+      {
+        "label": "Open de taalcoachopdracht op dia 4 bij Universiteit Antwerpen (pdf)",
+        "url": "https://medialibrary.uantwerpen.be/files/59028/715ad6e9-3506-4807-8547-465296355ab3.pdf#page=4",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De openbare presentatie van Universiteit Antwerpen is op dia 4 gecontroleerd. Het voorbeeld voor de gevorderde cursus in het schakelprogramma bevat twee correctierondes, voorbeeldprompts en een eigen analyse. Dit is een afzonderlijk voorbeeld van de universiteit.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De openbare presentatie van Universiteit Antwerpen is op dia 4 gecontroleerd. Het voorbeeld voor de gevorderde cursus in het schakelprogramma bevat twee correctierondes, voorbeeldprompts en een eigen analyse. Dit is een afzonderlijk voorbeeld van de universiteit."
+      }
+    ]
   }
 ]
