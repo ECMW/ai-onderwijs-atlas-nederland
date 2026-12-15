@@ -38,6 +38,7 @@
   const feedback = form.querySelector('[data-copy-feedback]');
   const fallback = form.querySelector('[data-copy-fallback]');
   const resultContext = directory.querySelector('[data-result-context]');
+  const otherLesson = directory.querySelector('.directory-other-lesson');
   const position = resultContext.querySelector('#lesson-position');
   const summary = form.querySelector('[data-directory-choices]');
   let markedHeading;
@@ -155,7 +156,7 @@
     }
     feedback.textContent = '';
     fallback.hidden = true;
-    const visible = new Set(), sections = new Set();
+    const visible = new Set(), sections = new Set(), shown = [];
     // A material can have several cards. Only count the matching versions and
     // keep the shortest known duration for each destination.
     const withoutDuration = new Map();
@@ -181,12 +182,14 @@
       }
       item.card.hidden = !matchesOtherFilters || (max !== null && (item.minutes === null || item.minutes > max));
       if (!item.card.hidden) {
+        shown.push(item);
         if (item.worksheet && !visible.has(item.id)) worksheetCount++;
         if (!item.worksheet) (item.material ? materials : lessons).add(item.id);
         visible.add(item.id);
         sections.add(item.section);
       }
     }
+    showOtherLesson(shown);
     for (const {section, link} of groups) {
       section.hidden = !sections.has(section);
       if (link) link.hidden = section.hidden;
@@ -277,6 +280,21 @@
     element.focus({preventScroll:true});
     start.scrollIntoView({block:'start', behavior:'instant'});
   }
+  function showOtherLesson(shown, item = shown[0]) {
+    if (!otherLesson) return; // A cached directory may predate the shortcut.
+    // One shortcut only when both cards have a distinct destination.
+    otherLesson.hidden = shown.length !== 2 || shown[0].id === shown[1].id;
+    if (otherLesson.hidden) {
+      otherLesson.onclick = null;
+      return;
+    }
+    const other = shown[0] === item ? shown[1] : shown[0];
+    otherLesson.querySelector('[data-other-direction]').textContent = other === shown[1] ? '↓' : '↑';
+    otherLesson.querySelector('[data-other-title]').textContent = other.card.querySelector('h3').textContent;
+    otherLesson.querySelector('[data-other-facts]').textContent = other.card.querySelector('.lesson-time').textContent;
+    otherLesson.onclick = () => focusResult(other);
+    item.card.querySelector('dl').after(otherLesson);
+  }
   function focusResult(item) {
     const heading = item.card.querySelector('h3');
     if (!selection().size) return focusHeading(heading);
@@ -290,6 +308,7 @@
       .filter(Boolean).join(' · ');
     item.card.prepend(resultContext);
     resultContext.hidden = false;
+    showOtherLesson(shown, item);
     markedHeading?.removeAttribute('aria-describedby');
     markedHeading = heading;
     heading.setAttribute('aria-describedby', 'lesson-position');

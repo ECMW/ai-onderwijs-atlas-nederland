@@ -141,7 +141,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const time = timed && id === 'doelles' ? '<data data-directory-minutes value="45"></data>' : '';
       return '<article data-id="' + id + '"' + (worksheet ? ' data-worksheet' : '') + '><span data-directory-sectors="' + sector +
         '" data-directory-language="' + (id === 'ander-doel' ? 'en' : 'nl') + '" data-directory-cost="' + (id === 'ander-vak' ? 'Betaald' : 'Gratis') + '"></span><h3></h3><dl><dt>Vakgebied</dt><dd data-directory-subject></dd><dt>Leerdoel</dt><dd data-directory-goal></dd></dl>' + pupil +
-        time + '<a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
+        '<strong class="lesson-time">' + time + '</strong><a class="directory-card-link" href="' + (worksheet ? '../#werkblad-' + id : '../aanbod/' + id + '/') + '"></a></article>';
     });
     document.innerHTML = template.replace('$sector_options', ['VO', 'MBO', 'HBO'].map(id => '<option value="' + id + '"></option>').join(''))
       .replace('$language_options', '<option value="nl">Nederlands</option><option value="en">Engels</option>')
@@ -162,6 +162,12 @@ test('a shared lesson directory selection reopens with the same sector, subject 
         child.parent = card;
         card.children.unshift(child);
         child.scrollIntoView = () => { document.scrolledCard = card.dataset.id; };
+      };
+      const facts = card.querySelector('dl');
+      facts.after = child => {
+        child.parent.children = child.parent.children.filter(item => item !== child);
+        child.parent = card;
+        card.children.splice(card.children.indexOf(facts) + 1, 0, child);
       };
       card.querySelector('[data-directory-subject]').textContent = cases[i][2];
       card.querySelector('[data-directory-goal]').textContent = cases[i][3];
@@ -265,6 +271,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const selected = open(base + '#selectie?sector=VO&vak=biologie');
   const route = selected.location.href + '&toon=resultaten';
   const list = open(route, false, '', {other:'preserved'});
+  assert.equal(list.document.querySelector('.directory-other-lesson').hidden, true);
   const directory = list.document.querySelector('main');
   const target = directory.querySelector('[data-id="ander-doel"] .directory-card-link');
   directory.onclick({target, ctrlKey:true});
@@ -303,6 +310,33 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     assert.equal(direct.document.scrolledCard, undefined);
     assert.deepEqual(direct.visible(), selected.visible());
   }
+  const pair = open(base + '#selectie?sector=VO&language=nl&cost=Gratis', true);
+  const pairUrl = pair.location.href;
+  for (const [id, title, facts] of [['doelles', 'Voedselweb', '45 minuten volgens de maker · Gratis'], ['kiemproef', 'Kiemproef', 'Gratis']]) {
+    const card = pair.document.querySelector('[data-id="' + id + '"]');
+    card.querySelector('h3').textContent = title;
+    card.querySelector('.lesson-time').textContent = facts;
+  }
+  const other = pair.document.querySelector('.directory-other-lesson');
+  assert.equal(other.hidden, false);
+  pair.form.querySelector('[data-go-lessons]').onclick();
+  assert.equal(other.querySelector('[data-other-title]').textContent, 'Kiemproef');
+  assert.equal(other.querySelector('[data-other-facts]').textContent, 'Gratis');
+  other.onclick();
+  assert.equal(pair.document.activeElement, pair.document.querySelector('[data-id="kiemproef"] h3'));
+  assert.match(pair.document.querySelector('#lesson-position').textContent, /2 van 2/);
+  assert.equal(other.querySelector('[data-other-title]').textContent, 'Voedselweb');
+  assert.equal(other.querySelector('[data-other-facts]').textContent, '45 minuten volgens de maker · Gratis');
+  assert.equal(pair.location.href, pairUrl);
+  assert.equal(await pair.share(), pairUrl);
+  other.onclick();
+  assert.equal(pair.document.scrolledCard, 'doelles');
+  pair.form.querySelector('[data-filter-minutes]').value = '45';
+  pair.events.dispatchEvent(new Event('input'));
+  assert.deepEqual(pair.visible(), ['doelles']);
+  pair.form.querySelector('[data-go-lessons]').onclick();
+  assert.equal(other.hidden, true);
+  assert.equal(other.onclick, null);
   const affordable = open(base + '#selectie?sector=VO&language=nl&cost=Gratis');
   assert.deepEqual(affordable.visible(), ['doelles','kiemproef']);
   assert.equal(await affordable.share(), affordable.location.href);

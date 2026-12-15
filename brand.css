@@ -623,7 +623,15 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
   min-height: 44px; padding: 0; border: 0; background: transparent;
   color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .16em; cursor: pointer;
 }
-@media print { .directory-result-context { display: none; } }
+.directory-other-lesson {
+  display: grid; gap: .15rem; width: 100%; max-width: 74ch; margin-block: .85rem;
+  padding: .55rem .75rem; border: 0; border-inline-start: .25rem solid var(--brand-olive);
+  background: #e9ede4; color: var(--brand-bluegray-deep); text-align: left;
+  font: inherit; font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer;
+}
+.directory-other-lesson strong { text-decoration: underline; text-underline-offset: .15em; }
+.directory-other-lesson:hover strong { text-decoration-thickness: .14em; }
+@media print { .directory-result-context, .directory-other-lesson { display: none; } }
 .lesson-directory [data-directory-filter] { margin: 1.2rem 0 .8rem; }
 .directory-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem 1rem; }
 .directory-fields + .directory-fields { margin-top: .7rem; }
