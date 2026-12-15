@@ -43,6 +43,10 @@ class Element {
     }
   }
   get innerHTML() { return this.html || ''; }
+  append(...nodes) {
+    for (const node of nodes) { node.parent = this; this.children.push(node); }
+  }
+  replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   matches(selector) {
     if (selector.includes(':checked') && !this.checked) return false;
     selector = selector.replace(/:checked/g, '');
@@ -125,6 +129,51 @@ test('a material keeps the guide selection on reload and leaves a clean address 
   assert.equal(open().hash, undefined);
 });
 
+async function checkLessonTitles(open, base) {
+  const url = base + '#selectie?sector=VO&vak=Biologie';
+  const page = open(url, true);
+  const dialog = page.document.querySelector('.lesson-titles');
+  const search = dialog.querySelector('input');
+  const rows = () => dialog.querySelectorAll('[data-title-list] button').filter(button => !button.hidden);
+  const trigger = page.form.querySelector('[data-show-titles]');
+  assert.equal(trigger.hidden, false);
+  for (const id of page.visible()) {
+    const card = page.document.querySelector('[data-id="' + id + '"]');
+    card.querySelector('h3').textContent = id;
+    card.querySelector('.lesson-time').textContent = id === 'doelles' ? '45 minuten volgens de maker · Gratis' : 'Gratis';
+  }
+  trigger.onclick();
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.querySelector('[data-title-search]').hidden, true);
+  assert.deepEqual(rows().map(button => button.querySelector('strong').textContent), page.visible());
+  assert.equal(rows()[0].querySelector('span').textContent, '45 minuten volgens de maker · Gratis');
+  assert.equal(rows()[2].querySelector('span').textContent, 'Duur onbekend · Gratis');
+  rows()[2].onclick();
+  assert.equal(dialog.open, false);
+  assert.equal(page.document.activeElement, page.document.querySelector('[data-id="kiemproef"] h3'));
+  assert.match(page.document.querySelector('#lesson-position').textContent, /3 van 3/);
+  assert.equal(page.location.href, url);
+  assert.equal(await page.share(), url);
+  page.document.querySelector('[data-result-context] [data-show-titles]').onclick();
+  assert.equal(rows()[2].getAttribute('aria-current'), 'true');
+  dialog.querySelector('[data-close-titles]').onclick();
+  assert.equal(dialog.open, false);
+  page.form.querySelector('[data-filter-minutes]').value = '45';
+  page.events.dispatchEvent(new Event('input'));
+  assert.equal(trigger.hidden, true);
+  page.reset();
+  trigger.onclick();
+  assert.equal(dialog.querySelector('[data-title-search]').hidden, false);
+  assert.equal(rows().length, page.visible().length);
+  search.value = 'KIEM';
+  search.oninput();
+  assert.equal(rows().length, 1);
+  assert.equal(page.visible().length, 6);
+  rows()[0].onclick();
+  assert.equal(page.location.href, base);
+  assert.equal(page.document.querySelector('[data-result-context]').hidden, false);
+}
+
 test('a shared lesson directory selection reopens with the same sector, subject and goal, and reset restores all lessons', async () => {
   const script = ['atlas-search.js', 'lesgids-filter.js'].map(name => fs.readFileSync(path.join(root, name), 'utf8')).join('\n');
   const template = fs.readFileSync(path.join(__dirname, '../scripts/lesson_directory.html'), 'utf8');
@@ -149,6 +198,9 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       .replace('$sections', '<section aria-labelledby="vo">' + cards.slice(0, 4).join('') +
       '</section><section aria-labelledby="werkbladen">' + cards.slice(4).join('') + '</section>');
     if (shortcut) document.querySelector('[data-quick-lessons] a').setAttribute('href', shortcut);
+    const dialog = document.querySelector('.lesson-titles');
+    dialog.showModal = () => { dialog.open = true; };
+    dialog.close = () => { dialog.open = false; };
     const form = document.querySelector('[data-directory-filter]');
     document.createElement = name => new Element(name);
     const select = form.querySelector('[data-filter-sector]');
@@ -202,6 +254,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  await checkLessonTitles(open, base);
   const subjectSearch = open(base + '#selectie?sector=VO&q=Biologie+voedselweb');
   assert.deepEqual(subjectSearch.visible(), ['doelles']);
   assert.deepEqual(open(await subjectSearch.share()).visible(), ['doelles']);
