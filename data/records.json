@@ -53311,5 +53311,79 @@
         "summary": "De auteursvermelding, doelgroep en publicatiedatum op edusources zijn naast de twee generieke pdf’s van versie 1 gelegd. Beslisboom, bijlage en aanwezigheid van invulvelden gecontroleerd."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Scriptiebegeleiders"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "cochrane-ai-selectie-literatuuronderzoek",
+    "title": "Right tool, right job: deciding when to not use an AI tool",
+    "providerName": "Cochrane",
+    "subtype": "AI bij een systematische literatuurreview",
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Onderwijsonderzoek"
+    ],
+    "keywords": [
+      "systematische review",
+      "systematic review",
+      "screening",
+      "artikelen selecteren",
+      "literatuuronderzoek",
+      "literatuurstudie",
+      "RAISE 3",
+      "CESAR",
+      "validatie",
+      "onderzoeksmethode"
+    ],
+    "description": "Hoeveel relevante artikelen kan een AI-tool bij de selectie missen? Cochrane laat zien hoe onderzoekers vooraf criteria vastleggen, de herkomst van de data en de validatie beoordelen en besluiten wanneer ze de selectie zelf blijven doen.",
+    "purpose": "Voor een systematische literatuurreview bepalen of de prestaties van een AI-tool voldoende zijn voor een specifieke onderzoekstaak.",
+    "availabilityText": "Het Engelstalige artikel is vrij te lezen. Onder Expectation 1 staan vijf beoordelingspunten en redenen om te stoppen. Expectation 2 laat zien hoe het project CESAR vooraf grenzen stelt aan fouten.",
+    "notes": "Het voorbeeld komt uit gezondheidsonderzoek. De grenswaarden gelden voor dat project. Stel voor een onderwijskundige review eigen eisen aan de selectie van studies.",
+    "sourceUrls": [
+      {
+        "label": "Lees de afwegingen en het voorbeeld bij Cochrane",
+        "url": "https://www.cochrane.org/about-us/news/right-tool-right-job-deciding-when-not-use-ai-tool",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": "2026-06-15",
+    "verificationNote": "Het artikel van Ella Flemyng van 15 juni 2026 is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Het artikel van Ella Flemyng van 15 juni 2026 is gecontroleerd op de vijf vragen uit RAISE 3, de redenen om af te zien van gebruik en de projectspecifieke criteria voor CESAR."
+      }
+    ]
   }
 ]
