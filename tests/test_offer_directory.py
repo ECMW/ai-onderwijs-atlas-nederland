@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from offer_directory import BASE_URL, generate_offer_directory, offer_content, read_public_projection
+from offer_directory import BASE_URL, directory_content, generate_offer_directory, offer_content, read_public_projection
 from lesson_directory import generate_lesson_directory
 from material_alternatives import classroom_alternatives
 
@@ -65,6 +65,59 @@ class Page(HTMLParser):
 
 
 class OfferDirectoryTests(unittest.TestCase):
+    def test_title_index_separates_cost_access_and_source_language(self):
+        lesson = {"id": "les", "title": "Les <A>", "providerName": "A & B",
+                  "offerCategory": "materials", "legacyType": "Handreiking",
+                  "language": ["en"], "sectors": ["PO"], "accessType": "registration_required",
+                  "costType": "free", "sourceMinutes": 45}
+        index = directory_content([lesson])
+        self.assertIn('href="les/">Les &lt;A&gt;</a>', index)
+        self.assertIn("A &amp; B", index)
+        self.assertIn("PO · Engels · 45 min", index)
+        self.assertIn("Gratis · Registratie nodig", index)
+        self.assertIn("Hoe kiest de Atlas het aanbod?", index)
+        self.assertIn('href="../#bijdragen"', index)
+        paid = directory_content([dict(lesson, accessType="public", costType="paid")])
+        self.assertIn("Betaald", paid)
+        self.assertNotIn("Gratis", paid)
+        self.assertNotIn("Commercieel aanbod", paid)
+        unknown = directory_content([dict(lesson, accessType="restricted", costType="unknown")])
+        self.assertIn("Kosten onbekend · Beperkte toegang", unknown)
+        self.assertNotIn("Gratis", unknown)
+        commercial = dict(lesson, commercialStatus="commercial", subtype="Casus <zorg>")
+        self.assertNotIn("Commercieel aanbod", directory_content([commercial]))
+        commercial["commercialEvidence"] = {"url": "https://example.org/les", "checkedOn": "2025-01-02",
+                                            "note": "Commercieel aanbod met een gratis les."}
+        index = directory_content([commercial])
+        self.assertIn("Casus &lt;zorg&gt;", index)
+        self.assertIn("Gratis · Registratie nodig · Commercieel aanbod", index)
+
+    def test_title_index_distinguishes_deadlines_and_past_training(self):
+        call = {"id": "ronde", "title": "Ronde", "legacyType": "Call", "status": "closed_call",
+                "applicationDeadline": "2026-11-24", "costType": "unknown"}
+        closed = directory_content([call])
+        self.assertIn("Aanvraag gesloten", closed)
+        self.assertNotIn("Kosten onbekend", closed)
+        self.assertIn("Aangekondigd", directory_content([dict(call, status="planned", applicationDeadline="2099-12-01")]))
+        current = directory_content([dict(call, status="open_call", applicationDeadline="2099-12-01")])
+        self.assertIn("1 december 2099", current)
+        self.assertNotIn("Aanvraag gesloten", current)
+        self.assertIn("Gearchiveerd", directory_content([dict(call, status="archived")]))
+        past = directory_content([{"title": "Training", "id": "les", "legacyType": "Training",
+                                   "status": "available", "endDate": "2020-05-01"}])
+        self.assertIn("Afgelopen", past)
+
+    def test_source_date_is_placed_with_the_links_once(self):
+        lesson = {"id": "les", "title": "Les", "providerName": "Maker", "lastVerified": "2026-12-10",
+                  "sourceUrls": [{"url": "https://example.org/les", "sourceType": "official"}]}
+        page, _ = offer_content(lesson, "Beschrijving")
+        sources = page.split("<h2>Officiële bronnen</h2>")[1].split("</section>")[0]
+        self.assertIn("Bron gecontroleerd op", sources)
+        self.assertEqual(page.count("10 december 2026"), 1)
+        self.assertIn('href="../#selectie"', sources)
+        page, _ = offer_content(dict(lesson, lastVerified="ongeldig"), "Beschrijving")
+        self.assertNotIn("Bron gecontroleerd op", page)
+
     def test_book_identity_remains_readable_on_its_permanent_page(self):
         book = {"id": "boek", "title": "Boek", "recordType": "book", "providerName": "Uitgever",
                 "authors": ["A & B"], "isbn": "9789001053420", "publicationYear": 2024,

@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree
 
 from catalogue_feed import CATALOGUE_URL, FUNDING_TYPES, official_sources, record_description, write_catalogue_feed
+from contribution_quality import commercial_field_errors
 from lesson_directory import COST_LABELS, LANGUAGES, SECTOR_GUIDES, guide_materials
 from public_assets import versioned_html
 from validate_data import valid_lesson_start
@@ -42,6 +43,51 @@ def title_key(title):
     return "".join(char for char in normalized if not unicodedata.combining(char))
 
 
+def past_training(record):
+    end = record.get("endDate") or ""
+    return ((record.get("recordType") == "training" or record.get("legacyType") == "Training")
+            and bool(date_markup(end)) and end < datetime.now(timezone.utc).date().isoformat())
+
+
+def language_label(record):
+    return ", ".join(LANGUAGES.get(code, code) for code in record.get("language") or [])
+
+
+def directory_facts(record):
+    kind = record.get("legacyType") or ""
+    status = record.get("status")
+    material = record.get("offerCategory") == "materials"
+    label = "Oproep" if kind == "Call" else kind
+    if material and kind in {"Handreiking", "Product"}:
+        label = record.get("subtype") or kind
+    labels = [escape(label)]
+    if kind in FUNDING_TYPES:
+        # A published deadline does not guarantee that applications are still accepted.
+        if status == "open_call":
+            deadline = date_markup(record.get("applicationDeadline") or record.get("fundingDeadline"))
+            labels.append(f"Deadline {deadline}" if deadline else "Controleer de openstelling")
+        elif status == "planned":
+            labels.append("Aangekondigd")
+    elif kind != "Organisatie":
+        labels.extend([escape(", ".join(record.get("sectors") or [])), escape(language_label(record))])
+        minutes = record.get("sourceMinutes")
+        if material and isinstance(minutes, int) and minutes > 0:
+            labels.append(f"{minutes} min")
+        labels.append(COST_LABELS.get(record.get("costType"), "Kosten onbekend"))
+        access = record.get("accessType")
+        if access != "public" and not (access == "paid" and record.get("costType") == "paid"):
+            labels.append(ACCESS_LABELS.get(access, "Toegang niet vastgesteld"))
+    if record.get("commercialStatus") == "commercial" and not commercial_field_errors(record):
+        labels.append("Commercieel aanbod")
+    state = {"closed_call": "Aanvraag gesloten", "archived": "Gearchiveerd",
+             "in_development": "In ontwikkeling", "pilot": "Pilot"}.get(status)
+    if past_training(record):
+        state = "Afgelopen"
+    if state and state != label:
+        labels.insert(1, f"<strong>{state}</strong>")
+    return " · ".join(label for label in labels if label)
+
+
 def directory_content(records):
     groups = defaultdict(list)
     for record in sorted(records, key=lambda row: (title_key(row["title"]), row["id"])):
@@ -57,14 +103,25 @@ def directory_content(records):
             title = escape(record["title"])
             provider = record.get("providerName")
             name = f' <span class="offer-provider">· {escape(provider)}</span>' if provider and provider != record["title"] else ""
-            items.append(f'<li><a href="{record["id"]}/">{title}</a>{name}</li>')
-        sections.append(f'<section><h2 id="{anchor}">{letter}</h2><ul>{"".join(items)}</ul></section>')
+            items.append(f'<li><div><a href="{record["id"]}/">{title}</a>{name}</div>'
+                         f'<div class="offer-summary">{directory_facts(record)}</div></li>')
+        sections.append(f'<section><h2 id="{anchor}">{letter}</h2><ul class="offer-index" role="list">{"".join(items)}</ul></section>')
     return f"""<header><h1>Aanbod van A tot Z</h1>
-      <p>Blader door {len(records)} vermeldingen over AI in het onderwijs. Open een titel voor de beschrijving, doelgroep en officiële bron.</p>
-      <nav aria-label="Meer zoekmogelijkheden"><a href="../#zoeken">Zoek op taak, sector of vak</a><a href="../lesmateriaal/">Lesmateriaal per onderwijssector</a><a href="index.json">Catalogus als JSON</a></nav>
+      <p>Kent u de titel? Kies een beginletter. Met de filters zoekt u in {len(records)} vermeldingen op sector, doelgroep en kosten.</p>
+      <nav aria-label="Meer zoekmogelijkheden"><a href="../#zoeken">Zoek met filters</a><a href="../lesmateriaal/">Kies een les</a><a href="../#praktijkgids">Hulp bij AI-vragen</a></nav>
+      <details class="offer-method"><summary>Hoe kiest de Atlas het aanbod?</summary>
+        <div id="selectie">
+          <p>E.C.M. Willems beheert de AI &amp; Onderwijs Atlas Nederland. De Atlas verzamelt bronnen over AI die bruikbaar zijn in het onderwijs of bij onderwijsonderzoek. Elke vermelding verwijst naar de oorspronkelijke aanbieder.</p>
+          <p><strong>Voor de les</strong> tellen het leerdoel, de doelgroep en wat er nodig is om de opdracht uit te voeren. Leerlingen kunnen bijvoorbeeld leren hoe AI beelden maakt. In een zorgopleiding beoordelen studenten of de activiteiten die AI voorstelt bij hun cliënten passen.</p>
+          <p><strong>Voor onderzoek</strong> neemt de Atlas ook bredere methoden en oproepen op. Zo kan een regeling voor internationale samenwerking ruimte bieden aan onderzoek naar AI in de klas. Bekijk bij elke oproep wie mag aanvragen.</p>
+          <p><strong>De controledatum</strong> bij de bron geeft aan wanneer de informatie is nagekeken. Een vermelding is geen keurmerk. Ook een commerciële aanbieder kan gratis materiaal delen. Soms is registratie nodig.</p>
+          <a href="../#bijdragen">Materiaal voorstellen of een fout melden</a>
+        </div>
+      </details>
     </header>
     <nav class="offer-letters" aria-label="Ga naar een beginletter">{"".join(jumps)}</nav>
-    {"".join(sections)}"""
+    {"".join(sections)}
+    <p><a href="index.json">Catalogus als JSON</a></p>"""
 
 
 def date_markup(value):
@@ -105,7 +162,7 @@ def availability_notice(record):
         return ""
     end = record.get("endDate") or ""
     last = date_markup(end)
-    if last and end < datetime.now(timezone.utc).date().isoformat():
+    if past_training(record):
         label = f"Afgelopen op {last}"
     elif record.get("status") == "archived":
         label = "Deze scholing is gearchiveerd."
@@ -151,12 +208,10 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
     if not funding:
         rows.extend([("Toegang", ACCESS_LABELS.get(record.get("accessType"), "Toegang niet vastgesteld")),
                      ("Kosten", COST_LABELS.get(record.get("costType"), "Kosten onbekend"))])
-    languages = [LANGUAGES.get(code, code) for code in record.get("language") or []]
-    rows.append(("Taal", ", ".join(languages)))
+    rows.append(("Taal", language_label(record)))
     facts = [f"<div><dt>{label}</dt><dd>{escape(value)}</dd></div>" for label, value in rows if value]
     verified = date_markup(record.get("lastVerified"))
-    if verified:
-        facts.append(f'<div><dt>Bron gecontroleerd op</dt><dd>{verified}</dd></div>')
+    checked = f"Bron gecontroleerd op {verified}. " if verified else ""
     material = record.get("offerCategory") == "materials"
     marker = " data-material-source" if material else ""
     links = "".join(f'<li><a href="{escape(s["url"])}"{marker}>{escape(s.get("label") or record["providerName"])}</a></li>' for s in sources)
@@ -204,7 +259,8 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
     training_facts = escape(training.get("participation", ""))
     dates = ", ".join(date_markup(day) for day in training.get("startDates", []))
     training_dates = f"<p>Gepubliceerde startdata: {dates}</p>" if dates else ""
-    sources_section = f"<section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul></section>"
+    sources_section = (f"<section><h2>Officiële bronnen</h2>{funding_note}<ul>{links}</ul>"
+                       f'<p class="offer-check">{checked}<a href="../#selectie">Hoe kiest de Atlas het aanbod?</a></p></section>')
     comparison = (f'<p><a href="../../{ASSESSMENT_PATH}">Vergelijk bronnen over AI en toetsing in de keuzegids</a></p>'
                   if in_assessment_guide else "")
     show_training_source = bool(training) and record.get("status") == "available" and len(sources) == 1

@@ -5,6 +5,23 @@
 .offer-directory section > ul { padding-inline-start: 1.3rem; }
 .offer-directory section > ul li { padding-block: .28rem; }
 .offer-directory .offer-provider { color: var(--muted); }
+.offer-directory .offer-method summary { color: var(--brand-bluegray-deep); }
+.offer-method #selectie { scroll-margin-block-start: 9rem; }
+.offer-method[open] { padding-bottom: .65rem; }
+.offer-directory .offer-index { list-style: none; padding: 0; margin: 0; }
+.offer-directory .offer-index li { padding-block: .75rem; border-top: 1px solid var(--line); }
+.offer-index a { font-weight: 650; }
+.offer-summary, .offer-directory .offer-check { font-size: .94rem; }
+.offer-summary { margin-top: .2rem; }
+.offer-summary strong { color: var(--brand-bluegray-deep); }
+@media (min-width: 52rem) {
+  .offer-index li { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
+  .offer-summary { margin: 0; }
+}
+@media print {
+  .offer-directory .offer-index li { break-inside: avoid; }
+  .offer-directory .offer-check a { display: none; }
+}
 .material-share { max-width: 40rem; }
 .material-share > div { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin-block: .7rem; }
 .material-share label { display: grid; flex: 1 1 13rem; min-width: 0; gap: .25rem; }
