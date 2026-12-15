@@ -37,6 +37,10 @@
   const catalogSearch = form.querySelector('[data-catalog-search]');
   const feedback = form.querySelector('[data-copy-feedback]');
   const fallback = form.querySelector('[data-copy-fallback]');
+  const resultContext = directory.querySelector('[data-result-context]');
+  const position = resultContext.querySelector('#lesson-position');
+  const summary = form.querySelector('[data-directory-choices]');
+  let markedHeading;
   const cards = [...directory.querySelectorAll('section article')].map(card => {
     const content = selector => normalize([...card.querySelectorAll(selector)].map(el => el.textContent).join(' '));
     const link = card.querySelector('.directory-card-link');
@@ -120,12 +124,13 @@
     selectionActions.hidden = reset.hidden && !advanced.open;
   }
   function update(save = false) {
+    resultContext.hidden = true;
+    markedHeading?.removeAttribute('aria-describedby');
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
     const goalGroups = lessonQueryGroups(normalize(goals.value), {goal:true});
     const chosen = field => field.value.split(',').filter(Boolean);
     const sectorChoices = chosen(sector), languages = chosen(language), costs = chosen(cost), users = chosen(use);
-    const summary = form.querySelector('[data-directory-choices]');
     summary.hidden = !languages.length && !costs.length && !users.length;
     summary.textContent = [sectorChoices.join(' of '), users.map(code => choiceLabels.get(use).get(code)).join(' of '), languages.map(code => choiceLabels.get(language).get(code)).join(' of '), costs.join(' of ')].filter(Boolean).join(' · ');
     const invalid = !duration.validity.valid;
@@ -143,7 +148,11 @@
     share.disabled = invalid || Boolean(invalidChoices.size);
     showActions();
     const context = new URLSearchParams([['van', 'lesgids'], ...params]);
-    if (save) history.replaceState(history.state, '', location.pathname + location.search + selectionHash(params));
+    if (save) {
+      const state = {...history.state};
+      delete state.lessonReturn;
+      history.replaceState(state, '', location.pathname + location.search + selectionHash(params));
+    }
     feedback.textContent = '';
     fallback.hidden = true;
     const visible = new Set(), sections = new Set();
@@ -222,7 +231,18 @@
     jump.hidden = !visible.size;
     if (jumps) jumps.hidden = !visible.size;
   }
-  function readLocation() {
+  // Keep the originating card on this history entry only, never on a shared URL.
+  directory.onclick = event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || event.defaultPrevented ||
+        event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const card = link.closest('article');
+    const item = card && cards.find(entry => entry.card === card);
+    if (!item) return;
+    const lessonReturn = {id:item.id, group:item.group, hash:location.hash};
+    history.replaceState({...history.state, lessonReturn}, '');
+  };
+  function readLocation(event) {
     const raw = location.hash.startsWith('#selectie?') ? location.hash.slice('#selectie?'.length) : '';
     const params = new URLSearchParams(raw);
     for (const [key, field] of Object.entries(fields)) {
@@ -231,24 +251,62 @@
     }
     if (advancedFields.some(field => field.value.trim())) advanced.open = true;
     update();
+    const saved = history.state?.lessonReturn;
+    if (saved?.hash === location.hash) {
+      const item = cards.find(entry => !entry.card.hidden && entry.group === saved.group && entry.id === saved.id);
+      if (item) {
+        // pageshow also fires for cached pages. Wait out native scroll restoration.
+        if (event) requestAnimationFrame(() => {
+          if (location.hash === saved.hash && !item.card.hidden) focusResult(item);
+        });
+        return;
+      }
+    }
     if (params.getAll('groep').length === 1 && params.getAll('kaart').length === 1) {
       const slug = params.get('kaart');
       const target = cards.find(item => !item.card.hidden && item.group === params.get('groep') &&
         item.id === (item.worksheet ? '../#' + slug : '../aanbod/' + slug + '/'));
-      if (target) focusHeading(target.card.querySelector('h3'));
+      if (target) focusResult(target);
     } else if (params.get('toon') === 'resultaten' && selection().size) {
       if (quick) quick.open = false;
       goToResults();
     }
   }
-  function focusHeading(element) {
+  function focusHeading(element, start = element) {
     element.setAttribute('tabindex', '-1');
     element.focus({preventScroll:true});
-    element.scrollIntoView({block:'start', behavior:'instant'});
+    start.scrollIntoView({block:'start', behavior:'instant'});
   }
+  function focusResult(item) {
+    const heading = item.card.querySelector('h3');
+    if (!selection().size) return focusHeading(heading);
+    const shown = cards.filter(entry => !entry.card.hidden);
+    const total = new Set(shown.map(entry => entry.id)).size;
+    // Repeated destinations in different sections have no unique list position.
+    const label = total === 1 ? '1 resultaat' : total !== shown.length ? total + ' resultaten'
+      : 'Resultaat ' + (shown.indexOf(item) + 1) + ' van ' + total;
+    const time = duration.value ? 'max. ' + duration.value + ' min' : '';
+    position.textContent = [label, summary.textContent, subjects.value, query?.value, goals.value, activities.value, time]
+      .filter(Boolean).join(' · ');
+    item.card.prepend(resultContext);
+    resultContext.hidden = false;
+    markedHeading?.removeAttribute('aria-describedby');
+    markedHeading = heading;
+    heading.setAttribute('aria-describedby', 'lesson-position');
+    focusHeading(heading, resultContext);
+    // At high zoom or with long filters, give the focused heading priority.
+    const rect = heading.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight) {
+      heading.scrollIntoView({block:rect.height >= window.innerHeight ? 'start' : 'nearest', behavior:'instant'});
+    }
+  }
+  resultContext.querySelector('button').onclick = () => {
+    sector.focus({preventScroll:true});
+    form.scrollIntoView({block:'start', behavior:'instant'});
+  };
   function goToResults() {
     const card = cards.find(item => !item.card.hidden);
-    if (card) focusHeading(card.card.querySelector('h3'));
+    if (card) focusResult(card);
   }
   jump.onclick = goToResults;
   extendDuration.onclick = () => {

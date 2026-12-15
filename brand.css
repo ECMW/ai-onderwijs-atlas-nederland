@@ -596,10 +596,10 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory h1 { font-size: clamp(2rem,5vw,3.25rem); line-height: 1.12; margin: 0 0 .65rem; }
 .lesson-directory h2 { scroll-margin-top: 6rem; margin: 1.8rem 0 .65rem; }
 .lesson-directory h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
-.lesson-directory h3[tabindex="-1"] { scroll-margin-top: 6rem; }
+.lesson-directory :is(h3[tabindex="-1"], [data-result-context], [data-directory-filter]) { scroll-margin-top: 6rem; }
 @media (max-width: 560px), (max-height: 480px) {
   body:has(.lesson-directory) .directory-header { position: static; }
-  .lesson-directory :is(h2, h3[tabindex="-1"]) { scroll-margin-top: 1.5rem; }
+  .lesson-directory :is(h2, h3[tabindex="-1"], [data-result-context], [data-directory-filter]) { scroll-margin-top: 1.5rem; }
 }
 .lesson-directory p { max-width: 74ch; margin: .65rem 0; }
 .lesson-directory nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
@@ -612,6 +612,18 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory summary { width: fit-content; padding: .5rem 0; min-height: 44px; font-weight: 650; cursor: pointer; }
 .lesson-directory dd { margin: 0; }
 .lesson-directory [hidden] { display: none !important; }
+.directory-result-context {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; margin-bottom: .85rem;
+  padding: .5rem .75rem; background: var(--brand-mist); color: var(--brand-bluegray-deep);
+  font-size: .92rem; font-weight: 600;
+}
+.directory-result-context span { flex: 1 1 17rem; min-width: 0; }
+.lesson-directory h3[tabindex="-1"] { margin-bottom: .4rem; scroll-margin-bottom: .6rem; }
+.directory-result-context button {
+  min-height: 44px; padding: 0; border: 0; background: transparent;
+  color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .16em; cursor: pointer;
+}
+@media print { .directory-result-context { display: none; } }
 .lesson-directory [data-directory-filter] { margin: 1.2rem 0 .8rem; }
 .directory-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem 1rem; }
 .directory-fields + .directory-fields { margin-top: .7rem; }
