@@ -52572,5 +52572,85 @@
       }
     ],
     "offerCategory": "materials"
+  },
+  {
+    "id": "integraal-kwaliteitskader-ai-en-examinering-mbo",
+    "title": "Integraal kwaliteitskader AI & examinering mbo",
+    "providerName": "Kernteam AI & examinering mbo",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Kwaliteitskader met routekaart",
+    "offerCategory": "knowledge",
+    "organizationIds": [],
+    "description": "Wie maakt met een leerbedrijf afspraken over AI bij een praktijkexamen? Het samenwerkingsmodel laat zien wie binnen de mbo-instelling welke taak heeft. Het overzicht van externe partijen beschrijft onder meer de rol van leerbedrijven en leveranciers van AI-tools. Met de routekaart vergelijkt het team in vijf stappen de eigen taakverdeling met het model.",
+    "purpose": "Nagaan waar taken rond AI en examinering dubbel zijn belegd of blijven liggen. Afspreken wie contact houdt met externe partijen en jaarlijks samen beoordelen of de afspraken werken.",
+    "audiences": [
+      "Examencommissies",
+      "Examinatoren",
+      "Onderwijsteams",
+      "Kwaliteitsmedewerkers",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Beleid en governance"
+    ],
+    "status": "available",
+    "availabilityText": "De Nederlandstalige pdf is zonder account te openen. Op pagina 2 staan de interne rollen, op pagina 3 de externe partijen en op pagina 4 de routekaart. Het kader geeft richting en laat ruimte voor eigen afspraken.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open het kwaliteitskader en de routekaart (pdf, 4 pagina’s)",
+        "url": "https://community-data-ai.npuls.nl/attachment/entity/a925f675-8cb3-46be-a812-0d84c2578a35",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de opbrengsten van de landelijke werkbijeenkomst bij Npuls",
+        "url": "https://community-data-ai.npuls.nl/groups/view/781f4910-87c0-4030-a1d7-c477ebf6ea34/toetsing-en-examinering/blog/view/8f5a9352-c366-499a-95ad-922af5b7194f/goodiebag-landelijke-werkbijeenkomst-ai-en-toetsing-examinering-in-het-mbo-2026",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "visie-op-toetsing-examinering-en-ai-en-handreikingen"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI en examinering",
+      "kunstmatige intelligentie",
+      "examencommissie",
+      "praktijkexamen",
+      "beroepspraktijkvorming",
+      "bpv",
+      "leerbedrijf",
+      "kwaliteitszorg",
+      "samenwerkingsmodel",
+      "stakeholdermodel",
+      "routekaart",
+      "PDCA",
+      "examenleveranciers",
+      "Npuls"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De vier pagina’s van het kader en de toelichting bij de landelijke werkbijeenkomst van 20 november 2026 zijn gecontroleerd. De datum van de bijeenkomst en de datum in de bestandsnaam geven geen uitsluitsel over de eerste publicatiedag van het kader.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Het kwaliteitskader, de twee overzichten en de routekaart gecontroleerd in de openbare pdf van het kernteam op de Npuls-community."
+      }
+    ]
   }
 ]
