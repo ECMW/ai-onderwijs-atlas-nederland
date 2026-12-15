@@ -52305,5 +52305,179 @@
         "summary": "De invulbare tabellen op pagina 8 en 9 van het formulier zijn gecontroleerd op steekproefsamenstelling, uitval en uitblijvende reacties. Een publicatiedatum is niet vastgesteld."
       }
     ]
+  },
+  {
+    "id": "neth-er-eu-ai-policy-tef-webinar-2026",
+    "title": "EU AI Policy Update – Focus on Testing and Experimentation Facilities",
+    "providerName": "Neth-ER, UMCNL, Vereniging Hogescholen en KNAW",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online beleidswebinar",
+    "organizationIds": [],
+    "description": "Het Europese AI Office geeft een beleidsupdate over onder meer de AI-verordening, het AI Continent Action Plan en de Apply AI Strategy. Daarna bespreekt de spreker hoe Testing and Experimentation Facilities AI-oplossingen in praktijksituaties testen en waar deze faciliteiten aansluiten op hoger onderwijs en onderzoek.",
+    "purpose": "Bepalen welke Europese AI-testfaciliteit en beleidsontwikkeling relevant is voor een onderzoeks- of innovatieproject.",
+    "audiences": [
+      "Onderzoekers",
+      "Beleidsadviseurs",
+      "Informatiemanagers",
+      "Onderzoekscoördinatoren"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Data en infrastructuur",
+      "AI Act en wetgeving",
+      "Onderzoek"
+    ],
+    "status": "planned",
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-15",
+    "availabilityText": "Online op 15 december 2026 van 13.30 tot 14.30 uur CET. De openbare aankondiging verwijst naar een Microsoft Forms-inschrijving; een tarief en inschrijfdeadline zijn niet vermeld.",
+    "eligibility": "Voor professionals rond hoger onderwijs, universitair-medische centra en onderzoek die Europese AI-regels en testfaciliteiten willen verbinden aan hun werk. De organisator vermeldt geen formele deelnamebeperking.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "15 december 2026 · 13.30–14.30 uur CET · Online · Registratie vereist · Kosten en voertaal onbekend"
+    },
+    "publicationDate": "2026-11-24",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het webinar en open de inschrijving bij Neth-ER",
+        "url": "https://www.neth-er.nl/overige/register-now-webinar-eu-ai-policy-update-what-it-means-with-a-focus-on-testing-and-experimentation-facilities",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De aankondiging van Neth-ER bevestigt datum, tijdzone, programma, Europese spreker, organiserende partijen en de koppeling met hoger onderwijs en onderzoek. De gekoppelde Microsoft Forms-pagina was op 15 december bereikbaar en bevatte een verzendmogelijkheid; er is niets ingevuld of verstuurd. Kosten, deadline en voertaal zijn niet vermeld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Europa",
+    "accessType": "registration_required",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "unknown"
+    ],
+    "keywords": [
+      "Europees AI Office",
+      "AI Act",
+      "AI-verordening",
+      "Testing and Experimentation Facilities",
+      "TEF",
+      "AI Continent Action Plan",
+      "Apply AI Strategy",
+      "onderzoeksinfrastructuur",
+      "innovatie",
+      "Europees AI-beleid"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Datum, programma, doelgroepcontext en bereikbare inschrijfroute gecontroleerd bij Neth-ER; kosten, deadline en voertaal blijven onbekend."
+      }
+    ]
+  },
+  {
+    "id": "bt-leergang-ai-onderwijskwaliteit-vo-2027",
+    "title": "Tweedaagse leergang AI & onderwijskwaliteit voor VO (2027)",
+    "providerName": "B&T academie",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Tweedaagse leergang",
+    "organizationIds": [],
+    "description": "Kwaliteitsprofessionals onderzoeken waar AI een kwaliteitscyclus kan versterken of ondermijnen, hoe betrouwbaar AI-uitvoer is en welke rollen en verantwoordelijkheden veranderen. De tweede dag gaat over keuzes, borging, experimenteerruimte en de eigen positie in de organisatie.",
+    "purpose": "Vastleggen welke onderdelen van de kwaliteitscyclus menselijke oordeelsvorming, borging of gecontroleerde experimenteerruimte nodig hebben.",
+    "audiences": [
+      "Kwaliteitsmedewerkers",
+      "Schoolleiders",
+      "Beleidsadviseurs"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Professionalisering",
+      "Implementatie en adoptie"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-28",
+    "endDate": "2027-03-23",
+    "availabilityText": "De twee opleidingsdagen zijn op 28 januari en 23 maart 2027, beide van 09.30 tot 16.30 uur bij B&T aan de Krijn Taconiskade 418 in Amsterdam. Inschrijven geldt voor de volledige tweedaagse.",
+    "eligibility": "Voor iedereen die medeverantwoordelijk is voor onderwijskwaliteit in het voortgezet onderwijs en al enige basiskennis van onderwijskwaliteit heeft.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Inschrijven voor de volledige leergang · € 1.475 vrijgesteld van btw · Amsterdam · Nederlands",
+      "sessions": [
+        {
+          "date": "2027-01-28",
+          "label": "Eerste opleidingsdag · 09.30–16.30 uur · Amsterdam"
+        },
+        {
+          "date": "2027-03-23",
+          "label": "Tweede opleidingsdag · 09.30–16.30 uur · Amsterdam · Alleen als onderdeel van de leergang"
+        }
+      ],
+      "publicRegistration": {
+        "checkedOn": "2026-12-15",
+        "dates": [
+          "2027-01-28",
+          "2027-03-23"
+        ],
+        "validBefore": "2027-01-28"
+      }
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het programma en open het inschrijfformulier bij B&T",
+        "url": "https://www.vbent.org/academie/opleidingskalender/tweedaagse-leergang-ai-onderwijskwaliteit-voor-vo-2027/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële opleidingspagina bevestigt beide dagen, tijden, locatie, doelgroep, programma en prijs. Het gekoppelde formulier had op 15 december 2026 de titel van de editie 2027, verplichte deelnemer- en factuurvelden en een verzendknop. Er is niets ingevuld of verstuurd.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "commercial",
+    "commercialEvidence": {
+      "url": "https://www.vbent.org/academie/opleidingskalender/tweedaagse-leergang-ai-onderwijskwaliteit-voor-vo-2027/",
+      "checkedOn": "2026-12-15",
+      "note": "B&T vermeldt een prijs van € 1.475, vrijgesteld van btw, en publiceert een factuuradres in het inschrijfformulier."
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "onderwijskwaliteit",
+      "kwaliteitscyclus",
+      "oordeelsvorming",
+      "rollen en verantwoordelijkheden",
+      "AI-transitie",
+      "borging",
+      "schoolbeleid",
+      "kwaliteitsmedewerker",
+      "voortgezet onderwijs",
+      "leergang"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Programma, twee cursusdagen, prijs, doelgroep en openbaar inschrijfformulier gecontroleerd bij B&T."
+      }
+    ]
   }
 ]
