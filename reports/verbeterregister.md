@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Welke van twee opdrachten past in mijn les?
+
+**Browserproef.** Een mbo-docent zoekt in de lesgids op Verpleegkunde, rapporteren en maximaal 15 minuten. Op 360 × 800 pixels begon de tweede titel op 847 pixels van de bovenrand. Om [een rapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) en [zelf inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) te vergelijken moest de docent scrollen en de eerste lestijd onthouden. Op 1280 × 800 waren beide titels al zichtbaar.
+
+**Keuze.** Bij precies twee kaarten met verschillende bestemmingen toont één knop de andere titel, de bekende lestijd en de toegangsgegevens. De knop gebruikt de bestaande kaarttekst en verplaatst de focus naar de andere kop. Zo kunnen docenten in alle sectoren wisselen zonder opnieuw te filteren. Een tweede vergelijkpagina zou extra onderhoud vragen. Bij meer resultaten of herhaling van dezelfde les blijft de lijst ongewijzigd.
+
+**Controle.** Na drie tikken vanaf de startpagina waren beide titels en tijden (8 en 9 minuten) op dezelfde twee schermformaten te lezen. Ook terugwisselen, een gedeelde selectie, terug uit een leskaart, Tab, Enter, spatie, 200% tekstgrootte en afdrukweergave zijn getest. Bij een limiet van 8 of 7 minuten verdween de knop. Dezelfde opdracht in po en vo telt één keer. De uitgelichte lesgids, de vorige toetsafspraak en de voor 21 december gesimuleerde toolkeuze werkten op telefoon en desktop. Er was geen sterker actueel signaal voor een afwijkende editie.
+
+**Volgende proef.** Kan een docent na het wisselen zonder hulp de juiste bron openen? De knop voegt één tabstop toe. Als docenten de praktische informatie onder de knop aan de verkeerde les koppelen, verplaats de knop. Tijdwinst is nog niet gemeten.
+
 ## 15 december 2026 · Kan ik deze opdracht meteen gebruiken?
 
 **Browserproef.** Een mbo-docent vergelijkt [een spraakrapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) met [een verslag inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/). Bij het doorlopen met Tab gaf de browser twee keer ‘Praktische informatie’ door, zonder de naam of de duur van de opdracht. Bij [Barefoot AI Explorers](https://www.barefootcomputing.org/resources/ai-explorers-level-1) voor het po was pas na uitklappen te zien dat een gratis download registratie vraagt.
