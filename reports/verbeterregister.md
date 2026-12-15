@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Kan ik dit materiaal meteen gebruiken?
+
+Een leerkracht kent de titel van [Barefoot AI Explorers](https://www.barefootcomputing.org/resources/ai-explorers-level-1). In de titelindex stonden alleen de naam en de maker. Pas op de vaste pagina bleek dat het gratis Engelstalige materiaal voor het po registratie vereist. De gemelde onduidelijkheid was ook te zien bij onderzoek. Bij dertien oproepen ontbrak in de index de vermelding dat de aanvraagronde gesloten was. De opening van [Staff Exchanges 2027](https://rea.ec.europa.eu/funding-and-grants/horizon-europe-marie-sklodowska-curie-actions/msca-staff-exchanges_en) is apart verwerkt in [#372](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/372).
+
+De titelindex toont nu de soort bron en relevante voorwaarden uit dezelfde gegevens als de detailpagina. Een verstreken einddatum maakt ook een afgelopen scholing herkenbaar. De controledatum staat bij de bronlinks. Via ‘Hoe kiest de Atlas het aanbod?’ kunnen bezoekers de afweging lezen en een correctie of materiaal voorstellen. Voor zoeken op doelgroep, sector en kosten blijven de bestaande filters leidend. Dat voorkomt dubbel onderhoud. Extra keuzegidsen wachten op bewijs dat een concrete taak met de huidige hulp onbeantwoord blijft.
+
+Voor en na vergeleken op 390 en 1280 pixels met de twee MSCA-rondes van 2026, Barefoot, de keuzehulp voor handschriftherkenning, de zorgcasus en een afgelopen toetsworkshop. In de kandidaat zijn alle titels behouden. De route van startpagina via beginletter naar bron, selectiecriteria en feedback werkt met toetsenbord, ook zonder JavaScript op 320 pixels. Grotere tekst en afdruk zijn gecontroleerd. De gewone webverzoeken lukten via beide domeinnamen. De melding bij een externe lezer geeft geen aanleiding om de doorverwijzing, robots.txt of sitemap te veranderen.
+
+Op beide breedtes opnieuw via de uitlichting naar de picklijst en via de vorige editie naar een kopieerbare toetsafspraak gegaan. Voor 21 december blijven de keuze van een AI-tool en het besluitblad staan. De broncontrole en de materiaalronde leveren geen nieuw signaal voor een ander onderwerp. Teruggaan naar de lesgids lukt ook bij die wissel.
+
+De extra informatie maakt de lijst langer. Of bezoekers hierdoor sneller kiezen, is nog onbekend. Laat bij de volgende proef een docent zonder bekende titel een gratis les zonder registratie zoeken en controleer bij de maker of de opdracht echt bereikbaar is. Een bronklik bewijst geen gebruik in de klas.
+
 ## 15 december 2026 · Hoe bespreek ik privacy met een praatplaat?
 
 De Atlas herkende ‘privacy’ als thema, maar zocht daarna ook letterlijk op ‘bespreek’. Daardoor moest een ICT-coördinator eerst de suggestie ‘praatplaat’ kiezen. De [praatplaat van SURF](https://pec.surf.nl/praatplaat-ai-en-privacy/) stond al in de Atlas. Voor een gesprek met de functionaris gegevensbescherming is er een [aparte gesprekskaart](https://pec.surf.nl/fg-gesprekskaart-ai-algoritmen/). Ook de eerdere vraag over de Eurostat-oefening viel uit zodra de docent ‘in het hbo’ toevoegde. Dit zijn eigen browserproeven. Hoe vaak bezoekers hierop vastlopen is onbekend.
