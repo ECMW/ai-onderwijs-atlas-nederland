@@ -1,5 +1,19 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Past deze opdracht in een kwartier?
+
+Een mbo-docent zoekt een korte oefening over gespreksvoering in de zorg. Bij [AI Zorg Academy](https://aizorgacademy.nl/ai-in-de-praktijk/familiegesprek-voorbereiden/) duurt het familiegesprek voorbereiden 12 minuten. De zoekkaart liet de duur weg. Ook bij de eerdere proef met de werkvorm van ProDemos was de 50 minuten pas na doorklikken te zien. Op de telefoon brak de naam van de zorgopleider voortijdig af. Dit is in de browser vastgesteld. Of bezoekers daardoor afhaakten is onbekend.
+
+De kaart en de compacte lijst tonen de werkvorm en de door de maker opgegeven duur. Het werkblad van VeiligOnline kost 15 minuten binnen een les van 45. Een losse les krijgt alleen een tijd bij dezelfde bron. De verzamelingen van MBO Mediawijs en AI, slim bekeken nemen de tijd van één les niet over. Gratis materiaal kan voor de uitvoering een betaald hulpmiddel vereisen. Een vereiste aanmelding blijft zichtbaar, ook bij Experience AI.
+
+Een docent of student kan nu materialen van verschillende makers naast elkaar beoordelen. Deze aanpassing gebruikt bestaande gegevens, zonder extra filter of tweede registratie van tijden. De [vijf materialen in #363](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/363) en [de onderzoeksbron en aanvullende gebruiksaanwijzingen in #364](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/364) zijn afzonderlijk gecontroleerd. De weg naar toetsafspraken, privacy en de keuze van een AI-pilot blijft behouden. Een populariteitslijst is geparkeerd. Bereik alleen zegt te weinig over de bruikbaarheid voor een concrete les.
+
+De zoekroute is vóór en na vergeleken op 390 en 1280 pixels. Op de telefoon werd de kaart voor Goed inspreken 37 pixels hoger en bleef de hele naam leesbaar. Op desktop stonden de kenmerken naast elkaar. Op 320, 390, 920 en 1280 pixels zijn de zichtbare kenmerken van alle 240 materiaalkaarten gecontroleerd op afkapping. Bij 25 materialen staat een tijd. De toetsenbordroute, de lijst bij 200% tekstgrootte en de afdruk van de vaste pagina voor de checklist zijn beproefd. De primaire bestanden van de makers zijn apart bekeken.
+
+De startpagina van 7 december leidde naar de lesgids en de mbo-picklijst, de vorige editie naar een kopieerbare toetsafspraak. Voor 21 december is de keuzehulp voor spraak naar tekst met het besluitblad en de terugweg naar de lesgids beproefd. De openbare berichten leverden concrete lessen op. Ze geven onvoldoende aanwijzing voor een andere keuze op 21 december.
+
+Volgende proef is of een docent zonder naam van de maker een opdracht voor een kwartier kan selecteren, bij de bron uitkomt en herkent welk deel van de les die tijd beslaat. Een bronklik laat open of de opdracht bruikbaar was en wat de leerlingen leerden.
+
 ## 15 december 2026 · Kom ik van mijn vraag tot een bruikbare uitkomst?
 
 Bij de vervolgproef van [Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids) zijn alle twaalf keuzes doorlopen. Op 390 pixels kwam de subsidievraag midden in een kaart uit. Aanvragers en deadline waren afgekapt. De filter Open miste een al geopende Europese oproep. De vragen over notulen en AI-fouten wekten bovendien de indruk dat bezoekers hun eigen documenten of software konden laten corrigeren. Die verwachting is een redactionele inschatting.
