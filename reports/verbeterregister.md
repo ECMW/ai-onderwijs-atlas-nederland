@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Welke korte zorgopdracht laat studenten oefenen met inspreken?
+
+**Browserproef.** Een mbo-docent kiest Zorg en gezondheid en maximaal 15 minuten. Na ‘Naar de resultaten’ begon de titel [Goed inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) op 1.466 pixels van de bovenrand bij 360 × 800 en op 944 pixels bij 1280 × 800. De docent moest eerst langs [een rapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) en [een familiegesprek voorbereiden](https://aizorgacademy.nl/ai-in-de-praktijk/familiegesprek-voorbereiden/). Een extra filter op tijd helpt hier weinig.
+
+**Keuze.** Vanaf drie verschillende resultaten opent ‘Titels en tijden’ een overzicht in de bestaande volgorde. Het gebruikt de titels en toegangsgegevens van de kaarten, vermeldt ontbrekende tijden en telt dezelfde bestemming één keer. Bij meer dan vijf titels kan de bezoeker binnen het overzicht zoeken. Een keuze zet de focus op de kaartkop en behoudt de filters en deellink. Dit helpt ook bij het zoeken van een werkblad in po of vo of het verkennen van opdrachten door onderwijsontwikkelaars in mbo, hbo en wo. De bestaande wisselknop bij twee kaarten blijft behouden. Een aparte rangschikking zou redactioneel onderhoud vragen en een voorkeur suggereren.
+
+**Controle.** In het geopende overzicht pasten de drie titels met de tijden van de maker (8, 12 en 9 minuten) op beide schermen. De derde regel eindigde op respectievelijk 589 en 534 pixels. De oorspronkelijke oefening is geopend. Getest met 0 tot 3 resultaten, 94 vo-titels, ‘Oceans’ binnen die selectie, een zoekwoord zonder treffers en de volledige lesgids. Ook getoetst met toetsenbord, Escape, 320 pixels breed, 200% tekstgrootte, afdrukweergave en terugkeer vanuit een leskaart met en zonder filters. De uitgelichte lesgids en de vorige toetsafspraak werkten op mobiel en desktop. De proef voor 21 december opende de toolkeuze en de vorige editie. Er was geen sterker actueel signaal om de afwisseling te wijzigen.
+
+**Volgende proef.** Kan een docent zonder aanwijzing de juiste activiteit kiezen en daarna de oorspronkelijke bron openen? De browserproef toont de bereikbare route. Hoe vaak docenten het overzicht vinden en of ze tijd besparen is nog onbekend. Toets eerst de knoptekst voordat er extra filters bij komen.
+
 ## 15 december 2026 · Welke van twee opdrachten past in mijn les?
 
 **Browserproef.** Een mbo-docent zoekt in de lesgids op Verpleegkunde, rapporteren en maximaal 15 minuten. Op 360 × 800 pixels begon de tweede titel op 847 pixels van de bovenrand. Om [een rapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) en [zelf inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) te vergelijken moest de docent scrollen en de eerste lestijd onthouden. Op 1280 × 800 waren beide titels al zichtbaar.

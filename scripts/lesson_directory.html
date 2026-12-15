@@ -67,6 +67,7 @@
         </details>
         <div class="directory-filter-status">
           <button type="button" data-go-lessons>Naar de resultaten</button>
+          <button type="button" data-show-titles aria-haspopup="dialog" hidden>Titels en tijden</button>
           <p role="status" aria-atomic="true"></p>
           <button type="button" data-extend-duration hidden></button>
           <button type="button" data-clear-duration hidden></button>
@@ -80,8 +81,18 @@
     </header>
     <div class="directory-result-context" data-result-context hidden>
       <span id="lesson-position"></span>
-      <button type="button">Filters wijzigen</button>
+      <button type="button" data-show-titles aria-haspopup="dialog" hidden>Titels en tijden</button>
+      <button type="button" data-change-filters>Filters wijzigen</button>
     </div>
+    <dialog class="lesson-titles" aria-labelledby="lesson-titles-heading">
+      <div class="lesson-titles-header">
+        <h2 id="lesson-titles-heading">Titels en tijden</h2>
+        <button type="button" data-close-titles>Sluiten</button>
+      </div>
+      <label data-title-search>Zoek binnen deze titels<input type="search" autocomplete="off"></label>
+      <p role="status" aria-atomic="true"></p>
+      <div data-title-list></div>
+    </dialog>
     <button type="button" class="directory-other-lesson" hidden>
       <span>Naar de andere keuze <span data-other-direction aria-hidden="true"></span></span>
       <strong data-other-title></strong>

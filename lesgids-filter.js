@@ -39,6 +39,8 @@
   const fallback = form.querySelector('[data-copy-fallback]');
   const resultContext = directory.querySelector('[data-result-context]');
   const otherLesson = directory.querySelector('.directory-other-lesson');
+  const titles = directory.querySelector('.lesson-titles');
+  const titleButtons = directory.querySelectorAll('[data-show-titles]');
   const position = resultContext.querySelector('#lesson-position');
   const summary = form.querySelector('[data-directory-choices]');
   let markedHeading;
@@ -125,8 +127,10 @@
     selectionActions.hidden = reset.hidden && !advanced.open;
   }
   function update(save = false) {
+    if (titles?.open) titles.close();
     resultContext.hidden = true;
     markedHeading?.removeAttribute('aria-describedby');
+    markedHeading = null;
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
     const goalGroups = lessonQueryGroups(normalize(goals.value), {goal:true});
@@ -190,6 +194,7 @@
       }
     }
     showOtherLesson(shown);
+    for (const button of titleButtons) button.hidden = visible.size < 3 || !titles?.showModal;
     for (const {section, link} of groups) {
       section.hidden = !sections.has(section);
       if (link) link.hidden = section.hidden;
@@ -295,9 +300,50 @@
     otherLesson.onclick = () => focusResult(other);
     item.card.querySelector('dl').after(otherLesson);
   }
+  function showTitles() {
+    const list = titles.querySelector('[data-title-list]');
+    const search = titles.querySelector('input');
+    const status = titles.querySelector('[role="status"]');
+    // Keep the order of the visible cards, preferring the current section for a repeated lesson.
+    const unique = new Map();
+    for (const item of cards) {
+      if (!item.card.hidden && (!unique.has(item.id) || item.card.contains(markedHeading))) unique.set(item.id, item);
+    }
+    const choices = [...unique.values()].map(item => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const title = document.createElement('strong');
+      title.textContent = item.card.querySelector('h3').textContent;
+      const facts = document.createElement('span');
+      facts.textContent = (item.minutes ? '' : 'Duur onbekend · ') + item.card.querySelector('.lesson-time').textContent;
+      button.append(title, facts);
+      if (item.card.contains(markedHeading)) {
+        button.setAttribute('aria-current', 'true');
+        facts.textContent += ' · Huidige kaart';
+      }
+      button.onclick = () => {
+        titles.close();
+        focusResult(item);
+      };
+      return { button, text:normalize(title.textContent) };
+    });
+    list.replaceChildren(...choices.map(choice => choice.button));
+    titles.querySelector('[data-title-search]').hidden = choices.length <= 5;
+    search.value = '';
+    search.oninput = () => {
+      const words = terms(search.value);
+      for (const choice of choices) choice.button.hidden = !matches(words, choice.text);
+      const count = choices.filter(choice => !choice.button.hidden).length;
+      status.textContent = count ? count + (count === 1 ? ' titel' : ' titels') : 'Geen titel gevonden. Probeer een ander woord.';
+      list.scrollTop = 0;
+    };
+    search.oninput();
+    titles.querySelector('[data-close-titles]').onclick = () => titles.close();
+    titles.showModal();
+  }
+  for (const button of titleButtons) button.onclick = showTitles;
   function focusResult(item) {
     const heading = item.card.querySelector('h3');
-    if (!selection().size) return focusHeading(heading);
     const shown = cards.filter(entry => !entry.card.hidden);
     const total = new Set(shown.map(entry => entry.id)).size;
     // Repeated destinations in different sections have no unique list position.
@@ -319,7 +365,7 @@
       heading.scrollIntoView({block:rect.height >= window.innerHeight ? 'start' : 'nearest', behavior:'instant'});
     }
   }
-  resultContext.querySelector('button').onclick = () => {
+  (resultContext.querySelector('[data-change-filters]') || resultContext.querySelector('button')).onclick = () => {
     sector.focus({preventScroll:true});
     form.scrollIntoView({block:'start', behavior:'instant'});
   };
