@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 15 december 2026 · Hoe bespreek ik privacy met een praatplaat?
+
+De Atlas herkende ‘privacy’ als thema, maar zocht daarna ook letterlijk op ‘bespreek’. Daardoor moest een ICT-coördinator eerst de suggestie ‘praatplaat’ kiezen. De [praatplaat van SURF](https://pec.surf.nl/praatplaat-ai-en-privacy/) stond al in de Atlas. Voor een gesprek met de functionaris gegevensbescherming is er een [aparte gesprekskaart](https://pec.surf.nl/fg-gesprekskaart-ai-algoritmen/). Ook de eerdere vraag over de Eurostat-oefening viel uit zodra de docent ‘in het hbo’ toevoegde. Dit zijn eigen browserproeven. Hoe vaak bezoekers hierop vastlopen is onbekend.
+
+De zoekfunctie leest de vraag nu ook na herkenning van een filter voordat ze woorden als ‘hoe’ en ‘kan’ weglaat. Dezelfde regel werkt voor docenten in alle vijf de sectoren en voor schoolteams. Dat vraagt minder onderhoud dan extra trefwoorden bij afzonderlijke bronnen. De aparte routes voor vaste taken blijven behouden. Het risico is dat een nuttige voorwaarde verdwijnt. Tests bewaken onder meer ‘zonder computer’, aantallen en ‘de keuze aan studenten laten’.
+
+Op 390 en 1280 pixels gaven zeven vragen eerst geen resultaten. Met dezelfde inhoud staat het beoogde materiaal in de kandidaat telkens bovenaan. Getest met tekenen in het po, nepvideo’s in het vo, een klantbriefing in het mbo, Eurostat in het hbo, literatuurverwijzingen in het wo en de twee privacyvragen. De kaarten zijn met het toetsenbord geopend. Bij de praatplaat en de oefening zijn ook bronlink, grotere tekst en afdruk gecontroleerd.
+
+De uitlichting van 7 december leidt via de lesgids naar het mbo-leerlingblad met de picklijst. Bij de vorige editie lukt het om de toetsafspraak te kopiëren. De proef voor 21 december leidt op beide breedtes naar de keuze van een AI-tool, het besluitblad en de vorige lesgids. De bestaande gebruikssignalen en de gecontroleerde bronnen geven geen nieuwe aanleiding om de afwisseling te wijzigen.
+
+Volgende proef met een vak en een maximale lestijd in dezelfde vraag. Controleer of een passende les binnen de tijd vindbaar blijft en of een onbekende duur herkenbaar blijft. Een treffer zegt nog niets over het gebruik van de les of het leereffect.
+
 ## 15 december 2026 · Hoe kan ik studenten de cijfers van Eurostat laten controleren?
 
 In de browser gaf deze vraag geen resultaat. Zonder ‘laten’ was de oefening er wel. Bij elf zelf geformuleerde vragen voor po, vo, mbo, hbo en wo bleef de zoekpagina leeg. Ook het herkennen van nepfoto’s, bespreken van nepvideo’s, vergelijken van beelden met een klantbriefing en controleren van literatuurverwijzingen liepen hierop vast. Dit is een herhaalbare zoekproef. Hoe vaak bezoekers deze formuleringen gebruiken is onbekend.
