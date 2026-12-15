@@ -254,6 +254,7 @@ class OfferDirectoryTests(unittest.TestCase):
                 record = next(r for r in projection["records"] if r["id"] == identifier)
                 self.assertEqual(theme.links.count(f"../../aanbod/{identifier}/"), 2)
                 self.assertIn(record["sourceUrls"][0]["url"], theme.links)
+            self.assertIn("../../lesmateriaal/#selectie?sector=MBO%2CHBO%2CWO&q=toetsvragen&toon=resultaten", theme.links)
             generate_lesson_directory(ROOT, site / "lesmateriaal/index.html")
             guide = Page(site / "lesmateriaal/index.html")
             for code in ("PO", "VO", "MBO", "HBO", "WO"):

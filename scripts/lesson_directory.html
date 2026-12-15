@@ -34,6 +34,14 @@
   <main id="inhoud" class="lesson-directory" data-atlas-lesson-directory tabindex="-1">
     <header><h1>$guide_title</h1>
       <p>Kies een vak en leerdoel. Vul eventueel in hoeveel minuten u hebt.</p>
+      <details data-quick-lessons hidden>
+        <summary>Korte opdrachten (max. 15 min)</summary>
+        <nav aria-label="Kies een korte opdracht">
+          <a href="#selectie?sector=PO%2CVO&amp;vak=Digitale+geletterdheid&amp;q=nep&amp;minuten=15&amp;toon=resultaten">Po en vo · Werkblad Echt of nep?</a>
+          <a href="#selectie?sector=MBO&amp;vak=Verpleegkunde&amp;q=rapporteren&amp;minuten=15&amp;toon=resultaten">Mbo · Rapporteren in de zorg</a>
+          <a href="#selectie?sector=HBO%2CWO&amp;vak=Informatievaardigheden&amp;q=Eurostat&amp;minuten=15&amp;toon=resultaten">Hbo en wo · Cijfers controleren</a>
+        </nav>
+      </details>
       $sector_guides
       <a class="material-proposal-link" href="../#bijdragen">Lesmateriaal voorstellen</a>
       <form data-directory-filter role="search" aria-label="Lesmateriaal filteren" autocomplete="off" hidden>
@@ -48,7 +56,7 @@
           <label>Leerdoel of leerlingvraag<input type="search" maxlength="160" data-filter-goal placeholder="Bijv. dieren indelen"></label>
           <label data-duration-field hidden>Beschikbare lestijd (minuten)<input type="number" min="1" step="1" inputmode="numeric" data-filter-minutes placeholder="Geen maximum" aria-describedby="source-duration-hint"></label>
         </div>
-        <p id="source-duration-hint" hidden>Met een tijdslimiet telt alleen de vaste duur die de maker opgeeft.</p>
+        <p id="source-duration-hint" hidden>De tijdslimiet geldt per les of opdracht. Alleen de duur die de maker opgeeft, telt mee.</p>
         <details data-more-filters><summary>Meer filters<span data-more-count></span></summary>
           <div class="directory-fields">
             <label>Wie gaat ermee werken?<select data-filter-use><option value="">Alle materialen</option><option value="klas">Mijn klas (leerlingen of studenten)</option><option value="team">Mijn team of organisatie</option></select></label>

@@ -195,8 +195,11 @@ class LessonDirectoryTests(unittest.TestCase):
         source = record["sourceUrls"][0]
         record = {**record, "sourceMinutes": 45, "lessonStart": {**record["lessonStart"], "sourceUrl": source["url"]}}
         record["lessonStart"].pop("sourceMinutes", None)
-        self.assertIn('value="45" data-directory-minutes', material_card(record, ["PO"], [source]))
-        self.assertIn('value="45" data-directory-minutes', lesson_card(record))
+        for card, task in ((material_card(record, ["PO"], [source]), 'data-directory-activity'),
+                           (lesson_card(record), 'data-directory-task')):
+            self.assertEqual(card.count('value="45" data-directory-minutes'), 1)
+            self.assertLess(card.index('data-directory-minutes'), card.index(task))
+            self.assertLess(card.index(task), card.index('<dl'))
         record["lessonStart"]["sourceUrl"] = "https://example.org/ander-onderdeel"
         self.assertNotIn("data-directory-minutes", lesson_card(record))
         record["lessonStart"]["sourceMinutes"] = 20
