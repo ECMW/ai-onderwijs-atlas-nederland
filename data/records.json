@@ -52906,5 +52906,410 @@
         "summary": "Save the date, VO-doelgroep, locatie, prijs en kaartverkoopdatum gecontroleerd bij het Expertisepunt Digitale Geletterdheid."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "digitale-wegwijzer-vooroordelen-in-ai",
+    "title": "Een les over vooroordelen in AI",
+    "providerName": "De Digitale Wegwijzer",
+    "subtype": "Groepsgesprek en werkblad voor groep 7 en 8",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "keywords": [
+      "groep 7",
+      "groep 8",
+      "bovenbouw",
+      "bias",
+      "stereotypen",
+      "discriminatie",
+      "trainingsdata",
+      "ArtBot",
+      "gezichtsherkenning",
+      "vooringenomenheid"
+    ],
+    "description": "Hoe ziet een dokter eruit als je er zonder uitleg een tekent? Leerlingen vergelijken hun eerste indrukken en onderzoeken hoe vooroordelen in de voorbeelden waarmee AI leert, kunnen doorwerken in de uitkomst. In ArtBot trainen ze zelf een model.",
+    "purpose": "Uitleggen hoe de keuze van trainingsvoorbeelden de uitkomst van een AI-systeem beïnvloedt.",
+    "availabilityText": "De handleiding, presentatie en het werkblad zijn gratis te downloaden. De vijf minuten gelden alleen voor het werkblad. Voor de afsluitende opdracht in ArtBot is een computer nodig.",
+    "notes": "Bij de eerste opdracht wijzen leerlingen op basis van een foto iemand als verdachte aan. Bespreek expliciet waarom je dat uit iemands uiterlijk niet kunt afleiden.",
+    "sourceUrls": [
+      {
+        "label": "Open de les met handleiding, presentatie en werkblad",
+        "url": "https://dedigitalewegwijzer.nl/lesideeen/een-les-over-vooroordelen-in-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het werkblad met de drie opdrachten (pdf)",
+        "url": "https://dedigitalewegwijzer.nl/wp-content/uploads/2026/04/werkblad-bias-1.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open ArtBot op een computer",
+        "url": "https://art-bot.net/game/",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": "2026-04-07",
+    "verificationNote": "Lespagina, handleiding voor groep 7 en 8, werkblad, download van de presentatie en de apparaatvereiste bij ArtBot gecontroleerd. De maker geeft geen duur voor de hele les.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Lespagina, handleiding voor groep 7 en 8, werkblad, download van de presentatie en de apparaatvereiste bij ArtBot gecontroleerd. De maker geeft geen duur voor de hele les."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "rug-digitaal-bewust-ai-in-de-klas",
+    "title": "Digitaal bewust: AI in de klas",
+    "providerName": "Scholierenacademie van de Rijksuniversiteit Groningen",
+    "subtype": "Docentenhandleiding met vier inspiratiekaarten",
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Burgerschap",
+      "Argumentatie"
+    ],
+    "keywords": [
+      "Voorspel de toekomst",
+      "cijfers geven",
+      "werk nakijken",
+      "eerlijkheid",
+      "ethiek",
+      "dilemma",
+      "betoog",
+      "klasgesprek",
+      "verantwoordelijkheid",
+      "havo",
+      "vwo"
+    ],
+    "description": "Mag een docent AI het nakijkwerk laten doen en cijfers laten invoeren? Op kaart 4 bespreken leerlingen wat ze eerlijk vinden en wie verantwoordelijk blijft. Daarna kiezen ze tussen een betoog over een wereld zonder AI en een toekomstscenario waarin mensen de controle verliezen.",
+    "purpose": "Bij een dilemma over AI een standpunt onderbouwen met argumenten en waarden.",
+    "availabilityText": "Open kaart 4 op bladzijde 17 van de handleiding. Wie al op hoofdlijnen weet hoe AI werkt, kan met pen en papier beginnen. De RUG biedt ook een introductievideo en dia’s in LessonUp.",
+    "notes": "De RUG noemt vo en mbo. Het colofon staat vrij educatief gebruik in het Nederlandse vo toe. Voor overname of verspreiding daarbuiten verwijst de maker naar de Scholierenacademie voor toestemming.",
+    "sourceUrls": [
+      {
+        "label": "Open kaart 4 in de docentenhandleiding (pdf)",
+        "url": "https://www.rug.nl/society-business/scholierenacademie/leraren/op-school/docentenhandleiding-digitale-geletterdheid-cropped.pdf#page=19",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het hele lespakket bij de RUG",
+        "url": "https://www.rug.nl/society-business/scholierenacademie/leraren/op-school/digitaal-bewust-ai-in-de-klas",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de dia’s van Voorspel de toekomst! bij LessonUp",
+        "url": "https://www.lessonup.com/nl/lesson/ABuHgDprbLP2vhdoa",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": null,
+    "verificationNote": "De RUG-pagina, het colofon van versie 3 uit 2026, kaart 4 op pdf-pagina 19 en de bijbehorende dia’s zijn gecontroleerd. De timer geldt voor een deelopdracht. De publicatiedag van deze versie is onbekend.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De RUG-pagina, het colofon van versie 3 uit 2026, kaart 4 op pdf-pagina 19 en de bijbehorende dia’s zijn gecontroleerd. De timer geldt voor een deelopdracht. De publicatiedag van deze versie is onbekend."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "commercial",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "engineering-fit-ai-beelden-klantbriefing"
+    ],
+    "id": "capabel-fotograaf-ai-beeld-kledingcampagne",
+    "title": "Kennismakingsopdracht Fotograaf – een AI-beeld beoordelen",
+    "providerName": "Capabel Onderwijs",
+    "subtype": "Fotografieopdracht met invulbladen en voorbeeldantwoorden",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Mediavormgeving",
+      "Marketing en communicatie"
+    ],
+    "keywords": [
+      "AI-foto",
+      "AI-beelden beoordelen",
+      "beeldfouten",
+      "beeldanalyse",
+      "klantbriefing",
+      "reclame",
+      "fotografie",
+      "duurzame kleding",
+      "Gen Z",
+      "campagne",
+      "doelgroep"
+    ],
+    "description": "Studenten bedenken een fotoserie over duurzame kleding voor Gen Z. Dan legt de opdrachtgever één AI-beeld voor. Studenten zoeken beeldfouten, vergelijken de foto met hun eigen concept en onderbouwen of de winkel het beeld kan gebruiken.",
+    "purpose": "Een AI-beeld beoordelen op visuele fouten en op de vraag of het past bij de doelgroep en de opdracht.",
+    "availabilityText": "De briefing en het AI-beeld staan op pagina 2 en 3. Gebruik pagina 4 en 5 om de antwoorden in te vullen. De voorbeeldantwoorden staan in hetzelfde bestand op pagina 6 en 7. Er is geen beeldgenerator nodig.",
+    "notes": "Deze gratis opdracht hoort bij de voorlichting over de mbo-opleiding Fotograaf van Capabel. De antwoorden geven één mogelijke beoordeling.",
+    "sourceUrls": [
+      {
+        "label": "Open de klantbriefing, foto en invulbladen (pdf)",
+        "url": "https://www.capabel.nl/media/4i4bljbt/kennismakingsopdracht_ftg-1v0.pdf#page=2",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de context en kosten van de opleiding Fotograaf",
+        "url": "https://www.capabel.nl/opleidingen/marketing-communicatie/mbo-fotograaf",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": null,
+    "verificationNote": "De opleiding, klantvraag, foto met twee modellen, invulbladen en voorbeelduitwerking zijn in de zeven pagina’s van de pdf gecontroleerd. De maker vermeldt geen lesduur of publicatiedatum.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De opleiding, klantvraag, foto met twee modellen, invulbladen en voorbeelduitwerking zijn in de zeven pagina’s van de pdf gecontroleerd. De maker vermeldt geen lesduur of publicatiedatum."
+      }
+    ],
+    "commercialEvidence": {
+      "url": "https://www.capabel.nl/opleidingen/marketing-communicatie/mbo-fotograaf",
+      "note": "De gratis kennismakingsopdracht verwijst naar de mbo-opleiding Fotograaf van Capabel. De opleidingspagina vermeldt het lesgeld.",
+      "checkedOn": "2026-12-15"
+    }
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "ai-zorg-academy-familiegesprek-voorbereiden",
+    "title": "Familiegesprek voorbereiden met AI",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "subtype": "Zorgcasus met voorbeeldantwoorden en kennisvragen",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Sociaal werk",
+      "Communicatie"
+    ],
+    "keywords": [
+      "zorg en welzijn",
+      "gespreksvoering",
+      "ouders",
+      "gehandicaptenzorg",
+      "begeleider",
+      "familiegesprek",
+      "professioneel oordeel",
+      "gesprek voorbereiden"
+    ],
+    "description": "Hoe open je een gesprek met bezorgde ouders van een volwassen bewoner? Studenten bepalen eerst wat ze met de ouders mogen delen. Ze controleren de feiten, de volgorde van gebeurtenissen en de toon in het voorstel van AI en kiezen hun eigen woorden.",
+    "purpose": "Een door AI voorgestelde gespreksopbouw toetsen aan een concrete situatie en het eigen professionele oordeel.",
+    "availabilityText": "AI Zorg Academy rekent 12 minuten voor deze module. De casus, voorbeeldprompt, uitgewerkte antwoorden en drie kennisvragen zijn vrij te bekijken. Voor het voorbeeld is geen chatbot nodig.",
+    "notes": "Werk met de fictieve situatie uit de module en laat echte cliëntgegevens buiten de oefening.",
+    "sourceUrls": [
+      {
+        "label": "Open de casus en de drie kennisvragen",
+        "url": "https://aizorgacademy.nl/ai-in-de-praktijk/familiegesprek-voorbereiden/",
+        "sourceType": "official"
+      }
+    ],
+    "sourceMinutes": 12,
+    "publicationDate": "2026-03-05",
+    "verificationNote": "Bij module 3 van AI in de praktijk zijn de casus, de controle op feiten en toon, de kennisvragen en de door de maker genoemde 12 minuten gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "Bij module 3 van AI in de praktijk zijn de casus, de controle op feiten en toon, de kennisvragen en de door de maker genoemde 12 minuten gecontroleerd."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Studenten",
+      "Docenten",
+      "Onderzoekers"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "shb-ukb-checklist-genai-content",
+    "title": "Checklist beoordelen GenAI-content",
+    "providerName": "SHB/UKB Werkgroep Information Literacy · Harrie van der Meer",
+    "subtype": "Beslisboom voor een scriptie, essay of onderzoeksverslag",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "AI-tekst beoordelen",
+      "scriptie",
+      "essay",
+      "bronnen controleren",
+      "feitencheck",
+      "betrouwbaarheid",
+      "bronvermelding",
+      "perspectieven",
+      "kritisch denken",
+      "UvA",
+      "HvA"
+    ],
+    "description": "Kan ik deze AI-tekst gebruiken in mijn scriptie? Studenten gaan eerst na of AI bij de opdracht mag. Daarna vergelijken ze beweringen met de aangehaalde bronnen, zoeken ze ontbrekende perspectieven en beoordelen ze hun eigen inbreng. Bij een negatief antwoord wijst de beslisboom een vervolgstap aan.",
+    "purpose": "De betrouwbaarheid van door AI gegenereerde tekst beoordelen en de eigen bijdrage aan een verslag bewaken.",
+    "availabilityText": "De printversie bevat een beslisboom en een bijlage voor de feiten- en perspectiefcheck. Download voor de interactieve functies de digitale versie en open die in Adobe Acrobat. Op edusources staan ook versies voor de HvA en UvA.",
+    "sourceUrls": [
+      {
+        "label": "Open de beslisboom en de bijlage (pdf voor afdruk)",
+        "url": "https://surfsharekit.nl/objectstore/36e40e02-a660-43cb-bf87-f529dbff54c2",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de interactieve checklist voor Acrobat (pdf)",
+        "url": "https://surfsharekit.nl/objectstore/f922f558-d7ae-4e12-bec2-9bfebb612182",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk alle versies en de toelichting op edusources",
+        "url": "https://edusources.nl/materials/f80b8d39-1dad-4c04-954b-831c15d14117",
+        "sourceType": "official"
+      }
+    ],
+    "publicationDate": "2025-05-07",
+    "verificationNote": "De auteursvermelding, doelgroep en publicatiedatum op edusources zijn naast de twee generieke pdf’s van versie 1 gelegd. Beslisboom, bijlage en aanwezigheid van invulvelden gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-15",
+        "type": "added",
+        "summary": "De auteursvermelding, doelgroep en publicatiedatum op edusources zijn naast de twee generieke pdf’s van versie 1 gelegd. Beslisboom, bijlage en aanwezigheid van invulvelden gecontroleerd."
+      }
+    ]
   }
 ]
