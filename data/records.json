@@ -55912,5 +55912,377 @@
         "summary": "De drie rondes en de antwoordsleutel staan bij de maker. De handleiding onderscheidt klassikaal en zelfstandig gebruik. Vanwege de verschillende tijdsbereiken is geen vaste lesduur ingevuld."
       }
     ]
+  },
+  {
+    "id": "thetech-ai-scheidsrechter-voetbal",
+    "title": "Making the Call on AI Referees – voetbal met een AI-scheidsrechter",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Simulatiespel met twee werkbladen",
+    "providerName": "The Tech Interactive",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "voetbal",
+      "scheidsrechter",
+      "strafschop",
+      "penalty",
+      "trainingsdata",
+      "beeldherkenning",
+      "zonder computer",
+      "bovenbouw",
+      "onderbouw"
+    ],
+    "description": "Was die strafschop raak? Bij dit potje voetbal op tafel speelt één leerling de AI-scheidsrechter. Die mag alleen beslissen op basis van de voorbeeldplaatjes. De andere leerlingen houden bij wanneer de scheidsrechter ernaast zit en bedenken welke beelden in de trainingsdata ontbreken.",
+    "purpose": "Met een fout bij een strafschop uitleggen hoe de keuze van trainingsbeelden de beslissing van een AI-systeem beïnvloedt.",
+    "availabilityText": "Engelstalige les voor de bovenbouw van het po en de onderbouw van het vo. Leerlingen werken zonder computer en zonder account. Print per team de twee werkbladen en leg tape en een prop papier of pingpongbal klaar. De 45 minuten bestaan uit 15 minuten uitleg, 20 minuten testen en 10 minuten nabespreken.",
+    "sourceMinutes": 45,
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de voetballes van The Tech Interactive",
+        "url": "https://www.thetech.org/education/education-resources/lessons/making-the-call-on-ai-referees/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de handleiding en print de werkbladen op pagina 6 tot en met 8 (pdf)",
+        "url": "https://www.thetech.org/media/nzipqwkw/makingthecallonairefs-lesson_final.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De lespagina en de handleiding van maart 2026 vermelden grades 3–8 en 45 minuten. De Nederlandse sectorindeling is redactioneel. De handleiding en beide werkbladen zijn openbaar.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De lespagina en de handleiding van maart 2026 vermelden grades 3–8 en 45 minuten. De Nederlandse sectorindeling is redactioneel. De handleiding en beide werkbladen zijn openbaar."
+      }
+    ]
+  },
+  {
+    "id": "stanford-craft-ai-ethiek-muziek",
+    "title": "What are the ethics of AI in music? – van wie is de stem van een artiest?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Muziekles met debat en afsluitende vraag",
+    "providerName": "Stanford CRAFT · Garrett Davidson",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "VO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Muziek",
+      "Burgerschap"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "keywords": [
+      "muziek",
+      "stem",
+      "artiest",
+      "stem klonen",
+      "muzikant",
+      "debat",
+      "generatieve AI",
+      "creatieve rechten"
+    ],
+    "description": "Mag je met AI een nummer maken dat klinkt alsof je favoriete artiest het zingt? Leerlingen maken een mindmap, bekijken een video en vergelijken de standpunten van YouTube en makersorganisaties. In een debat verdedigen ze hun keuze en wegen ze de belangen van de artiest en de luisteraar af.",
+    "purpose": "Argumenten voor en tegen het gebruik van de stem en stijl van een artiest afwegen en een eigen standpunt onderbouwen.",
+    "availabilityText": "Engelstalige les voor het voortgezet onderwijs. Open bij Stanford de Teacher guide voor de video, debatvragen en afsluiting. De maker noemt 45 minuten. De lesstappen tellen met de afsluitende vraag van 5 minuten op tot 50 minuten.",
+    "publicationDate": "2025-05-29",
+    "relatedIds": [
+      "stanford-craft-ai-lescollectie"
+    ],
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Open de muziekles met Teacher guide en de twee standpunten",
+        "url": "https://craft.stanford.edu/resource/what-are-the-ethics-of-ai-in-music/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het lesplan met tijd per stap en debatvragen",
+        "url": "https://docs.google.com/document/d/1CYV_SmdJfDy9EWF2NETpHMvzxyEApeTtQzv5NweolTU/edit?usp=sharing",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Stanford CRAFT richt zich op high school. De lespagina en de handleiding vermelden 45 minuten. De vijf onderdelen in de handleiding duren 10, 15, 10, 10 en 5 minuten. Daarom is geen vaste filterduur ingevuld.",
+    "parentIds": [],
+    "childIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Stanford CRAFT richt zich op high school. De lespagina en de handleiding vermelden 45 minuten. De vijf onderdelen in de handleiding duren 10, 15, 10, 10 en 5 minuten. Daarom is geen vaste filterduur ingevuld."
+      }
+    ]
+  },
+  {
+    "id": "startklaar-vraagstukken-veranderen",
+    "title": "Vraagstukken veranderen – mijn vak over tien jaar",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Burgerschapsles voor Entree en mbo niveau 2",
+    "providerName": "Startklaar",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Burgerschap"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "entree",
+      "niveau 2",
+      "beroep",
+      "werk",
+      "toekomst",
+      "burgerschap",
+      "arbeidsmarkt",
+      "nieuwe taken",
+      "bijscholing"
+    ],
+    "description": "Welke taak komt er in jouw beroep bij door AI? Studenten kiezen in tweetallen een beroep uit hun opleiding en beschrijven een nieuwe taak. Ze leggen uit wie de verandering kan versnellen. De les behandelt ook klimaatverandering en de vraag wie voor bijscholing betaalt.",
+    "purpose": "Met een voorbeeld uit het eigen beroep uitleggen hoe AI werk verandert en welke rol bedrijven, klanten of de overheid daarbij spelen.",
+    "availabilityText": "De 14 dia’s en docentnotities zijn openbaar te lezen op LessonUp. De hele les duurt 30 minuten. Daarvan zijn 8 minuten voor ‘Mijn vak over tien jaar’, waarin studenten kiezen tussen AI en klimaat. Voor de opdracht zelf is geen AI-tool nodig. Controleer vooraf de toegang als je de les interactief wilt starten.",
+    "sourceMinutes": 30,
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de les van Startklaar met alle dia’s en docentnotities",
+        "url": "https://www.lessonup.com/nl/channel/startklaar/lesson/PvTYLXFRbiH4nLvfF",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De lespagina noemt Entree en mbo niveau 2 en vermeldt 30 minuten als lesduur. De timer van 8 minuten hoort bij de beroepsopdracht. De openbare weergave is gecontroleerd, de interactieve lesmodus niet.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De lespagina noemt Entree en mbo niveau 2 en vermeldt 30 minuten als lesduur. De timer van 8 minuten hoort bij de beroepsopdracht. De openbare weergave is gecontroleerd, de interactieve lesmodus niet."
+      }
+    ]
+  },
+  {
+    "id": "flair-ai-debat-toelating-sociale-media",
+    "title": "AI Debate on the Ethics of Decision-making – toelating op basis van sociale media",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Rollendebat met drie casussen en beoordelingsvoorbeeld",
+    "providerName": "FLAIR Collaboration",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Communicatie",
+      "Argumentatie"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "keywords": [
+      "toelating",
+      "sociale media",
+      "communicatie",
+      "selectie",
+      "privacy",
+      "bias",
+      "discriminatie",
+      "ethiek",
+      "debat"
+    ],
+    "description": "Mag de opleiding Communicatie AI inzetten om kandidaten te beoordelen op hun openbare berichten op sociale media? Voorstanders, tegenstanders en gespreksleiders onderzoeken wat zo’n selectie betekent voor iemand die weinig online zet. De groep koppelt elk risico aan een onderbouwde afspraak en een toetsbaar criterium. De andere casussen gaan over het aanwijzen van risicowijken en het selecteren van kandidaten voor een opleiding.",
+    "purpose": "In een debat over toelating met bewijs onderbouwen wanneer een selectieprocedure met AI oneerlijk kan uitpakken.",
+    "availabilityText": "Engelstalige werkvorm van 90 tot 100 minuten in totaal, verdeeld over twee lessen. Kies bij Sample Scenarios de casus Communication / Public Relations. Verdeel de studenten in teams van drie tot vijf en zorg dat ze samen kunnen schrijven. Gebruik van generatieve AI bij het voorbereiden van argumenten is optioneel.",
+    "license": "CC BY-SA 4.0",
+    "publicationDate": "2026-04-28",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Open het debat, de casussen en het beoordelingsvoorbeeld van FLAIR",
+        "url": "https://learners-ai-readiness.org/learning-activities/ai-debate-on-the-ethics-of-decision-making/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De zeven stappen, drie voorbeeldsituaties en beoordeling staan op de openbare lespagina. De maker geeft een tijdsbereik voor twee lessen samen en vermeldt de licentie bij de werkvorm.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De zeven stappen, drie voorbeeldsituaties en beoordeling staan op de openbare lespagina. De maker geeft een tijdsbereik voor twee lessen samen en vermeldt de licentie bij de werkvorm."
+      }
+    ]
+  },
+  {
+    "id": "nottingham-onderzoek-causaliteit-controleren",
+    "title": "Practise a Checked AI Workflow – causaliteit in een onderzoekssamenvatting",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Drie korte oefeningen met voorbeeldantwoorden",
+    "providerName": "University of Nottingham",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "audiences": [
+      "Docenten",
+      "Promovendi",
+      "Onderzoekers",
+      "Scriptiebegeleiders"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Statistiek"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Onderzoek"
+    ],
+    "keywords": [
+      "causaliteit",
+      "oorzaak en gevolg",
+      "onderzoek",
+      "onderzoeksmethoden",
+      "promovendi",
+      "onderzoeksdata",
+      "significantie",
+      "bronnen controleren",
+      "samenvatting"
+    ],
+    "description": "Zes promovendi doen mee aan een onderzoek. Van vijf zijn beide metingen bekend. Kun je nu zeggen dat een training tijd bespaart? Deelnemers vergelijken een fictieve onderzoeksnotitie met een door de auteurs geschreven voorbeeld in AI-stijl. Ze controleren de cijfers en de conclusie, verbeteren de prompt en leggen hun controle vast.",
+    "purpose": "Bij een daling van het gemiddelde uitleggen waarom je nog geen conclusie over causaliteit of statistische significantie kunt trekken.",
+    "availabilityText": "Engelstalige oefening zonder AI-account. De drie opdrachten duren elk 5 minuten en samen 15 minuten. De notitie, voorbeeldantwoorden en een invulschema staan op dezelfde pagina. Leg papier klaar of maak digitaal aantekeningen. Werk bij de tweede opdracht in tweetallen.",
+    "license": "CC BY 4.0 voor het lesmateriaal, tenzij anders vermeld.",
+    "sourceMinutes": 15,
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Open de notitie, de drie opdrachten en de voorbeeldantwoorden",
+        "url": "https://digitalskills.nottingham.ac.uk/courses/responsible_use_of_generative_ai/learners/additional_material.html",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de doelgroep en cursusopzet bij de University of Nottingham",
+        "url": "https://digitalskills.nottingham.ac.uk/courses/responsible_use_of_generative_ai/index.html",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de licentie voor het lesmateriaal bij de maker",
+        "url": "https://digitalskills.nottingham.ac.uk/courses/responsible_use_of_generative_ai/LICENSE.html",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De aanvullende oefenpagina bevestigt driemaal 5 minuten en een totaal van 15 minuten. De cursus richt zich onder meer op promovendi en onderzoekers. Het voorbeeld is uitgeschreven voor de opdracht en is geen modeluitvoer of onderzoeksbewijs.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De aanvullende oefenpagina bevestigt driemaal 5 minuten en een totaal van 15 minuten. De cursus richt zich onder meer op promovendi en onderzoekers. Het voorbeeld is uitgeschreven voor de opdracht en is geen modeluitvoer of onderzoeksbewijs."
+      }
+    ]
   }
 ]
