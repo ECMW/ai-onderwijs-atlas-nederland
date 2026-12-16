@@ -56517,5 +56517,109 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "erasmus-ai-leren-formatief-toetsen-2027",
+    "title": "Erasmus+ 2027 – AI voor leren en formatief toetsen (T02-AI)",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Europese beleidsexperimenten",
+    "organizationIds": [],
+    "providerName": "Europees Uitvoerend Agentschap onderwijs en cultuur (EACEA)",
+    "description": "Wat kan een leerling na het oefenen met AI nog zelfstandig? Erasmus+ financiert internationale proeven met Europese AI voor gepersonaliseerd leren en formatief toetsen. Onderzoek samen met scholen wat leerlingen leren, hoeveel denkwerk ze aan AI overlaten en wat er verandert in de werkdruk van leraren.",
+    "purpose": "Onderzoek in het leerplichtonderwijs welke leerlingen baat hebben bij AI en onder welke voorwaarden andere scholen de aanpak kunnen overnemen. Betrek bij de start een onderwijsministerie of andere bevoegde onderwijsautoriteit als volwaardige partner.",
+    "audiences": [
+      "Onderwijsinstellingen",
+      "Onderzoekers",
+      "Schoolleiders",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Subsidies en financiering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering",
+      "Onderzoek"
+    ],
+    "status": "open_call",
+    "availabilityText": "Indienen kan van 16 december 2026 tot 11 maart 2027 om 17.00 uur Nederlandse tijd via het EU Funding & Tenders Portal. Kies ERASMUS-EDU-2027-POL-EXP-T02-AI. Een project duurt doorgaans 36 maanden.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-16",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de AI-oproep en start de aanvraag bij de Europese Commissie",
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-POL-EXP-T02-AI",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de voorwaarden voor onderwerp 2 vanaf pagina 12 (Engelstalige pdf)",
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/erasmus/wp-call/2027/call-fiche_erasmus-edu-2027-pol-exp_en.pdf#page=12",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "erasmus"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Europa",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": "Maximaal €2,5 miljoen per project. De EU berekent de vaste bijdrage op basis van 80% van de geraamde projectkosten. Voor het AI-onderdeel is in totaal €5 miljoen voorzien.",
+    "fundingDeadline": "2027-03-11",
+    "applicationOpenDate": "2026-12-16",
+    "applicationDeadline": "2027-03-11",
+    "applicationDeadlineAt": "2027-03-11T17:00:00+01:00",
+    "fundingMin": null,
+    "fundingMax": 2500000,
+    "totalBudget": 5000000,
+    "eligibility": "Minstens vijf aanvragende organisaties uit minimaal drie Erasmus+-programmalanden, waaronder minstens twee EU-lidstaten. Geassocieerde partners en verbonden entiteiten tellen voor dit minimum niet mee. Een bevoegde onderwijsautoriteit doet mee als coördinator of begunstigde. Hogescholen en universiteiten hebben een geldig Erasmus Charter for Higher Education (ECHE) nodig.",
+    "applicantTypes": [
+      "Internationale consortia",
+      "Onderwijsautoriteiten",
+      "Schoolbesturen",
+      "Onderzoeksinstellingen",
+      "Hogescholen",
+      "Universiteiten"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "ERASMUS-EDU-2027-POL-EXP-T02-AI",
+      "Erasmus+",
+      "European policy experimentations",
+      "gepersonaliseerd leren",
+      "formatieve toetsing",
+      "formatief handelen",
+      "basisvaardigheden",
+      "kansengelijkheid",
+      "digitale autonomie",
+      "leerplichtonderwijs",
+      "AI in education",
+      "cognitive offloading"
+    ],
+    "notes": "De proeven vinden plaats in het primair en voortgezet onderwijs, inclusief initieel beroepsonderwijs voor zover het onder de leerplicht en ISCED-niveaus 1 tot en met 3 valt. Hogescholen en universiteiten kunnen als onderzoekspartner deelnemen.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het Europese aanvraagportaal bevestigt de openstelling en het sluitingstijdstip. De oproep van 16 december 2026 beschrijft de onderwijsproeven op p. 12–14, het budget per onderwerp op p. 15, de deelnamevoorwaarden op p. 17–18 en het maximum per project op p. 27.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De Europese AI-oproep opgenomen na controle van het aanvraagportaal, de onderwijsdoelgroep, de consortiumvoorwaarden en de financiering voor onderwerp 2."
+      }
+    ]
   }
 ]
