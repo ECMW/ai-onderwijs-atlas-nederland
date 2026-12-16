@@ -264,6 +264,18 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const normal = open(base + '#selectie?q=Waar+vind+ik+een+les+voor+vo+over+waterverbruik', true);
+  assert.deepEqual(normal.visible(), ['doelles']);
+  const missingStage = open(base + '#selectie?sector=VO&q=voedselweb+tekenen+onderbouw+havo+vwo', true);
+  assert.deepEqual(missingStage.visible(), []);
+  assert.match(missingStage.form.querySelector('[role="status"]').textContent, /Geen exacte treffer.*onderbouw havo vwo/);
+  assert.equal(missingStage.form.querySelector('[data-explore] details').open, true);
+  assert.match(missingStage.form.querySelector('[data-explore] a').getAttribute('href'), /doelles/);
+  for (const suffix of ['&minuten=30', '&language=en', '&cost=Betaald&minuten=45', '&gebruik=team', '&doel=walvis']) {
+    const constrained = open(base + '#selectie?sector=VO&q=voedselweb+tekenen+onderbouw+havo+vwo' + suffix, true);
+    assert.deepEqual(constrained.visible(), []);
+    assert.equal(constrained.form.querySelector('[data-explore]').hidden, true, suffix);
+  }
   const fromQuestion = open(base + '#selectie?q=vo+voedselweb+30+min+zonder+computer', true);
   assert.deepEqual(fromQuestion.visible(), []);
   const longer = fromQuestion.form.querySelector('[data-extend-duration]');
