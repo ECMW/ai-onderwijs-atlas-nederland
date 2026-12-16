@@ -99,6 +99,10 @@
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
     const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
+    // Only a recognition task can also be described as checking a fake photo.
+    const images = groups.find(group => group[0].join(' ') === 'ai plaatjes');
+    const checkImages = images && /\bherkennen\b/.test(topic);
+    if (checkImages) images.push(['ai', 'nepbeeld'], ['ai', 'nepfoto']);
     for (const group of groups) {
       const word = group[0][0];
       if (word === 'bronnen' && /\b(?:bestaan|bestaat)\b/.test(topic)) {
@@ -108,7 +112,7 @@
         group.push(['oefening'], ['oefenvragen']);
         if (question && groups.length > 1) group.push(['werkvorm']);
       }
-      if (word === 'herkennen' && /\b(?:deepfake|nep(?:foto|stem|video|film|beeld))/.test(topic)) {
+      if (word === 'herkennen' && (checkImages || /\b(?:deepfake|nep(?:foto|stem|video|film|beeld))/.test(topic))) {
         group.push(['controleren'], ['beoordelen'], ['controle']);
       }
       if (word === 'bijhouden' && /\bai gebruik\b/.test(topic)) group.push(['logboek']);
@@ -206,7 +210,10 @@
       return ' ';
     });
     const practical = Boolean(timed || needs.size);
-    const classroom = lessonOpening.test(text) || /^(?:(?:ik zoek|waar vind ik) )?(?:een )?casus (?:over|voor)\b/.test(text) ||
+    if (/^opdracht\b.*\bgroep [1-8]\b/.test(text)) text = text.replace(/^opdracht\b/, 'lesopdracht');
+    // Keep an explicitly requested worksheet or case in the search terms.
+    const classroom = lessonOpening.test(text) ||
+      /^(?:(?:ik zoek|waar vind ik) )?(?:een )?(?:werkblad|casus (?:over|voor))\b/.test(text) ||
       /^hoe (?:laat|kan|kunnen|leer|leren)\b.*\b(?:laten|leerlingen|studenten)\b/.test(text);
     // A name like "Universiteit Utrecht" remains a maker search in the guide.
     const explicitCode = /\b(?:po|vo|mbo|hbo|wo)\b/.test(text);
