@@ -476,6 +476,23 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.equal(reopened.location.href, base);
   assert.equal(reopened.document.querySelector('[data-id="doelles"] .directory-card-link').getAttribute('href'), '../aanbod/doelles/');
   assert.equal(reopened.form.querySelector('[role="status"]').textContent, '2 werkbladen en 4 lesstarts');
+  for (const detail of [0, 1]) {
+    const page = open(examLink);
+    const clear = page.form.querySelector('[type="reset"]');
+    const query = page.form.querySelector('[data-filter-query]');
+    let scrolled = false;
+    page.form.scrollIntoView = () => { scrolled = true; };
+    clear.focus();
+    clear.onclick({detail});
+    page.reset();
+    assert.equal(query.value, '');
+    assert.equal(clear.hidden, true);
+    assert.equal(page.document.activeElement === query, detail === 0);
+    assert.equal(scrolled, detail === 0);
+    page.form.querySelector('[data-filter-sector]').focus();
+    page.reset();
+    assert.notEqual(page.document.activeElement, query);
+  }
   const selected = open(base + '#selectie?sector=VO&vak=biologie');
   const route = selected.location.href + '&toon=resultaten';
   const list = open(route, false, '', {other:'preserved'});
