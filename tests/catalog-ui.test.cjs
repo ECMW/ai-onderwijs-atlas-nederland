@@ -15,7 +15,7 @@ const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
     facet, bindFacetLists, facetSelectionLabel, contributionFormUrl, contributionPrompt, teaserCard, booksMarkup, bookContextMarkup,
     recordContextMarkup, queryMatchQuality, queryMatches, sortRecords,
     homeFilterPanel, catalogFilterPanel, recordsForCriteria, renderDetail, researchPage, renderAssessment, readAssessmentDraft, assessmentParts, renderTeamTrial,
-    suggestionData, criteriaForQuery, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
+    suggestionData, criteriaForQuery, lessonDestination, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
     effectiveStatus, statusLabel, practicalDateRows, trustTone, filterValues, serializeFilterValues,
     accessLabel, accessOptions: Object.values(ACCESS_LABELS), recordThemes, themeOptions, route, syncFactDisclosure,
     searchForm, bindResultsControls, bindFilterDrawer, bindLessonCopy, sourceActionLabel, sourceCitation, copySourceCitation, meetingSheetMarkup, renderComparison, renderToolChoice,
@@ -3779,6 +3779,42 @@ test('school subjects and everyday lesson questions find the intended published 
   const photo = {...record('photo', null, 'Geschiedenis van de foto'), offerCategory:'materials'};
   assert.ok(!api.queryMatches(photo, 'oude foto'));
   assert.ok(!api.queryMatches({...photo, title:'Geschiedenis van het archief'}, 'oude foto'));
+});
+
+test('multi-part lesson searches preserve level, goal and hard constraints across both entry points', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  for (const [q, sector, vak, minutes, rest] of [
+    ['groep 7 digitale geletterdheid algoritmes 30 min zonder computer', 'PO', 'Digitale geletterdheid', '30', 'groep 7 algoritmes zonder computer'],
+    ['havo nederlands bronkritiek chatgpt 1 lesuur geen account', 'VO', 'Nederlands', null, 'havo bronkritiek chatgpt zonder account 1 lesuur'],
+    ['mbo burgerschap nepnieuws herkennen 20 minuten', 'MBO', 'Burgerschap', '20', 'nepnieuws herkennen'],
+    ['hbo verpleegkunde ethiek ai casus 45 min', 'HBO', 'Verpleegkunde', '45', 'ethiek ai casus'],
+    ['wo academisch schrijven plagiaat en ai zonder inlog', 'WO', null, null, 'academisch schrijven plagiaat ai zonder account'],
+    ['Hoe kan ik in het vo bij biologie in een half uur dieren laten indelen zonder computer?', 'VO', 'Biologie', '30', 'dieren indelen zonder computer'],
+    ['mbo logistiek bestelling 15 min zonder account', 'MBO', 'Logistiek', '15', 'bestelling zonder account'],
+    ['Ik heb 15 minuten voor een les logistiek in het mbo over een bestelling zonder account', 'MBO', 'Logistiek', '15', 'bestelling zonder account'],
+    ['mbo logistiek 15 minuten geen account of computer nodig', 'MBO', 'Logistiek', '15', 'zonder account zonder computer'],
+    ['po muziek 30 min zonder computer en account', 'PO', 'Muziek', '30', 'zonder computer zonder account'],
+    ['wo informatievaardigheden zonder inloggen', 'WO', 'Informatievaardigheden', null, 'zonder account'],
+    ['wo informatievaardigheden Eurostat zonder AI-account binnen 15 minuten', 'WO', 'Informatievaardigheden', '15', 'eurostat zonder ai-account']
+  ]) {
+    const {href} = api.lessonDestination(q, {});
+    const params = new URLSearchParams(href.split('?')[1]);
+    assert.deepEqual(['sector','vak','minuten','q'].map(key => params.get(key)), [sector,vak,minutes,rest], q);
+    assert.equal(api.suggestionData(q)[0].items[0].href, href + '&toon=resultaten');
+  }
+  const q = 'MBO logistiek bestelling 15 min zonder account';
+  assert.match(api.lessonDestination('bestelling 10 min zonder account', {sector:'MBO'}).href, /sector=MBO&q=bestelling\+zonder\+account&minuten=10/);
+  const free = api.lessonDestination('Ik zoek een gratis les in het Nederlands voor mbo logistiek van 15 minuten zonder account', {});
+  assert.match(free.href, /sector=MBO&vak=Logistiek&language=nl&cost=Gratis&q=zonder\+account&minuten=15/);
+  for (const base of [{type:'Training'}, {organization:'Example'}, {sector:'PO'}, {vak:'Nederlands'}]) {
+    assert.equal(api.lessonDestination(q, base), undefined);
+  }
+  for (const other of ['Hbo verpleegkunde webinar 60 minuten', 'AI-tools zonder account', 'Mbo logistiek 10-20 min',
+    'Mbo logistiek 4,5 minuten', 'Mbo logistiek 15 minuten voorbereiding', 'Mbo logistiek minstens 10 minuten']) {
+    assert.equal(api.lessonDestination(other, {}), undefined, other);
+  }
 });
 
 test('a timed subject search links to the lesson guide without counting a result or dropping filters', () => {

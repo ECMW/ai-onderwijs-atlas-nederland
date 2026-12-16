@@ -145,6 +145,53 @@
     const extra = normalize(context).split(' ');
     return groupsMatch(groups, text, token => main(token) || wordMatches(extra, token, false));
   }
+  // Both entry points use the same reading. Keep the rest of the question
+  // searchable and never turn a range, minimum or preparation time into a cap.
+  const NEEDS = {
+    aiAccount: 'Zonder AI-account', account: 'Zonder account', device: 'Zonder computer voor leerlingen'
+  };
+  function lessonRequest(raw, subjects) {
+    if (!raw || raw.length > 160) return null;
+    const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:1|een)\s+lesuur\b)/gi;
+    const times = [...raw.matchAll(time)];
+    if (times.length && (times.length > 1 || /\b(?:minimaal|minstens|precies|langer|meer|ten minste|per|voorbereiding\w*|nabespreking|pauze|training\w*|workshops?|webinars?)\b/i.test(raw) ||
+        /\d/.test(raw.replace(time, '').replace(/\bgroep\s+[1-8]\b/gi, '')))) return null;
+    const timed = times[0];
+    const lessonHour = Boolean(timed && /lesuur/i.test(timed[0]));
+    const minutes = timed && !lessonHour ? Number(timed[1] || 30) : null;
+    const needs = new Set();
+    const condition = /\b(?:zonder|geen) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)(?: (?:en|of) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?))?(?: (?:nodig|vereist))?\b|\bunplugged\b/g;
+    let text = normalize(raw.replace(time, ' ')).replace(condition, (phrase, first, second) => {
+      for (const word of second ? [first, second] : [first]) {
+        needs.add(word === 'ai account' ? 'aiAccount' : /^(account|inlog|login)/.test(word) ? 'account' : 'device');
+      }
+      return ' ';
+    });
+    if (!timed && !needs.size) return null;
+    if (needs.has('account')) needs.delete('aiAccount');
+    const cost = /\bgratis\b/.test(text) ? 'Gratis' : '';
+    const language = /\bin het nederlands\b/.test(text) ? 'nl' : '';
+    text = normalize(text.replace(/\b(?:gratis|in het nederlands)\b/g, ' '));
+    const codes = [...new Set(text.match(/\b(?:po|vo|mbo|hbo|wo)\b/g))];
+    if (codes.length > 1) return null;
+    // Keep havo, group numbers and other level qualifications in the text.
+    const sector = codes[0]?.toUpperCase() || (/\bgroep [1-8]\b/.test(text) ? 'PO' :
+      /\b(?:havo|vwo|vmbo)\b/.test(text) ? 'VO' : '');
+    text = normalize(text.replace(/\b(?:in (?:het )?)?(?:po|vo|mbo|hbo|wo)\b/g, ' '));
+    const name = [...subjects.keys()].filter(key => key && phrasePresent(text, key))
+      .sort((a, b) => b.length - a.length)[0];
+    const subject = name ? subjects.get(name) : '';
+    if (name) text = (' ' + text + ' ').replace(' ' + name + ' ', ' ').trim();
+    const framing = text.replace(/^(?:ik heb|(?:wij|we) hebben)(?: nog| maar)?\b/, '')
+      .replace(/^welke les(?: kan ik| kunnen (?:wij|we))?\b/, '').replace(/\bles geven\b/, 'les').trim();
+    const topic = lessonQuestionTopic(framing).split(' ').filter(word => word && !QUERY_STOPWORDS.has(word) &&
+      !QUESTION_WORDS.has(word) && !['les', 'lessen', 'lesmateriaal'].includes(word)).join(' ');
+    return {sector, subject, topic, minutes, lessonHour, needs:[...needs], cost, language};
+  }
+  function lessonTerms(request) {
+    return [request.topic, ...request.needs.map(key => key === 'device' ? 'zonder computer' : NEEDS[key].toLowerCase()),
+      request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
+  }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch};
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, lessonRequest, lessonTerms, NEEDS};
 })();

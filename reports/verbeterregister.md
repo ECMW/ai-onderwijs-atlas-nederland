@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Past de opdracht echt in mijn les?
+
+**In de browser vastgesteld.** Met ‘mbo logistiek bestelling 10 min zonder account’ verscheen op 360 en 1280 pixels een oefening van 15 minuten. De beschrijving noemt ook 10 minuten voor de nabespreking. [Siem’s World](https://siemsworld.nl/ai-leren/ai-werkplaats) rekent 25 minuten voor beide delen samen. Een docent kon zo de verkeerde tijd inplannen.
+
+**Keuze.** Laat de algemene zoekbalk en de lesgids dezelfde vraag herkennen en gebruik de bestaande lesgids om de duur per opdracht te toetsen. Dat voorkomt een tweede tijdsberekening in de catalogus. De docent kan de herkende keuzes verwijderen of de tijd expliciet verruimen. Een lesuur heeft geen vaste lengte. Voorwaarden komen uit de bestaande bronbeschrijving. Onbekende voorwaarden staan apart. [European AI Tools](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/) bevestigt bijvoorbeeld alleen dat een AI-account overbodig is.
+
+**Proef.** De logistieke oefening verschijnt na verruimen naar 15 minuten. De controle omvat ook een beslisboom in het po, dieren indelen zonder leerlingcomputer in het vo, Eurostat in het hbo en literatuurverwijzingen in het wo. Op beide breedtes zijn de twee zoekingangen, voorwaarden, gedeelde selectie, terugkeer en focus getest. Vier aanvullende voorbeeldvragen hadden geen bevestigde treffer. Bij ‘1 lesuur’ vraagt de gids om minuten.
+
+**Onzekerheid en vervolg.** Vrije tekst kan andere bewoordingen gebruiken. Controleer bij de volgende materiaalronde eerst welke eisen bij de maker aantoonbaar zijn, bijvoorbeeld bij een korte mbo-les burgerschap over nepnieuws. Meet afzonderlijk of docenten de gekozen oefening kunnen gebruiken. Deze zoekproeven tonen geen verandering van bereik of leereffect. Geen nieuw signaal voor een afwijkende uitlichting op 21 december.
+
 ## 16 december 2026 · Een hele vraag intypen in plaats van trefwoorden raden
 
 **In de browser vastgesteld.** Met de eigen sector geselecteerd gaven vijf proefvragen op 360 en 1280 pixels geen treffers. Zo vond een vo-docent met ‘verslag beoordelen’ wel materiaal, maar met ‘Hoe beoordeel ik een verslag dat met AI is geschreven?’ niets. Dit zijn redactionele proeven. Hoe vaak bezoekers hierop vastlopen is onbekend.

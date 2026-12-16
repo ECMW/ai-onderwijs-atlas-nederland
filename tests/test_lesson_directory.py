@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from generate_data import generate
-from lesson_directory import generate_lesson_directory, lesson_card, material_card, worksheet_card
+from lesson_directory import generate_lesson_directory, lesson_card, material_card, worksheet_card, filter_attributes
 from offer_directory import write_sitemap
 
 
@@ -211,6 +211,53 @@ class LessonDirectoryTests(unittest.TestCase):
                 self.assertIn('>Praktische informatie</summary>', card)
         record.pop('availabilityText')
         self.assertNotIn('<details>', material_card(record, ['MBO'], [source]))
+
+    def test_requirements_are_specific_to_the_linked_lesson_and_activity(self):
+        source = {'url': 'https://example.org/les', 'sourceType': 'official'}
+        record = {'accessType': 'public', 'costType': 'free', 'sourceUrls': [source],
+                  'keywords': ['unplugged'], 'lessonStart': {'sourceUrl': source['url']}}
+        for info, account, device in [
+            ('Gratis online pdf en offline versie.', 'unknown', 'unknown'),
+            ('Preview zonder account. Andere les zonder computer.', 'unknown', 'unknown'),
+            ('Zonder account te lezen. Voor de cursus is een GitHub-account nodig.', 'required', 'unknown'),
+            ('Lesbrief zonder account. Registratie voor de oefening.', 'unknown', 'unknown'),
+            ('Geen account nodig. De opdracht kan op papier.', 'free', 'free'),
+            ('Geen computer vereist. Geen account vereist.', 'free', 'free'),
+            ('Zonder account kan je niet starten.', 'unknown', 'unknown'),
+            ('Zonder computer werkt het niet.', 'unknown', 'unknown'),
+            ('De opdracht kan op papier niet worden voltooid.', 'unknown', 'unknown'),
+            ('Je kunt zonder account geen werkblad openen.', 'unknown', 'unknown'),
+            ('Zonder inloggen kun je de les niet downloaden.', 'unknown', 'unknown'),
+            ('Een AI-account is niet nodig. Een laptop nodig.', 'ai-free', 'required'),
+            ('Zonder computer. Voor de volledige les is een computer nodig.', 'unknown', 'required'),
+        ]:
+            with self.subTest(info=info):
+                attributes = filter_attributes({**record, 'availabilityText': info}, classroom=True)
+                self.assertIn(f'data-account="{account}" data-device="{device}"', attributes)
+        record['availabilityText'] = 'Zonder computer en zonder account.'
+        record['lessonStart']['preparation'] = 'Een laptop nodig en een persoonlijk account per student.'
+        self.assertIn('data-account="required" data-device="required"', filter_attributes(record, classroom=True))
+        record['lessonStart']['sourceUrl'] = 'https://example.org/andere-les'
+        self.assertIn('data-account="unknown" data-device="unknown"', filter_attributes(record, classroom=True))
+        record['accessType'] = 'registration_required'
+        self.assertIn('data-account="required"', filter_attributes(record))
+
+    def test_directory_distinguishes_account_scope_and_equipment_on_real_lesson_cards(self):
+        records = {row['id']: row for row in json.loads((ROOT / 'data/records.json').read_text(encoding='utf-8'))}
+        for identifier, account, device in [
+            ('codehs-sorting-with-decision-trees', 'free', 'free'),
+            ('thetech-machine-learning-unplugged', 'free', 'free'),
+            ('siems-world-mag-ai-deze-bestelling-doorzetten', 'free', 'unknown'),
+            ('mbomediawijs-chatgpt-als-mentor', 'required', 'required'),
+            ('european-ai-tools-ai-bronnen-controleren-oefening', 'ai-free', 'unknown'),
+            ('flair-ai-source-checking-lab', 'ai-free', 'unknown'),
+            ('goettingen-ai-tools-research-disclosure-log', 'free', 'unknown'),
+            ('gerion-feedbackgesprek-arts-in-opleiding', 'required', 'unknown'),
+        ]:
+            with self.subTest(identifier=identifier):
+                row = records[identifier]
+                card = lesson_card(row) if row.get('lessonStart') else material_card(row, row['sectors'], row['sourceUrls'])
+                self.assertIn(f'data-account="{account}" data-device="{device}"', card)
 
     def test_duration_belongs_to_the_linked_lesson(self):
         record = next(r for r in json.loads((ROOT / "data/records.json").read_text(encoding="utf-8"))

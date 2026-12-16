@@ -33,7 +33,7 @@
   </header>
   <main id="inhoud" class="lesson-directory" data-atlas-lesson-directory tabindex="-1">
     <header><h1>$guide_title</h1>
-      <p>Kies een vak en leerdoel. Vul eventueel in hoeveel minuten u hebt.</p>
+      <p>Combineer vak, leerdoel en tijd in één vraag. Probeer ‘vo biologie dieren indelen 45 min zonder computer’.</p>
       <details data-quick-lessons hidden>
         <summary>Korte opdrachten (max. 15 min)</summary>
         <nav aria-label="Kies een korte opdracht">
@@ -45,11 +45,13 @@
       $sector_guides
       <a class="material-proposal-link" href="../#bijdragen">Lesmateriaal voorstellen</a>
       <form data-directory-filter role="search" aria-label="Lesmateriaal filteren" autocomplete="off" hidden>
+        <button type="submit" class="directory-sr" tabindex="-1">Zoek in de lesgids</button>
         <p data-directory-choices hidden></p>
         <div class="directory-fields">
+          <label>Lesvraag, titel of maker<input type="search" maxlength="160" data-filter-query placeholder="Bijv. vo biologie 45 min" enterkeyhint="search"></label>
           <label>Onderwijssector<select data-filter-sector><option value="">Alle sectoren</option>$sector_options</select></label>
-          <label>Lesvraag, titel of maker<input type="search" maxlength="160" data-filter-query placeholder="Bijv. rekenles procenten"></label>
         </div>
+        <div class="lesson-criteria" data-lesson-criteria role="group" aria-label="Actieve lesfilters. Kies een filter om het te verwijderen." hidden></div>
         <div class="directory-fields">
           <label>Vakgebied<input type="search" maxlength="1024" data-filter-subject list="lesson-subjects" placeholder="Typ of kies een vak"></label>
           <datalist id="lesson-subjects">$subject_options</datalist>
@@ -68,11 +70,12 @@
         <div class="directory-filter-status">
           <button type="button" data-go-lessons>Naar de resultaten</button>
           <button type="button" data-show-titles aria-haspopup="dialog" hidden>Titels en tijden</button>
-          <p role="status" aria-atomic="true"></p>
+          <p role="status" aria-atomic="true" tabindex="-1"></p>
           <button type="button" data-extend-duration hidden></button>
           <button type="button" data-clear-duration hidden></button>
         </div>
         <a data-catalog-search hidden></a>
+        <button type="button" data-go-uncertain hidden></button>
         <div class="directory-filter-status" data-selection-actions hidden><button type="button" data-share-lessons>Kopieer selectielink</button><button type="reset">Wis filters</button></div>
         <p data-copy-feedback aria-live="polite"></p>
         <label data-copy-fallback hidden>Link om te kopiëren<input type="text" readonly></label>
@@ -99,6 +102,10 @@
       <span data-other-facts></span>
     </button>
     $sections
+    <details class="lesson-uncertain" data-uncertain hidden>
+      <summary>Controleer deze voorwaarden bij de maker</summary>
+      <ul></ul>
+    </details>
   </main>
   <footer class="site-footer">
     <div class="footer-meta">
