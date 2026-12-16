@@ -669,7 +669,14 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 }
 .lesson-directory [data-directory-filter] { margin: 1.2rem 0 .8rem; }
 .directory-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem 1rem; }
-.directory-fields + .directory-fields { margin-top: .7rem; }
+.directory-fields + .directory-fields, .lesson-criteria + .directory-fields { margin-top: .7rem; }
+.lesson-criteria:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.lesson-criteria button, .lesson-directory [data-go-uncertain] { color: var(--brand-bluegray-deep); background: white; border: 1px solid currentColor; padding: .45rem .7rem; border-radius: .5rem; min-height: 44px; overflow-wrap: anywhere; }
+.lesson-criteria button:hover, .lesson-directory [data-go-uncertain]:hover { background: #eef0e7; }
+.lesson-directory .lesson-match { display: block; font-weight: 650; color: var(--brand-olive-deep); margin-block: .4rem; }
+.lesson-directory mark { color: var(--brand-ink); background: #faedbc; }
+.lesson-directory .lesson-uncertain { margin-block: 1rem; scroll-margin-top: 9rem; }
+.lesson-directory .lesson-uncertain li { margin-block: .8rem; overflow-wrap: anywhere; }
 .lesson-directory #source-duration-hint { margin: .4rem 0 0; font-size: .94rem; }
 .directory-fields label { display: flex; flex-direction: column; justify-content: end; gap: .35rem; font-weight: 650; }
 .directory-fields input, .directory-fields select, .lesson-directory [data-copy-fallback] input { box-sizing: border-box; min-height: 44px; width: 100%; padding: .45rem .6rem; font: inherit; border: 1px solid var(--brand-bluegray-deep); border-radius: .25rem; }

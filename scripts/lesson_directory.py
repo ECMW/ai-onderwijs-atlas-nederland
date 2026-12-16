@@ -43,9 +43,57 @@ TEAM_AUDIENCES = {
     "Examencommissies", "Onderwijsinstellingen", "HR-professionals", "Inkoop",
 }
 LEARNER_AUDIENCES = {"Leerlingen", "Studenten", "MBO-studenten", "Promovendi"}
+NO_ACCOUNT = re.compile(r"\b(?:zonder (?:inloggen|apparaat of account|(?:ai-)?account)|"
+                        r"(?:geen (?:ai-)?account|(?:ai-)?account is niet) (?:nodig|vereist))\b")
+
+
+def lesson_conditions(record, *, classroom=False):
+    """Derive only explicitly documented conditions for this source."""
+    if classroom:
+        sources = official_sources(record)
+        if not sources or sources[0]["url"] != record["lessonStart"]["sourceUrl"]:
+            return "unknown", "unknown"
+
+    text = (record.get("availabilityText") or "").casefold()
+    access = record.get("accessType")
+    # Preview access and the requirements of one part do not cover a package.
+    if re.search(r"\b(?:preview|proefversie|voorbeeldles|eerste oefening|les \d+|niet zonder|niet mogelijk|"
+                 r"(?:zonder (?:account|ai-account|computer|inloggen|apparaat)|op papier)\b[^.,;]*"
+                 r"\b(?:niet|geen|onmogelijk|alleen))\b", text):
+        return "unknown", "unknown"
+
+    # Check the instructions for contradictory requirements too, e.g. a
+    # public lesson plan asking each student to use a personal login.
+    lesson = record["lessonStart"] if classroom else {}
+    fields = " ".join(filter(None, (text, record.get("description"), record.get("purpose"),
+                                    lesson.get("preparation"), lesson.get("task")))).casefold()
+    account = "unknown"
+    if access in ("registration", "registration_required"):
+        account = "required"
+    elif access == "public":
+        # A lesson can require a service account even when the PDF is public.
+        evidence = NO_ACCOUNT.search(text)
+        remaining = NO_ACCOUNT.sub("", fields)
+        if re.search(r"\b(?:account (?:is )?(?:nodig|vereist|per student)|vraagt [^.]*-account)\b", remaining):
+            account = "required"
+        elif evidence and not re.search(r"account|inlog|login|aanmeld|registratie|ai-omgeving|beeldgenerator|toegangsbeperkingen", remaining):
+            account = "ai-free" if "ai-account" in evidence[0] else "free"
+
+    # “Unplugged” alone can refer to one activity in a digital course.
+    device = "unknown"
+    requires = re.sub(r"\bgeen (?:computer|laptop|apparaat) (?:nodig|vereist)\b", "", fields)
+    if re.search(r"\b(?:computer|laptop|apparaat) (?:en (?:een )?[\w-]+account )?(?:nodig|vereist|per student)\b", requires):
+        device = "required"
+    elif (re.search(r"\b(?:zonder (?:computers?|apparaat)|geen (?:computer|apparaat) (?:nodig|vereist))\b",
+                    text + " " + (record.get("purpose") or "").casefold())
+          or re.search(r"\b(?:bruikbaar op papier|op papier (?:te gebruiken|uit te voeren)|de opdracht kan op papier)\b", text)
+          or "zonder computer" in (record.get("keywords") or [])):
+        device = "free"
+    return account, device
 
 
 def filter_attributes(record, *, classroom=False):
+    account, device = lesson_conditions(record, classroom=classroom)
     languages = ",".join(record.get("language") or ["unknown"])
     cost = COST_LABELS.get(record.get("costType"), "Kosten onbekend")
     roles = set(record.get("audiences") or [])
@@ -59,7 +107,8 @@ def filter_attributes(record, *, classroom=False):
              *(record.get("keywords") or []), *(record.get("themes") or [])]
     search_text = escape(" ".join(term for term in terms if term))
     return (f'data-gebruik="{" ".join(users)}" data-search-context="{search_text}" '
-            f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}"')
+            f'data-directory-language="{escape(languages)}" data-directory-cost="{escape(cost)}" '
+            f'data-account="{account}" data-device="{device}"')
 
 
 def access_labels(record):

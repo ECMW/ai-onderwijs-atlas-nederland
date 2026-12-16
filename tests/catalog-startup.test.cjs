@@ -44,8 +44,13 @@ class Element {
   }
   get innerHTML() { return this.html || ''; }
   append(...nodes) {
-    for (const node of nodes) { node.parent = this; this.children.push(node); }
+    for (const node of nodes) {
+      if (typeof node === 'string') { this.textContent += node; continue; }
+      node.parent = this; this.children.push(node);
+    }
   }
+  after(node) { node.parent = this.parent; this.parent.children.splice(this.parent.children.indexOf(this) + 1, 0, node); }
+  remove() { this.parent.children = this.parent.children.filter(node => node !== this); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   matches(selector) {
     if (selector.includes(':checked') && !this.checked) return false;
@@ -228,7 +233,12 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     for (const card of document.querySelectorAll('article')) {
       const metadata = card.querySelector('[data-directory-language]');
       metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
-      if (card.dataset.id === 'doelles') metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
+      if (card.dataset.id === 'doelles') {
+        metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
+        metadata.dataset.device = 'free';
+        metadata.dataset.account = 'ai-free';
+      }
+      if (card.dataset.id === 'ander-doel') metadata.dataset.account = 'required';
       if (card.dataset.id === 'doelles') metadata.dataset.goalContext = 'relaties controleren';
       if (card.dataset.id === 'oefenvragen') metadata.dataset.exercises = 'Hoeveel procent is het aantal fietsen gestegen?';
     }
@@ -254,6 +264,24 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  const fromQuestion = open(base + '#selectie?q=vo+voedselweb+30+min+zonder+computer', true);
+  assert.deepEqual(fromQuestion.visible(), []);
+  const longer = fromQuestion.form.querySelector('[data-extend-duration]');
+  assert.equal(longer.value, '45');
+  longer.onclick();
+  assert.deepEqual(fromQuestion.visible(), ['doelles']);
+  assert.deepEqual(open(await fromQuestion.share(), true).visible(), ['doelles']);
+  const noAccount = open(base + '#selectie?sector=VO&q=zonder+account&minuten=45', true);
+  assert.deepEqual(noAccount.visible(), []);
+  const unknownList = noAccount.document.querySelector('[data-uncertain] ul');
+  assert.equal(unknownList.children.length, 1);
+  assert.ok(unknownList.querySelector('a').getAttribute('href').includes('doelles'));
+  assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account&minuten=45', true).visible(), ['doelles']);
+  assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account+zonder+computer&minuten=45', true).visible(), ['doelles']);
+  const unspecified = open(base + '#selectie?q=vo+voedselweb+1+lesuur', true);
+  assert.deepEqual(unspecified.visible(), []);
+  assert.match(unspecified.form.querySelector('[role="status"]').textContent, /Hoe lang is uw lesuur/);
+  assert.deepEqual(open(base + '#selectie?q=vo+voedselweb+1+lesuur&minuten=45', true).visible(), ['doelles']);
   await checkLessonTitles(open, base);
   const subjectSearch = open(base + '#selectie?sector=VO&q=Biologie+voedselweb');
   assert.deepEqual(subjectSearch.visible(), ['doelles']);

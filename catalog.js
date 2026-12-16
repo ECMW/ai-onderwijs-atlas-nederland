@@ -1403,7 +1403,7 @@
   function searchForm(id) {
     return `<form class="atlas-search" role="search" autocomplete="off">
       <label for="${id}">Uw vraag of zoekterm</label>
-      <div class="search-row"><input id="${id}" type="search" role="combobox" value="${escapeHtml(state.q)}" placeholder="Bijv. les over AI" aria-controls="search-suggestions" aria-autocomplete="list" aria-expanded="false"><button class="btn" aria-label="Zoeken">Zoeken</button></div>
+      <div class="search-row"><input id="${id}" type="search" role="combobox" value="${escapeHtml(state.q)}" placeholder="Bijv. vo biologie 45 min" aria-controls="search-suggestions" aria-autocomplete="list" aria-expanded="false"><button class="btn" aria-label="Zoeken">Zoeken</button></div>
       <div class="suggestions" id="search-suggestions" hidden></div>
     </form>`;
   }
@@ -2976,50 +2976,43 @@
       <p>Controleer bij de aanbieder of u kunt aanvragen en of er een eerdere indienronde is.</p>
       <nav aria-label="Aanvraagstatus">${links.join('')}</nav><p><a href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Ik zoek een promotieplaats</a></p></section>`;
   }
-  function lessonDirectoryLink(timed = null) {
-    const sectors = timed?.sectors || values('sector'), subjects = timed?.subjects || values('vak');
+  function lessonDirectoryLink() {
     const params = new URLSearchParams();
-    if (sectors.length) params.set('sector', sectors.join(','));
-    if (subjects.length) params.set('vak', subjects.join(','));
-    const languages = values('language'), costs = values('cost');
-    if (languages.length) params.set('language', languages.join(','));
-    if (costs.length) params.set('cost', costs.join(','));
-    if (timed) {
-      // Free text can describe an activity or a topic, not just a learning goal.
-      if (timed.query) params.set('q', timed.query);
-      params.set('minuten', timed.minutes);
-      return `<a class="btn timed-lesson" href="lesmateriaal/#selectie?${escapeHtml(params.toString())}">Zoek in de lesgids (max. ${timed.minutes} min)</a>`;
+    for (const key of ['sector', 'vak', 'language', 'cost']) {
+      if (values(key).length) params.set(key, values(key).join(','));
     }
-    const labels = [sectors, subjects, languages.map(languageLabel), costs].filter(items => items.length);
+    const labels = [values('sector'), values('vak'), values('language').map(languageLabel), values('cost')].filter(items => items.length);
     const label = labels.length ? 'Open de lesgids voor ' + labels.map(items => items.join(' of ')).join(' · ') : 'Open de lesgids';
     return `<a href="lesmateriaal/${params.size ? '#selectie?' + escapeHtml(params.toString()) : ''}">${escapeHtml(label)}</a>`;
   }
-  // Offer a handoff, not a counted match. Only the directory can apply
-  // source durations for the relevant lesson and sector.
-  function timedLessonShortcut() {
-    const match = state.q?.trim().match(/^(.+?)\s+(?:(?:in|binnen|max\.?|maximaal)\s+)?([1-9]\d{0,2})\s*min(?:uut|uten)?\.?\??$/i);
-    if (!match || /\d|\b(?:minimaal|minstens|precies|langer|meer|ten minste)\b/i.test(match[1])) return '';
-    if (activeFilters(state).some(([key, selected]) => key === 'type'
-      ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return '';
-    let topic = normalize(match[1]);
-    const sectors = [...values('sector')];
-    const suffix = topic.match(/ (?:in (?:het )?)?(po|vo|mbo|hbo|wo)$/);
-    if (suffix) {
-      const code = suffix[1].toUpperCase();
-      if (sectors.length && !sectors.includes(code)) return '';
-      if (!sectors.length) sectors.push(code);
-      topic = topic.slice(0, suffix.index);
+  // The guide knows the time for each lesson, including individual sessions
+  // in a series. Never move a search there if it would drop an active filter.
+  function lessonDestination(raw, base) {
+    const request = window.AtlasSearch.lessonRequest(raw, subjectNames);
+    if (!request || /\b(?:tools?|apps?|webinars?|training\w*|workshops?|subsidie|boeken?)\b/i.test(raw)) return;
+    if (activeFilters(base).some(([key, selected]) => key === 'type'
+      ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return;
+    const {sector, subject, minutes, topic, needs} = request;
+    const lessonIntent = subject || base.vak || sector || base.sector || (minutes && needs.length) ||
+      /\b(?:les|lesmateriaal)\b/i.test(raw);
+    if (!lessonIntent) return;
+    const params = new URLSearchParams();
+    for (const [key, inferred] of [['sector', sector], ['vak', subject], ['language', request.language], ['cost', request.cost]]) {
+      const current = filterValues(key, base[key]);
+      if (inferred && current.length && !current.includes(inferred)) return;
+      if (inferred || current.length) params.set(key, inferred || current.join(','));
     }
-    const learners = topic.match(/^(?:studenten|leerlingen) /)?.[0] || '';
-    const task = topic.slice(learners.length);
-    const name = [...subjectNames.keys()].filter(key => task === key || task.startsWith(key + ' '))
-      .sort((a, b) => b.length - a.length)[0];
-    const subjects = values('vak');
-    if (name && subjects.length && !subjects.includes(subjectNames.get(name))) return '';
-    if (!subjects.length && !name) return '';
-    const query = name ? (learners + task.slice(name.length).trim()).trim() : topic;
-    if (query.length > 160) return '';
-    return lessonDirectoryLink({sectors, subjects: name ? [subjectNames.get(name)] : subjects, query, minutes:match[2]});
+    const q = window.AtlasSearch.lessonTerms(request);
+    if (q.length > 160) return;
+    if (q) params.set('q', q);
+    if (minutes) params.set('minuten', minutes);
+    return {href:'lesmateriaal/#selectie?' + params, minutes};
+  }
+  function timedLessonShortcut() {
+    const link = lessonDestination(state.q, state);
+    if (!link) return '';
+    const label = link.minutes ? ' (max. ' + link.minutes + ' min)' : '';
+    return `<a class="btn timed-lesson" href="${escapeHtml(link.href)}">Zoek in de lesgids${label}</a>`;
   }
   function practiceNavigation() {
     const context = { sector: state.sector, vak: state.vak, audience: state.audience, language: state.language };
@@ -4124,6 +4117,8 @@
   function suggestionData(query) {
     const normalized = normalize(query);
     if (normalized.length < 2) return [];
+    const lesson = lessonDestination(query, explicitQueryBase(state));
+    if (lesson) return [{label:'Lesgids', items:[{label:'Zoek passende lessen', meta:'Controleer tijd en voorwaarden', href:lesson.href + '&toon=resultaten'}]}];
     const criteria = criteriaForQuery(query);
     const matching = sortByRelevance(recordsForCriteria(criteria), criteria);
     const collection = (label, next, selectedKey) => {
@@ -4188,6 +4183,8 @@
     form.onsubmit = event => {
       event.preventDefault();
       closeSuggestions();
+      const lesson = lessonDestination(input.value, explicitQueryBase(state));
+      if (lesson) { location.href = lesson.href + '&toon=resultaten'; return; }
       if (teamTrialQuery(input.value)) { location.hash = '#teamproef'; return; }
       const assessmentTool = assessmentToolLink(input.value);
       if (assessmentTool) { location.hash = assessmentTool.href; return; }
@@ -4633,7 +4630,13 @@
     if (path === 'papers') renderPapers();
     if (path === 'onderzoek') researchPage();
     const focusedBookGroup = path === 'boeken' && renderBooks();
-    if (path === 'zoeken' || path === 'organisaties') { parseState(); if (path === 'organisaties') state.type = 'Organisatie'; renderSearch(); }
+    if (path === 'zoeken' || path === 'organisaties') {
+      parseState();
+      if (path === 'organisaties') state.type = 'Organisatie';
+      const lesson = lessonDestination(state.q, state);
+      if (lesson) { location.replace(lesson.href + '&toon=resultaten'); return; }
+      renderSearch();
+    }
     if (path === 'overlegblad') { parseState(); renderMeetingSheet(); }
     if (path === 'vergelijken') renderComparison();
     if (path === 'leerlingblad') renderLearnerSheet();
