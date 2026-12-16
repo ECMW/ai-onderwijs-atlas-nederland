@@ -377,6 +377,14 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.match(destination.hash, /^#zoeken\?/);
   const search = new URLSearchParams(destination.hash.split('?')[1]);
   assert.deepEqual(Object.fromEntries(search), {q:examQuestion, language:'nl', cost:'Gratis', sector:'MBO'});
+  const typed = open(examLink + '+gratis+in+het+Nederlands');
+  const more = typed.form.querySelector('[data-catalog-search]');
+  assert.equal(more.hidden, false);
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(more.getAttribute('href').split('?')[1])),
+    {q:examQuestion, sector:'MBO', language:'nl', cost:'Gratis'});
+  for (const suffix of ['+in+het+Engels&language=nl', '+gratis&cost=Betaald', '+gratis+in+het+Engels&minuten=30']) {
+    assert.equal(open(examLink + suffix).form.querySelector('[data-catalog-search]').hidden, true, suffix);
+  }
   for (const suffix of ['&sector=VO', '&gebruik=klas', '&doel=schrijven', '&activiteit=schrijven',
     '&minuten=30', '+zonder+computer', '+in+1+lesuur', '&language=onbekend']) {
     assert.equal(open(examLink + suffix).form.querySelector('[data-catalog-search]').hidden, true, suffix);

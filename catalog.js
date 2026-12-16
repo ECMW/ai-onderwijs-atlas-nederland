@@ -1162,7 +1162,7 @@
 
   function interpretNaturalQuery(rawQuery, normalized, practice) {
     let residual = ` ${normalized} `;
-    const found = { audience: [], theme: [], sector: [], type: [], cost: [], scholingsvorm: [] };
+    const found = { audience: [], theme: [], sector: [], type: [], scholingsvorm: [] };
     const consume = phrase => { residual = residual.replaceAll(` ${normalize(phrase)} `, ' '); };
     if (practice) {
       if (practice.type) found.type.push(practice.type);
@@ -1184,7 +1184,6 @@
       practice.terms.forEach(consume);
       if (practice.keyword === 'afspraken') ['met mijn team', 'met ons team', 'met het team'].forEach(consume);
     }
-    if (phrasePresent(residual, 'gratis')) { found.cost.push('Gratis'); consume('gratis'); }
     Object.entries(SECTOR_QUERY_NAMES).forEach(([sector, names]) => {
       for (const name of names) {
         if (phrasePresent(residual, name)) { found.sector.push(...sector.split(',')); consume(name); }
@@ -1217,7 +1216,7 @@
     if (!rest.length && practice?.fallback) rest.push(practice.fallback);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
   }
-  const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'vak', 'scholingsvorm'];
+  const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'language', 'vak', 'scholingsvorm'];
   function inferredChoices(criteria) {
     return (criteria.afgeleid || '').split('|').map(pair => pair.split(':')).filter(([key, value]) =>
       inferredFilterKeys.includes(key) && value && filterValues(key, criteria[key]).includes(value));
@@ -1245,8 +1244,9 @@
   }
   function criteriaForQuery(rawQuery, previous = state) {
     // Keep ordinary searches visible and combine them with explicit filters.
-    const query = rawQuery.trim();
-    if (query && query === previous.q) return {...previous};
+    const raw = rawQuery.trim();
+    if (raw && raw === previous.q) return {...previous};
+    const {text:query, cost, language} = window.AtlasSearch.queryRequirements(raw);
     const base = explicitQueryBase(previous);
     const normalized = normalize(query);
     const practice = PRACTICE_QUERIES.find(rule => (!rule.action || rule.action.test(normalized)) &&
@@ -1255,15 +1255,18 @@
     const taskFragment = practice && (practice.scholingsvorm || practice.action || /\b(?:vinden|zoeken|geven|maken|voorbereiden)\b/.test(normalized) ||
       /^(?:een )?(?:les(?:sen|geven)? (?:over|met) ai|teamafspraken|teamscholing|teamtraining)\b/.test(normalized));
     const task = teacherQuestion(normalized);
-    if (!isQuestion && !taskFragment && !task) return {...base, q:query};
+    const natural = isQuestion || taskFragment || task;
+    if (!natural && !cost && !language) return {...base, q:query};
     // In a decision question the AI pilot is the subject, not a request for pilot case studies.
     const filterText = task === 'pilotDecision' ? normalized.replace(/\bai pilot\b/g, ' ') : normalized;
-    const interpreted = interpretNaturalQuery(query, filterText, practice);
+    const interpreted = natural ? interpretNaturalQuery(query, filterText, practice) : {q:query};
     const criteria = { ...base, q: task ? query : interpreted.q };
+    if (cost && !base.cost) criteria.cost = cost;
+    if (language && !base.language) criteria.language = language;
     if (task === 'ecology' && !base.vak && /\b(?:biologie|biologieles)\b/.test(normalized) && subjectNames.has('biologie')) {
       criteria.vak = subjectNames.get('biologie');
     }
-    ['audience', 'theme', 'sector', 'type', 'cost', 'scholingsvorm'].forEach(key => {
+    ['audience', 'theme', 'sector', 'type', 'scholingsvorm'].forEach(key => {
       if (interpreted[key] && !base[key]) criteria[key] = interpreted[key];
     });
     const inferred = inferredFilterKeys.filter(key => criteria[key] && !base[key])
@@ -4243,10 +4246,21 @@
       const assessmentTool = assessmentToolLink(input.value);
       if (assessmentTool) { location.hash = assessmentTool.href; return; }
       if (input.value.trim() && ['#home', ''].includes(location.hash)) state.sort = 'relevant';
+      const requested = window.AtlasSearch.queryRequirements(input.value);
       applyNaturalQuery(input.value);
       setUrl();
       input.value = state.q || '';
-      document.querySelector('.result-head h2')?.focus();
+      const heading = document.querySelector('.result-head h2');
+      const conflicts = ['language', 'cost'].filter(key => requested[key] && !values(key).includes(requested[key]));
+      if (heading && conflicts.length) {
+        const notice = document.createElement('p');
+        notice.id = 'filter-conflict';
+        notice.textContent = 'Uw zoektekst wijkt af van uw filters. De gekozen filters blijven gelden voor ' +
+          conflicts.map(key => key === 'language' ? 'taal' : 'kosten').join(' en ') + '.';
+        heading.closest('header').after(notice);
+        heading.setAttribute('aria-describedby', notice.id);
+      }
+      heading?.focus();
     };
     let suggestionRevision = 0;
     input.oninput = () => {

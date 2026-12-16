@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · De taal van de bron of het vak Engels
+
+**In de browser vastgesteld.** Een mbo-docent zoekt op ‘AI gebruiken bij nakijken van toetsen in het mbo’. Met ‘gratis in het Nederlands’ erbij verdween de Nederlandse SURF-handreiking. Met ‘in het Engels’ bleef ze staan doordat het voorbeeld over een examen Engels gaat. Ook bij wo viel de Engelstalige opdracht over kwalitatief onderzoek weg als de vraag met ‘Gratis Engelstalige werkvorm’ begon.
+
+**Keuze.** Gebruik in de catalogus en de lesgids dezelfde woorden voor de bestaande taal- en kostenfilters. Laat een vaknaam als Engels intact. Neem de voorwaarden mee naar de hele Atlas als de lesgids geen les heeft. Een handmatig gekozen catalogusfilter blijft bij een conflict gelden met een melding. Bij strijdige keuzes in de lesgids krijgt de bezoeker uitleg. De bestaande materiaalgegevens volstaan voor alle vijf sectoren.
+
+**Controle.** Voor en na op 360 en 1280 pixels geeft de mbo-vraag met beide voorwaarden eerst nul en nu één passende bron. De Engelse variant sluit de Nederlandse handreiking uit. Ook getest via beide ingangen met nepstemmen in groep 8, bronnen controleren in de onderbouw van havo en vwo, privacy bij hbo-verpleegkunde en kwalitatief onderzoek op bachelorniveau. Toetsenbord, teruggaan, kopiëren en heropenen, filters wissen en herschikking bij 320 en 640 pixels gecontroleerd. De huidige en vorige uitlichting blijven bereikbaar. Voor 21 december is er geen nieuw signaal om van de bestaande keuze af te wijken.
+
+**Aanname en vervolg.** Dit zijn redactionele proeven. Of docenten de filtermelding begrijpen is nog onbekend. Behoud de tijdslimiet en de doelgroep als er geen passende les is. Controleer hierna het verschil tussen interviews samenvatten en transcripten laten coderen.
+
 ## 16 december 2026 · Van een lesvraag naar een handreiking
 
 **In de browser vastgesteld.** Een mbo-docent zoekt op ‘AI gebruiken bij nakijken van toetsen in het mbo’. Na [de drie aanvullingen in #399](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/399) geeft de startpagina het stappenplan van SURF. De lesgids heeft terecht geen klasopdracht als antwoord. Daar konden bezoekers alleen hun zoekwoorden aanpassen of de filters wissen.

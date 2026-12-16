@@ -3841,6 +3841,28 @@ test('multi-part lesson searches preserve level, goal and hard constraints acros
     assert.deepEqual(['sector','vak','minuten','q'].map(key => params.get(key)), [sector,vak,minutes,rest], q);
     assert.equal(api.suggestionData(q)[0].items[0].href, href + '&toon=resultaten');
   }
+  const guideFilters = text => Object.fromEntries(new URLSearchParams(api.lessonDestination(text, {}).href.split('?')[1]));
+  for (const question of ['Gratis Engelstalige werkvorm over kwalitatief onderzoek voor wo bachelorstudenten',
+    'Werkvorm over kwalitatief onderzoek voor wo bachelorstudenten in het Engels gratis']) {
+    assert.deepEqual(guideFilters(question), {sector:'WO', language:'en', cost:'Gratis', q:'kwalitatief onderzoek bachelorstudenten'});
+  }
+  assert.deepEqual(guideFilters('Les voor het vak Engels in het Nederlands vo'), {sector:'VO', vak:'Engels', language:'nl'});
+  const exam = 'AI gebruiken bij nakijken van toetsen in het mbo';
+  const dutch = api.criteriaForQuery(exam + ' gratis in het Nederlands', {});
+  assert.equal(dutch.q, exam);
+  assert.equal(dutch.language, 'nl');
+  assert.equal(dutch.cost, 'Gratis');
+  const hasGuidance = criteria => api.recordsForCriteria(criteria).some(r => r.id === 'surf-ai-bij-examinering-nakijken');
+  assert.ok(hasGuidance(dutch));
+  assert.equal(hasGuidance(api.criteriaForQuery(exam + ' in het Engels', {})), false);
+  assert.equal(hasGuidance(api.criteriaForQuery('Betaalde training over AI in het Nederlands', {})), false);
+  assert.equal(api.criteriaForQuery('betaalde training', {}).cost, 'Betaald');
+  assert.equal(api.criteriaForQuery('Engelstalige oefening', {language:'nl'}).language, 'nl');
+  const changed = api.criteriaForQuery('Engels', dutch);
+  assert.ok(!changed.language && !changed.cost);
+  for (const phrase of ['niet gratis', 'gratis of betaald', 'in het Engels en Nederlands', 'Engelstalige les in het Nederlands']) {
+    assert.equal(api.criteriaForQuery(phrase, {}).q, phrase);
+  }
   const q = 'MBO logistiek bestelling 15 min zonder account';
   assert.match(api.lessonDestination('bestelling 10 min zonder account', {sector:'MBO'}).href, /sector=MBO&q=bestelling\+zonder\+account&minuten=10/);
   const free = api.lessonDestination('Ik zoek een gratis les in het Nederlands voor mbo logistiek van 15 minuten zonder account', {});
