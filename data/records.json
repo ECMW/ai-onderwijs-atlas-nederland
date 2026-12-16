@@ -56319,7 +56319,8 @@
       "herkenbaarheid",
       "vertrouwelijkheid",
       "chatbot",
-      "zelftoets"
+      "zelftoets",
+      "geheimhouding"
     ],
     "description": "Een collega deelt de leeftijd, afdeling, opnamedag en diagnose van een patiënt met een openbare chatbot. Kan iemand de patiënt herkennen zonder diens naam? In de eerste quizvraag beoordelen studenten verpleegkunde deze casus. De les laat ook zien hoe je een AI-antwoord controleert en je gebruik van AI vastlegt.",
     "purpose": "Uitleggen welke combinatie van gegevens een patiënt herkenbaar kan maken en wat je daarom buiten een openbare AI-chat houdt.",
@@ -56351,6 +56352,11 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "De les en de zelftoets over herkenbare patiëntgegevens gecontroleerd. De andere lessen van deze aanbieder in de Atlas gaan over gelijke toegang tot zorg en het verpleegkundig oordeel bij een risicoscore."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Geheimhouding als zoekterm toegevoegd bij de uitleg over vertrouwelijkheid en de casus met herkenbare patiëntgegevens."
       }
     ]
   },
@@ -56621,5 +56627,234 @@
         "summary": "De Europese AI-oproep opgenomen na controle van het aanvraagportaal, de onderwijsdoelgroep, de consortiumvoorwaarden en de financiering voor onderwerp 2."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "heemgaard-profielwerkstuk-mavo-4",
+    "title": "Instructie PWS mavo 4 – AI bij het profielwerkstuk",
+    "providerName": "De Heemgaard",
+    "subtype": "Leerlinginstructie en logboek bij het profielwerkstuk",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Digitale geletterdheid"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "AI-geletterdheid"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "keywords": [
+      "mavo 4",
+      "4 vmbo-tl",
+      "vmbo 4",
+      "bovenbouw",
+      "profielwerkstuk",
+      "werkstukken",
+      "plagiaat",
+      "fraude voorkomen",
+      "fraudepreventie",
+      "eigen werk",
+      "broncontrole",
+      "logboek",
+      "procesbegeleiding"
+    ],
+    "description": "Welk deel van het profielwerkstuk heeft de leerling zelf onderzocht en waar hielp AI bij? Bij De Heemgaard noteren leerlingen in mavo 4 hun AI-gebruik in een logboek. Ze controleren informatie bij betrouwbare bronnen. De begeleider kan vragen hoe ze aan hun tekst zijn gekomen en welke keuzes ze hebben gemaakt.",
+    "purpose": "Gebruik de afspraken als schoolvoorbeeld om fraude bij werkstukken te helpen voorkomen. Bespreek met leerlingen welke hulp ze mogen gebruiken en hoe ze hun eigen werk laten zien.",
+    "availabilityText": "Open de leerlinginstructie voor de AI-afspraken op pagina 2. De handleiding bevat het logboek op pagina 14, de uitleg over AI en plagiaat op pagina 20 en 21 en het tussengesprek op pagina 23. Dit is de aanpak van één school voor vmbo-tl in 2026–2027.",
+    "sourceUrls": [
+      {
+        "label": "Lees de leerlinginstructie voor mavo 4 (pdf, 2 pagina’s)",
+        "url": "https://beheer.veluwseonderwijsgroep.nl/sites/default/files/2026-10/instructie-pws-mavo-4-leerlingen-2026.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het logboek op pagina 14 van de handleiding (pdf)",
+        "url": "https://beheer.veluwseonderwijsgroep.nl/sites/default/files/2026-10/mavo-4-pws-2026-2027_0.pdf#page=14",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de documenten bij De Heemgaard",
+        "url": "https://heemgaard.nl/examen-pta",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De school noemt mavo de theoretische leerweg van het vmbo. De examenpagina verwijst naar de leerlinginstructie en de handleiding voor schooljaar 2026–2027. De preventieve inzet is een gebruiksmogelijkheid. De school geeft geen afzonderlijke lestijd voor deze afspraken en rapporteert geen effect op fraude.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Leerlinginstructie, afspraken over AI en logboek voor mavo 4 bij de school gecontroleerd."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "knowledge",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "integraal-kwaliteitskader-ai-en-examinering-mbo"
+    ],
+    "id": "surf-ai-bij-examinering-nakijken",
+    "title": "Minder nakijkwerk, meer risico’s? De keerzijde van AI bij examinering",
+    "providerName": "Privacy Expertise Centrum van SURF",
+    "subtype": "Stappenplan voor docenten en examencommissies",
+    "sectors": [
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Examinatoren",
+      "Examencommissies",
+      "Onderwijsteams"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Privacy en AVG"
+    ],
+    "keywords": [
+      "nakijken",
+      "toetsen",
+      "beoordelen",
+      "beoordeling",
+      "examens",
+      "feedback",
+      "AI-cijfer",
+      "examinering",
+      "controle door de docent",
+      "examencommissie"
+    ],
+    "description": "Kun je als examinator de antwoorden zelf bekijken, een voorgesteld cijfer aanpassen en aan de student uitleggen hoe je tot je oordeel komt? SURF bespreekt deze vragen aan de hand van onder meer een mbo-examen Engels. Het stappenplan helpt een team om afspraken te maken vóór de inzet van AI en de beoordelingen te blijven controleren.",
+    "purpose": "Nagaan wat docenten en examencommissies moeten regelen als ze AI willen gebruiken bij het nakijken van toetsen. Het tweede artikel bespreekt ook hoe je AI kunt inzetten bij het beoordelen van werk en het geven van feedback.",
+    "availabilityText": "Ga in het eerste artikel naar ‘Stappen voor het verantwoord inzetten van AI’. De drie stappen gaan over voorbereiden, inrichten en bewaken. De tweede link geeft het perspectief van de docent. Beide artikelen zijn openbaar.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het stappenplan van het Privacy Expertise Centrum",
+        "url": "https://pec.surf.nl/minder-nakijkwerk-meer-risicos-de-keerzijde-van-ai-bij-examinering/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe je als docent een AI-advies over een cijfer controleert",
+        "url": "https://communities.surf.nl/privacy/artikel/ai-in-het-examenlokaal-kan-dat-verantwoord",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De artikelen van het Privacy Expertise Centrum en SURF Communities zijn in november 2026 bijgewerkt. Ze behandelen de rol van de mbo-examinator en menselijke controle. De aanwijzingen gaan over keuzes in het beoordelingsproces. Ze bewijzen geen tijdwinst en bieden geen goedkeuring van een nakijkprogramma.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De stappen voor examinering en de uitleg voor docenten in één vermelding bijeengebracht."
+      }
+    ],
+    "publicationDate": null
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigde Staten",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "cuny-ai-and-positionality-werkblad-10",
+    "title": "AI and Positionality – vergelijk je eigen thematische analyse met die van AI",
+    "providerName": "Emese Ilyés, CUNY John Jay College",
+    "subtype": "Werkblad 10 voor kwalitatief onderzoek",
+    "sectors": [
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Psychologie",
+      "Informatievaardigheden"
+    ],
+    "keywords": [
+      "kwalitatief onderzoek",
+      "bachelorstudenten",
+      "bachelor",
+      "psychologie",
+      "thematische analyse",
+      "observaties",
+      "museum",
+      "data-analyse",
+      "onderzoeksvaardigheden",
+      "werkvorm",
+      "werkblad"
+    ],
+    "description": "Wat zag jij in je museumobservaties dat AI over het hoofd zag? En andersom? Op werkblad 10 vergelijken bachelorstudenten psychologie hun eigen thematische analyse met die van AI. Ze leggen onder meer de gekozen thema’s, het bewijs en de aandacht voor culturele context naast elkaar.",
+    "purpose": "In kwalitatief onderzoek leren onderbouwen hoe je eigen perspectief en de keuzes van een AI-systeem de interpretatie van observaties beïnvloeden.",
+    "availabilityText": "Kies ‘Download’ bij CUNY en zoek in de Engelstalige gids naar ‘Worksheet 10’ (pdf-pagina 130 en 131). De vergelijking duurt 60 tot 90 minuten. Studenten hebben vooraf hun eigen analyse van museumobservaties en een AI-analyse van hetzelfde materiaal nodig. Werkbladen 8 en 9 helpen die tweede analyse voor te bereiden.",
+    "sourceUrls": [
+      {
+        "label": "Open de gids bij CUNY en kies ‘Download’ voor werkblad 10",
+        "url": "https://academicworks.cuny.edu/jj_oers/33/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De uitgave van CUNY Academic Works uit 2025 is via de downloadknop geopend. De gids introduceert kwalitatieve methoden voor undergraduate psychologiestudenten en behandelt thematische analyse op pdf-pagina 89. De Atlas duidt dit aan als bachelorniveau. De 60 tot 90 minuten gelden alleen voor stap 3, zonder de eerdere analyses en de groepsbespreking. De docentvoorbereiding is niet getimed.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Werkblad 10 en de benodigde voorstappen in de universiteitsuitgave gecontroleerd. De duur van de vergelijking staat als bandbreedte bij de opdracht."
+      }
+    ],
+    "publicationDate": null
   }
 ]
