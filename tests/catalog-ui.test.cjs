@@ -3814,6 +3814,15 @@ test('multi-part lesson searches preserve level, goal and hard constraints acros
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
   const api = load(materials);
   for (const [q, sector, vak, minutes, rest] of [
+    ['Lesopdracht over nepbeelden herkennen voor groep 7 en 8', 'PO', null, null, 'nepbeelden herkennen groep 7 en 8'],
+    ['Oefening informatievaardigheden en broncheck voor onderbouw havo vwo', 'VO', 'Informatievaardigheden', null, 'broncheck onderbouw havo vwo'],
+    ['Lesmateriaal over algoritmische vooroordelen voor mbo ict studenten', 'MBO', null, null, 'algoritmische vooroordelen ict studenten'],
+    ['Casus over ai en privacy in de zorg voor verpleegkunde hbo', 'HBO', 'Verpleegkunde', null, 'casus ai privacy zorg'],
+    ['Werkvorm over ai bij kwalitatief onderzoek voor wo bachelorstudenten', 'WO', null, null, 'ai kwalitatief onderzoek bachelorstudenten'],
+    ['Waar vind ik een les voor het voortgezet onderwijs over waterverbruik van AI?', 'VO', null, null, 'waterverbruik ai'],
+    ['Waar kan ik een les over klinisch redeneren voor hbo vinden?', 'HBO', null, null, 'klinisch redeneren'],
+    ['Hoe kan ik in het basisonderwijs bij biologie in 30 minuten dieren laten indelen zonder computer?', 'PO', 'Biologie', '30', 'dieren indelen zonder computer'],
+    ['Hoe kan ik in het VO bij biologie dieren laten indelen?', 'VO', 'Biologie', null, 'dieren indelen'],
     ['groep 7 digitale geletterdheid algoritmes 30 min zonder computer', 'PO', 'Digitale geletterdheid', '30', 'groep 7 algoritmes zonder computer'],
     ['havo nederlands bronkritiek chatgpt 1 lesuur geen account', 'VO', 'Nederlands', null, 'havo bronkritiek chatgpt zonder account 1 lesuur'],
     ['mbo burgerschap nepnieuws herkennen 20 minuten', 'MBO', 'Burgerschap', '20', 'nepnieuws herkennen'],
@@ -3839,7 +3848,8 @@ test('multi-part lesson searches preserve level, goal and hard constraints acros
   for (const base of [{type:'Training'}, {organization:'Example'}, {sector:'PO'}, {vak:'Nederlands'}]) {
     assert.equal(api.lessonDestination(q, base), undefined);
   }
-  for (const other of ['Hbo verpleegkunde webinar 60 minuten', 'AI-tools zonder account', 'Mbo logistiek 10-20 min',
+  for (const other of ['Ik zoek een cursus voor mbo van 45 minuten', 'Les voor mbo en hbo over AI',
+    'Hbo verpleegkunde webinar 60 minuten', 'AI-tools zonder account', 'Mbo logistiek 10-20 min',
     'Mbo logistiek 4,5 minuten', 'Mbo logistiek 15 minuten voorbereiding', 'Mbo logistiek minstens 10 minuten']) {
     assert.equal(api.lessonDestination(other, {}), undefined, other);
   }

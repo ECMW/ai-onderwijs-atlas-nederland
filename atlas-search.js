@@ -33,7 +33,10 @@
     ['indelen', 'classificeren', 'classificatie'], ['afval sorteren', 'afvalsorteerder', 'afvalherkenner'],
     ['schrijfles', 'schrijfvaardigheid'], ['burgerschapsles', 'burgerschap'],
     ['geschiedenisles', 'geschiedenis'], ['rekenles', 'rekenen'],
-    ['vooroordeel', 'vooroordelen', 'vooringenomenheid'], ['bronnenonderzoek', 'brononderzoek'],
+    ['vooroordeel', 'vooroordelen', 'vooringenomenheid', 'bias'], ['bronnenonderzoek', 'brononderzoek'],
+    ['algoritme', 'algoritmes', 'algoritmen', 'algoritmisch', 'algoritmische'],
+    ['broncheck', 'broncontrole', 'bronnen controleren', 'bron controleren', 'factchecken', 'feiten controleren'],
+    ['bachelorstudent', 'bachelorstudenten', 'bachelor studenten', 'bachelorniveau'],
     ['percentage', 'percentages', 'procenten', 'procentuele'],
     ['stijging', 'toename', 'gestegen'], ['daling', 'gedaald']
   ];
@@ -61,6 +64,7 @@
     return groups;
   }
 
+  const lessonOpening = /^(?:(?:ik zoek|waar vind ik|waar kan ik) )?(?:een )?(?:les(?:sen|materiaal|opdracht)?|werkvorm|oefening|klasopdracht|lesactiviteit)\b/;
   function lessonQuestionTopic(normalized) {
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
       .replace(/^hoe (?:controleer|check) (?:ik |we |wij )?/, 'controleren ')
@@ -68,7 +72,8 @@
       .replace(/^hoe (?:selecteer ik|selecteren (?:we|wij)) /, 'selecteren ')
       .replace(/^hoe (?:bereid ik|bereiden (?:we|wij)) (.+) voor\b/, 'voorbereiden $1')
       .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg|maak) (?:ik |we |wij )?/, '')
-      .replace(/^(?:ik zoek )?(?:een )?les over /, '').replace(/ in de klas$/, '');
+      .replace(lessonOpening, '').replace(/ in de klas$/, '').trim();
+    if (/^waar kan ik\b/.test(normalized)) topic = topic.replace(/ vinden$/, '');
     const question = topic !== normalized;
     // In a teacher question, keep the activity after the auxiliary "laten".
     if (/^hoe (?:kan ik|kunnen (?:we|wij)) /.test(normalized)) {
@@ -97,7 +102,9 @@
         group.push(['oefening'], ['oefenvragen']);
         if (question && groups.length > 1) group.push(['werkvorm']);
       }
-      if (word === 'herkennen' && /\bnep(?:foto|stem|video|film|beeld)/.test(topic)) group.push(['controleren']);
+      if (word === 'herkennen' && /\b(?:deepfake|nep(?:foto|stem|video|film|beeld))/.test(topic)) {
+        group.push(['controleren'], ['beoordelen'], ['controle']);
+      }
       if (word === 'bijhouden' && /\bai gebruik\b/.test(topic)) group.push(['logboek']);
       if (word === 'oude' && /\boude foto\b/.test(topic)) group.push(['historische'], ['archief']);
       if (word === 'kiest' && /\beerlijk\b/.test(topic)) group.push(['beslissing'], ['besluit']);
@@ -150,12 +157,21 @@
   const NEEDS = {
     aiAccount: 'Zonder AI-account', account: 'Zonder account', device: 'Zonder computer voor leerlingen'
   };
-  function lessonRequest(raw, subjects) {
+  // An education sector is a filter, even when written out in a question.
+  // Keep school levels (e.g. havo) as requirements within that sector.
+  const schoolNames = {
+    PO: ['primair onderwijs', 'basisonderwijs', 'basisschool', 'basisscholen'],
+    VO: ['voortgezet onderwijs', 'middelbare school', 'middelbare scholen'],
+    MBO: ['middelbaar beroepsonderwijs'],
+    HBO: ['hoger beroepsonderwijs', 'hogeschool', 'hogescholen'],
+    WO: ['wetenschappelijk onderwijs', 'universitair onderwijs', 'universiteit', 'universiteiten']
+  };
+  function lessonRequest(raw, subjects, {guide = false} = {}) {
     if (!raw || raw.length > 160) return null;
     const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:1|een)\s+lesuur\b)/gi;
     const times = [...raw.matchAll(time)];
     if (times.length && (times.length > 1 || /\b(?:minimaal|minstens|precies|langer|meer|ten minste|per|voorbereiding\w*|nabespreking|pauze|training\w*|workshops?|webinars?)\b/i.test(raw) ||
-        /\d/.test(raw.replace(time, '').replace(/\bgroep\s+[1-8]\b/gi, '')))) return null;
+        /\d/.test(raw.replace(time, '').replace(/\bgroep\s+[1-8](?:\s+en\s+[1-8])?\b/gi, '')))) return null;
     const timed = times[0];
     const lessonHour = Boolean(timed && /lesuur/i.test(timed[0]));
     const minutes = timed && !lessonHour ? Number(timed[1] || 30) : null;
@@ -167,25 +183,38 @@
       }
       return ' ';
     });
-    if (!timed && !needs.size) return null;
+    const practical = Boolean(timed || needs.size);
+    const classroom = lessonOpening.test(text) || /^(?:(?:ik zoek|waar vind ik) )?(?:een )?casus (?:over|voor)\b/.test(text) ||
+      /^hoe (?:laat|kan|kunnen|leer|leren)\b.*\b(?:laten|leerlingen|studenten)\b/.test(text);
+    // A name like "Universiteit Utrecht" remains a maker search in the guide.
+    const explicitCode = /\b(?:po|vo|mbo|hbo|wo)\b/.test(text);
+    if (!practical && !classroom && !(guide && explicitCode)) return null;
     if (needs.has('account')) needs.delete('aiAccount');
     const cost = /\bgratis\b/.test(text) ? 'Gratis' : '';
     const language = /\bin het nederlands\b/.test(text) ? 'nl' : '';
     text = normalize(text.replace(/\b(?:gratis|in het nederlands)\b/g, ' '));
-    const codes = [...new Set(text.match(/\b(?:po|vo|mbo|hbo|wo)\b/g))];
-    if (codes.length > 1) return null;
-    // Keep havo, group numbers and other level qualifications in the text.
-    const sector = codes[0]?.toUpperCase() || (/\bgroep [1-8]\b/.test(text) ? 'PO' :
-      /\b(?:havo|vwo|vmbo)\b/.test(text) ? 'VO' : '');
-    text = normalize(text.replace(/\b(?:in (?:het )?)?(?:po|vo|mbo|hbo|wo)\b/g, ' '));
+    const codes = new Set();
+    for (const [sector, names] of Object.entries(schoolNames)) {
+      for (const name of [sector.toLowerCase(), ...(classroom || practical ? names : [])]) {
+        if (!phrasePresent(text, name)) continue;
+        codes.add(sector);
+        text = (' ' + text + ' ').replaceAll(' ' + name + ' ', ' ').trim();
+      }
+    }
+    if (/\bgroep [1-8]\b/.test(text)) codes.add('PO');
+    if (/\b(?:havo|vwo|vmbo|praktijkonderwijs|brugklas)\b/.test(text)) codes.add('VO');
+    if (codes.size > 1 || (!practical && !codes.size)) return null;
+    const sector = [...codes][0] || '';
     const name = [...subjects.keys()].filter(key => key && phrasePresent(text, key))
       .sort((a, b) => b.length - a.length)[0];
     const subject = name ? subjects.get(name) : '';
     if (name) text = (' ' + text + ' ').replace(' ' + name + ' ', ' ').trim();
     const framing = text.replace(/^(?:ik heb|(?:wij|we) hebben)(?: nog| maar)?\b/, '')
+      .replace(/^(?:waar vind ik|ik zoek) (?:een )?casus /, 'casus ')
       .replace(/^welke les(?: kan ik| kunnen (?:wij|we))?\b/, '').replace(/\bles geven\b/, 'les').trim();
     const topic = lessonQuestionTopic(framing).split(' ').filter(word => word && !QUERY_STOPWORDS.has(word) &&
-      !QUESTION_WORDS.has(word) && !['les', 'lessen', 'lesmateriaal'].includes(word)).join(' ');
+      !QUESTION_WORDS.has(word) && !['les', 'lessen', 'lesmateriaal'].includes(word)).join(' ')
+      .replace(/\bgroep ([1-8]) ([1-8])\b/g, 'groep $1 en $2');
     return {sector, subject, topic, minutes, lessonHour, needs:[...needs], cost, language};
   }
   function lessonTerms(request) {
@@ -193,5 +222,5 @@
       request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, lessonRequest, lessonTerms, NEEDS};
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, lessonRequest, lessonTerms, schoolNames, NEEDS};
 })();

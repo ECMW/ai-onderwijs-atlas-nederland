@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Met een docentvraag direct naar de juiste les
+
+**In de browser vastgesteld.** Vijf vooraf geformuleerde vragen gaven aanvankelijk geen resultaten op de startpagina of in de lesgids. De maat voor snel vinden was een bruikbare opdracht in de eerste drie resultaten zonder de vraag opnieuw te formuleren. Dit zijn redactionele proeven. Er zijn geen bezoekersvragen of gebruikscijfers voor nodig.
+
+**Keuze.** Combineer de bestaande sector- en vakfilters ook bij lesvragen zonder tijdslimiet. Houd de inhoudelijke voorwaarden vast. Een opleiding in een lesvraag is iets anders dan een beroepsrol. Zo gaat ‘mbo ICT studenten’ naar lesmateriaal in plaats van naar het aanbod voor ICT-professionals. Controleer een groepsnummer apart van paginanummers en minuten. Een dierentekenopdracht viel af omdat alleen het pakket over nepbeelden ging. Bij een onbevestigd niveau blijft een inhoudelijke suggestie zichtbaar buiten het aantal treffers. Ook daar blijven de gekozen taal, duur en toegang gelden. Dit hergebruikt de lesgids en vraagt geen aparte zoekdienst.
+
+**Proef vóór en na.** Met uitsluitend de aanvullingen uit [#395](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/395) werkten al twee van de vijf vragen via beide ingangen. Met de zoekaanpassing vinden docenten ook de opdracht over nepbeelden voor groep 7 en 8 en de mbo-les over algoritmische vooroordelen. De andere treffers zijn de broncheck voor havo en vwo 1 en de privacycasus voor hbo-verpleegkunde. Bij kwalitatief onderzoek voor wo-bachelorstudenten is [de NCRM-werkvorm](https://repository.ncrm.ac.uk/documents/Enacting_Methodologically_Grounded_Qualitative_Coding.pdf#page=3) alleen een alternatief. Het bachelorniveau is niet bevestigd. Vijf extra vragen met ‘Waar vind ik een les voor …’ zijn via beide ingangen herhaald op 360 en 1280 pixels, met doorklik naar de kaart en terugkeer naar de selectie. Controleer ook een ander leerjaar, te weinig lestijd, een uitgesloten taal en een cursusvraag.
+
+**Aanname en vervolg.** De vindproef meet geen tijdwinst in de lespraktijk. Test een volgende keer met eigen woorden van docenten. Zoek dan expliciet naar bacheloronderwijs in kwalitatieve analyse, fraudepreventie bij werkstukken in vmbo 4 en nakijken met AI in het mbo. Een klasgesprek over de wenselijkheid van nakijken met AI beantwoordt die laatste vraag onvoldoende. De uitlichting van 21 december blijft ongewijzigd.
+
 ## 16 december 2026 · Van een gedeelde link naar actueel aanbod
 
 **In de browser vastgesteld.** Een docent die na 10 uur de agenda opende, zag de masterclass over AI en toetsing van die ochtend nog bij de komende bijeenkomsten. Vanuit ‘Alle scholing’ opende de resultatenlijst ver onder het begin. De losse kaart van de [oproep cultuureducatie en digitale technologie](https://zoek.officielebekendmakingen.nl/stcrt-2026-31942.html) toonde na de sluiting om 15 uur geen afsluitmelding. De interactieve kaart deed dit wel. Op de losse pagina's ontbrak de hoofdnavigatie.

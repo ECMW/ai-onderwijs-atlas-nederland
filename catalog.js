@@ -110,11 +110,7 @@
     'Subsidie of call,Subsidie': ['subsidie', 'subsidies', 'call', 'calls']
   };
   const SECTOR_QUERY_NAMES = {
-    PO: ['primair onderwijs', 'basisonderwijs', 'basisschool', 'basisscholen'],
-    VO: ['voortgezet onderwijs', 'middelbare school', 'middelbare scholen'],
-    MBO: ['middelbaar beroepsonderwijs'],
-    HBO: ['hoger beroepsonderwijs', 'hogeschool', 'hogescholen'],
-    WO: ['wetenschappelijk onderwijs', 'universitair onderwijs', 'universiteit', 'universiteiten'],
+    ...window.AtlasSearch.schoolNames,
     'HBO,WO': ['hoger onderwijs']
   };
   const TRAINING_FORMATS = ['Met begeleider', 'Zelf een teamsessie geven', 'Zelfstudie'];
@@ -3032,7 +3028,7 @@
   // in a series. Never move a search there if it would drop an active filter.
   function lessonDestination(raw, base) {
     const request = window.AtlasSearch.lessonRequest(raw, subjectNames);
-    if (!request || /\b(?:tools?|apps?|webinars?|training\w*|workshops?|subsidie|boeken?)\b/i.test(raw)) return;
+    if (!request || /\b(?:tools?|apps?|webinars?|training\w*|workshops?|cursus(?:sen)?|subsidies?|boeken?|boek|handboek|scholing|studiedag)\b/i.test(raw)) return;
     if (activeFilters(base).some(([key, selected]) => key === 'type'
       ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return;
     const {sector, subject, minutes, topic, needs} = request;

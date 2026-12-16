@@ -63,6 +63,7 @@
     const detail = card.querySelector('[data-directory-goal], [data-directory-activity], [data-directory-task]');
     return {
       detail, original:detail?.textContent, account:metadata.account, device:metadata.device,
+      task:content('h3, [data-directory-task], [data-directory-goal], [data-directory-activity]'),
       card, section, group:section.getAttribute('aria-labelledby'), link, id:link.getAttribute('href'), worksheet:card.dataset.worksheet !== undefined,
       material:card.dataset.material !== undefined, text, words:[...new Set(text.split(' '))], tasks:metadata.exercises, users:(metadata.gebruik || '').split(' '),
       languages:card.querySelector('[data-directory-language]').dataset.directoryLanguage.split(','),
@@ -176,6 +177,43 @@
   // Keep the original selection, even when opening a suggestion and going back.
   // A neighbouring sector is a prompt to check the level, never an equivalence.
   const schoolTypes = ['PO', 'VO', 'MBO', 'HBO', 'WO'];
+  // An unconfirmed level stays separate from results. Keep every other word,
+  // the sector, subject and practical requirements, including the time limit.
+  function levelAlternative(topic, code, subject) {
+    if (/\d|\b(?:geen|zonder|niet)\b/.test(topic)) return null;
+    const level = code === 'VO' ? /\b(?:onderbouw|bovenbouw|havo|vwo|vmbo|brugklas)\b/g :
+      ['HBO','WO'].includes(code) ? /\b(?:bachelor|master)(?:student(?:en)?|niveau)?\b/g : null;
+    const terms = level && topic.match(level);
+    if (!terms) return null;
+    const rest = normalize(topic.replace(level, ' '));
+    const keywords = lessonQueryGroups(rest, {goal:true});
+    if (!keywords.some(group => group[0][0].length > 2) ||
+        (!subject && keywords.length < 2)) return null;
+    return {keywords, label:terms.join(' ').replace(/student(?:en)?\b/g, 'niveau')};
+  }
+  function coversTopic(item, keywords) {
+    // A passing reference in tags or a list of tools is not a teaching task.
+    const text = item.goal + ' ' + item.task;
+    const words = text.split(' ');
+    return groupsMatch(keywords, text, token => words.includes(token));
+  }
+  function showOtherLevels(items, level, code) {
+    const details = document.createElement('details'), label = document.createElement('summary');
+    label.textContent = 'Wel het onderwerp, niveau niet bevestigd';
+    const list = document.createElement('ul');
+    for (const item of items.values()) {
+      const row = document.createElement('li'), note = document.createElement('span');
+      const languages = item.languages.map(key => choiceLabels.get(language).get(key) || key);
+      note.textContent = [code, ...languages, item.minutes && item.minutes + ' min', item.detail?.textContent].filter(Boolean).join(' · ');
+      row.append(lessonLink(item), note);
+      list.append(row);
+    }
+    details.append(label, list);
+    details.open = true;
+    explore.append(details);
+    explore.hidden = false;
+    status.textContent = 'Geen exacte treffer. Controleer of dit materiaal past bij ' + level.label + '.';
+  }
   function showAlternatives(candidates, topic, keywords, code, subject, max, needs) {
     const index = schoolTypes.indexOf(code);
     if (index < 0 || !keywords.length || /\b(?:geen|zonder|niet)\b/.test(topic)) return;
@@ -296,7 +334,7 @@
     resultContext.hidden = true;
     markedHeading?.removeAttribute('aria-describedby');
     markedHeading = null;
-    request = lessonRequest(query?.value, subjectNames);
+    request = lessonRequest(query?.value, subjectNames, {guide:true});
     const needs = request?.needs || [];
     const subject = subjects.value.split(',').map(terms).filter(words => words.length);
     const goal = terms(goals.value), activity = terms(activities.value);
@@ -338,8 +376,14 @@
     const materials = new Set(), lessons = new Set();
     const topic = request?.topic ?? normalize(query?.value);
     const keywords = lessonQueryGroups(topic, {goal:Boolean(request)});
+    const grades = (topic.match(/\bgroep [1-8](?: en [1-8])?\b/g) || []).flatMap(pair =>
+      pair.match(/\d/g).map(n => new RegExp('\\bgroep (?:[1-8] (?:en )?)?' + n + '\\b')));
+    const stages = topic.match(/\b(?:onderbouw|bovenbouw|brugklas)\b/g) || [];
+    const concepts = grades.length ? keywords.filter(group => !/^(?:groep|\d+|herkennen|leerlingen|ai)$/.test(group[0][0])) : [];
     const codes = new Set([...sectorChoices, request?.sector].filter(Boolean));
     const subjectsUsed = new Set([subjects.value.trim(), request?.subject].filter(Boolean));
+    const level = explore && codes.size === 1 && levelAlternative(topic, [...codes][0], subjectsUsed.size);
+    const otherLevels = new Map();
     const canExplore = explore && (max || needs.length) && keywords.length && codes.size === 1 &&
       subjectsUsed.size <= 1 && subject.length <= 1;
     const candidates = [];
@@ -364,9 +408,19 @@
         matches(activity, item.activity);
       const sameSector = (!request?.sector || item.sectors.includes(request.sector)) &&
         (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice)));
-      const sameTopic = base && (sameSector || canExplore) && matchesKeywords(item, keywords);
+      // Page numbers and duration are not school grades. A specific lesson in
+      // a larger pack must itself cover the requested topic.
+      const correctGrade = grades.every(pattern => pattern.test(item.text));
+      const sameTopic = base && correctGrade && stages.every(stage => item.words.includes(stage)) &&
+        (sameSector || canExplore) && matchesKeywords(item, keywords) &&
+        (!concepts.length || item.material || item.worksheet || concepts.some(group => coversTopic(item, [group])));
       const relevant = sameTopic && sameSector;
-      if (canExplore && base && sameSector !== sameTopic) candidates.push({item, sameSector});
+      if (level && base && sameSector && !sameTopic && otherLevels.size < 3 &&
+          item.users.includes('klas') && (!max || (item.minutes && item.minutes <= max)) &&
+          needs.every(key => requirementStatus(item, key) === 'free') && coversTopic(item, level.keywords)) {
+        otherLevels.set(item.id, item);
+      }
+      if (canExplore && base && correctGrade && sameSector !== sameTopic) candidates.push({item, sameSector});
       const missing = relevant ? needs.filter(key => requirementStatus(item, key) !== 'free') : [];
       const matchesOtherFilters = relevant && !missing.length;
       if (matchesOtherFilters && max && !item.minutes) possible.set(item.id, {item, missing:'Duur onbekend'});
@@ -426,8 +480,9 @@
     if (explore) {
       explore.replaceChildren();
       explore.hidden = true;
-      if (!visible.size && !possible.size && !canExtend && candidates.length) {
-        showAlternatives(candidates, topic, keywords, [...codes][0], [...subjectsUsed][0], max, needs);
+      if (!visible.size && !possible.size && !canExtend) {
+        if (otherLevels.size) showOtherLevels(otherLevels, level, [...codes][0]);
+        else if (candidates.length) showAlternatives(candidates, topic, keywords, [...codes][0], [...subjectsUsed][0], max, needs);
       }
     }
     extendDuration.hidden = !canExtend;
