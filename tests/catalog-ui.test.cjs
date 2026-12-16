@@ -3809,6 +3809,25 @@ test('school subjects and everyday lesson questions find the intended published 
   assert.ok(!api.queryMatches({...photo, title:'Geschiedenis van het archief'}, 'oude foto'));
 });
 
+test('assessment searches keep the task and AI but do not require a separate occurrence of met', () => {
+  const guidance = {...record('exam'), title:'AI gebruiken bij het nakijken van toetsen', costType:'free',
+    language:['nl'], audiences:['Docenten'], sectors:['MBO'], keywords:['examens', 'beoordelen']};
+  const api = load([guidance]);
+  const hits = q => api.recordsForCriteria(api.criteriaForQuery(q, {})).length;
+  for (const q of ['Gratis handreiking toetsen nakijken met AI mbo voor docenten',
+    'toetsen nakijken met AI mbo', 'mbo examens beoordelen met AI', 'toetsen nakijken mbo']) {
+    assert.equal(hits(q), 1, q);
+  }
+  for (const q of ['toetsen nakijken met AI mbo voor studenten', 'toetsen nakijken met AI mbo in het Engels',
+    'betaalde handreiking toetsen nakijken met AI mbo', 'toetsen nakijken met AI vo',
+    'toetsen nakijken zonder AI mbo', 'toetsen nakijken met AI zonder account']) {
+    assert.equal(hits(q), 0, q);
+  }
+  assert.ok(!api.queryMatches({...guidance, title:'Toetsen nakijken'}, 'toetsen nakijken met AI'));
+  assert.ok(!api.queryMatches({...guidance, title:'Een boek over nakijken door AI'}, 'boek nakijken met AI'));
+  assert.ok(!api.queryMatches({...guidance, title:'Training nakijken door AI'}, 'training nakijken met AI'));
+});
+
 test('multi-part lesson searches preserve level, goal and hard constraints across both entry points', () => {
   const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
