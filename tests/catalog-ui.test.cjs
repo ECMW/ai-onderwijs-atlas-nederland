@@ -3809,6 +3809,23 @@ test('school subjects and everyday lesson questions find the intended published 
   assert.ok(!api.queryMatches({...photo, title:'Geschiedenis van het archief'}, 'oude foto'));
 });
 
+test('worksheet format and image recognition survive the route from the home page to lessons', () => {
+  const api = load([]);
+  const params = q => Object.fromEntries(new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]));
+  assert.deepEqual(params('Werkblad nepnieuws en bronnen checken voor brugklas havo vwo'),
+    {sector:'VO', q:'werkblad nepnieuws bronnen checken brugklas havo vwo'});
+  assert.equal(api.lessonDestination('Beleidsplan werkblad brugklas havo vwo', {}), undefined);
+  const check = params('Opdracht AI-plaatjes herkennen voor groep 7 en 8');
+  assert.deepEqual(check, {sector:'PO', q:'ai plaatjes herkennen groep 7 en 8'});
+  const lesson = {...record('check'), title:'Nepfoto controleren', offerCategory:'materials',
+    description:'Groep 7 en 8 bespreken een met AI gemaakte foto.'};
+  assert.ok(api.queryMatches(lesson, check.q));
+  assert.ok(api.queryMatches(lesson, 'AI-beelden herkennen'));
+  assert.ok(!api.queryMatches(lesson, 'AI-plaatjes maken'));
+  assert.ok(!api.queryMatches({...lesson, description:'Groep 7 en 8 vergelijken een foto.'}, check.q));
+  assert.ok(!api.queryMatches({...lesson, title:'AI-plaatjes maken'}, check.q));
+});
+
 test('assessment searches keep the task and AI but do not require a separate occurrence of met', () => {
   const guidance = {...record('exam'), title:'AI gebruiken bij het nakijken van toetsen', costType:'free',
     language:['nl'], audiences:['Docenten'], sectors:['MBO'], keywords:['examens', 'beoordelen']};

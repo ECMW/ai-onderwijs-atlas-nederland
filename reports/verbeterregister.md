@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Werkbladen en opdrachten over beeld
+
+**In de browser vastgesteld.** ‘Opdracht AI-plaatjes herkennen voor groep 7 en 8’ leverde niets op. De vraag naar nepbeelden vond wel materiaal. Bij ‘Werkblad nepnieuws en bronnen checken voor brugklas havo vwo’ bleef een docent met een lege lijst zitten. Voor het [nieuwe werkblad uit #405](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/405) bevestigt de maker vo-onderbouw en bovenbouw en mbo. Een precieze brugklasindeling ontbreekt.
+
+**Keuze.** Herken vragen die beginnen met werkblad en opdrachten voor een basisschoolgroep via de bestaande lesgids. Behoud het gevraagde formaat. Laat bij herkennen ook de controle van een nepfoto of nepbeeld meetellen als AI aan bod komt. Voor beelden maken geldt die uitbreiding niet. Gebruik de bestaande aanduiding voor niet-bevestigde niveaus. Zo blijven de bijbehorende beperkingen zichtbaar zonder extra indeling per bron.
+
+**Controle.** Voor en na op 360 en 1280 pixels, via beide zoekvelden. Voor groep 7 en 8 verschijnen twee materialen. Bij de brugklas verschijnt het werkblad apart met een waarschuwing over het niveau. Bij vo-onderbouw en mbo is het een treffer. Geen verruiming bij 10 minuten of een andere sector. Ook getoetst met toetsenbord, teruggaan, kopiëren, heropenen en smalle weergave.
+
+**Aanname en vervolg.** Nog onbekend is of de opdrachten bij de specifieke klas passen. De beeldlessen leren informatie controleren. Ze garanderen geen betrouwbare AI-detectie. De volgende proef betreft een casus over auteursrecht en generatieve AI voor hbo-rechten. Controleer of een bron studenten daadwerkelijk een casus laat beoordelen.
+
 ## 16 december 2026 · Toetsen nakijken met AI
 
 **In de browser vastgesteld.** Een mbo-docent vindt het stappenplan van SURF met ‘toetsen nakijken mbo’. Zowel ‘toetsen nakijken met AI mbo’ als ‘gratis handreiking toetsen nakijken met AI mbo voor docenten’ gaf nul treffers. Het losse woord ‘met’ moest ergens in de bronbeschrijving staan. Een andere woordvolgorde bij de maker maakte zo een passende bron onvindbaar.
