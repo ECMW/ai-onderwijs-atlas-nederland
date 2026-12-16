@@ -57020,5 +57020,109 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "erasmus-kwaliteitskader-edtech-2027",
+    "title": "Erasmus+ 2027 – Europees kwaliteitskader voor EdTech (T01-EdTech)",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Europese beleidsexperimenten",
+    "organizationIds": [],
+    "providerName": "Europees Uitvoerend Agentschap onderwijs en cultuur (EACEA)",
+    "description": "Hoe bepaalt een school vóór de aankoop of een AI-chatbot leerlingen helpt leren en hun gegevens beschermt? Erasmus+ financiert de ontwikkeling van een Europees kwaliteitskader voor onderwijstechnologie. Onderwijsinstellingen, overheden en bedrijven testen de criteria in minstens drie deelnemende landen. De resultaten moeten scholen helpen bij de inkoop en ontwikkelaars bij het ontwerp van Europese leermiddelen.",
+    "purpose": "Ontwikkel samen met publieke en private partners een Europees kwaliteitskader voor onderwijstechnologie in het leerplichtonderwijs. Test in minstens drie landen van het consortium hoe scholen bij de inkoop onder meer de onderwijskundige waarde, veiligheid en toegankelijkheid kunnen beoordelen.",
+    "audiences": [
+      "Onderwijsinstellingen",
+      "Schoolleiders",
+      "Beleidsmakers",
+      "Onderzoekers",
+      "Bedrijven"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Subsidies en financiering",
+      "Beleid en governance",
+      "Standaarden en interoperabiliteit",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "open_call",
+    "availabilityText": "Dien de aanvraag in via het EU Funding & Tenders Portal van 16 december 2026 tot 11 maart 2027 om 17.00 uur Nederlandse tijd. Kies ERASMUS-EDU-2027-POL-EXP-T01-EdTech. Een project duurt doorgaans 36 maanden.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-16",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de EdTech-oproep, lees de voorwaarden en start de aanvraag bij de Europese Commissie",
+        "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-POL-EXP-T01-EdTech",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "erasmus",
+      "erasmus-ai-leren-formatief-toetsen-2027"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Europa",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": "Maximaal €2,5 miljoen EU-subsidie per project. De EU berekent de vaste bijdrage op basis van 80% van de geraamde projectkosten. Voor het EdTech-onderdeel is in totaal €5 miljoen voorzien.",
+    "fundingDeadline": "2027-03-11",
+    "applicationOpenDate": "2026-12-16",
+    "applicationDeadline": "2027-03-11",
+    "applicationDeadlineAt": "2027-03-11T17:00:00+01:00",
+    "fundingMin": null,
+    "fundingMax": 2500000,
+    "totalBudget": 5000000,
+    "eligibility": "Minstens vijf begunstigden uit minimaal drie Erasmus+-programmalanden, waarvan minstens twee EU-lidstaten. Geassocieerde partners en verbonden organisaties tellen voor dit minimum niet mee. Betrek een onderwijsministerie of andere bevoegde onderwijsautoriteit als coördinator of medebegunstigde. Ook de partijen die het kader ontwikkelen en testen horen volwaardige partners te zijn. Hogescholen en universiteiten hebben een geldig Erasmus Charter for Higher Education (ECHE) nodig.",
+    "applicantTypes": [
+      "Internationale consortia",
+      "Onderwijsautoriteiten",
+      "Schoolbesturen",
+      "Onderzoeksinstellingen",
+      "Hogescholen",
+      "Universiteiten",
+      "Bedrijven"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "ERASMUS-EDU-2027-POL-EXP-T01-EdTech",
+      "Erasmus+",
+      "European policy experimentations",
+      "kwaliteitsborging",
+      "onderwijstechnologie",
+      "inkoop",
+      "aanbesteden",
+      "AI-chatbots",
+      "digitale autonomie",
+      "leerplichtonderwijs",
+      "gegevensbescherming",
+      "interoperabiliteit",
+      "publiek-private samenwerking",
+      "quality assurance framework"
+    ],
+    "notes": "Het kader richt zich op primair en voortgezet onderwijs, inclusief initieel beroepsonderwijs voor zover dit onder de leerplicht en ISCED-niveaus 1 tot en met 3 valt. Projecten bevorderen het gebruik van in de EU ontwikkelde technologie en onderzoeken wat een eventueel vrijwillig Europees keurmerk haalbaar maakt.",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het Europese aanvraagportaal bevestigt de openstelling en deadline van T01-EdTech. De oproep van 16 december 2026 beschrijft het kwaliteitskader en de praktijkproeven op p. 10–12, het budget per onderwerp op p. 15, deelname en looptijd op p. 17–19 en de maximale EU-bijdrage op p. 27.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Het Europese kwaliteitskader voor EdTech als afzonderlijke oproep opgenomen na controle van het aanvraagportaal en de voorwaarden voor onderwerp 1."
+      }
+    ]
   }
 ]
