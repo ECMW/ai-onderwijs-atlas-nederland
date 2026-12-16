@@ -133,6 +133,17 @@ class OfferDirectoryTests(unittest.TestCase):
         self.assertIn("<dt>Toegang</dt><dd>Registratie nodig</dd>", page)
         self.assertIn("<dt>Kosten</dt><dd>Gratis</dd>", page)
 
+    def test_material_distinguishes_sharing_a_link_from_reusing_content(self):
+        material = {"id": "les", "title": "Les", "providerName": "Maker", "offerCategory": "materials",
+                    "status": "available", "sourceUrls": [{"url": "https://example.org/les", "sourceType": "official"}]}
+        page, _ = offer_content(material, "Opdracht")
+        self.assertIn("Controleer bij de maker", page)
+        self.assertIn("Vaste link voor je studiewijzer of collega", page)
+        self.assertIn('hidden aria-label="Kopieer vaste link voor je studiewijzer of collega"', page)
+        licensed, _ = offer_content(dict(material, license="CC BY 4.0"), "Opdracht")
+        self.assertIn("CC BY 4.0", licensed)
+        self.assertNotIn("Controleer bij de maker", licensed)
+
     def test_available_material_shows_its_escaped_purpose_after_the_source_links(self):
         material = {"id": "les", "title": "Werkblad", "providerName": "Maker", "offerCategory": "materials",
                     "status": "available", "purpose": "  Herkomst van tekst & <beeld> controleren.  ",
@@ -294,7 +305,8 @@ class OfferDirectoryTests(unittest.TestCase):
                                      int(f"../../aanbod/{record['id']}/" in theme.links))
                     material = record.get("offerCategory") == "materials"
                     self.assertEqual(page.scripts, ["../../material-share.js", "../../analytics.js"] if material else [])
-                    self.assertEqual(page.share_urls, [canonical + "?via=" + c for c in ("linkedin", "whatsapp")] if material else [])
+                    share_urls = [canonical, canonical + "?via=linkedin", canonical + "?via=whatsapp"]
+                    self.assertEqual(page.share_urls, share_urls if material else [])
                     self.assertEqual(page.open_graph["og:url"], canonical)
                     self.assertEqual(page.open_graph["og:title"], record["title"])
                     self.assertEqual(page.headings, [record["title"]])

@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Eén les delen in de studiewijzer
+
+**In de browser vastgesteld.** Een docent die vanuit de lesgids [Source Check](https://aionderwijsatlas.nl/aanbod/ying-wu-source-check/) opende, zag onder ‘Deel dit materiaal’ alleen links voor LinkedIn en WhatsApp. Voor een studiewijzer moest de docent zelf het gewone adres uit de adresbalk halen.
+
+**Keuze.** Zet de vaste link naar de Atlas-kaart voorop. Zo krijgen collega's en studenten de uitleg en de oorspronkelijke bronnen mee, zonder de zoekvraag of de kanaalaanduiding. Dezelfde opbouw werkt voor alle materiaalkaarten en gebruikt de bestaande kopieerfunctie. Bij ontbrekende gebruiksvoorwaarden verwijst de kaart naar de maker voor overnemen of aanpassen. Een eigen inschatting van rechten zou onzeker zijn en extra onderhoud vragen.
+
+**Proef.** Vóór en na op 360 en 1280 pixels, van de zoekvraag over plagiaat naar de kaart. Controleer de drie linkadressen, toetsenbordfocus, terugkeer naar de lesselectie, smalle weergave en handmatig kopiëren bij geweigerde klembordtoegang of zonder JavaScript. Een bekende licentie blijft staan.
+
+**Vervolg.** Laat een collega de ontvangen link openen en de handleiding vinden. Of de toelichting vragen over hergebruik voorkomt is nog onbekend. Er is geen nieuw signaal om de automatische wissel op 21 december aan te passen.
+
 ## 16 december 2026 · Verder zoeken zonder de lesvraag te verliezen
 
 **In de browser vastgesteld.** Een hbo-docent Verpleegkunde die op de startpagina zocht op ‘spraakrapportage 10 min zonder account’ kon alleen de lege selectie delen of alle filters wissen. [AI Zorg Academy](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) biedt een oefening van acht minuten. De Atlas heeft die ingedeeld bij het mbo. De docent moet zelf beoordelen of het niveau past.
