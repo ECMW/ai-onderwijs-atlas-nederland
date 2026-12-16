@@ -8,7 +8,7 @@ const catalogue = fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf
 const boot = "  addEventListener('hashchange', route); addEventListener('popstate', route); route();";
 assert.equal(catalogue.split(boot).length, 2, 'Test hook must replace exactly the route startup');
 const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
-    agendaEntries, agendaList, agendaHref,
+    agendaEntries, agendaList, agendaHref, meeting: window.AtlasTime.meeting,
     pilotSheetText, renderPilotDecision, renderWorksheet, renderMinutesCheck, renderStudentAssignment, renderExamCases,
     renderLearningEvidence, renderPracticeGuide, practiceCasesMarkup,
     commercialLabel, commercialBadge, commercialDetails, offerFacts, costLabel, publicationDate, addedDate, datedOffers, newOffersMarkup, papersMarkup, paperRis, requestPaperEdition, matchingPapers, comparisonTitle, sortRecords, stateHref, parseState, hasIntent, resultsMarkup, simpleCard,
@@ -39,10 +39,36 @@ function load(records = [], hash = '#zoeken', overrides = {}) {
     URLSearchParams, Intl, ...overrides
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'atlas-search.js'), 'utf8'), context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'atlas-time.js'), 'utf8'), context);
   vm.runInContext(instrumented, context);
   context.window.testCatalogue.parseState();
   return context.window.testCatalogue;
 }
+
+test('only an unambiguous end time retires a meeting on the day, in Dutch local time', () => {
+  const date = '2026-12-16', end = Date.parse(date + 'T09:00:00Z');
+  const label = 'Masterclass 09.00 tot 10.00 uur';
+  const single = {...record('single'), recordType:'training', legacyType:'Training', startDate:date, endDate:date,
+    trainingDetails:{participation:label}};
+  const series = {...single, id:'series', endDate:'2026-12-17',
+    trainingDetails:{sessions:[{date,label},{date:'2026-12-17',label:'Vervolg'}]}};
+  const unknown = {...single,id:'unknown',trainingDetails:{}};
+  const api = load([single, series, unknown]);
+  assert.equal(api.meeting(label, end-1), 'ongoing');
+  assert.equal(api.meeting(label, end), 'ended');
+  assert.equal(api.meeting('09:00–10:00 uur', Date.parse('2026-06-08T08:00:00Z')), 'ended');
+  for (const ambiguous of ['09.00 uur', 'ca. '+label, 'Inschrijven van 09:00-10:00 uur', label+' GMT',
+    label+' of 11.00-12.00 uur', '23.00–01.00 uur']) assert.equal(api.meeting(ambiguous, end), 'unknown');
+  const finished = [];
+  const active = api.agendaEntries(date,'','',false,end,finished);
+  assert.equal(finished.length,2);
+  assert.deepEqual(Array.from(active, e => e.record.id),['unknown','series']);
+  assert.match(api.agendaList(active,date), /Eindtijd niet bevestigd/);
+  assert.equal(api.effectiveStatus(single,date,end-1),'available');
+  assert.equal(api.effectiveStatus(single,date,end),'archived');
+  assert.equal(api.effectiveStatus(series,date,end),'available');
+  assert.equal(api.effectiveStatus(unknown,date,end),'available');
+});
 
 test('agenda separates sessions, independent starts and individual meetings in Dutch date order', () => {
   const training = (id, fields) => ({...record(id), recordType:'training', legacyType:'Training', ...fields});
@@ -1631,11 +1657,13 @@ test('returning to an open detail after its published cutoff refreshes the statu
     applicationDeadline:'2026-12-01', applicationDeadlineAt:'2026-12-01T14:00:00+01:00'};
   let now = Date.parse(call.applicationDeadlineAt) - 1;
   let onVisibility;
-  const main = {};
+  const main = {querySelector: () => null};
   const document = {hidden:false, addEventListener(name, handler) { if (name === 'visibilitychange') onVisibility = handler; },
     querySelector: selector => selector === 'main' ? main : selector === '.catalog-grid' ? null : {},
     querySelectorAll: () => []};
-  const api = load([call], '#item/cutoff', {document, Date:class extends Date { static now() { return now; } }});
+  const window = {document, setTimeout() {}, clearTimeout() {}, addEventListener() {},
+    ATLAS_RECORDS:{records:[call],metadata:{}}};
+  const api = load([call], '#item/cutoff', {window, document, Date:class extends Date { static now() { return now; } }});
   api.renderDetail('cutoff');
   assert.match(main.innerHTML, /Open voor aanvragen/);
   document.hidden = true;

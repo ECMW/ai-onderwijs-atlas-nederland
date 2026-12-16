@@ -1,5 +1,17 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Van een gedeelde link naar actueel aanbod
+
+**In de browser vastgesteld.** Een docent die na 10 uur de agenda opende, zag de masterclass over AI en toetsing van die ochtend nog bij de komende bijeenkomsten. Vanuit ‘Alle scholing’ opende de resultatenlijst ver onder het begin. De losse kaart van de [oproep cultuureducatie en digitale technologie](https://zoek.officielebekendmakingen.nl/stcrt-2026-31942.html) toonde na de sluiting om 15 uur geen afsluitmelding. De interactieve kaart deed dit wel. Op de losse pagina's ontbrak de hoofdnavigatie.
+
+**Keuze.** Geef op beide routes dezelfde uitkomst en een bruikbare vervolgstap. Toon afgelopen bijeenkomsten van vandaag apart en verwijs vanuit de kaart naar de agenda of open aanvragen. Gebruik de Nederlandse klok, alleen een ondubbelzinnig tijdvak en bij een reeks de juiste sessie. Een datum zonder eindtijd geeft geen bewijs dat een bijeenkomst al is afgelopen. Zonder scripts blijven de gepubliceerde data leesbaar. De automatische wissel binnen de dag vereist JavaScript.
+
+**Bereik en onderhoud.** Dezelfde navigatie werkt op de gedeelde kaarten, de lesgids, de toetsgids en de vijf sectorpagina's. Docenten en studenten zien bij de sectorkeuze al taal, kosten, bekende toegangsvoorwaarden en beschikbare lestijd. De lesgids en sectorpagina gebruiken dezelfde tijdbron. Onderzoekers kunnen bij een trage paperlijst direct door naar twee onderzoeksroutes. Dat risico is gesimuleerd. Een structurele storing is niet aangetoond. Extra profielen en een tweede gegevensbestand zouden meer beheer vragen zonder aangetoonde meerwaarde.
+
+**Proef.** Vergelijk 22 routes voor en na op 360 en 1280 pixels. Controleer toetsenbord, terugkeer naar de kaart, delen, printweergave en herschikking op 320 en 640 pixels. Speel de eindtijd van een bijeenkomst en de sluiting van een aanvraag na in een open tabblad. Vertraag en blokkeer de paperlijst, herstel de verbinding en probeer opnieuw. Herhaal de docentvragen in po, vo, mbo, hbo en wo. De uitgelichte lesgids, de vorige toetsafspraak en de volgende toolkeuze zijn bereikbaar. Voor 21 december blijft de gewone afwisseling staan bij gebrek aan een sterker actueel signaal.
+
+**Resterende aanname en vervolg.** Een passend alternatief kan een doodlopende route voorkomen. Controleer bij de volgende meerdaagse reeks of de volgende sessie na afloop van de eerste vindbaar blijft. Laat een docent vanaf een gedeelde, verlopen kaart een alternatief voor de eigen sector kiezen. Bereik en een klik bewijzen nog geen geslaagde keuze of leereffect.
+
 ## 16 december 2026 · Eén les delen in de studiewijzer
 
 **In de browser vastgesteld.** Een docent die vanuit de lesgids [Source Check](https://aionderwijsatlas.nl/aanbod/ying-wu-source-check/) opende, zag onder ‘Deel dit materiaal’ alleen links voor LinkedIn en WhatsApp. Voor een studiewijzer moest de docent zelf het gewone adres uit de adresbalk halen.

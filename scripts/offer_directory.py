@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 from catalogue_feed import CATALOGUE_URL, FUNDING_TYPES, official_sources, record_description, write_catalogue_feed
 from contribution_quality import commercial_field_errors
-from lesson_directory import ACCESS_LABELS, COST_LABELS, LANGUAGES, SECTOR_GUIDES, access_labels, guide_materials
+from lesson_directory import ACCESS_LABELS, COST_LABELS, LANGUAGES, SECTOR_GUIDES, access_labels, guide_materials, source_minutes
 from public_assets import versioned_html
 from validate_data import valid_lesson_start
 
@@ -50,6 +50,43 @@ def language_label(record):
     return ", ".join(LANGUAGES.get(code, code) for code in record.get("language") or [])
 
 
+def funding_notice(record):
+    status = record.get("status")
+    if status == "closed_call":
+        return "<strong>Aanvraag gesloten</strong>"
+    if status not in {"planned", "in_development", "open_call"}:
+        return ""
+    end = record.get("applicationDeadlineAt") or record.get("applicationDeadline") or record.get("fundingDeadline")
+    label = "Aangekondigd" if status == "planned" else "Controleer de openstelling"
+    if not date_markup(end):
+        return "" if status == "in_development" else label
+    now = datetime.now(timezone.utc)
+    if "T" in end:
+        instant = datetime.fromisoformat(end)
+        if instant.utcoffset() is None:
+            return label
+        past = instant <= now
+    else:
+        past = end < now.date().isoformat()
+    if past:
+        return "<strong>Aanvraag gesloten</strong>"
+    return f'<strong data-atlas-end="{escape(end)}">{label}</strong>'
+
+
+def meeting_marker(record):
+    end = record.get("endDate")
+    if not date_markup(end) or record.get("status") not in {"planned", "available"}:
+        return ""
+    details = record.get("trainingDetails") or {}
+    labels = [s.get("label") for s in details.get("sessions") or [] if s.get("date") == end]
+    same_day = end == record.get("startDate")
+    info = labels[0] if len(labels) == 1 else ""
+    if same_day and not details.get("sessions"):
+        info = details.get("participation") or record.get("availabilityText")
+    label = "Bijeenkomst" if same_day else "Laatste bijeenkomst"
+    return f'<strong data-atlas-end="{escape(end)}" data-session="{escape(info or "")}">{label}</strong>'
+
+
 def directory_facts(record):
     kind = record.get("legacyType") or ""
     status = record.get("status")
@@ -60,12 +97,15 @@ def directory_facts(record):
     labels = [escape(label)]
     if kind in FUNDING_TYPES:
         # A published deadline does not guarantee that applications are still accepted.
-        if status == "open_call":
-            deadline = date_markup(record.get("applicationDeadline") or record.get("fundingDeadline"))
-            labels.append(f"Deadline {deadline}" if deadline else "Controleer de openstelling")
-        elif status == "planned":
-            labels.append("Aangekondigd")
+        notice = funding_notice(record)
+        if notice:
+            labels.append(notice)
+            deadline = date_markup(record.get("applicationDeadlineAt") or record.get("applicationDeadline") or record.get("fundingDeadline"))
+            if deadline:
+                labels.append(f"Deadline {deadline}")
     elif kind != "Organisatie":
+        if kind == "Training" and not past_training(record) and (marker := meeting_marker(record)):
+            labels.extend([marker, date_markup(record["endDate"])])
         labels.extend([escape(", ".join(record.get("sectors") or [])), escape(language_label(record))])
         minutes = record.get("sourceMinutes")
         if material and isinstance(minutes, int) and minutes > 0:
@@ -73,7 +113,7 @@ def directory_facts(record):
         labels.extend(access_labels(record))
     if record.get("commercialStatus") == "commercial" and not commercial_field_errors(record):
         labels.append("Commercieel aanbod")
-    state = {"closed_call": "Aanvraag gesloten", "archived": "Gearchiveerd",
+    state = {"archived": "Gearchiveerd",
              "in_development": "In ontwikkeling", "pilot": "Pilot"}.get(status)
     if past_training(record):
         state = "Afgelopen"
@@ -149,6 +189,9 @@ def funding_section(record):
 
 def availability_notice(record):
     if record.get("recordType") != "training" and record.get("legacyType") != "Training":
+        if record.get("legacyType") in FUNDING_TYPES and (notice := funding_notice(record)):
+            search = urlencode({"type": "Subsidie of call,Subsidie", "status": "Open voor aanvragen"})
+            return f'<p>{notice} · <a href="../../#zoeken?{escape(search)}">Bekijk open subsidies en calls</a></p>'
         if record.get("status") in {"closed_call", "archived"}:
             label = "Aanvraag gesloten" if record.get("status") == "closed_call" else "Gearchiveerd"
             deadline = date_markup(record.get("applicationDeadlineAt") or record.get("applicationDeadline") or record.get("fundingDeadline"))
@@ -157,17 +200,20 @@ def availability_notice(record):
     end = record.get("endDate") or ""
     last = date_markup(end)
     if past_training(record):
-        label = f"Afgelopen op {last}"
+        label = f"<strong>Afgelopen op {last}</strong>"
     elif record.get("status") == "archived":
         label = "Deze scholing is gearchiveerd."
-    elif last:
-        label = f'{"Bijeenkomst" if record.get("startDate") == end else "Laatste bijeenkomst"} op {last}'
+    elif last and (marker := meeting_marker(record)):
+        label = f'{marker} · {last}'
     else:
         return ""
     search = {"type": "Training", "status": "Direct beschikbaar"}
     if record.get("sectors"):
         search["sector"] = ",".join(record["sectors"])
-    return f'<p class="training-notice"><strong>{label}</strong> · <a href="../../#zoeken?{escape(urlencode(search))}">Bekijk actuele scholing</a></p>'
+    sectors = record.get("sectors") or []
+    agenda = "?sector=" + sectors[0] if len(sectors) == 1 and sectors[0] in SECTOR_GUIDES else ""
+    return (f'<p class="training-notice">{label} · <a href="../../#agenda{agenda}">Bekijk komende bijeenkomsten</a> · '
+            f'<a href="../../#zoeken?{escape(urlencode(search))}">Direct beschikbare scholing</a></p>')
 
 
 def material_purpose(record, description, lesson=None):
@@ -196,7 +242,7 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
     if not sources:
         raise ValueError(f'Geen openbare officiële bron voor {record["id"]}')
     funding = record.get("legacyType") in FUNDING_TYPES
-    rows = [("Aanbieder", record.get("providerName")), ("Type aanbod", record.get("legacyType")),
+    rows = [("Aanbieder", record.get("providerName") or "Aanbieder niet vermeld"), ("Type aanbod", record.get("legacyType")),
             ("Onderwijssector", ", ".join(record.get("sectors") or [])), ("Voor wie", ", ".join(record.get("audiences") or [])),
             ("Vakgebied", ", ".join(record.get("subjects") or []))]
     if not funding:
@@ -205,11 +251,11 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
     rows.append(("Taal", language_label(record)))
     facts = [f"<div><dt>{label}</dt><dd>{escape(value)}</dd></div>" for label, value in rows if value]
     verified = date_markup(record.get("lastVerified"))
-    checked = f"Bron gecontroleerd op {verified}. " if verified else ""
+    checked = f"Bron gecontroleerd op {verified}. " if verified else "Controledatum niet bekend. "
     material = record.get("offerCategory") == "materials"
     marker = " data-material-source" if material else ""
     links = "".join(f'<li><a href="{escape(s["url"])}"{marker}>{escape(s.get("label") or record["providerName"])}</a></li>' for s in sources)
-    funding_note = "<p>Controleer de openstelling en de voorwaarden bij de aanbieder.</p>" if funding else ""
+    funding_note = "<p>Controleer de voorwaarden bij de aanbieder.</p>" if funding else ""
     practical = funding_section(record) if funding else ""
     lesson = record.get("lessonStart")
     if (lesson and record.get("status") == "available" and valid_lesson_start(record)
@@ -356,10 +402,16 @@ def write_sector_guides(site, records, worksheets, template):
             link = f'<a href="../../aanbod/{record["id"]}/">{escape(record["title"])}</a>'
             maker = escape(record.get("providerName") or "")
             credit = f' <span class="offer-provider">· {maker}</span>' if maker else ""
+            facts = [language_label(record), *access_labels(record)]
+            minutes = source_minutes(record, lesson)
+            if isinstance(minutes, int) and minutes > 0:
+                facts.insert(0, f"{minutes} min")
+            summary = escape(" · ".join(filter(None, facts)))
+            entry = f'<li>{link}{credit}<p class="offer-summary">{summary}</p>'
             if lesson:
-                classroom.append(f'<li>{link}{credit}<p>{escape(lesson["level"])} · {escape(lesson["question"])}</p></li>')
+                classroom.append(f'{entry}<p>{escape(lesson["level"])} · {escape(lesson["question"])}</p></li>')
             else:
-                other.append(f'<li>{link}{credit}</li>')
+                other.append(f'{entry}</li>')
         handouts = []
         for key, sheet in sorted(sheets, key=lambda item: title_key(item[1]["title"])):
             slug = key.removeprefix("werkblad-")
@@ -432,9 +484,11 @@ def generate_offer_directory(root: Path, site: Path) -> None:
     directory.mkdir(exist_ok=True, parents=True)
     source = Template((root / "scripts/offer_page.html").read_text(encoding="utf-8"))
 
-    def page_template(base, document_dir, sharing=False, sector_guide=False):
+    def page_template(base, document_dir, sharing=False, sector_guide=False, timed=False):
         measured = sharing or sector_guide
         scripts = [f'<meta name="atlas-goatcounter-site" content="ecmw">'] if measured else []
+        if timed:
+            scripts.append(f'<script defer src="{base}/atlas-time.js"></script>')
         if sharing:
             scripts.append(f'<script defer src="{base}/material-share.js"></script>')
         if measured:
@@ -444,7 +498,8 @@ def generate_offer_directory(root: Path, site: Path) -> None:
         markup = source.safe_substitute(base=base, material_scripts="\n  ".join(scripts), material_footer=footer)
         return Template(versioned_html(root, markup, document_dir=document_dir))
 
-    index_template = page_template("..", root / "aanbod")
+    index_template = page_template("..", root / "aanbod", timed=True)
+    timed_template = page_template("../..", root / "aanbod/item", timed=True)
     detail_template = page_template("../..", root / "aanbod/item")
     assessment_body = root / "scripts/assessment_guide.html"
     share_template = (page_template("../..", root / "aanbod/item", sharing=True)
@@ -467,7 +522,8 @@ def generate_offer_directory(root: Path, site: Path) -> None:
         path = directory / record["id"]
         path.mkdir(exist_ok=True)
         material = record.get("offerCategory") == "materials"
-        page = render_page(share_template if material else detail_template, record["title"], description,
+        template = share_template if material else timed_template if 'data-atlas-end=' in content else detail_template
+        page = render_page(template, record["title"], description,
                            f'{CATALOGUE_URL}{record["id"]}/', content, "WebPage", sources,
                            material_id=record["id"] if material else None)
         (path / "index.html").write_text(page, encoding="utf-8")
