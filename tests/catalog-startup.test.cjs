@@ -281,7 +281,46 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const unspecified = open(base + '#selectie?q=vo+voedselweb+1+lesuur', true);
   assert.deepEqual(unspecified.visible(), []);
   assert.match(unspecified.form.querySelector('[role="status"]').textContent, /Hoe lang is uw lesuur/);
+  const hour = unspecified.form.querySelector('[data-hour-choices]');
+  assert.equal(hour.hidden, false);
+  hour.querySelector('[value="45"]').onclick();
+  assert.equal(hour.hidden, true);
+  assert.deepEqual(unspecified.visible(), ['doelles']);
+  assert.deepEqual(open(await unspecified.share(), true).visible(), ['doelles']);
   assert.deepEqual(open(base + '#selectie?q=vo+voedselweb+1+lesuur&minuten=45', true).visible(), ['doelles']);
+  // An alternative never becomes a result. Its link carries the original selection.
+  const across = open(base + '#selectie?sector=MBO&vak=Biologie&q=voedselweb+zonder+computer&minuten=45', true);
+  const otherSector = across.form.querySelector('[data-explore]');
+  assert.deepEqual(across.visible(), []);
+  assert.equal(otherSector.querySelectorAll('a').length, 1);
+  assert.match(otherSector.querySelector('span').textContent, /VO in plaats van MBO.*45 min.*Zonder computer/);
+  const otherLink = otherSector.querySelector('a');
+  assert.match(otherLink.getAttribute('href'), /doelles.*voedselweb.*sector=MBO.*minuten=45/);
+  across.document.querySelector('main').onclick({target:otherLink});
+  const returned = open(across.location.href, true, '', across.history.state);
+  returned.show();
+  assert.equal(returned.document.activeElement, returned.form.querySelector('[data-explore] a'));
+  assert.equal(returned.form.querySelector('[data-explore] details').open, true);
+  const explore = query => open(base + '#selectie?' + query, true).form.querySelector('[data-explore]');
+  const inSubject = explore('sector=VO&vak=Biologie&q=walvis+zonder+computer&minuten=45');
+  assert.match(inSubject.querySelector('summary').textContent, /Ander onderwerp binnen Biologie/);
+  assert.match(inSubject.querySelector('a').getAttribute('href'), /doelles/);
+  const otherUnknown = explore('sector=VO&vak=Biologie&q=walvis+zonder+account&minuten=45');
+  assert.match(otherUnknown.querySelector('span').textContent, /Accountvereiste onbekend/);
+  assert.equal(otherUnknown.querySelectorAll('a').length, 1);
+  const partial = explore('sector=VO&q=voedselweb+tekenen+walvis+zonder+computer&minuten=45');
+  assert.match(partial.querySelector('span').textContent, /‘walvis’ niet gevonden/);
+  for (const suffix of ['&minuten=44', '&minuten=45&cost=Betaald', '&minuten=45&language=en', '&gebruik=team', '&doel=walvis']) {
+    assert.equal(explore('sector=MBO&vak=Biologie&q=voedselweb+zonder+computer' + suffix).hidden, true, suffix);
+  }
+  for (const word of ['voedselweb', 'groep+7+walvis', 'zonder+internet', 'havo+walvis']) {
+    assert.equal(explore('sector=VO&vak=Biologie&q=' + word + '+zonder+computer&minuten=45').hidden, true, word);
+  }
+  assert.equal(explore('sector=WO&vak=Biologie&q=voedselweb+zonder+computer&minuten=45').hidden, true);
+  assert.equal(explore('sector=MBO&vak=Biologie&q=voedselweb+zonder+account&minuten=45').hidden, true);
+  across.reset();
+  assert.equal(otherSector.hidden, true);
+  assert.equal(otherSector.querySelectorAll('a').length, 0);
   await checkLessonTitles(open, base);
   const subjectSearch = open(base + '#selectie?sector=VO&q=Biologie+voedselweb');
   assert.deepEqual(subjectSearch.visible(), ['doelles']);

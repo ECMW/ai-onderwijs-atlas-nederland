@@ -46,6 +46,8 @@
   const chips = form.querySelector('[data-lesson-criteria]');
   const uncertain = directory.querySelector('[data-uncertain]');
   const goUncertain = form.querySelector('[data-go-uncertain]');
+  const explore = form.querySelector('[data-explore]');
+  const hourChoices = form.querySelector('[data-hour-choices]');
   const {lessonRequest, lessonTerms, NEEDS} = window.AtlasSearch;
   const subjectNames = new Map([...form.querySelectorAll('#lesson-subjects option')].map(option => [normalize(option.value), option.value]));
   let markedHeading;
@@ -102,10 +104,18 @@
       item.marked = true;
     }
   }
-  const uncertainLinks = new Map();
+  const secondaryLinks = new Map();
+  function lessonLink(item) {
+    const link = document.createElement('a');
+    link.textContent = item.card.querySelector('h3').textContent;
+    link.setAttribute('href', item.link.getAttribute('href'));
+    secondaryLinks.set(item, link);
+    return link;
+  }
+  const missingLabel = key => key === 'device' ? 'Computergebruik onbekend' :
+    key === 'aiAccount' ? 'AI-account onbekend' : 'Accountvereiste onbekend';
   function showUncertain(items) {
     if (!uncertain) return;
-    uncertainLinks.clear();
     const list = uncertain.querySelector('ul');
     list.replaceChildren();
     goUncertain.hidden = uncertain.hidden = !items.size;
@@ -113,11 +123,8 @@
     if (!items.size) return;
     goUncertain.textContent = 'Bekijk ' + items.size + (items.size === 1 ? ' les' : ' lessen') + ' met ontbrekende informatie';
     for (const {item, missing} of items.values()) {
-      const li = document.createElement('li'), a = document.createElement('a');
-      a.textContent = item.card.querySelector('h3').textContent;
-      uncertainLinks.set(item, a);
-      a.setAttribute('href', item.link.getAttribute('href'));
-      li.append(a, ' — ' + missing);
+      const li = document.createElement('li');
+      li.append(lessonLink(item), ' — ' + missing);
       list.append(li);
     }
   }
@@ -166,6 +173,68 @@
   const matchesKeywords = (item, keywords) =>
     groupsMatch(keywords, item.text, token => wordMatches(item.words, token, true)) ||
     (item.worksheet && matchesWithContext(keywords, item.text, item.words, item.tasks));
+  // Keep the original selection, even when opening a suggestion and going back.
+  // A neighbouring sector is a prompt to check the level, never an equivalence.
+  const schoolTypes = ['PO', 'VO', 'MBO', 'HBO', 'WO'];
+  function showAlternatives(candidates, topic, keywords, code, subject, max, needs) {
+    const index = schoolTypes.indexOf(code);
+    if (index < 0 || !keywords.length || /\b(?:geen|zonder|niet)\b/.test(topic)) return;
+    const level = topic.match(/\b(?:(?:groep|klas|niveau|leerjaar) \d+|havo|vmbo|vwo|onderbouw|bovenbouw|brugklas)\b/g) || [];
+    if (/\d/.test(topic.replace(/\b(?:groep|klas|niveau|leerjaar) \d+\b/g, ''))) return;
+    const topics = new Map(), sectors = new Map(), check = new Map();
+    for (const {item, sameSector} of candidates) {
+      if (item.users.includes('team') && !item.users.includes('klas')) continue;
+      if (max && item.minutes > max) continue;
+      const unknown = needs.filter(key => requirementStatus(item, key) !== 'free');
+      if (unknown.some(key => requirementStatus(item, key) === 'required')) continue;
+      const missing = unknown.map(missingLabel);
+      if (max && !item.minutes) missing.push('Duur onbekend');
+      const facts = [item.minutes && item.minutes + ' min', ...needs.filter(key => !unknown.includes(key)).map(key => NEEDS[key])].filter(Boolean);
+      if (!sameSector) {
+        const other = item.sectors.find(key => schoolTypes.includes(key) && Math.abs(schoolTypes.indexOf(key) - index) === 1);
+        if (other && !missing.length && !level.length) {
+          sectors.set(item.id, {item, facts:[other + ' in plaats van ' + code, 'Controleer het niveau', ...facts]});
+        }
+        continue;
+      }
+      if (missing.length > 1 || !level.every(term => window.AtlasSearch.phrasePresent(item.text, term))) continue;
+      // Without a subject, require two specific terms and at most one mismatch.
+      if (!subject) {
+        const missed = keywords.filter(group => !matchesKeywords(item, [group]));
+        if (missed.length !== 1 || keywords.filter(group => group !== missed[0] && group[0][0].length > 2).length < 2) continue;
+        const word = missed[0].map(tokens => tokens.join(' ')).find(term => window.AtlasSearch.phrasePresent(topic, term));
+        if (!word) continue;
+        facts.unshift('‘' + word + '’ niet gevonden');
+      }
+      const bucket = missing.length ? check : topics;
+      bucket.set(item.id, {item, facts:[code, ...facts, ...missing], missing:missing[0]});
+    }
+    for (const id of sectors.keys()) if (topics.has(id)) sectors.delete(id);
+    function group(title, entries) {
+      if (!entries.size) return;
+      const details = document.createElement('details'), label = document.createElement('summary');
+      label.textContent = title + ' (' + entries.size + ')';
+      const list = document.createElement('ul');
+      for (const {item, facts} of entries.values()) {
+        const row = document.createElement('li'), note = document.createElement('span');
+        note.textContent = facts.join(' · ');
+        row.append(lessonLink(item), note);
+        list.append(row);
+      }
+      details.append(label, list);
+      explore.append(details);
+    }
+    const wider = subject ? 'Ander onderwerp binnen ' + subject : 'Deel van uw zoekvraag';
+    group(wider, topics);
+    group('Zelfde zoekwoorden in een andere sector', sectors);
+    if (!topics.size && !sectors.size && check.size) {
+      const gaps = new Set([...check.values()].map(entry => entry.missing));
+      group(wider + ' · ' + (gaps.size === 1 ? [...gaps][0].toLowerCase() : 'nog te controleren'), check);
+    }
+    explore.hidden = !explore.children.length;
+    if (!explore.hidden) status.textContent = 'Geen exacte treffer voor ‘' + topic + '’ bij ' +
+      [code, subject, max && 'max. ' + max + ' min', ...needs.map(key => NEEDS[key].toLowerCase())].filter(Boolean).join(' · ') + '.';
+  }
   const quick = directory.querySelector('[data-quick-lessons]');
   if (quick) {
     // Hide a shortcut if the published lessons no longer support it.
@@ -267,7 +336,13 @@
     // keep the shortest known duration for each destination.
     const withoutDuration = new Map();
     const materials = new Set(), lessons = new Set();
-    const keywords = lessonQueryGroups(request?.topic ?? normalize(query?.value), {goal:Boolean(request)});
+    const topic = request?.topic ?? normalize(query?.value);
+    const keywords = lessonQueryGroups(topic, {goal:Boolean(request)});
+    const codes = new Set([...sectorChoices, request?.sector].filter(Boolean));
+    const subjectsUsed = new Set([subjects.value.trim(), request?.subject].filter(Boolean));
+    const canExplore = explore && (max || needs.length) && keywords.length && codes.size === 1 &&
+      subjectsUsed.size <= 1 && subject.length <= 1;
+    const candidates = [];
     const highlights = [...keywords.flatMap(group => group[0]), ...goal].filter(word => word.length >= 4);
     const possible = new Map();
     const evidence = needs.map(key => '✓ ' + NEEDS[key]);
@@ -278,25 +353,26 @@
       if (item.worksheet) href += '?' + context + group;
       else if (params.size) href += selectionHash(params) + group;
       item.link.setAttribute('href', href);
-      const relevant = !invalid && !invalidChoices.size && !askMinutes &&
+      const base = !invalid && !invalidChoices.size && !askMinutes &&
         (!request?.cost || item.cost === request.cost) && (!request?.language || item.languages.includes(request.language)) &&
-        (!request?.sector || item.sectors.includes(request.sector)) &&
         (!request?.subject || matches(terms(request.subject), item.subject)) &&
         (!languages.length || languages.some(code => item.languages.includes(code))) &&
-        (!costs.length || costs.includes(item.cost)) && (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice))) &&
+        (!costs.length || costs.includes(item.cost)) &&
         (!users.length || users.some(user => item.users.includes(user))) &&
-        matchesKeywords(item, keywords) &&
         (!subject.length || subject.some(words => matches(words, item.subject))) &&
         (matches(goal, item.goal) || matchesWithContext(goalGroups, item.goal, item.goalWords, item.goalContext)) &&
         matches(activity, item.activity);
+      const sameSector = (!request?.sector || item.sectors.includes(request.sector)) &&
+        (!sectorChoices.length || sectorChoices.some(choice => item.sectors.includes(choice)));
+      const sameTopic = base && (sameSector || canExplore) && matchesKeywords(item, keywords);
+      const relevant = sameTopic && sameSector;
+      if (canExplore && base && sameSector !== sameTopic) candidates.push({item, sameSector});
       const missing = relevant ? needs.filter(key => requirementStatus(item, key) !== 'free') : [];
       const matchesOtherFilters = relevant && !missing.length;
       if (matchesOtherFilters && max && !item.minutes) possible.set(item.id, {item, missing:'Duur onbekend'});
       if (relevant && missing.length === 1 && requirementStatus(item, missing[0]) !== 'required' &&
           (!max || (item.minutes && item.minutes <= max))) {
-        const label = missing[0] === 'device' ? 'Computergebruik onbekend' :
-          missing[0] === 'aiAccount' ? 'AI-account onbekend' : 'Accountvereiste onbekend';
-        possible.set(item.id, {item, missing:label});
+        possible.set(item.id, {item, missing:missingLabel(missing[0])});
       }
       if (max !== null && matchesOtherFilters) {
         const previous = withoutDuration.get(item.id);
@@ -315,6 +391,7 @@
       }
     }
     for (const id of visible) possible.delete(id);
+    secondaryLinks.clear();
     showUncertain(possible);
     showOtherLesson(shown);
     for (const button of titleButtons) button.hidden = visible.size < 3 || !titles?.showModal;
@@ -337,7 +414,7 @@
       : invalidChoices.has(use) ? 'Onbekende doelgroep in deze link. Kies een doelgroep of wis de filters.'
       : invalidChoices.size ? 'Onbekende taal of kostenkeuze in deze link. Kies een andere waarde of wis de filters.'
       : invalid ? 'Vul bij de duur een heel aantal minuten van minimaal 1 in.'
-      : askMinutes ? 'Hoe lang is uw lesuur? Vul het aantal minuten in bij Beschikbare lestijd.'
+      : askMinutes ? 'Hoe lang is uw lesuur? Kies de duur in minuten.'
       : counts.join(' en ') || (canExtend
         ? 'De kortste bekende duur bij deze keuzes is ' + nextTime + '.'
         : unknown ? 'Bij deze keuzes is in de Atlas geen vaste duur bekend.'
@@ -345,6 +422,14 @@
         : 'Geen lesmateriaal in de lesgids bij deze keuzes. Pas uw zoekwoorden aan of wis de filters.');
     if (unknown && unknown !== times.length) status.textContent += (visible.size ? '. ' : ' ') + unknown +
       (unknown === 1 ? ' resultaat heeft' : ' resultaten hebben') + ' geen vaste duur in de Atlas.';
+    if (hourChoices) hourChoices.hidden = !askMinutes || invalid || Boolean(invalidChoices.size);
+    if (explore) {
+      explore.replaceChildren();
+      explore.hidden = true;
+      if (!visible.size && !possible.size && !canExtend && candidates.length) {
+        showAlternatives(candidates, topic, keywords, [...codes][0], [...subjectsUsed][0], max, needs);
+      }
+    }
     extendDuration.hidden = !canExtend;
     if (canExtend) {
       extendDuration.textContent = 'Verruim tot ' + nextTime;
@@ -371,16 +456,16 @@
         event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const card = link.closest('article');
     const item = card ? cards.find(entry => entry.card === card) :
-      [...uncertainLinks].find(([, anchor]) => anchor === link)?.[0];
+      [...secondaryLinks].find(([, anchor]) => anchor === link)?.[0];
     if (!item) return;
     const lessonReturn = {id:item.id, group:item.group, hash:location.hash};
     history.replaceState({...history.state, lessonReturn}, '');
   };
   function restoreResult(item) {
     if (!item.card.hidden) return focusResult(item);
-    const link = uncertainLinks.get(item);
+    const link = secondaryLinks.get(item);
     if (link) {
-      uncertain.open = true;
+      link.closest('details').open = true;
       link.focus();
     }
   }
@@ -509,6 +594,13 @@
     if (card) focusResult(card);
   }
   jump.onclick = goToResults;
+  for (const button of hourChoices?.querySelectorAll('button') || []) button.onclick = () => {
+    if (!button.value) return duration.focus();
+    duration.value = button.value;
+    update(true);
+    if (jump.hidden) focusHeading(status);
+    else goToResults();
+  };
   extendDuration.onclick = () => {
     applyQuestion('minutes');
     duration.value = extendDuration.value;
@@ -544,7 +636,7 @@
   form.addEventListener('input', event => { invalidChoices.delete(event.target); update(true); });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (request?.lessonHour && !duration.value) duration.focus();
+    if (request?.lessonHour && !duration.value && !hourChoices) duration.focus();
     else if (!jump.hidden) goToResults();
     else focusHeading(status);
   });
