@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Van een lesvraag naar een handreiking
+
+**In de browser vastgesteld.** Een mbo-docent zoekt op ‘AI gebruiken bij nakijken van toetsen in het mbo’. Na [de drie aanvullingen in #399](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/399) geeft de startpagina het stappenplan van SURF. De lesgids heeft terecht geen klasopdracht als antwoord. Daar konden bezoekers alleen hun zoekwoorden aanpassen of de filters wissen.
+
+**Keuze.** Geef bij een lege selectie met een overdraagbare vraag één link naar de hele Atlas. De zoekvraag blijft staan en een sector, vak, taal of kostenkeuze gaat mee. Houd de lesgids en de handreikingen gescheiden. Bied de ruimere zoekactie niet aan als bijvoorbeeld de tijdslimiet, een accountvoorwaarde of een gekozen leerlingactiviteit verloren gaat. De bestaande catalogus en filters volstaan. Er hoeft geen tweede zoekindex te worden bijgehouden.
+
+**Controle.** Herhaal de vraag op 360 en 1280 pixels vanaf beide ingangen. Via de lesgids brengt één extra keuze de docent bij dezelfde SURF-kaart. Bij Nederlands en gratis blijft deze zichtbaar, bij betaald valt ze af. De tabtoets bereikt de vervolgactie na de melding. Teruggaan, de selectielink kopiëren en heropenen, filters wissen en weergave bij 320 en 640 pixels zijn gecontroleerd. De andere vier proeven gaan over nepstemmen in groep 8, fraude bij een werkstuk in vmbo-tl 4, geheimhouding bij verpleegkunde en kwalitatief onderzoek voor wo-bachelorstudenten. De laatste opdracht vergelijkt twee analyses van museumobservaties.
+
+**Aanname en vervolg.** Dit zijn redactionele zoekproeven. Het blijft onbekend of docenten de vervolgactie zelf opmerken. Toets dat met een andere docentvraag en zoek gericht naar toetsbeleid voor het hele vo en een werkvorm over interviewen met AI. Een voorbeeld van één school en een analyse van observaties beantwoorden deze bredere vragen niet. Er is geen nieuw signaal om de uitlichting voor 21 december te wijzigen.
+
 ## 16 december 2026 · Met een docentvraag direct naar de juiste les
 
 **In de browser vastgesteld.** Vijf vooraf geformuleerde vragen gaven aanvankelijk geen resultaten op de startpagina of in de lesgids. De maat voor snel vinden was een bruikbare opdracht in de eerste drie resultaten zonder de vraag opnieuw te formuleren. Dit zijn redactionele proeven. Er zijn geen bezoekersvragen of gebruikscijfers voor nodig.
