@@ -166,6 +166,21 @@
     HBO: ['hoger beroepsonderwijs', 'hogeschool', 'hogescholen'],
     WO: ['wetenschappelijk onderwijs', 'universitair onderwijs', 'universiteit', 'universiteiten']
   };
+  // A subject ("voor het vak Engels") is different from the language of a resource.
+  // Leave negatives and alternatives intact instead of choosing one for the visitor.
+  function queryRequirements(raw) {
+    const plain = {text:raw, cost:'', language:''};
+    if (/\b(?:niet|geen)\s+(?:gratis|betaald|in het |nederlandstalig|engelstalig)|\b(?:engels|nederlands)\s+(?:en|of)\s+(?:engels|nederlands)\b/i.test(raw)) return plain;
+    const languages = new Set(), costs = new Set();
+    const text = raw.replace(/\b(?:gratis|betaalde?|in\s+het\s+(?:Engels|Nederlands)|(?:Nederlands|Engels)talige?)\b/gi, phrase => {
+      if (/^gratis$/i.test(phrase)) costs.add('Gratis');
+      else if (/^betaald/i.test(phrase)) costs.add('Betaald');
+      else languages.add(/engels/i.test(phrase) ? 'en' : 'nl');
+      return ' ';
+    }).replace(/\s+/g, ' ').trim();
+    if (languages.size > 1 || costs.size > 1 || (!languages.size && !costs.size)) return plain;
+    return {text, cost:[...costs][0] || '', language:[...languages][0] || ''};
+  }
   function lessonRequest(raw, subjects, {guide = false} = {}) {
     if (!raw || raw.length > 160) return null;
     const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:1|een)\s+lesuur\b)/gi;
@@ -177,7 +192,8 @@
     const minutes = timed && !lessonHour ? Number(timed[1] || 30) : null;
     const needs = new Set();
     const condition = /\b(?:zonder|geen) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)(?: (?:en|of) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?))?(?: (?:nodig|vereist))?\b|\bunplugged\b/g;
-    let text = normalize(raw.replace(time, ' ')).replace(condition, (phrase, first, second) => {
+    const {text:words, cost, language} = queryRequirements(raw.replace(time, ' '));
+    let text = normalize(words).replace(condition, (phrase, first, second) => {
       for (const word of second ? [first, second] : [first]) {
         needs.add(word === 'ai account' ? 'aiAccount' : /^(account|inlog|login)/.test(word) ? 'account' : 'device');
       }
@@ -188,11 +204,9 @@
       /^hoe (?:laat|kan|kunnen|leer|leren)\b.*\b(?:laten|leerlingen|studenten)\b/.test(text);
     // A name like "Universiteit Utrecht" remains a maker search in the guide.
     const explicitCode = /\b(?:po|vo|mbo|hbo|wo)\b/.test(text);
-    if (!practical && !classroom && !(guide && explicitCode)) return null;
+    const guideFilters = guide && (cost || language);
+    if (!practical && !classroom && !(guide && explicitCode) && !guideFilters) return null;
     if (needs.has('account')) needs.delete('aiAccount');
-    const cost = /\bgratis\b/.test(text) ? 'Gratis' : '';
-    const language = /\bin het nederlands\b/.test(text) ? 'nl' : '';
-    text = normalize(text.replace(/\b(?:gratis|in het nederlands)\b/g, ' '));
     const codes = new Set();
     for (const [sector, names] of Object.entries(schoolNames)) {
       for (const name of [sector.toLowerCase(), ...(classroom || practical ? names : [])]) {
@@ -203,12 +217,15 @@
     }
     if (/\bgroep [1-8]\b/.test(text)) codes.add('PO');
     if (/\b(?:havo|vwo|vmbo|praktijkonderwijs|brugklas)\b/.test(text)) codes.add('VO');
-    if (codes.size > 1 || (!practical && !codes.size)) return null;
+    if (codes.size > 1 || (!practical && !codes.size && !guideFilters)) return null;
     const sector = [...codes][0] || '';
     const name = [...subjects.keys()].filter(key => key && phrasePresent(text, key))
       .sort((a, b) => b.length - a.length)[0];
     const subject = name ? subjects.get(name) : '';
-    if (name) text = (' ' + text + ' ').replace(' ' + name + ' ', ' ').trim();
+    if (name) {
+      const phrase = phrasePresent(text, 'vak ' + name) ? 'vak ' + name : name;
+      text = (' ' + text + ' ').replace(' ' + phrase + ' ', ' ').trim();
+    }
     const framing = text.replace(/^(?:ik heb|(?:wij|we) hebben)(?: nog| maar)?\b/, '')
       .replace(/^(?:waar vind ik|ik zoek) (?:een )?casus /, 'casus ')
       .replace(/^welke les(?: kan ik| kunnen (?:wij|we))?\b/, '').replace(/\bles geven\b/, 'les').trim();
@@ -222,5 +239,5 @@
       request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, lessonRequest, lessonTerms, schoolNames, NEEDS};
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
 })();

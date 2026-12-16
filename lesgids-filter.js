@@ -164,7 +164,7 @@
     chip('sector', sector.value || request?.sector, sector);
     chip('subject', subjects.value || request?.subject, subjects);
     if (request?.cost) chip('cost', request.cost, cost);
-    if (request?.language) chip('language', 'In het Nederlands', language);
+    if (request?.language) chip('language', 'In het ' + choiceLabels.get(language).get(request.language), language);
     if (max) chip('minutes', 'Max. ' + max + ' min', duration);
     for (const key of request?.needs || []) chip(key, NEEDS[key]);
     chips.hidden = !chips.children.length;
@@ -496,9 +496,13 @@
     const catalogFilters = ['sector', 'vak', 'q', 'language', 'cost'].filter(key => params.has(key));
     // A teacher question may need guidance outside the lesson directory.
     // Never broaden a time limit, a classroom requirement or a conflicting filter.
-    const widerSearch = params.has('q') && !goal.length && !activity.length && !users.length &&
+    const conflict = (request?.cost && costs.length && !costs.includes(request.cost)) ||
+      (request?.language && languages.length && !languages.includes(request.language));
+    if (conflict && !invalid && !invalidChoices.size) {
+      status.textContent = 'De taal of kosten in uw vraag botsen met uw filters. Pas uw vraag aan of wis het filter.';
+    }
+    const widerSearch = !conflict && params.has('q') && !goal.length && !activity.length && !users.length &&
       !needs.length && !askMinutes && !possible.size && (!explore || explore.hidden) &&
-      !request?.cost && !request?.language &&
       (!request?.sector || !sectorChoices.length || sectorChoices.includes(request.sector)) &&
       (!request?.subject || !subjects.value || subjects.value === request.subject);
     catalogSearch.hidden = Boolean((request && !widerSearch) || max || visible.size ||
@@ -509,6 +513,13 @@
       for (const key of catalogFilters) catalog.set(key, params.get(key));
       if (widerSearch && request?.sector) catalog.set('sector', request.sector);
       if (widerSearch && request?.subject) catalog.set('vak', request.subject);
+      if (widerSearch && (request?.language || request?.cost)) {
+        const {text} = window.AtlasSearch.queryRequirements(params.get('q'));
+        if (text) catalog.set('q', text);
+        else catalog.delete('q');
+        if (request.language) catalog.set('language', request.language);
+        if (request.cost) catalog.set('cost', request.cost);
+      }
       catalogSearch.setAttribute('href', '../#zoeken?' + catalog);
       if (widerSearch) {
         status.textContent = 'Geen lesmateriaal gevonden. De Atlas bevat ook handreikingen en andere bronnen.';
