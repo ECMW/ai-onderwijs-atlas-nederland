@@ -56940,5 +56940,85 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "id": "isditwaar-nepnieuwsrapport",
+    "title": "Maak een nepnieuwsrapport – digitaal werkblad",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Invulbaar werkblad met beoordelingsrubric",
+    "providerName": "Is dit waar?",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "subjects": [
+      "Burgerschap",
+      "Mediawijsheid",
+      "Digitale geletterdheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "nepnieuws",
+      "bronnen controleren",
+      "bronnen checken",
+      "broncheck",
+      "factchecken",
+      "desinformatie",
+      "beeldmanipulatie",
+      "AI-beelden",
+      "beeld terugzoeken",
+      "onderbouw",
+      "bovenbouw",
+      "rubric"
+    ],
+    "description": "Klopt het bericht dat je wilt delen? Leerlingen en studenten onderzoeken één bericht in acht stappen. Ze zoeken de afzender en het aangehaalde bewijs op, vergelijken andere bronnen en zoeken uit of het beeld eerder is gebruikt. Ook letten ze op mogelijke sporen van bewerking of AI. Met minstens twee bevindingen onderbouwen ze hun oordeel en geven ze aan hoe zeker ze zijn.",
+    "purpose": "Bronnen checken bij mogelijk nepnieuws en met eigen bevindingen uitleggen hoe betrouwbaar een bericht is.",
+    "availabilityText": "Gratis en zonder account voor de onderbouw en bovenbouw van het vo en voor het mbo. De lesdatabase noemt 30 tot 50 minuten. Bij ‘Voor docenten’ staan een rubric en de optie om er één tot twee lessen of huiswerk van te maken. Het werkblad bewaart de invoer op het apparaat. Houd daar rekening mee op gedeelde computers. Het rapport kan als pdf of tekst worden ingeleverd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Vul het nepnieuwsrapport in",
+        "url": "https://isditwaar.nl/rapport/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk niveau en tijd bij Nepnieuwsrapport maken in de lesdatabase",
+        "url": "https://isditwaar.nl/lesmateriaal/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker noemt vo-onderbouw, vo-bovenbouw en mbo. Het digitale werkblad bevat onder meer een vraag naar signalen van AI bij beeld. Op de docentenpagina staat de rubric bij deze opdracht. De duur is een bandbreedte. De digibordquiz van dezelfde maker is een andere werkvorm.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Het invulbare rapport, de lesdatabase en de rubric bij de maker gecontroleerd. De duur geldt als indicatie."
+      }
+    ],
+    "publicationDate": null
   }
 ]
