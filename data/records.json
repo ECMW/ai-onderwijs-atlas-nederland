@@ -45357,9 +45357,9 @@
         "sourceType": "official"
       }
     ],
-    "availabilityText": "Gratis, zonder account of chatbot. De begeleidersinstructie rekent op 15 minuten voor de oefening en 10 minuten extra voor het gesprek. De werkkaart is apart af te drukken.",
-    "notes": "De Atlas koppelt de fictieve ordercasus aan mbo-logistiek. De maker noemt op dezelfde pagina ook 30 minuten. Daarom is geen vaste lesduur toegekend.",
-    "verificationNote": "De drie beslissingen, feedback bij de keuzes, zelfstandige vervolgcasus en afdruk van de werkkaart zijn bij de maker gecontroleerd. De mbo-indeling is een redactionele inschatting van de aansluiting bij ordercontrole en klantcontact.",
+    "availabilityText": "De zelfstandige oefening duurt 15 minuten. Trek voor de nabespreking 10 minuten extra uit. Gratis, zonder account of chatbot. De werkkaart is apart af te drukken.",
+    "notes": "De Atlas koppelt de fictieve ordercasus aan mbo-logistiek. De lestijd in het filter geldt voor de zelfstandige oefening.",
+    "verificationNote": "Siem’s World noemt in de kop en de begeleidersinstructie 15 minuten voor de zelfstandige opdracht. Met de afzonderlijke nabespreking duurt de activiteit 25 minuten.",
     "geographicScope": "Nederland",
     "language": [
       "nl"
@@ -45369,7 +45369,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-12-11",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -45383,8 +45383,14 @@
         "date": "2026-12-11",
         "type": "added",
         "summary": "Opgenomen na controle van de fictieve ordercasus, antwoordfeedback, begeleidersinstructie en werkkaart bij de maker."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Siem’s World noemt in de kop en de begeleidersinstructie 15 minuten voor de zelfstandige opdracht. Met de afzonderlijke nabespreking duurt de activiteit 25 minuten."
       }
-    ]
+    ],
+    "sourceMinutes": 15
   },
   {
     "id": "uu-drieluik-ai-workshops",
@@ -46183,7 +46189,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -46218,10 +46224,10 @@
     ],
     "description": "Studenten ontwerpen in tweetallen een campagneposter of socialemediabericht met Photoshop en een AI-beeldgenerator. Ze laten op het ontwerp zien dat ze AI hebben gebruikt. In de nabespreking leggen ze uit welke creatieve keuzes ze zelf maakten en welke rol het hulpmiddel speelde.",
     "purpose": "Met mbo-studenten mediavormgeving bespreken hoe je in een ontwerp zichtbaar maakt wat je zelf hebt gemaakt en wat AI heeft bijgedragen.",
-    "availabilityText": "De lesinstructie is gratis online te lezen. Voor de uitvoering noemt de maker Photoshop en een AI-beeldgenerator. Voor het ontwerpen staat 30 minuten, voor de nabespreking 10 minuten.",
+    "availabilityText": "De les duurt 60 minuten. Daarvan zijn 20 minuten voor de introductie, 30 voor het ontwerpen en 10 voor de nabespreking. De lesinstructie is gratis te lezen. De maker noemt Photoshop en een AI-beeldgenerator.",
     "notes": "De les is ontwikkeld voor de opleiding Mediavormgever aan het Mediacollege Amsterdam.",
     "license": "CC BY-NC-SA 4.0 voor het open leermateriaal op het platform",
-    "verificationNote": "De benodigdheden, de opdracht voor tweetallen, de vragen voor de presentatie en de licentievermelding zijn op de lespagina gecontroleerd.",
+    "verificationNote": "De lespagina vermeldt 60 minuten voor de volledige les. De fasen duren 20, 30 en 10 minuten.",
     "sourceUrls": [
       {
         "label": "Open de les met de ontwerpopdracht en de vragen voor de nabespreking",
@@ -46234,8 +46240,14 @@
         "date": "2026-12-12",
         "type": "added",
         "summary": "De benodigdheden, de opdracht voor tweetallen, de vragen voor de presentatie en de licentievermelding zijn op de lespagina gecontroleerd."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De lespagina vermeldt 60 minuten voor de volledige les. De fasen duren 20, 30 en 10 minuten."
       }
-    ]
+    ],
+    "sourceMinutes": 60
   },
   {
     "recordType": "guidance",
@@ -47438,7 +47450,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -47473,7 +47485,7 @@
     ],
     "description": "Hoe verschillend kunnen twee stoelontwerpen worden als ze met dezelfde beschrijving beginnen? Tweetallen schetsen eerst zelf op kalkpapier. Daarna geven ze dezelfde opdracht aan een beeldgenerator. Ze vergelijken de uitkomsten en laten in een presentatie hun oorspronkelijke schets, het AI-beeld en hun definitieve ontwerp zien.",
     "purpose": "Verantwoorden welke ideeën uit een gegenereerd beeld passen bij een eigen ontwerp en welke keuzes je als maker zelf maakt.",
-    "availabilityText": "De Nederlandstalige les en de pdf met ontwerpbeschrijvingen zijn vrij te openen. Voor de kernopdracht zijn tekenmateriaal, kalkpapier en toegang tot een beeldgenerator nodig. Voor de optionele maquette vermeldt de docent ook karton en modelbouwmateriaal.",
+    "availabilityText": "De volledige les duurt 150 minuten. Binnen de uitwerking is 50 minuten gereserveerd voor een mogelijke verdieping met een maquette. De les en de ontwerpbeschrijvingen zijn vrij te openen. Voor de kernopdracht zijn tekenmateriaal, kalkpapier en een beeldgenerator nodig. Voor de maquette komen daar karton en modelbouwmateriaal bij.",
     "sourceUrls": [
       {
         "label": "Lees de lesopzet en de presentatieopdracht",
@@ -47486,14 +47498,20 @@
         "sourceType": "official"
       }
     ],
-    "verificationNote": "De herkomst bij de opleiding Creatief vakman, de stappen van schets naar beeld en de presentatie zijn op de lespagina gecontroleerd. De bijbehorende promptkaarten zijn als pdf van drie pagina’s geopend.",
+    "verificationNote": "De maker vermeldt 150 minuten voor de volledige les, inclusief ruimte voor de verdieping. De twee ontwerpopdrachten en de bijlage met beschrijvingen zijn gecontroleerd.",
     "changeHistory": [
       {
         "date": "2026-12-13",
         "type": "added",
         "summary": "De herkomst bij de opleiding Creatief vakman, de stappen van schets naar beeld en de presentatie zijn op de lespagina gecontroleerd. De bijbehorende promptkaarten zijn als pdf van drie pagina’s geopend."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De maker vermeldt 150 minuten voor de volledige les, inclusief ruimte voor de verdieping. De twee ontwerpopdrachten en de bijlage met beschrijvingen zijn gecontroleerd."
       }
-    ]
+    ],
+    "sourceMinutes": 150
   },
   {
     "recordType": "guidance",
@@ -54833,6 +54851,156 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "Beide pagina’s van versie 1.0 zijn volledig gecontroleerd op de vijf stappen, uitvoerbare controlevragen, doelgroep en bronverwijzingen. De officiële toelichting van EDP Sciences bevestigt de publicatiedatum, vrije beschikbaarheid en CC BY 4.0-licentie."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "vrije-universiteit-amsterdam"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "providerName": "Vrije Universiteit Amsterdam – VU EduBase",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "id": "vu-accuse-ai-antwoord-nakijken",
+    "title": "Een AI-antwoord nakijken met ACCUSE",
+    "subtype": "Werkvorm voor het beoordelen van een AI-antwoord",
+    "subjects": [
+      "Informatievaardigheden",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "AI-output beoordelen",
+      "antwoord controleren",
+      "kritisch denken",
+      "bronnen controleren",
+      "argumentatie",
+      "ACCUSE"
+    ],
+    "description": "Kan een AI-antwoord juist zijn en toch onbruikbaar? Drie studenten beoordelen dezelfde tekst. Ieder onderzoekt twee van de zes criteria en zoekt bewijs in de tekst of een andere bron. Samen formuleren ze een oordeel in drie zinnen.",
+    "purpose": "Een oordeel over een AI-antwoord onderbouwen en uitleggen hoe tegenstrijdige bevindingen meewegen.",
+    "availabilityText": "De VU geeft 40 minuten voor 12 tot 120 studenten. De docent neemt één AI-antwoord van een halve tot een hele pagina mee. De instructies zijn gratis te lezen in het Nederlands en Engels.",
+    "sourceMinutes": 40,
+    "lastVerified": "2026-12-16",
+    "verificationNote": "De Nederlandse en Engelse instructies vermelden bij het leerdoel 40 minuten voor deze werkvorm. De aanduiding 30–60 minuten bovenaan is de bredere tijdscategorie.",
+    "sourceUrls": [
+      {
+        "sourceType": "official",
+        "label": "Open de Nederlandse werkvorm bij VU EduBase",
+        "url": "https://edubase.vu-edulab.nl/ai-literacy/checking-ai-output-with-accuse/"
+      },
+      {
+        "sourceType": "official",
+        "label": "Open de Engelse versie bij VU EduBase",
+        "url": "https://edubase.vu-edulab.nl/en/ai-literacy/checking-ai-output-with-accuse/"
+      }
+    ],
+    "changeHistory": [
+      {
+        "type": "added",
+        "date": "2026-12-16",
+        "summary": "De Nederlandse en Engelse instructies vermelden bij het leerdoel 40 minuten voor deze werkvorm. De aanduiding 30–60 minuten bovenaan is de bredere tijdscategorie."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "vrije-universiteit-amsterdam"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "providerName": "Vrije Universiteit Amsterdam – VU EduBase",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "geographicScope": "Nederland",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "id": "vu-drift-eigen-tekst",
+    "title": "Drift opsporen in je eigen tekst",
+    "subtype": "Werkvorm voor het reviseren van een eigen alinea",
+    "subjects": [
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "schrijven",
+      "eigen stem",
+      "tekst herschrijven",
+      "academisch schrijven",
+      "standpunt",
+      "peerfeedback",
+      "kritisch denken"
+    ],
+    "description": "Is je standpunt nog herkenbaar nadat AI een alinea heeft herschreven? Studenten vergelijken hun eigen versie zin voor zin met de bewerking. Een medestudent leest alleen de nieuwe tekst en benoemt het standpunt. De schrijver beslist welke wijzigingen blijven en welke zinnen opnieuw moeten.",
+    "purpose": "Aanwijzen waar een bewerking de betekenis verandert en onderbouwen welke formulering de eigen bedoeling het beste weergeeft.",
+    "availabilityText": "De VU geeft 45 minuten voor 12 tot 150 studenten. Studenten brengen een eigen alinea van 150 tot 250 woorden mee en gebruiken een AI-tool. De Nederlandse en Engelse instructies zijn gratis te lezen.",
+    "sourceMinutes": 45,
+    "lastVerified": "2026-12-16",
+    "verificationNote": "De Nederlandse en Engelse instructies vermelden bij het leerdoel 45 minuten voor deze werkvorm. De aanduiding 30–60 minuten bovenaan is de bredere tijdscategorie.",
+    "sourceUrls": [
+      {
+        "sourceType": "official",
+        "label": "Open de Nederlandse werkvorm bij VU EduBase",
+        "url": "https://edubase.vu-edulab.nl/ai-literacy/spotting-drift-in-your-own-writing/"
+      },
+      {
+        "sourceType": "official",
+        "label": "Open de Engelse versie bij VU EduBase",
+        "url": "https://edubase.vu-edulab.nl/en/ai-literacy/spotting-drift-in-your-own-writing/"
+      }
+    ],
+    "changeHistory": [
+      {
+        "type": "added",
+        "date": "2026-12-16",
+        "summary": "De Nederlandse en Engelse instructies vermelden bij het leerdoel 45 minuten voor deze werkvorm. De aanduiding 30–60 minuten bovenaan is de bredere tijdscategorie."
       }
     ]
   }
