@@ -134,8 +134,10 @@
     focusHeading(uncertain.querySelector('summary'), uncertain);
   };
   let request, lastLimit;
+  let questionEdited = false;
   function applyQuestion(remove) {
     if (!request) return;
+    questionEdited = false;
     if (!sector.value && remove !== 'sector') sector.value = request.sector;
     if (!subjects.value && remove !== 'subject') subjects.value = request.subject;
     if (!cost.value && remove !== 'cost') cost.value = request.cost;
@@ -552,6 +554,7 @@
     }
   }
   function readLocation(event) {
+    questionEdited = false;
     const raw = location.hash.startsWith('#selectie?') ? location.hash.slice('#selectie?'.length) : '';
     const params = new URLSearchParams(raw);
     for (const [key, field] of Object.entries(fields)) {
@@ -675,7 +678,17 @@
     const card = cards.find(item => !item.card.hidden);
     if (card) focusResult(card);
   }
-  jump.onclick = goToResults;
+  // The guide updates while typing. Only a deliberate confirmation of a new
+  // question counts, never intermediate text, a shared link or history restore.
+  function confirmQuestion(event) {
+    if (!questionEdited || !event?.isTrusted || !query?.value.trim() || invalidChoices.size ||
+        !duration.validity.valid || (request?.lessonHour && !duration.value)) return;
+    questionEdited = false;
+    try {
+      window.AtlasInteresse?.zoek(query.value)?.(jump.hidden ? 'leeg' : 'treffers');
+    } catch { /* A missing or blocked counter must not prevent navigation. */ }
+  }
+  jump.onclick = event => { confirmQuestion(event); goToResults(); };
   for (const button of hourChoices?.querySelectorAll('button') || []) button.onclick = () => {
     if (!button.value) return duration.focus();
     duration.value = button.value;
@@ -715,14 +728,28 @@
       input.select();
     }
   };
-  form.addEventListener('input', event => { invalidChoices.delete(event.target); update(true); });
+  form.addEventListener('input', event => {
+    const field = event.target;
+    if (field === query) questionEdited = event.isTrusted;
+    invalidChoices.delete(field);
+    update(true);
+    if (event.isTrusted && (field === sector || field === use) && field.value) {
+      try {
+        window.AtlasInteresse?.keuze(field === sector ? 'sector' : 'doelgroep', field.value);
+      } catch { /* Keep filtering independent of the counter. */ }
+    }
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
+    confirmQuestion(event);
     if (request?.lessonHour && !duration.value && !hourChoices) duration.focus();
     else if (!jump.hidden) goToResults();
     else focusHeading(status);
   });
-  form.addEventListener('reset', () => requestAnimationFrame(() => { invalidChoices.clear(); update(true); }));
+  form.addEventListener('reset', () => {
+    questionEdited = false;
+    requestAnimationFrame(() => { invalidChoices.clear(); update(true); });
+  });
   window.addEventListener('hashchange', readLocation);
   window.addEventListener('pageshow', readLocation);
   form.hidden = false;

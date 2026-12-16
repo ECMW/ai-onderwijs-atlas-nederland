@@ -1765,7 +1765,8 @@
       form.querySelector('.home-filter-submit').textContent = `Bekijk ${count} ${count === 1 ? 'resultaat' : 'resultaten'}`;
     };
     const selectedTypes = new Set((selection().type || '').split(',').filter(Boolean));
-    form.querySelectorAll('input').forEach(input => input.onchange = () => {
+    form.querySelectorAll('input').forEach(input => input.onchange = event => {
+      if (input.checked) countFilterChoice(event, input.name, input.value);
       if (input.name === 'type') {
         input.value.split(',').forEach(value => input.checked ? selectedTypes.add(value) : selectedTypes.delete(value));
         // The task shortcut and existing offer-type choices control the same filters.
@@ -3362,7 +3363,10 @@
     panel.innerHTML = resultsMarkup();
     if (optionsOpen) panel.querySelector('.result-options').open = true;
     const input = document.querySelector('.atlas-search input');
-    if (input && document.activeElement !== input) input.value = state.q || '';
+    if (input && document.activeElement !== input) {
+      editedSearchFields.delete(input);
+      input.value = state.q || '';
+    }
     refreshFacetControls();
     bindResultsControls();
   }
@@ -4226,6 +4230,30 @@
     });
     return sections.slice(0, 6);
   }
+  // Only edits and deliberate selections count here. Never infer them from the
+  // profile, a shared URL, a restored page or the filters a query generates.
+  const editedSearchFields = new WeakSet();
+  const searchOutcomes = new WeakMap();
+  function tryMeasure(action) {
+    try { return action(); } catch { /* Optional reporting must not disrupt search. */ }
+  }
+  function countFilterChoice(event, key, value) {
+    const categories = {audience:'doelgroep', sector:'sector', theme:'thema', type:'type', scholingsvorm:'scholing'};
+    if (event?.isTrusted && value && Object.hasOwn(categories, key)) {
+      tryMeasure(() => window.AtlasInteresse?.keuze(categories[key], value));
+    }
+  }
+  // Paper results can arrive later. Tie the callback to the rendered heading
+  // so another search, filter change or navigation cannot inherit its outcome.
+  function reportSearchOutcome(heading) {
+    const report = searchOutcomes.get(heading);
+    if (!report) return;
+    const result = heading.hasAttribute('data-atlas-search-hits') ? 'treffers'
+      : heading.hasAttribute('data-atlas-empty-search') ? 'leeg' : null;
+    if (!result) return;
+    searchOutcomes.delete(heading);
+    tryMeasure(() => report(result));
+  }
   function bindSearchForm() {
     const form = document.querySelector('.atlas-search');
     const input = form.querySelector('input');
@@ -4240,17 +4268,25 @@
     form.onsubmit = event => {
       event.preventDefault();
       closeSuggestions();
+      const report = editedSearchFields.delete(input) && event.isTrusted && input.value.trim()
+        ? tryMeasure(() => window.AtlasInteresse?.zoek(input.value)) : null;
+      const direct = () => tryMeasure(() => report?.('direct'));
       const lesson = lessonDestination(input.value, explicitQueryBase(state));
-      if (lesson) { location.href = lesson.href + '&toon=resultaten'; return; }
-      if (teamTrialQuery(input.value)) { location.hash = '#teamproef'; return; }
+      if (lesson) { direct(); location.href = lesson.href + '&toon=resultaten'; return; }
+      if (teamTrialQuery(input.value)) { direct(); location.hash = '#teamproef'; return; }
       const assessmentTool = assessmentToolLink(input.value);
-      if (assessmentTool) { location.hash = assessmentTool.href; return; }
+      if (assessmentTool) { direct(); location.hash = assessmentTool.href; return; }
       if (input.value.trim() && ['#home', ''].includes(location.hash)) state.sort = 'relevant';
       const requested = window.AtlasSearch.queryRequirements(input.value);
       applyNaturalQuery(input.value);
       setUrl();
       input.value = state.q || '';
       const heading = document.querySelector('.result-head h2');
+      const result = report && heading?.closest('.result-head');
+      if (result) {
+        searchOutcomes.set(result, report);
+        reportSearchOutcome(result);
+      }
       const conflicts = ['language', 'cost'].filter(key => requested[key] && !values(key).includes(requested[key]));
       if (heading && conflicts.length) {
         const notice = document.createElement('p');
@@ -4263,7 +4299,9 @@
       heading?.focus();
     };
     let suggestionRevision = 0;
-    input.oninput = () => {
+    input.oninput = event => {
+      if (event?.isTrusted) editedSearchFields.add(input);
+      else editedSearchFields.delete(input);
       clearTimeout(debounceTimer);
       const revision = ++suggestionRevision;
       const query = input.value;
@@ -4424,6 +4462,7 @@
           content.hidden = false;
           updateHeading();
           heading.setAttribute('data-atlas-empty-search', '');
+          reportSearchOutcome(heading);
           if (announceSearch) window.dispatchEvent?.(new Event('atlas-empty-search'));
         }
         return;
@@ -4431,6 +4470,7 @@
       resultCountLabel = withPaperCount(papers.length, hadHits ? resultCountLabel : '');
       updateHeading();
       heading.setAttribute('data-atlas-search-hits', '');
+      reportSearchOutcome(heading);
       if (!hadHits && announceSearch) window.dispatchEvent?.(new Event('atlas-search-results'));
       const apply = document.querySelector('.apply');
       if (apply) apply.textContent = 'Toon ' + resultCountLabel;
@@ -4519,7 +4559,8 @@
     };
     focusAfterNavigation(panel.querySelector('.lesson-shortcut a.btn'), '.result-head h2');
     panel.querySelectorAll('.empty a[href^="#zoeken"]').forEach(link => focusAfterNavigation(link, '.result-head h2'));
-    if (sector) sector.onchange = () => {
+    if (sector) sector.onchange = event => {
+      countFilterChoice(event, 'sector', sector.value);
       keepOrigins(state, inferredChoices(state).filter(([key]) => key !== 'sector'));
       state.sector = sector.value;
       if (['#home', ''].includes(location.hash)) state.sort = 'relevant';
@@ -4607,6 +4648,7 @@
       const key = input.dataset.facet;
       if (!key) return;
       const selected = new Set(values(key));
+      if (input.checked && !selected.has(input.value)) countFilterChoice(event, key, input.value);
       if (input.checked) selected.add(input.value);
       else selected.delete(input.value);
       keepOrigins(state, inferredChoices(state).filter(([field, value]) => field !== key || value !== input.value));

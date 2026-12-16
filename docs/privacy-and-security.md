@@ -24,17 +24,41 @@ informatie en laat persoonsgegevens en vertrouwelijke details weg.
 ## Optionele bezoekersmeting
 
 De Atlas gebruikt Eva’s private GoatCounter-dashboard met het profiel Sessions.
-De publieke editie toont geen bezoekenteller. De startpagina, lesgids en
-publieke materiaalkaarten gebruiken het vaste Atlas-pad voor de bezoektrend.
+De publieke editie toont geen bezoekenteller. De startpagina, de lesgids met
+sectoroverzichten, de publieke materiaalkaarten en de keuzegids AI en toetsing
+gebruiken het vaste Atlas-pad voor de bezoektrend. De proef met het meten van
+herkomst, laadtijd en gebruik loopt in deze versie door zonder vaste einddatum.
+
+Bij een zelf ingevoerde en bevestigde zoekopdracht in de hoofdzoekbalk of
+het veld voor de lesvraag in de lesgids herkent de browser lokaal een thema
+en eventueel een begrip uit een vaste lijst. Ook de vermelding van een
+onderwijsniveau of doelgroep kan apart meetellen. De meting leest geen
+zoektekst uit gedeelde links en verstuurt geen toetsaanslagen.
+De Atlas telt per thema ook of er treffers waren, resultaten ontbraken of
+de zoekopdracht direct naar een andere pagina leidde. Handmatig gekozen
+doelgroepen en onderwijssectoren tellen afzonderlijk mee, ook de keuze voor
+klas of team in de lesgids. Dit geldt ook voor de gekozen onderwerpcategorie,
+aanbodsoort en scholingsvorm in de catalogus. Deze keuzes geven een aanwijzing
+voor wie iemand zoekt. Daaruit is het beroep van de bezoeker niet vast te stellen.
+
+Voor deze tellingen ontvangt GoatCounter alleen vooraf bepaalde codes en
+labels, elk hoogstens eenmaal per geladen document. De Atlas stuurt geen
+ingetypte vraag, vrije tekst, opgeslagen profiel of combinatie van voorkeuren
+mee. Bij een onbekend thema telt de vaste themacategorie `overig` mee.
+De onbekende tekst blijft buiten de meting.
+De zoekfunctie zelf kan zoals voorheen een selectie opnemen in het
+deelbare adres en in de browsergeschiedenis. Controleer het adres vóór het delen.
+
 Op materiaalkaarten worden de openbare materiaalcode en, indien beschikbaar,
 het vaste deellabel LinkedIn of WhatsApp gebruikt om openingen en een eerste
 klik op een officiële bron te tellen. Een link zonder label kan een herkenbare
-verwijzer van deze platforms hebben. De browser bepaalt het kanaal lokaal. Zoektermen,
-filters, URL-querystrings, fragmenten, verwijzende websites en opgeslagen
-profielvoorkeuren worden niet meegestuurd. De aanvraag sluit cookies en credentials
-uit en gebruikt geen browseropslag of extern JavaScript.
+verwijzer van deze platforms hebben. De browser bepaalt het kanaal lokaal.
+URL-querystrings, fragmenten en verwijzende websites worden niet meegestuurd.
+De meetverzoeken gebruiken geen cookies, inloggegevens, browseropslag of
+extern JavaScript.
 
-De aanbieder ontvangt daarbij technisch wel het IP-adres en browserkenmerken.
+De aanbieder ontvangt daarbij technisch wel het IP-adres en browserkenmerken
+(User-Agent).
 GoatCounter gebruikt die tijdelijk om herhaalde bezoeken te herkennen. Dit is
 dus geen garantie dat er nergens persoonsgegevens worden verwerkt. Gebruik de
 minimale accountinstellingen en controleer het actuele

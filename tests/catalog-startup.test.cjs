@@ -247,7 +247,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     Object.defineProperty(form.querySelector('[data-filter-minutes]'), 'valueAsNumber', {
       get() { return this.value ? Number(this.value) : NaN; }
     });
-    form.addEventListener = events.addEventListener.bind(events);
+    const formListeners = {};
+    form.addEventListener = (name, handler) => {
+      formListeners[name] = handler;
+      events.addEventListener(name, handler);
+    };
     form.reportValidity = () => true;
     let copied;
     const window = new EventTarget();
@@ -257,13 +261,49 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     }};
     vm.runInNewContext(script, {document, location, URLSearchParams, window, history,
       navigator:{clipboard:{writeText:async url => { copied = url; }}}, requestAnimationFrame:callback => callback()});
-    return {form, location, events, document, history, show:() => window.dispatchEvent(new Event('pageshow')),
+    return {form, location, events, document, history, window, formListeners, show:() => window.dispatchEvent(new Event('pageshow')),
       skip:() => checkSkipLink(document, location, window),
       visible:() => document.querySelectorAll('article').filter(card => !card.hidden).map(card => card.dataset.id),
       share:async () => { await form.querySelector('[data-share-lessons]').onclick(); return copied; },
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  // Replay actual guide handlers. The optional module receives a confirmed
+  // edit, never a link, a restored value or each individual keystroke.
+  const guide = open(base + '#selectie?sector=VO&q=voedselweb');
+  guide.form.querySelector('[role="status"]').scrollIntoView = () => {};
+  const measurements = [];
+  guide.window.AtlasInteresse = {
+    keuze: (key, value) => measurements.push([key, value]),
+    zoek: () => outcome => measurements.push(outcome)
+  };
+  const edit = (name, value, isTrusted = true) => {
+    const target = guide.form.querySelector('[data-filter-' + name + ']');
+    target.value = value;
+    guide.formListeners.input({target, isTrusted});
+  };
+  const confirm = () => guide.formListeners.submit({preventDefault() {}, isTrusted:true});
+  const jump = () => guide.form.querySelector('[data-go-lessons]').onclick({isTrusted:true});
+  guide.show();
+  jump();
+  edit('query', 'voedselweb', false);
+  confirm();
+  edit('query', 'voedsel');
+  edit('query', 'voedselweb');
+  assert.deepEqual(measurements, []);
+  jump(); confirm();
+  edit('sector', 'VO');
+  edit('use', 'klas');
+  edit('query', 'xyzabc');
+  confirm();
+  assert.deepEqual(measurements, ['treffers', ['sector','VO'], ['doelgroep','klas'], 'leeg']);
+  edit('query','voedselweb');
+  guide.show(); confirm();
+  assert.equal(measurements.length, 4);
+  guide.window.AtlasInteresse.zoek = () => { throw Error('blocked'); };
+  edit('query','voedselweb');
+  jump();
+  assert.ok(guide.visible().includes('doelles'));
   const normal = open(base + '#selectie?q=Waar+vind+ik+een+les+voor+vo+over+waterverbruik', true);
   assert.deepEqual(normal.visible(), ['doelles']);
   const missingStage = open(base + '#selectie?sector=VO&q=voedselweb+tekenen+onderbouw+havo+vwo', true);
@@ -575,7 +615,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.deepEqual(unknown.visible(), cases.map(row => row[0]));
 });
 
-function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, href = 'https://example.org/atlas/?view=public#home' } = {}) {
+function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, href = 'https://example.org/atlas/?view=public#home', withCounter = false } = {}) {
   const document = new Element('document');
   document.innerHTML = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
   document.body = document.querySelector('body');
@@ -610,6 +650,15 @@ function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, 
     }
   });
   context.window = context;
+  if (withCounter) {
+    document.visibilityState = 'visible';
+    document.createElement = name => new Element(name);
+    const meta = document.querySelector('meta[name="atlas-goatcounter-site"]');
+    meta.content = meta.getAttribute('content');
+    context.self = context.top = context;
+    context.navigator = {};
+    context.history = {pushState(_state, _title, url) { location.hash = url; }};
+  }
   for (const script of scripts) {
     const filename = script.src?.split('?')[0];
     if (omitGuard && !filename && script.code.includes('window.ATLAS_STARTUP')) continue;
@@ -634,6 +683,27 @@ function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, 
     },
     navigate: hash => { location.hash = hash; dispatch('hashchange'); } };
 }
+
+test('confirmed catalogue input reaches the real counter as separate fixed categories only', () => {
+  const requests = [];
+  const app = boot({href:'https://aionderwijsatlas.nl/#zoeken?sector=HBO&audience=Docenten&q=PRIVATE',
+    withCounter:true, fetch:async (url,options) => {
+      if (String(url).startsWith('https://ecmw.goatcounter.com/')) requests.push({url,options});
+      return {ok:true,json:async () => ({papers:[]})};
+    }});
+  assert.deepEqual(app.errors, []);
+  const paths = () => requests.map(({url}) => new URL(url).searchParams.get('p')).filter(s=>s.startsWith('zoek'));
+  const form = app.document.querySelector('.atlas-search');
+  const input = form.querySelector('input');
+  input.value = 'nakijken met AI voor mbo studenten PRIVATE@example.org';
+  input.oninput({isTrusted:true});
+  assert.deepEqual(paths(),[]);
+  form.onsubmit({isTrusted:true, preventDefault() {}});
+  assert.deepEqual(paths().sort(), ['zoekleeg-toetsing','zoektekstdoelgroep-studenten','zoektekstsector-mbo',
+    'zoekthema-toetsing','zoekvraag-nakijken'].sort());
+  assert.doesNotMatch(decodeURIComponent(JSON.stringify(requests)), /PRIVATE|example\.org|docenten|HBO/i);
+  assert.equal(app.context.ATLAS_STARTUP.status, 'ready');
+});
 
 function assertFailure(app) {
   assert.equal(app.context.ATLAS_STARTUP.status, 'failed');

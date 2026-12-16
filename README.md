@@ -25,8 +25,10 @@ De AI & Onderwijs Atlas Nederland is een gratis, open en brongebaseerde wegwijze
 - met **Kies voor vergelijking of overleg** zet u twee of meer vermeldingen naast elkaar. De vergelijking kan gelijke kenmerken verbergen en is deelbaar met collega's. [Bekijk twee lessen voor het vo](https://ecmw.github.io/ai-onderwijs-atlas-nederland/#vergelijken?item=codeerschool-behind-the-chat-nl&item=mediawijs-edubox-artificiele-intelligentie).
 - in [Mijn profiel](https://aionderwijsatlas.nl/#mijn-atlas) kunt u uw rol, sector of vak bewaren voor uw volgende bezoek in dezelfde browser. **Doorzoek de hele Atlas** opent het volledige aanbod. U kunt uw voorkeuren zelf wijzigen of wissen;
 - er zijn geen cookies, externe autocomplete of eigen backend nodig;
-- GoatCounter telt bezoeken per dag zonder zoektermen of filters te ontvangen;
-  de website toont geen openbaar bezoekentotaal.
+- GoatCounter telt bezoeken en vaste categorieën voor zoekinteresse en resultaten.
+  De browser deelt geen zoektekst of opgeslagen profiel. Bewust gekozen doelgroepen,
+  sectoren, thema’s, aanbodsoorten en scholingsvormen tellen afzonderlijk mee.
+  De website toont geen openbaar bezoekentotaal.
   Het uitgebreide dashboard is privé en de koppeling kan worden uitgeschakeld.
 
 Een vermelding is geen goedkeuring, kwaliteitsbeoordeling of aanbeveling. De Atlas
