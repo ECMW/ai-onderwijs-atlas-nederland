@@ -40204,12 +40204,12 @@
       "Subsidies en financiering",
       "Lesgeven en leren met AI"
     ],
-    "status": "open_call",
-    "callStatus": "open_call",
+    "status": "closed_call",
+    "callStatus": "closed",
     "startDate": null,
     "endDate": null,
     "publicationDate": null,
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "relatedIds": [],
     "parentIds": [],
@@ -40234,6 +40234,11 @@
         "date": "2026-12-13",
         "type": "updated",
         "summary": "De officiële oproeppagina opnieuw gecontroleerd: de ronde staat nog open en de regionale afbakening en aanvraagroute zijn ongewijzigd."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De officiële oproeppagina vermeldt na het verstrijken van de deadline dat de regeling definitief gesloten is."
       }
     ],
     "id": "cultuureducatie-en-digitale-technologie-2026",
@@ -40245,7 +40250,7 @@
       "PO",
       "VO"
     ],
-    "availabilityText": "Indienen bij het Fonds van 19 oktober 2026 om 15.00 uur tot 16 december 2026 om 15.00 uur Nederlandse tijd. Op de sluitingsdag is dat 10.00 uur op Bonaire, Sint Eustatius en Saba. Het Fonds kan eerder sluiten bij grote overinschrijving.",
+    "availabilityText": "Definitief gesloten. De aanvraagdeadline was 16 december 2026 om 15.00 uur Nederlandse tijd (10.00 uur op Bonaire, Sint Eustatius en Saba).",
     "applicationDeadlineAt": "2026-12-16T15:00:00+01:00",
     "fundingDeadline": "2026-12-16",
     "applicationDeadline": "2026-12-16",
@@ -40266,7 +40271,7 @@
       "VSO"
     ],
     "notes": "De ontwikkeling van een nieuwe app, tool of digitaal platform valt buiten de oproep.",
-    "verificationNote": "De oproeppagina noemt de open status, de regio’s, de culturele aanvragers en kunst maken met AI als voorbeeld. De Staatscourant bevestigt de indieningstermijn, het bedrag per project, het subsidieplafond en de mogelijkheid van eerdere sluiting.",
+    "verificationNote": "De oproeppagina vermeldt op 16 december 2026 na 15.00 uur dat de regeling definitief gesloten is. De Staatscourant bevestigt de verstreken indieningstermijn, het bedrag per project en het subsidieplafond.",
     "sourceUrls": [
       {
         "label": "Fonds voor Cultuurparticipatie — oproep en aanvraagroute",
@@ -57122,6 +57127,308 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "Het Europese kwaliteitskader voor EdTech als afzonderlijke oproep opgenomen na controle van het aanvraagportaal en de voorwaarden voor onderwerp 1."
+      }
+    ]
+  },
+  {
+    "id": "royal-society-ai-klimaatmodellen-oceaanverzuring",
+    "title": "Can AI predict the future of climate change?",
+    "providerName": "Royal Society Schools Network",
+    "subtype": "Scheikunde- en aardrijkskundeles met vragen en beoordelingsmodel",
+    "description": "Leerlingen vergelijken kaarten uit drie klimaatmodellen voor lage, middelhoge en hoge CO2-uitstoot. Ze beschrijven hoe de zuurgraad van de oceaan verandert, verklaren verschillen tussen scenario’s en benoemen variabelen die de voorspelling onzeker maken.",
+    "purpose": "Uitkomsten van AI-klimaatmodellen interpreteren en een voorspelling onderscheiden van een waarneming.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Scheikunde",
+      "Aardrijkskunde"
+    ],
+    "keywords": [
+      "klimaatgrafiek",
+      "klimaatmodel",
+      "klimaatverandering",
+      "oceaanverzuring",
+      "pH",
+      "CO2-uitstoot",
+      "onzekerheid",
+      "AI-voorspelling",
+      "KS4"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de volledige Engelstalige les en het beoordelingsmodel",
+        "url": "https://royalsociety.org/-/media/education/teacher-consultant-resources/ks4_can-ai-predict-the-future-of-climate-change.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De vijf pagina’s zijn zonder account te openen en bevatten de lesopbouw, klimaatkaarten, zes vragen en een beoordelingsmodel. De maker geeft 60 minuten aan: 15 minuten start, 35 minuten modelanalyse en 10 minuten afsluiting. Projecteer de kaarten of gebruik kleurenprints.",
+    "sourceMinutes": 60,
+    "notes": "De maker positioneert de les op KS4 en verwacht basiskennis over klimaatverandering. VO-bovenbouw is een Nederlandse niveau-inschatting. De bron noemt geen voorbereidingstijd.",
+    "verificationNote": "Alle vijf pagina’s zijn gelezen en visueel gecontroleerd. De tijdsindeling, kaarten voor 2030, 2050 en 2100, zes vragen, voorbeeldantwoorden en beoordelingsbanden zijn aanwezig.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De volledige les, klimaatkaarten, vragen, tijdsindeling en het beoordelingsmodel bij de oorspronkelijke maker gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "illinois-ai-practicum-toolkit-sociaal-werk",
+    "title": "Practicum Toolkit for Artificial Intelligence",
+    "providerName": "University of Illinois School of Social Work",
+    "subtype": "Stage-toolkit met ethisch afwegingsmodel, casussen en opdrachten",
+    "description": "Studenten sociaal werk, praktijkbegeleiders en opleidingen krijgen één gedeelde werkwijze voor AI in de stage. De presentatie combineert het ETHICS-AT-afwegingsmodel met rolgerichte afspraken, simulaties, casussen en opdrachten voor documentatie en instellingsbeleid.",
+    "purpose": "Bepalen wanneer AI in de beroepspraktijk passend is, welke cliëntinformatie buiten een tool moet blijven en waar menselijke professionele beoordeling nodig is.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Praktijkbegeleiders",
+      "Opleidingscoördinatoren"
+    ],
+    "sectors": [
+      "HBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Privacy en AVG",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Sociaal werk"
+    ],
+    "keywords": [
+      "sociaal werk",
+      "stage",
+      "praktijkleren",
+      "clientadvies",
+      "cliëntgegevens",
+      "beroepsethiek",
+      "menselijke eindcontrole",
+      "professioneel oordeel",
+      "ETHICS-AT",
+      "SOAP-notitie",
+      "AI-beleid"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Open de toolkit via de DOI",
+        "url": "https://doi.org/10.6084/m9.figshare.33249768.v1",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting van de School of Social Work",
+        "url": "https://socialwork.illinois.edu/2026/08/20/munoz-najars-new-practicum-toolkit-for-artificial-intelligence-now-published/",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De Engelstalige presentatie met 46 dia’s is gratis te downloaden zonder account. De makers ramen 90 minuten voor de kernpresentatie, 30–60 minuten extra voor oefeningen en maximaal vier uur voor alle onderdelen samen.",
+    "license": "CC BY 4.0 volgens de licentiedia in de toolkit.",
+    "notes": "De toolkit is geschreven voor social-work-opleidingen in de Verenigde Staten. De Atlas duidt hbo sociaal werk als mogelijke Nederlandse toepassing; toepasbaarheid binnen lokale stage-, privacy- en instellingsregels moet de opleiding zelf beoordelen. De bron noemt geen voorbereidingstijd.",
+    "verificationNote": "De openbare Figshare-metadata en alle 46 dia’s zijn gecontroleerd. De doelgroep, tijdsindicaties, CC BY 4.0-licentie, ETHICS-AT-vragen, rolrichtlijnen, casussen en voorbeeldopdrachten staan in het downloadbare bestand.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": "2026-08-13",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De metadata en alle 46 dia’s gecontroleerd op doelgroep, tijd, licentie, afwegingsmodel, casussen en opdrachten."
+      }
+    ]
+  },
+  {
+    "id": "oxford-ai-literatuur-bronnen-controleren",
+    "title": "Evaluating AI-generated references and information",
+    "providerName": "Bodleian Libraries, University of Oxford",
+    "subtype": "Stappenplan voor bron- en citatiecontrole",
+    "description": "Onderzoekers en studenten controleren eerst of een door AI genoemde publicatie bestaat en vergelijken daarna auteurs, titel, tijdschrift, jaar en DOI of link met het oorspronkelijke record. Vervolgens lezen ze de bron om na te gaan of die de samenvatting en de claim werkelijk ondersteunt.",
+    "purpose": "Een AI-verwijzing stap voor stap controleren op bestaan, bibliografische juistheid en inhoudelijke onderbouwing.",
+    "audiences": [
+      "Studenten",
+      "Onderzoekers",
+      "Promovendi",
+      "Bibliotheekprofessionals"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Onderwijsonderzoek"
+    ],
+    "keywords": [
+      "literatuurreview",
+      "citaten controleren",
+      "DOI controleren",
+      "bronverwijzingen",
+      "bibliografische gegevens",
+      "AI-samenvatting",
+      "Google Scholar",
+      "databank",
+      "broncontrole"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Volg het stappenplan van de Bodleian Libraries",
+        "url": "https://libguides.bodleian.ox.ac.uk/ai-for-literature-searching/evaluating-ai-references",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het Engelstalige stappenplan is vrij leesbaar zonder account. Het bevat afzonderlijke controles voor het bestaan van een publicatie, de bibliografische gegevens, de AI-samenvatting en de onderliggende claim.",
+    "license": "CC BY 4.0 volgens de footer van de gids.",
+    "notes": "Toegang tot SOLO is niet nodig: de maker noemt ook Google Scholar of een andere bibliografische databank. Beschikbaarheid van volledige artikelen hangt af van de eigen bibliotheek. De bron noemt geen duur of voorbereidingstijd.",
+    "verificationNote": "De volledige pagina en de update van 6 oktober 2026 zijn gecontroleerd. De gids noemt de te vergelijken bibliografische velden, het lezen van de oorspronkelijke publicatie en het volgen van bewijs tot de claim.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "offerCategory": "materials",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": null,
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "goettingen-ai-disclosure-systematic-reviews",
+      "cochrane-ai-selectie-literatuuronderzoek"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Het volledige stappenplan voor bestaan, bibliografische gegevens, AI-samenvatting en claimcontrole bij de maker gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "surfshort-responsible-ai-instelling",
+    "title": "Responsible AI: wat doe je als AI je instelling in sluipt?",
+    "providerName": "SURF",
+    "subtype": "SURFshort-podcast over slimme brillen en publieke waarden",
+    "description": "John Walker gebruikt slimme brillen en het project Corrupted Visions om te bespreken hoe AI relaties, publieke waarden en ethische keuzes kan veranderen. De aflevering koppelt die ervaring aan obstakels en verantwoordelijkheid binnen onderwijsinstellingen.",
+    "purpose": "Met collega’s bespreken welke waarden en verantwoordelijkheden in het geding zijn wanneer AI van een scherm naar de fysieke omgeving verschuift.",
+    "audiences": [
+      "Onderwijsprofessionals",
+      "Schoolleiders",
+      "Beleidsmakers",
+      "ICT-professionals"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Beleid en governance",
+      "Professionalisering"
+    ],
+    "keywords": [
+      "responsible AI",
+      "slimme bril",
+      "gluurbril",
+      "Corrupted Visions",
+      "publieke waarden",
+      "menselijke relaties",
+      "ethische keuzes",
+      "SURFshort",
+      "podcast"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Luister naar de aflevering bij SURF (15 min)",
+        "url": "https://www.surf.nl/podcast/responsible-ai-wat-doe-je-als-ai-je-instelling-in-sluipt",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "De Nederlandstalige aflevering duurt 15 minuten en is openbaar te beluisteren via de speler op de SURF-pagina. De begeleidende tekst heeft een leestijd van 1 minuut.",
+    "notes": "De 15 minuten zijn luisterduur en geen lestijd of voorbereidingstijd. De kaart ontsluit reflectie voor professionals, geen uitgewerkt lesmateriaal of effectonderzoek.",
+    "verificationNote": "De officiële SURF-pagina bevestigt publicatiedatum, luisterduur, spreker, project en koppeling aan publieke waarden en verantwoordelijkheid in onderwijsinstellingen. De aflevering is in deze ronde niet integraal beluisterd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "offerCategory": "knowledge",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": "2026-11-23",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De officiële SURF-beschrijving, publicatiedatum en luisterduur gecontroleerd; de aflevering als kennis voor professionals opgenomen."
       }
     ]
   }
