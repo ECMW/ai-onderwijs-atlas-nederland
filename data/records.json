@@ -54756,5 +54756,84 @@
         "summary": "De ECHO-onderwijstip en het overzicht zijn gecontroleerd op vraagontwerp, afleiders, toelichting en evaluatie. De aparte praktijkcasus voor medewerkers is niet beoordeeld. De sectoren volgen de doelgroep hoger onderwijs."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Scriptiebegeleiders"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid",
+      "Privacy en databescherming",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "edp-sciences-locad-checklist",
+    "title": "Before You Use AI: L–O–C–A–D Checklist",
+    "providerName": "EDP Sciences",
+    "subtype": "Checklist voor verantwoord AI-gebruik bij onderzoekspublicaties",
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "keywords": [
+      "onderzoek schrijven",
+      "wetenschappelijk publiceren",
+      "AI-gebruik verantwoorden",
+      "menselijk toezicht",
+      "vertrouwelijke onderzoeksdata",
+      "hallucinaties controleren",
+      "modelversie vastleggen",
+      "openbaarmaking",
+      "peer review",
+      "research integrity",
+      "LOCAD"
+    ],
+    "description": "Mag deze onderzoekstaak naar AI? Auteurs, reviewers en redacteuren lopen vóór gebruik beperkingen, verantwoordelijkheid en vertrouwelijkheid na, controleren tijdens het werk de uitkomsten en leggen vóór publicatie tool, modelversie, taak en menselijk toezicht vast.",
+    "purpose": "Per onderzoekstaak bepalen of en onder welke controle AI verantwoord kan worden gebruikt en beschreven.",
+    "availabilityText": "De Engelstalige checklist van twee pagina’s is direct als pdf beschikbaar en mag onder CC BY 4.0 worden gedeeld en aangepast.",
+    "license": "CC BY 4.0",
+    "publicationDate": "2026-11-26",
+    "notes": "Versie 1.0 is gedateerd september 2026. EDP Sciences presenteert LOCAD als proportionele vragenlijst, niet als compliancekader of vaste set regels. De oorspronkelijke doelgroep bestaat uit auteurs, reviewers en redacteuren in onderzoek en wetenschappelijk publiceren.",
+    "sourceUrls": [
+      {
+        "label": "Open de L–O–C–A–D Checklist (pdf)",
+        "url": "https://www.edpsciences.org/images/stories/ethics/EDPS_LOCAD_checklist.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de toelichting en licentie bij EDP Sciences",
+        "url": "https://www.edpsciences.org/en/news-highlights/3060-edp-sciences-introduces-l-o-c-a-d-checklist-to-support-responsible-ai-use-in-scholarly-publishing",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Beide pagina’s van versie 1.0 zijn volledig gecontroleerd op de vijf stappen, uitvoerbare controlevragen, doelgroep en bronverwijzingen. De officiële toelichting van EDP Sciences bevestigt de publicatiedatum, vrije beschikbaarheid en CC BY 4.0-licentie. De Atlas heeft de checklist niet als juridische of institutionele norm beoordeeld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Beide pagina’s van versie 1.0 zijn volledig gecontroleerd op de vijf stappen, uitvoerbare controlevragen, doelgroep en bronverwijzingen. De officiële toelichting van EDP Sciences bevestigt de publicatiedatum, vrije beschikbaarheid en CC BY 4.0-licentie."
+      }
+    ]
   }
 ]
