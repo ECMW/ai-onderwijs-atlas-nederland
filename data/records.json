@@ -55540,5 +55540,377 @@
         "summary": "De officiële KVLO-beschrijvingen van podcast en themanummer en de bevestigde speelduur zijn als één vakinhoudelijke kaart opgenomen."
       }
     ]
+  },
+  {
+    "id": "futurenl-waarzeggers-uit-de-bubbel",
+    "title": "#Waarzeggers – Uit de bubbel",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Klassikale werkvorm met dia’s en werkblad",
+    "providerName": "Stichting FutureNL",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "PO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Mediawijsheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "keywords": [
+      "groep 7",
+      "groep 8",
+      "algoritmes",
+      "aanbevelingsalgoritme",
+      "filterbubbel",
+      "tijdlijn",
+      "sociale media",
+      "nieuws",
+      "digitale geletterdheid"
+    ],
+    "description": "Waarom ziet de een op sociale media andere berichten dan de ander? Leerlingen uit groep 7 en 8 onderzoeken hoe algoritmes bepalen wat er op hun tijdlijn verschijnt. Op een werkblad beschrijven ze hoe ze een filterbubbel herkennen en hoe ze eruit kunnen komen.",
+    "purpose": "Uitleggen hoe eerdere keuzes de selectie van berichten beïnvloeden en bedenken hoe je ook andere meningen te zien krijgt.",
+    "availabilityText": "FutureNL geeft 30 minuten voor de hele werkvorm. Leerlingen werken zonder computer op een geprint werkblad. De leerkracht gebruikt een digibord met internet, kiest vooraf een artikel van De Dag Vandaag en print de laatste pagina voor iedere leerling.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceMinutes": 30,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de zes dia’s en kies een nieuwsartikel bij FutureNL",
+        "url": "https://www.lessonup.com/nl/channel/futurenl/lesson/gqvcH7isT8CsTtadZ",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de handleiding en het werkblad op de laatste pagina (pdf)",
+        "url": "https://api.lessonup.com/v1/media/mbjdiYwddotgzJj8e",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De lespagina vermeldt groep 7 en 8. De handleiding geeft 30 minuten, noemt de benodigdheden en bevat het leerlingblad. De telefoons in de introductie zijn optioneel.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De lespagina vermeldt groep 7 en 8. De handleiding geeft 30 minuten, noemt de benodigdheden en bevat het leerlingblad. De telefoons in de introductie zijn optioneel."
+      }
+    ]
+  },
+  {
+    "id": "isditwaar-fake-of-fact-digibord",
+    "title": "Fake of Fact op het digibord",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Klassikale startopdracht over nepnieuws",
+    "providerName": "Is dit waar?",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "subjects": [
+      "Burgerschap",
+      "Mediawijsheid",
+      "Digitale geletterdheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "nepnieuws herkennen",
+      "desinformatie",
+      "deepfakes",
+      "AI-beelden",
+      "factcheck",
+      "misleidende berichten",
+      "quiz",
+      "nieuws controleren"
+    ],
+    "description": "Bij twaalf berichten en weetjes stemt de klas met de duim omhoog, omlaag of opzij. Klopt het, is het nep of is het misleidend? Na elk antwoord bespreekt de klas de uitleg en de tip om het bericht te controleren. De vragen wisselen. Ook AI-beelden en deepfakes kunnen aan bod komen.",
+    "purpose": "Nepnieuws herkennen en uitleggen hoe je de betrouwbaarheid van een bericht controleert.",
+    "availabilityText": "De docentenpagina rekent 10 minuten voor de klassikale starter bij burgerschap of mediawijsheid. De docent opent de gratis quiz op het digibord. Leerlingen en studenten doen mee zonder account en zonder computer. Een vraag over AI komt niet in elke ronde voor.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceMinutes": 10,
+    "sourceUrls": [
+      {
+        "label": "Lees de instructie voor de starter op het digibord",
+        "url": "https://isditwaar.nl/voor-docenten/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Start Fake of Fact met twaalf vragen",
+        "url": "https://isditwaar.nl/fake-of-fact/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De docentpagina koppelt de werkvorm aan burgerschap in het mbo. De tien minuten gelden voor de digibordstarter. De quiz toont per antwoord een toelichting en een controletip.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De docentpagina koppelt de werkvorm aan burgerschap in het mbo. De tien minuten gelden voor de digibordstarter. De quiz toont per antwoord een toelichting en een controletip."
+      }
+    ]
+  },
+  {
+    "id": "health-ai-navigator-ethics-of-ai-in-health",
+    "title": "Ethics of AI in health",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Casus en zelftoets over AI, ethiek en toegang tot zorg",
+    "providerName": "Mr Researcher – Health AI Navigator",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Verpleegkunde",
+      "Zorg en gezondheid"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "keywords": [
+      "ethiek",
+      "AI in de zorg",
+      "casus",
+      "verpleegkundige",
+      "gelijke toegang",
+      "vooroordelen",
+      "bias",
+      "verantwoordelijkheid",
+      "afspraken"
+    ],
+    "description": "Een kliniek wil afspraken dubbel boeken als AI voorspelt dat iemand wegblijft. Wat betekent dat voor patiënten die moeilijk vervoer kunnen regelen? De casus laat zien hoe dezelfde voorspelling ook kan helpen om vervoer aan te bieden. Studenten toetsen daarna een AI-toepassing aan de zes ethische principes van de WHO en wijzen de zwakste plek aan.",
+    "purpose": "Herkennen wie nadeel ondervindt van een voorspelling en uitleggen hoe de gekozen toepassing dat nadeel kan vergroten of verkleinen.",
+    "availabilityText": "Het cursusoverzicht vermeldt 25 minuten voor deze Engelstalige les met een uitgewerkte casus, een opdracht en vijf zelftoetsvragen. De lespagina noemt dit een richttijd. Gratis te gebruiken zonder account.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceMinutes": 25,
+    "sourceUrls": [
+      {
+        "label": "Open de casus over gemiste afspraken en de zelftoets",
+        "url": "https://mrresearcher.com/ai/learn/6-ethics-of-ai-in-health/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de lestijden bij Level 1 in het cursusoverzicht",
+        "url": "https://mrresearcher.com/ai/learn/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker richt de cursus onder meer op verpleegkundestudenten. Hbo is de Nederlandse indeling van de Atlas. Het overzicht geeft 25 minuten voor onderdeel 6 van niveau 1. De lespagina noemt ongeveer 25 minuten.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De maker richt de cursus onder meer op verpleegkundestudenten. Hbo is de Nederlandse indeling van de Atlas. Het overzicht geeft 25 minuten voor onderdeel 6 van niveau 1. De lespagina noemt ongeveer 25 minuten."
+      }
+    ]
+  },
+  {
+    "id": "health-ai-navigator-ai-at-the-bedside",
+    "title": "AI at the bedside and in nursing",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Casus en zelftoets over de risicoscore van AI en het verpleegkundig oordeel",
+    "providerName": "Mr Researcher – Health AI Navigator",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Verpleegkunde",
+      "Zorg en gezondheid"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "keywords": [
+      "beroepsethiek",
+      "ethiek",
+      "AI in de zorg",
+      "casus",
+      "verpleegkundig oordeel",
+      "professionele verantwoordelijkheid",
+      "automatiseringsbias",
+      "alarmmoeheid",
+      "risicoscore"
+    ],
+    "description": "Een AI-systeem geeft een laag risico aan terwijl een verpleegkundige ziet dat de patiënt achteruitgaat. De casus laat zien hoe zij het verschil vastlegt en meldt. Studenten kiezen een waarschuwing die ze vaak wegklikken, bedenken hoe die bruikbaarder kan worden en bepalen wie ze daarover kunnen aanspreken.",
+    "purpose": "Uitleggen waarom de verpleegkundige verantwoordelijk blijft voor het eigen oordeel en hoe het team kan leren van een onjuiste waarschuwing.",
+    "availabilityText": "Het cursusoverzicht vermeldt 25 minuten voor deze Engelstalige les met een uitgewerkte casus, een reflectieopdracht en vijf zelftoetsvragen. De lespagina noemt dit een richttijd. Gratis te gebruiken zonder account.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceMinutes": 25,
+    "sourceUrls": [
+      {
+        "label": "Bekijk de casus over de lage risicoscore en maak de zelftoets",
+        "url": "https://mrresearcher.com/ai/learn/10-ai-at-the-bedside-and-in/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de lestijden bij Level 1 in het cursusoverzicht",
+        "url": "https://mrresearcher.com/ai/learn/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De les behandelt verpleegkundig handelen bij tegenstrijdige signalen. Hbo is de Nederlandse indeling van de Atlas. Het overzicht geeft 25 minuten voor onderdeel 10 van niveau 1. De lespagina noemt ongeveer 25 minuten.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De les behandelt verpleegkundig handelen bij tegenstrijdige signalen. Hbo is de Nederlandse indeling van de Atlas. Het overzicht geeft 25 minuten voor onderdeel 10 van niveau 1. De lespagina noemt ongeveer 25 minuten."
+      }
+    ]
+  },
+  {
+    "id": "ying-wu-source-check",
+    "title": "Source Check – parafraseren, plagiaat en AI",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Spel over academisch schrijven met docentenhandleiding en antwoorden",
+    "providerName": "Ying Wu Learning Lab",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Taalvaardigheid",
+      "Informatievaardigheden"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Publieke waarden en ethiek"
+    ],
+    "keywords": [
+      "academisch schrijven",
+      "plagiaat",
+      "AI-gebruik",
+      "parafraseren",
+      "citeren",
+      "bronvermelding",
+      "academische integriteit",
+      "literatuurverwijzingen",
+      "verzonnen bronnen"
+    ],
+    "description": "Kun je plagiaat plegen als je geen enkel woord letterlijk overneemt? Studenten beoordelen zes bewerkingen van dezelfde tekst. Daarna controleren ze een met AI gemaakte literatuurlijst en beoordelen ze acht voorbeelden van AI-gebruik. De laatste ronde gaat uit van Britse voorbeelden. Bespreek de regels van de eigen opleiding erbij.",
+    "purpose": "Bij academisch schrijven onderscheid maken tussen citeren, parafraseren en plagiaat en kunnen onderbouwen welke hulp van AI je moet verantwoorden.",
+    "availabilityText": "Gratis Engelstalig browserspel zonder account. Reken volgens de handleiding op 15 tot 30 minuten in de klas of 12 tot 20 minuten bij zelfstandig spelen. Het startscherm noemt 20 minuten. Voor docenten vermeldt de maker 5 tot 8 minuten voorbereiding en 12 tot 20 minuten om het spel zelf te doorlopen.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Speel de drie rondes van Source Check",
+        "url": "https://lab.yingwu.co.uk/source-check/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de docentenhandleiding met antwoorden en tijdsindeling",
+        "url": "https://lab.yingwu.co.uk/source-check/guide/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De drie rondes en de antwoordsleutel staan bij de maker. De handleiding onderscheidt klassikaal en zelfstandig gebruik. Vanwege de verschillende tijdsbereiken is geen vaste lesduur ingevuld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De drie rondes en de antwoordsleutel staan bij de maker. De handleiding onderscheidt klassikaal en zelfstandig gebruik. Vanwege de verschillende tijdsbereiken is geen vaste lesduur ingevuld."
+      }
+    ]
   }
 ]
