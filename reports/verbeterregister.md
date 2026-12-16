@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Is de broncontrole van de materiaalkaart afgerond?
+
+**Geconstateerd.** Bij [#358](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/358) en [#380](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/380) volgde de samenvoeging vóór afronding van de afzonderlijke broncontrole. Een stappenplan voor het uitvoeren van een pilot werd als pilotaanbod gezien. De tweede vermelding gebruikte een onbekend thema.
+
+**Aanpak.** Laat de actualisator de bronnen vóór de push controleren en de kandidaatcommit opnieuw toetsen aan de actuele hoofdbranch en het definitieve GitHub-resultaat. Herken instructietekst bij een geverifieerd stappenplan alleen als alle pilotvermeldingen verklaard zijn. Behandel correcties aan kaarten via de gegevensroute.
+
+**Proef.** De oorspronkelijke Kennisnet-bronnen voldoen voor het stappenplan. Een echte pilot, een pilotfase en aanbod waarvoor inschrijving nodig is blijven geblokkeerd. De controle wijst het afwijkende thema van de oorspronkelijke LOCAD-kaart af. Tests dekken ontbrekende, vertraagde en mislukte broncontroles en een veranderde commit.
+
+**Vervolg.** Controleer bij de volgende materiaalronde of de definitieve bronstatus bij de gepubliceerde commit hoort. Een anders geformuleerd stappenplan kan nog handmatige beoordeling vragen.
+
 ## 16 december 2026 · Waarom blijven leerlingen zelf rekenen als AI het antwoord geeft?
 
 **Gemeld en gecontroleerd.** De [podcastrubriek van IPON en NOT](https://www.ipon.nl/artikelen/categorien/tussen-de-lessen-door) verwijst naar het gesprek over rekenen. Bij controle ontbrak die link in [AI in het onderwijs](https://www.ipon.nl/artikelen/categorien/ai-in-onderwijs). Alleen de AI-rubriek volgen zou dit vakvoorbeeld missen.
