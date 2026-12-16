@@ -134,6 +134,18 @@ def card_context(record, minutes, action, heading):
     return facts, summary
 
 
+def source_minutes(record, lesson=None):
+    """Keep package duration separate from the time of a specific activity."""
+    if not lesson:
+        return record.get("sourceMinutes")
+    if lesson.get("sourceMinutes") is not None:
+        return lesson["sourceMinutes"]
+    sources = official_sources(record)
+    if sources and sources[0]["url"] == lesson["sourceUrl"]:
+        return record.get("sourceMinutes")
+    return None
+
+
 def lesson_card(record, sector_group=None):
     lesson = record["lessonStart"]
     level = escape(lesson["level"])
@@ -149,11 +161,7 @@ def lesson_card(record, sector_group=None):
         facts.append(f'<div><dt>Leerdoel</dt><dd data-directory-goal>{escape(lesson["learningGoal"])}</dd></div>')
     if lesson.get("activityType"):
         facts.append(f'<div><dt>Activiteit</dt><dd data-directory-activity>{escape(lesson["activityType"])}</dd></div>')
-    minutes = lesson.get("sourceMinutes")
-    if minutes is None and record.get("sourceMinutes"):
-        sources = official_sources(record)
-        if sources and sources[0]["url"] == lesson["sourceUrl"]:
-            minutes = record["sourceMinutes"]
+    minutes = source_minutes(record, lesson)
     public_id = record["id"]
     record_id = quote(public_id, safe="")
     title = record["title"]

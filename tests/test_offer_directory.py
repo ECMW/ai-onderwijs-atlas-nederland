@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from offer_directory import BASE_URL, directory_content, generate_offer_directory, offer_content, read_public_projection
-from lesson_directory import generate_lesson_directory
+from lesson_directory import generate_lesson_directory, source_minutes
 from material_alternatives import classroom_alternatives
 
 
@@ -117,6 +117,28 @@ class OfferDirectoryTests(unittest.TestCase):
         self.assertIn('href="../#selectie"', sources)
         page, _ = offer_content(dict(lesson, lastVerified="ongeldig"), "Beschrijving")
         self.assertNotIn("Bron gecontroleerd op", page)
+        self.assertIn("Controledatum niet bekend", page)
+
+    def test_duration_of_one_lesson_does_not_inherit_the_wrong_package(self):
+        lesson = {"sourceUrl": "https://example.org/lesson"}
+        package = {"sourceMinutes": 90, "sourceUrls": [{"url": "https://example.org/package", "sourceType": "official"}]}
+        self.assertEqual(source_minutes(package), 90)
+        self.assertIsNone(source_minutes(package, lesson))
+        self.assertEqual(source_minutes(package, dict(lesson, sourceMinutes=15)), 15)
+
+    def test_deadline_is_honoured_at_build_and_tracked_afterwards(self):
+        call = {"id": "ronde", "title": "Ronde", "legacyType": "Call", "status": "open_call",
+                "providerName": "Fonds", "applicationDeadlineAt": "2020-12-01T14:00:00+01:00",
+                "sourceUrls": [{"url": "https://example.org/call", "sourceType": "official"}]}
+        for html in (directory_content([call]), offer_content(call, "")[0]):
+            self.assertIn("Aanvraag gesloten", html)
+            self.assertNotIn("data-atlas-end", html)
+        self.assertIn("Bekijk open subsidies en calls", offer_content(call, "")[0])
+        for end in ("2099-12-01", "2099-12-01T14:00:00+01:00"):
+            future = dict(call, applicationDeadline=end[:10], applicationDeadlineAt=end if "T" in end else None)
+            for html in (directory_content([future]), offer_content(future, "")[0]):
+                self.assertIn(f'data-atlas-end="{end}"', html)
+                self.assertNotIn("Aanvraag gesloten", html)
 
     def test_book_identity_remains_readable_on_its_permanent_page(self):
         book = {"id": "boek", "title": "Boek", "recordType": "book", "providerName": "Uitgever",
@@ -176,6 +198,12 @@ class OfferDirectoryTests(unittest.TestCase):
         self.assertIn('type=Training&amp;status=Direct+beschikbaar&amp;sector=MBO%2CHBO', page)
         self.assertIn('../../#bijdragen?item=cursus', page)
         self.assertNotIn('Afgelopen op', offer_content(dict(training, endDate="2099-06-10"), "")[0])
+        series = dict(training, sectors=["WO"], endDate="2099-06-10", trainingDetails={"sessions": [
+            {"date": "2099-06-01", "label": "Eerste 09.00–10.00 uur"},
+            {"date": "2099-06-10", "label": 'Slot "A" 14.00–15.00 uur'}]})
+        page = offer_content(series, "")[0]
+        self.assertIn('data-session="Slot &quot;A&quot; 14.00–15.00 uur"', page)
+        self.assertIn('../../#agenda?sector=WO', page)
 
     def test_alternatives_require_a_shared_task_and_compatible_learners(self):
         lesson = {"id": "eerste", "offerCategory": "materials", "status": "available", "title": "Nepbeeld",
@@ -247,7 +275,7 @@ class OfferDirectoryTests(unittest.TestCase):
             self.assertEqual(json.loads(index.schemas[0])["@type"], "CollectionPage")
             self.assertIn("index.json", index.links)
             self.assertIn("../lesmateriaal/", index.links)
-            self.assertEqual(index.scripts, [])
+            self.assertEqual(index.scripts, ["../atlas-time.js"])
             ids = {r["id"] for r in projection["records"]}
             self.assertEqual({link[:-1] for link in index.links if link.endswith("/") and not link.startswith("../")}, ids)
             self.assertEqual({p.parent.name for p in directory.glob("*/index.html")}, ids)
@@ -277,9 +305,13 @@ class OfferDirectoryTests(unittest.TestCase):
                 self.assertEqual(json.loads(sector.schemas[0])["@type"], "CollectionPage")
                 self.assertEqual(sector.scripts, ["../../analytics.js"])
                 self.assertIn(f"../#selectie?sector={code}", sector.links)
-                material_ids = [link.split("/")[-2] for link in sector.links if link.startswith("../../aanbod/")]
+                material_ids = [link.split("/")[-2] for link in sector.links
+                                if link.startswith("../../aanbod/") and link != "../../aanbod/"]
                 self.assertTrue(material_ids)
                 self.assertEqual(len(material_ids), len(set(material_ids)))
+                sector_html = (site / "lesmateriaal" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(sector_html.count('<p class="offer-summary">'), len(material_ids))
+                self.assertRegex(sector_html, r'<p class="offer-summary">\d+ min · ')
                 for record_id in material_ids:
                     self.assertIn(f"../aanbod/{record_id}/", guide.links)
                 worksheets = projection.get("worksheets", {})
@@ -304,7 +336,11 @@ class OfferDirectoryTests(unittest.TestCase):
                     self.assertEqual(page.links.count("../../thema/ai-en-toetsing/"),
                                      int(f"../../aanbod/{record['id']}/" in theme.links))
                     material = record.get("offerCategory") == "materials"
-                    self.assertEqual(page.scripts, ["../../material-share.js", "../../analytics.js"] if material else [])
+                    timed = "data-atlas-end=" in (directory / record["id"] / "index.html").read_text(encoding="utf-8")
+                    expected_scripts = ["../../material-share.js", "../../analytics.js"] if material else []
+                    if timed:
+                        expected_scripts.append("../../atlas-time.js")
+                    self.assertEqual(page.scripts, expected_scripts)
                     share_urls = [canonical, canonical + "?via=linkedin", canonical + "?via=whatsapp"]
                     self.assertEqual(page.share_urls, share_urls if material else [])
                     self.assertEqual(page.open_graph["og:url"], canonical)
@@ -331,7 +367,7 @@ class OfferDirectoryTests(unittest.TestCase):
             (root / "scripts").mkdir()
             (root / "data").mkdir()
             for name in ("scripts/offer_page.html", "scripts/assessment_guide.html", "platform.css", "brand.css",
-                         "offer-directory.css", "analytics.js", "material-share.js"):
+                         "offer-directory.css", "analytics.js", "material-share.js", "atlas-time.js"):
                 shutil.copyfile(ROOT / name, root / name)
             record = {"id": "proef", "title": "A & B <test>", "description": '</script><b>"test"</b>',
                       "sourceUrls": [{"sourceType": "official", "url": "https://www.example.org/?a=1&b=2", "label": "A & B"},
@@ -347,7 +383,7 @@ class OfferDirectoryTests(unittest.TestCase):
             project([dict(record, id="ai-waaier-voor-toetsen", status="archived")])
             unavailable = Page(site / "thema/ai-en-toetsing/index.html")
             self.assertEqual(unavailable.choice_cards, [])
-            self.assertFalse(any("../../aanbod/" in link for link in unavailable.links))
+            self.assertFalse(any("../../aanbod/" in link and link != "../../aanbod/" for link in unavailable.links))
             project([record])
             page_path = site / "aanbod/proef/index.html"
             page = Page(page_path)

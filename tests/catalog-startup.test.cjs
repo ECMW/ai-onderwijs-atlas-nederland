@@ -551,17 +551,20 @@ function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, 
     constructor(...args) { super(...(args.length ? args : [Date.parse(now)])); }
     static now() { return Date.parse(now); }
   } : Date;
+  const timers = new Set();
   const context = vm.createContext({ document, location, URL, URLSearchParams, Intl, Event, fetch, Date: Clock,
     dispatchEvent: event => dispatch(event.type, event),
     localStorage: storage, sessionStorage: storage, CSS: { escape: value => value },
     matchMedia: () => ({ matches: false }), scrollTo() {}, scrollBy() {}, scrollY: 0,
     requestAnimationFrame: callback => callback(),
     setTimeout(callback, delay, ...args) {
-      const timer = setTimeout(callback, delay, ...args);
-      if (now || delay > 60000) timer.unref();
+      // Background refreshes must not keep the Node test process alive.
+      if (!now) return setTimeout(callback, delay, ...args).unref();
+      const timer = { callback, at: Clock.now() + delay, args };
+      timers.add(timer);
       return timer;
     },
-    clearTimeout,
+    clearTimeout: now ? timer => timers.delete(timer) : clearTimeout,
     addEventListener: (kind, handler) => {
       if (!listeners.has(kind)) listeners.set(kind, []); listeners.get(kind).push(handler);
     }
@@ -580,6 +583,15 @@ function boot({ replacements = {}, omitted = [], omitGuard = false, fetch, now, 
   }
   dispatch('load');
   return { context, document, main, renders, errors, dispatch,
+    runTimersAt(instant) {
+      assert.ok(now, 'use a fixed start time when advancing the clock');
+      const next = Date.parse(instant);
+      assert.equal(Math.min(...Array.from(timers, timer => timer.at)), next);
+      Clock.now = () => next;
+      for (const timer of [...timers]) {
+        if (timer.at === next && timers.delete(timer)) timer.callback(...timer.args);
+      }
+    },
     navigate: hash => { location.hash = hash; dispatch('hashchange'); } };
 }
 
@@ -657,33 +669,63 @@ test('papers open directly and from home or research; an optional feed failure c
   assert.ok(app.document.querySelector('.research-page').querySelectorAll('a').some(link => link.attributes.href === '#papers'));
   app.navigate('#papers');
   const panel = app.document.querySelector('[data-papers]');
-  assert.match(panel.innerHTML, /Papers worden geladen/);
+  const status = app.document.querySelector('[data-paper-status]');
+  assert.match(status.textContent, /Papers worden geladen/);
+  assert.equal(panel.getAttribute('aria-busy'), 'true');
   assert.equal(requests[0].url, 'data/papers.json');
+  const research = app.main.querySelector('a[href="#onderzoek"]');
+  research.focus();
   requests[0].resolve({ok:false});
   await new Promise(setImmediate);
-  assert.match(panel.innerHTML, /paperlijst kon niet worden geladen/);
+  assert.match(status.textContent, /paperlijst kon niet worden geladen/);
+  assert.equal(panel.hasAttribute('aria-busy'), false);
+  assert.equal(app.document.activeElement, research);
+  assert.equal(app.main.querySelector('a[href="#onderzoek"]'), research);
   panel.querySelector('button').onclick();
+  assert.match(status.textContent, /Papers worden geladen/);
   requests[1].resolve({ok:true,json:async () => ({checkedAt:'2026-11-22', sources:[], papers:[]})});
   await new Promise(setImmediate);
+  assert.equal(status.textContent, '');
   assert.match(panel.innerHTML, /geen papers voor deze selectie/);
   app.navigate('#zoeken');
   assert.ok(app.document.querySelector('#catalog-search'));
   app.navigate('#papers');
   requests[2].resolve({ok:false});
   await new Promise(setImmediate);
-  assert.match(app.document.querySelector('[data-papers]').innerHTML, /eerder geladen editie[\s\S]+2026-11-22/);
+  assert.match(app.main.querySelector('[data-paper-status]').textContent, /eerder geladen editie/);
+  assert.match(app.main.querySelector('[data-papers]').innerHTML, /2026-11-22/);
   assert.equal(app.context.ATLAS_STARTUP.status, 'ready');
   assert.deepEqual(app.errors, []);
 
   const direct = boot({href:'https://example.org/atlas/#papers', fetch});
   assert.ok(direct.document.querySelector('#papers-heading'));
-  const old = direct.document.querySelector('[data-papers]');
+  const old = direct.document.querySelector('[data-paper-status]');
   direct.navigate('#onderzoek');
   requests[3].resolve({ok:true, json:async () => ({papers:[]})});
   await new Promise(setImmediate);
-  assert.match(old.innerHTML, /Papers worden geladen/);
+  assert.match(old.textContent, /Papers worden geladen/);
   assert.ok(direct.document.querySelector('#research-heading'));
   assert.deepEqual(direct.errors, []);
+});
+
+test('papers offer immediate independent routes while loading and retain link focus on a late response', async () => {
+  let finish;
+  const app = boot({href:'https://example.org/atlas/#papers', fetch:() => new Promise(resolve => { finish = resolve; })});
+  const status = app.main.querySelector('[data-paper-status][role="status"][aria-live="polite"]');
+  const evidence = app.main.querySelector('a[href="#wat-werkt"]');
+  assert.ok(app.main.querySelector('a[href="#onderzoek"]'));
+  assert.match(status.textContent, /Papers worden geladen/);
+  evidence.focus();
+  finish({ok:true, json:async () => ({papers: [{title:'Study', published:'2026-06-08', url:'https://doi.org/10.1000/test'}]})});
+  await new Promise(setImmediate);
+  assert.equal(app.document.activeElement, evidence);
+  assert.equal(app.main.querySelector('a[href="#wat-werkt"]'), evidence);
+  assert.equal(status.textContent, '');
+  assert.equal(app.main.querySelector('[data-papers]').hasAttribute('aria-busy'), false);
+  assert.equal(app.main.querySelectorAll('.papers-list li').length, 1);
+  app.navigate(evidence.getAttribute('href'));
+  assert.equal(app.main.querySelectorAll('.papers-list article').length, 3);
+  assert.deepEqual(app.errors, []);
 });
 
 test('open access changes the visible papers and RIS together, including an older edition and an empty selection', async () => {
@@ -731,7 +773,7 @@ test('open access changes the visible papers and RIS together, including an olde
   const reload = async (hash = '#papers') => { app.navigate('#onderzoek'); app.navigate(hash); await new Promise(setImmediate); };
   data = null;
   await reload('#papers?toegang=open');
-  assert.match(panel().innerHTML, /eerder geladen editie/);
+  assert.match(app.main.querySelector('[data-paper-status]').textContent, /eerder geladen editie/);
   assert.equal(panel().querySelector('[data-open-papers]').checked, true);
   assert.equal(visibleCards().length, 1);
   download().onclick();
@@ -984,20 +1026,35 @@ test('the homepage switches at Amsterdam midnight, links to the previous edition
 test('an open homepage updates the spotlight in place at the edition boundary', () => {
   const app = bootSpotlight('2026-12-06T22:59:59Z');
   const {spotlightEdition} = app.context.testSpotlight;
-  let refresh, delay;
-  app.context.setTimeout = (callback, wait) => { refresh = callback; delay = wait; };
   app.dispatch('pageshow');
-  assert.equal(delay, 1000);
   const list = app.main.querySelector('[data-result-list]');
   const block = app.main.querySelector('.home-spotlight');
   block.querySelector('a.btn').focus();
-  app.context.Date.now = () => Date.parse('2026-12-06T23:00:00Z');
-  refresh();
+  app.runTimersAt('2026-12-06T23:00:00Z');
   const edition = spotlightEdition('2026-12-07');
   assert.equal(block.querySelector('a.btn').getAttribute('href'), edition.current.href);
   assert.equal(block.querySelector('a.spotlight-previous').getAttribute('href'), edition.previous.href);
-  assert.equal(app.document.activeElement, block.querySelector('a.btn'));
-  assert.equal(app.main.querySelector('[data-result-list]'), list);
+  assert.ok(app.document.activeElement === block.querySelector('a.btn'), 'the active spotlight link keeps focus');
+  assert.ok(app.main.querySelector('[data-result-list]') === list, 'unaffected results stay in place');
+});
+
+test('the open agenda moves a finished meeting out of the count and keeps keyboard focus reachable', () => {
+  const training = { id:'les', title:'Online les', recordType:'training', legacyType:'Training', status:'planned',
+    verificationStatus:'verified', sourceUrls:[{url:'https://example.org/les', sourceType:'official'}],
+    startDate:'2026-12-16', endDate:'2026-12-16', availabilityText:'09.00 tot 10.00 uur Nederlandse tijd' };
+  const app = boot({now:'2026-12-16T08:59:59Z', href:'https://example.org/atlas/#agenda', replacements:{
+    'data/data-v2.js': `window.ATLAS_RECORDS=${JSON.stringify({metadata:{}, records:[training]})};`
+  }});
+  assert.deepEqual(app.errors, []);
+  const list = app.main.querySelector('[data-agenda-list]');
+  const count = app.main.querySelector('.agenda-summary strong');
+  assert.equal(count.textContent, '1 bijeenkomst');
+  assert.match(list.innerHTML, /Nu bezig/);
+  list.querySelector('[data-agenda-id]').focus();
+  app.runTimersAt('2026-12-16T09:00:00Z');
+  assert.equal(count.textContent, '0 bijeenkomsten');
+  assert.match(list.innerHTML, /Eerder vandaag \(1\)[\s\S]+Afgelopen/);
+  assert.equal(app.document.activeElement, list.querySelector('details summary'));
 });
 
 test('the sixth homepage task and direct research links open all three goals and preserve the return context', () => {

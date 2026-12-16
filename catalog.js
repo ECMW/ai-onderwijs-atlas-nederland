@@ -341,7 +341,8 @@
       }
       const end = validDate(record.endDate);
       if ((record.recordType === 'training' || record.legacyType === 'Training') &&
-          ['available', 'planned'].includes(record.status) && end && end < today) return 'archived';
+          ['available', 'planned'].includes(record.status) && end &&
+          (end < today || (end === today && window.AtlasTime.meeting(window.AtlasTime.lastSession(record), now) === 'ended'))) return 'archived';
     }
     return record.status;
   }
@@ -464,6 +465,10 @@
     // Retired freshness links still open the catalogue, without a misleading filter.
     if (params.get('all') === '1' || (params.has('freshness') && !hasIntent())) state.all = '1';
   }
+  function markNavigation(path) {
+    document.querySelectorAll('.site-header nav a').forEach(link => link.removeAttribute('aria-current'));
+    document.querySelector(`.site-header nav a[href="#${CSS.escape(path)}"]`)?.setAttribute('aria-current', 'page');
+  }
   function setUrl() {
     const params = new URLSearchParams();
     Object.entries(state).forEach(([key, value]) => {
@@ -471,6 +476,7 @@
     });
     const hasSearchShell = Boolean(document.querySelector('.catalog-grid'));
     history.pushState(null, '', `#zoeken${params.size ? `?${params}` : ''}`);
+    markNavigation('zoeken');
     hasSearchShell ? updateSearchResults() : renderSearch();
   }
   function stateHref(overrides = {}) {
@@ -672,10 +678,11 @@
     return Date.parse(today) - Date.parse(checked) < 14 * 86400000;
   }
 
-  function agendaEntries(today, sector, cost, openOnly = false) {
+  function agendaEntries(today, sector, cost, openOnly = false, now = Date.now(), finished = []) {
     const entries = [];
     for (const record of records) {
-      if (record.recordType !== 'training' || !['planned', 'available'].includes(effectiveStatus(record, today))) continue;
+      if (record.recordType !== 'training' || !['planned', 'available'].includes(record.status) ||
+          (validDate(record.endDate) && record.endDate < today)) continue;
       if (sector && !record.sectors?.includes(sector)) continue;
       if (cost && costLabel(record) !== cost) continue;
       const details = record.trainingDetails;
@@ -688,10 +695,13 @@
         // Only use a stated clock time to order meetings on the same day.
         const clock = info.match(/\b([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:uur\b|[–-]|tot\b))/i);
         const minutes = clock ? Number(clock[1]) * 60 + Number(clock[2]) : 1440;
-        entries.push({record, date, info, minutes});
+        const state = date === today ? window.AtlasTime.meeting(label || (record.startDate === record.endDate ? info : ''), now) : '';
+        (state === 'ended' ? finished : entries).push({record, date, info, minutes, state});
       }
     }
-    return entries.sort((a, b) => a.date.localeCompare(b.date) || a.minutes - b.minutes || a.record.title.localeCompare(b.record.title, 'nl'));
+    const order = (a, b) => a.date.localeCompare(b.date) || a.minutes - b.minutes || a.record.title.localeCompare(b.record.title, 'nl');
+    finished.sort(order);
+    return entries.sort(order);
   }
 
   function agendaList(entries, today, openOnly = false) {
@@ -706,7 +716,7 @@
     }
     return [...months.values()].map(group => `<section class="agenda-month">
       <h2>${agendaMonth.format(new Date(group[0].date))}</h2>
-      <ol>${group.map(({record, date, info}) => {
+      <ol>${group.map(({record, date, info, state}) => {
         const name = costLabel(record);
         const sectors = (record.sectors || []).filter(s => agendaSectors.includes(s)).join(' · ');
         return `<li class="agenda-row">
@@ -714,7 +724,9 @@
           <div class="agenda-info">
             <h3><a data-agenda-id="${date}-${escapeHtml(record.id)}" href="#item/${encodeURIComponent(record.id)}">${escapeHtml(record.title)}</a></h3>
             <p class="agenda-meta">${escapeHtml(record.providerName)}${sectors ? ' · ' + escapeHtml(sectors) : ''}</p>
-            ${info ? `<p>${escapeHtml(info)}</p>` : ''}
+            ${state === 'unknown' ? '<p><strong>Eindtijd niet bevestigd.</strong> Controleer de tijd bij de aanbieder.</p>' : ''}
+            ${state === 'ongoing' ? '<p><strong>Nu bezig</strong></p>' : ''}
+            ${state === 'ended' ? '<p><strong>Afgelopen</strong></p>' : info ? `<p>${escapeHtml(info)}</p>` : ''}
             ${openOnly ? `<p class="agenda-checked">Inschrijving gecontroleerd op ${escapeHtml(dateLabel(record.trainingDetails.publicRegistration.checkedOn))}</p>` : ''}
           </div>
           <span class="agenda-cost${record.costType === 'free' ? ' free' : ''}">${name}</span>
@@ -723,6 +735,7 @@
     </section>`).join('');
   }
 
+  let refreshAgenda;
   function renderAgenda() {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const option = (value, label, key) => `<option value="${value}"${params.get(key) === value ? ' selected' : ''}>${label}</option>`;
@@ -753,18 +766,32 @@
     const reset = main.querySelector('[data-agenda-reset]');
     const open = main.querySelector('#agenda-open');
     const href = () => agendaHref(sector.value, cost.value, open.checked);
+    let signature = '';
     const refresh = () => {
-      const today = dutchCalendar.format(Date.now());
-      const entries = agendaEntries(today, sector.value, cost.value, open.checked);
+      const now = Date.now(), today = dutchCalendar.format(now), finished = [];
+      const entries = agendaEntries(today, sector.value, cost.value, open.checked, now, finished);
+      const next = [today, href(), ...entries.filter(e => e.date === today).map(e => e.record.id + e.state)].join('|');
+      if (next === signature) return;
+      signature = next;
+      const selected = document.activeElement?.dataset?.agendaId;
+      const expanded = list.querySelector('details')?.open;
       main.querySelector('.agenda-note').hidden = !open.checked;
       list.dataset.day = today;
-      list.innerHTML = agendaList(entries, today, open.checked);
+      const earlier = finished.length
+        ? `<details class="agenda-earlier"${expanded ? ' open' : ''}><summary>Eerder vandaag (${finished.length})</summary>${agendaList(finished, today)}</details>` : '';
+      list.innerHTML = earlier + agendaList(entries, today, open.checked);
+      if (selected) {
+        const current = list.querySelector(`[data-agenda-id="${CSS.escape(selected)}"]`);
+        const past = current?.closest('details');
+        (past && !past.open ? past.querySelector('summary') : current || sector).focus({preventScroll:true});
+      }
       main.querySelector('.agenda-summary strong').textContent = entries.length === 1 ? '1 bijeenkomst' : entries.length + ' bijeenkomsten';
       reset.disabled = !sector.value && !cost.value && !open.checked;
       setActionFeedback('');
       sessionSet('atlas.lastSearch', href());
       if (location.hash !== href()) window.history.replaceState(window.history.state, '', href());
     };
+    refreshAgenda = refresh;
     sector.onchange = cost.onchange = open.onchange = refresh;
     reset.onclick = () => { sector.value = cost.value = ''; open.checked = false; refresh(); sector.focus(); };
     main.querySelector('[data-agenda-share]').onclick = () => shareCurrentSelection('Komende bijeenkomsten over AI in het onderwijs', PUBLIC_ATLAS + href(), 'de agenda');
@@ -776,7 +803,11 @@
     restoreReturnView();
     const view = resultView();
     const target = view.agendaId && list.querySelector(`[data-agenda-id="${CSS.escape(view.agendaId)}"]`);
-    if (target) restoreCardFocus(target, view.y);
+    if (target) {
+      const earlier = target.closest('details');
+      if (earlier) earlier.open = true;
+      restoreCardFocus(target, view.y);
+    }
     return !!target;
   }
 
@@ -946,23 +977,34 @@
     return paperRequest;
   }
   async function loadPapers(panel) {
-    panel.innerHTML = '<p role="status">Papers worden geladen…</p>';
+    const status = main.querySelector('[data-paper-status]');
+    status.textContent = 'Papers worden geladen. U kunt de links hierboven al gebruiken.';
+    panel.setAttribute('aria-busy', 'true');
+    panel.innerHTML = '';
     try {
       await requestPaperEdition();
-      if (main.querySelector('[data-papers]') === panel) showPaperEdition(panel, lastPaperEdition);
+      if (main.querySelector('[data-papers]') !== panel) return;
+      showPaperEdition(panel, lastPaperEdition);
+      status.textContent = '';
     } catch {
       if (main.querySelector('[data-papers]') !== panel) return;
-      const notice = `<p role="status">${lastPaperEdition ? 'Verversen is niet gelukt. Hieronder staat de eerder geladen editie.' : 'De paperlijst kon niet worden geladen.'}</p><button class="btn secondary" type="button">Probeer opnieuw</button>`;
+      status.textContent = lastPaperEdition ? 'Verversen is niet gelukt. Hieronder staat de eerder geladen editie.'
+        : 'De paperlijst kon niet worden geladen. Kies een van de links hierboven of probeer opnieuw.';
+      const notice = '<button class="btn secondary" type="button">Probeer opnieuw</button>';
       if (lastPaperEdition) showPaperEdition(panel, lastPaperEdition, notice);
       else panel.innerHTML = notice;
       panel.querySelector('button').onclick = () => { document.querySelector('#papers-heading')?.focus(); loadPapers(panel); };
+    } finally {
+      panel.removeAttribute('aria-busy');
     }
   }
   function renderPapers() {
     main.innerHTML = `<section class="new-offers papers-page"><header class="page-intro"><h1 id="papers-heading" tabindex="-1">Papers over AI en onderwijs</h1>
-      <p>De Atlas controleert de gevolgde tijdschriften dagelijks op oorspronkelijk onderzoek, overzichtsartikelen en overige tijdschriftartikelen met een expliciete AI-term in de titel.</p>
-      <p>Elke geslaagde broncontrole bestrijkt de afgelopen 60 dagen. U ziet maximaal 6 papers per tijdschrift en 20 in totaal. Ze staan van nieuw naar oud op eerste publicatiedatum, waar bekend die van de online publicatie.</p>
-      <p><a href="#wat-werkt">Wat werkt? Onderzoek over schrijven, wiskunde en brongebruik in de les</a></p></header><div data-papers></div></section>`;
+      <details class="papers-sources"><summary>Hoe kiest de Atlas de papers?</summary>
+        <p>De Atlas controleert de gevolgde tijdschriften dagelijks op oorspronkelijk onderzoek, overzichtsartikelen en overige tijdschriftartikelen met een expliciete AI-term in de titel.</p>
+        <p>Elke geslaagde broncontrole bestrijkt de afgelopen 60 dagen. U ziet maximaal 6 papers per tijdschrift en 20 in totaal. Ze staan van nieuw naar oud op eerste publicatiedatum, waar bekend die van de online publicatie.</p></details>
+      <p><a href="#wat-werkt">Drie onderzoeken over leren met AI</a> · <a href="#onderzoek">Onderzoek doen of promoveren</a></p>
+      </header><div role="status" aria-live="polite" data-paper-status></div><div data-papers></div></section>`;
     const panel = main.querySelector('[data-papers]');
     panel.onclick = event => {
       const button = event.target.closest('[data-copy-paper]');
@@ -1463,7 +1505,8 @@
     const parts = [];
     const time = date => markup ? `<time datetime="${date}">${escapeHtml(dateLabel(date))}</time>` : dateLabel(date);
     const training = record.recordType === 'training' || record.legacyType === 'Training';
-    if (deadline) parts.push([training ? 'Aanmelddeadline' : 'Aanvraagdeadline', time(deadline)]);
+    if (deadline) parts.push([training ? 'Aanmelddeadline' : 'Aanvraagdeadline',
+      time(deadline) + (isFunding(record) && deadline === today ? ' · sluitingstijd niet bevestigd' : '')]);
     if (training) {
       if (record.trainingDetails?.startDates?.length) {
         const dates = record.trainingDetails.startDates.filter(date => validDate(date) && date >= today);
@@ -3357,6 +3400,13 @@
     } else if (fromPracticeGuide()) {
       const heading = main.querySelector('#funding-heading');
       if (heading) restoreCardFocus(heading, 0);
+    } else if (!isHome) {
+      // Start a new search at its heading, even when the previous page was long.
+      if (hasIntent()) restoreCardFocus(main.querySelector('.result-head h2'), 0);
+      else {
+        scrollTo({top:0, behavior:'instant'});
+        main.focus({preventScroll:true});
+      }
     }
   }
 
@@ -3956,20 +4006,28 @@
     const status = effectiveStatus(record);
     if (record.recordType !== 'training' && record.legacyType !== 'Training') {
       if (!['archived', 'closed_call'].includes(status)) return '';
-      return `<p><strong>${status === 'closed_call' ? 'Aanvraag gesloten' : 'Gearchiveerd'}</strong>${isFunding(record) ? ' · ' + practicalDates(record) : ''}</p>`;
+      const current = isFunding(record) ? ` · <a href="${escapeHtml(criteriaHref({...FUNDING_CRITERIA, status:STATUS_LABELS.open_call}))}">Bekijk open subsidies en calls</a>` : '';
+      return `<p><strong>${status === 'closed_call' ? 'Aanvraag gesloten' : 'Gearchiveerd'}</strong>${isFunding(record) ? ' · ' + practicalDates(record) : ''}${current}</p>`;
     }
     const end = validDate(record.endDate);
     const archived = status === 'archived';
     if (!archived && record.trainingDetails?.startDates?.length) return `<p class="training-notice">${practicalDates(record)}</p>`;
     if (!end && !archived) return '';
     let label = 'Deze scholing is gearchiveerd.';
-    if (end && (end < todayInNetherlands() || !archived)) {
-      const prefix = end < todayInNetherlands() ? 'Afgelopen op' : record.startDate === end ? 'Bijeenkomst op' : 'Laatste bijeenkomst op';
+    const today = todayInNetherlands();
+    if (end && (end <= today || !archived)) {
+      const prefix = archived ? 'Afgelopen op' : record.startDate === end ? 'Bijeenkomst op' : 'Laatste bijeenkomst op';
       const day = new Intl.DateTimeFormat('nl-NL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(end));
       label = `${prefix} <time datetime="${end}">${escapeHtml(day)}</time>`;
+      if (end === today && !archived) {
+        const phase = window.AtlasTime.meeting(window.AtlasTime.lastSession(record), Date.now());
+        if (phase === 'ongoing') label += ' · nu bezig';
+        if (phase === 'unknown') label += ' · eindtijd niet bevestigd';
+      }
     }
     const href = criteriaHref({type:'Training', status:STATUS_LABELS.available, sector:(record.sectors || []).join(',')});
-    return `<p class="training-notice"><strong>${label}</strong> · <a href="${escapeHtml(href)}">Bekijk actuele scholing</a></p>`;
+    const sector = record.sectors?.length === 1 ? record.sectors[0] : '';
+    return `<p class="training-notice"><strong>${label}</strong> · <a href="${agendaHref(sector)}">Bekijk komende bijeenkomsten</a> · <a href="${escapeHtml(href)}">Direct beschikbare scholing</a></p>`;
   }
   function renderDetail(id) {
     const target = source.metadata?.recordRedirects?.[id];
@@ -4607,6 +4665,7 @@
     clearTimeout(debounceTimer);
     if (window.ATLAS_STARTUP?.status === 'failed') { window.ATLAS_STARTUP.fail(); return; }
     const path = (location.hash.slice(1) || 'home').split('?')[0];
+    if (path !== 'agenda') refreshAgenda = undefined;
     if (!path.startsWith('item/')) document.title = atlasTitle;
     // One navigation may emit popstate and then hashchange after the first keystroke.
     const formRoute = ['notulen-controleren', 'ai-bij-mijn-opdracht', 'toetsafspraak', 'toolkeuze'].includes(path);
@@ -4649,8 +4708,7 @@
       const target = path === 'zoeken' ? '#zoeken?' : '#' + path + '?';
       focusAfterNavigation(main.querySelector('[data-guide-back]'), `.guide-routes a[href^="${CSS.escape(target)}"]`);
     }
-    document.querySelectorAll('.site-header nav a').forEach(link => link.removeAttribute('aria-current'));
-    document.querySelector(`.site-header nav a[href="#${CSS.escape(path)}"]`)?.setAttribute('aria-current', 'page');
+    markNavigation(path);
     const updated = document.querySelector('[data-updated]'); if (updated) updated.textContent = source.metadata.updated || '';
     if (!['zoeken', 'organisaties'].includes(path) && !focusedBookGroup && !focusedNewOffer && !focusedGuide) {
       if (path.startsWith('item/') && new URLSearchParams(location.hash.split('?')[1]).get('actie') === 'vergelijken') {
@@ -4668,7 +4726,7 @@
       (target || main).focus({ preventScroll: true });
     }
   }
-  let hiddenAt = 0;
+  let lastCheck = Date.now();
   window.addEventListener?.('pageshow', refreshHomeSpotlight);
   window.addEventListener?.('beforeprint', () => {
     const list = document.querySelector('[data-result-list]');
@@ -4682,22 +4740,29 @@
     while (list.children.length > Number(list.dataset.beforePrint)) list.lastElementChild.remove();
     delete list.dataset.beforePrint;
   });
-  document.addEventListener?.('visibilitychange', () => {
-    const now = Date.now();
-    if (document.hidden) { hiddenAt = now; return; }
-    refreshHomeSpotlight();
-    const since = hiddenAt;
-    hiddenAt = 0;
-    if (!since) return;
+  document.addEventListener?.('visibilitychange', () => { if (!document.hidden) refreshHomeSpotlight(); });
+  function refreshAvailability(now) {
+    const since = lastCheck;
+    lastCheck = now;
     const previousDay = dutchCalendar.format(since);
     const today = dutchCalendar.format(now);
     todayCache = {checkedAt: now, value: today};
-    if (previousDay !== today && main.querySelector('.agenda-page')) { renderAgenda(); return; }
-    if (!records.some(record => isFunding(record) &&
-        effectiveStatus(record, previousDay, since) !== effectiveStatus(record, today, now))) return;
-    if (document.querySelector('.catalog-grid')) updateSearchResults();
-    else if (document.querySelector('.funding-conditions')) renderDetail(decodeURIComponent(location.hash.slice(6).split('?')[0]));
-  });
+    if (main.querySelector('.agenda-page')) { refreshAgenda?.(); return; }
+    const changed = record => effectiveStatus(record, previousDay, since) !== effectiveStatus(record, today, now);
+    if (location.hash.startsWith('#item/')) {
+      const id = decodeURIComponent(location.hash.slice(6).split('?')[0]);
+      const record = publicRecordsById.get(id);
+      if (!record) return;
+      const phase = (day, stamp) => record.endDate === day && window.AtlasTime.meeting(window.AtlasTime.lastSession(record), stamp);
+      if (changed(record) || phase(previousDay, since) !== phase(today, now) || (isFunding(record) && previousDay !== today)) {
+        const link = document.activeElement?.getAttribute('href');
+        renderDetail(id);
+        if (link) main.querySelector(`a[href="${CSS.escape(link)}"]`)?.focus({preventScroll:true});
+      }
+    } else if (document.querySelector('.catalog-grid') &&
+        records.some(record => (isFunding(record) || record.endDate) && changed(record))) updateSearchResults();
+  }
+  if (window.document) window.AtlasTime.watch(refreshAvailability);
   addEventListener('hashchange', route); addEventListener('popstate', route); route();
   window.ATLAS_STARTUP?.ready();
 })();
