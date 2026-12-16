@@ -229,7 +229,10 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
             source = next((provider_terms[org] for org in record.get("organizationIds", [])
                            if org in provider_terms), None)
         url = (source or sources[0])["url"]
-        license_text = record.get("license") or "De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd."
+        license_text = record.get("license") or (
+            "De Atlas heeft hiervoor geen gebruiksvoorwaarden vastgelegd. "
+            "Controleer bij de maker of je het materiaal mag aanpassen of in je leeromgeving mag plaatsen."
+        )
         reuse = (f'<details><summary>Mag ik dit aanpassen of delen?</summary><p>{escape(license_text)}</p>'
                 f'<a href="{escape(url)}">Bekijk de bron bij de maker</a></details>')
     conditions = record.get("eligibility")
@@ -280,11 +283,15 @@ def offer_content(record, description, provider_terms=None, alternatives=(), *, 
 
 
 def share_material(identifier):
+    canonical = f"{CATALOGUE_URL}{identifier}/"
     rows = []
-    for channel, label in (("linkedin", "LinkedIn"), ("whatsapp", "WhatsApp")):
-        url = f"{CATALOGUE_URL}{identifier}/?via={channel}"
-        rows.append(f'<div><label>Link voor {label}<input type="url" readonly value="{escape(url)}"></label>'
-                    f'<button type="button" hidden aria-label="Kopieer link voor {label}">Kopieer</button></div>')
+    for label, url in (
+        ("Vaste link voor je studiewijzer of collega", canonical),
+        ("Link voor LinkedIn", canonical + "?via=linkedin"),
+        ("Link voor WhatsApp", canonical + "?via=whatsapp"),
+    ):
+        rows.append(f'<div><label>{label}<input type="url" readonly value="{escape(url)}"></label>'
+                    f'<button type="button" hidden aria-label="Kopieer {label[0].lower() + label[1:]}">Kopieer</button></div>')
     return ('<details class="material-share"><summary id="delen">Deel dit materiaal</summary>'
             + "".join(rows) + '<p role="status"></p></details>')
 
