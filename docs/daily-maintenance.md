@@ -273,12 +273,28 @@ Die lokale uitvoering is niet nodig voor de geplande cloudruns. Voor iedere aanv
 5. draait zij datavalidatie, alle unittests, JavaScript-syntaxcontroles en relevante headless smoketests;
 6. maakt of actualiseert zij alleen bij materiële wijzigingen een eigen branch en pull request;
 7. zet zij die PR gereed zodat alle verplichte controles werkelijk draaien;
-8. mergeert zij uitsluitend wanneer alle checks slagen en GitHub geen conflict of onzekerheid meldt;
+8. voegt zij een eigen gegevens-PR alleen samen na de volledige controle hieronder;
 9. verifieert zij daarna de Pages-deployment en live zoekbaarheid van nieuwe of bijgewerkte records.
 
 Zij verlaagt nooit branchbescherming, omzeilt geen checks en mergeert geen externe pull requests. Bij twijfel
 blijft de PR ongemerged en vermeldt het runrapport de exacte blokkade. Wanneer geen betrouwbare wijziging
 beschikbaar is, maakt zij geen lege commit of PR.
+
+### Controle van een dagelijkse gegevens-PR
+
+Haal met `git fetch origin main` de actuele basis op. Draai op de schone, gecommitteerde
+werkboom vóór de push `python scripts/check_daily_merge.py --local`. Deze controle vergelijkt
+de vastgelegde bestanden met `origin/main` en raadpleegt de oorspronkelijke bronnen.
+Ze vervangt de tests en de afzonderlijke GitHub-controle niet.
+
+De twee validaties kunnen al geslaagd zijn terwijl **Atlas broncontrole** nog moet beginnen.
+Haal vlak voor samenvoegen main opnieuw op en draai `python scripts/check_daily_merge.py NUMMER`
+met het nummer van de eigen dagelijkse gegevens-PR. De controle leest via de GitHub CLI ook de
+status van de kandidaatcommit, de daaraan gekoppelde beoordelingsrun, de stap `screen`,
+het label en de samenvoegbaarheid tegen de actuele basis. Het script voegt zelf niets samen.
+Gebruik uitsluitend bij succes de gecontroleerde head-SHA als verplichte voorwaarde bij de
+GitHub-merge. Bij gewijzigde basis of kandidaat opnieuw toetsen. Bij ontbrekend bewijs of
+een verstreken wachttijd blijft de PR open. Leg de blokkade en de vervolgstap vast.
 
 ### Hulp bij AI-vragen bijhouden in dezelfde ronde
 

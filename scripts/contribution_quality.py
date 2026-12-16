@@ -300,15 +300,51 @@ def source_matches_record(record: dict, source: SourceCheck) -> bool:
     return bool(tokens) and sum(token in haystack for token in tokens) >= max(1, (len(tokens) + 1) // 2)
 
 
+_PILOT = re.compile(r"\bpilot(?:plaatsen|fase)?\b")
+_PILOT_INSTRUCTION = re.compile(
+    r"\b(?:pak (?:een|deze) (?:proef of )?pilot (?:\w+ ){0,2}aan|"
+    r"houd bij (?:het doen van )?een pilot rekening met|"
+    r"na de pilot kun je (?:op basis van de (?:resultaten|uitkomsten) )?(?:evalueren|bepalen|beslissen)|"
+    r"voor een pilot moet je (?:je houden aan|rekening houden met)|zelf een pilot (?:doet|uitvoert)|"
+    r"met dit stappenplan (?:\w+ ){0,4}kun je (?:\w+ ){0,4}een pilot starten)\b"
+)
+
+
+def _pilot_instructions_only(record: dict, checks: list[SourceCheck]) -> bool:
+    """Distinguish a verified guide to running a pilot from a pilot offer."""
+    if (record.get("recordType") != "guidance" or normalize(record.get("subtype")) != "stappenplan"
+            or record.get("verificationStatus") != "verified" or not checks):
+        return False
+    title = normalize(record.get("title"))
+    body = normalize(checks[0].body_text)
+    if not (title and title in normalize(checks[0].title) and "stappenplan" in body
+            and "stap 1 " in body and "stap 2 " in body):
+        return False
+    for check in checks:
+        # Every mention must be explained by an instruction in the visible body.
+        # Mentions in the URL, page title or a separate offer still block release.
+        mentions = len(_PILOT.findall(check.searchable_text))
+        for sentence in _sentences(check.body_text):
+            if not _PILOT.search(sentence):
+                continue
+            if re.search(r"\b(?:aanmeld\w*|inschrij\w*|deelnem\w*|meld je|schrijf je|neem deel|toegang)\b", sentence):
+                return False
+            mentions -= len(_PILOT_INSTRUCTION.findall(sentence))
+        if mentions:
+            return False
+    return True
+
+
 def _status_conflicts(record: dict, source_checks: Iterable[SourceCheck]) -> str | None:
     # An excluded historical record does not advertise availability. Its original
     # status stays intact when an editor merges a duplicate; source, structure and
     # change-history checks still apply to the correction.
     if 'publicationExclusion' in record:
         return None
-    searchable = " ".join(check.searchable_text for check in source_checks if check.reachable)
+    checks = [check for check in source_checks if check.reachable]
+    searchable = " ".join(check.searchable_text for check in checks)
     status = record.get("status")
-    if status == "available" and re.search(r"\bpilot(?:plaatsen|fase)?\b", searchable):
+    if status == "available" and _PILOT.search(searchable) and not _pilot_instructions_only(record, checks):
         return "De offici\u00eble bron noemt een pilot; gebruik status 'pilot' of geef een directere bron."
     if status == "pilot" and "pilot" not in searchable:
         return "Status 'pilot' is niet herkenbaar in de offici\u00eble bron."
