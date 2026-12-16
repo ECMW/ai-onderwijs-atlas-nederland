@@ -1497,6 +1497,13 @@
       "decision": "rejected",
       "decidedAt": "2026-12-15T14:33:00+01:00",
       "reason": "De Kennisnet-homepage roteerde een nieuwslink weg, maar het oorspronkelijke artikel is rechtstreeks bereikbaar en er is geen gekoppeld Atlas-record dat correctie vraagt."
+    },
+    {
+      "proposalId": "proposal-f11075d688d73fd1",
+      "evidenceHash": "b6bb132c04451acc6b3045c89ce77202ac9341008d0ab8e630f2e4c3ad540ec3",
+      "decision": "rejected",
+      "decidedAt": "2026-12-16T08:40:00+01:00",
+      "reason": "Het verdwenen NWO-overzichtssignaal verwijst naar de gesloten ronde Onderzoek naar Open Science met een deadline in 2025. De Atlas bevat geen gekoppeld record dat correctie vraagt; de verwijdering uit het actuele calloverzicht is daarom geen nieuwe publiceerbare wijziging."
     }
   ]
 }
