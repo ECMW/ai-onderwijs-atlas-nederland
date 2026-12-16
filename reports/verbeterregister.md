@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Verder zoeken zonder de lesvraag te verliezen
+
+**In de browser vastgesteld.** Een hbo-docent Verpleegkunde die op de startpagina zocht op ‘spraakrapportage 10 min zonder account’ kon alleen de lege selectie delen of alle filters wissen. [AI Zorg Academy](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) biedt een oefening van acht minuten. De Atlas heeft die ingedeeld bij het mbo. De docent moet zelf beoordelen of het niveau past.
+
+**Keuze.** Bij nul treffers kan de docent apart kijken naar een ander onderwerp binnen het vak of dezelfde zoekwoorden in een aangrenzende sector. De oorspronkelijke selectie blijft staan. Een bekende overschrijding of verplichte inlog sluit een alternatief uit bij de bijbehorende eis. Ontbrekend bewijs staat bij de link. Deze vergelijking over makers heen gebruikt bestaande leskaarten. Een tweede indeling van vakken of een vaste aanname over de lengte van een lesuur zou extra onderhoud of onjuiste treffers opleveren. De docent kiest zelf de minuten.
+
+**Proef.** Vóór en na op 360 en 1280 pixels, met toetsenbord, terugkeer, gedeelde link en een smalle weergave bij vergroting. De route naar de mbo-oefening eindigt bij de maker. Bij de vier proefvragen over algoritmes in groep 7, nepnieuws in het mbo, ethiek bij hbo-verpleegkunde en plagiaat in het wo blijft het aantal exacte treffers nul. De alternatieven vermelden wat afwijkt of nog onbekend is. Bij één lesuur in het vo blijft de accountvoorwaarde gelden. De bestaande vijf vindproeven blijven slagen.
+
+**Vervolg.** Toets met een docent of de niveauwaarschuwing voldoende is om een bruikbare keuze te maken. Controleer bij de volgende materiaalronde eerst de lesduur van de mbo-opdrachten Burgerschap. Zonder nieuw signaal van belangstelling blijft de automatische keuze voor 21 december staan. De lesgids, toetsafspraak en toolkeuze zijn op beide schermformaten doorlopen. Dit toont geen groei van bereik of leereffect aan.
+
 ## 16 december 2026 · Past de opdracht echt in mijn les?
 
 **In de browser vastgesteld.** Met ‘mbo logistiek bestelling 10 min zonder account’ verscheen op 360 en 1280 pixels een oefening van 15 minuten. De beschrijving noemt ook 10 minuten voor de nabespreking. [Siem’s World](https://siemsworld.nl/ai-leren/ai-werkplaats) rekent 25 minuten voor beide delen samen. Een docent kon zo de verkeerde tijd inplannen.
