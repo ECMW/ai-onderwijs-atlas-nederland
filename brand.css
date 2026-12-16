@@ -603,7 +603,7 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 }
 .lesson-directory p { max-width: 74ch; margin: .65rem 0; }
 .lesson-directory nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.lesson-directory nav a, .directory-card-link { display: inline-flex; align-items: center; min-height: 44px; }
+.lesson-directory nav a, .directory-card-link, .lesson-directory [data-missing-lesson] { display: inline-flex; align-items: center; min-height: 44px; }
 .lesson-directory a { color: var(--brand-bluegray-deep); text-underline-offset: .16em; }
 .lesson-directory article { margin: 0 0 .7rem; background: #fffefa; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.2rem .5rem; overflow-wrap: anywhere; }
 .lesson-directory dl, .lesson-directory dl div { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }

@@ -35,6 +35,7 @@
   const status = form.querySelector('[role="status"]');
   const jump = form.querySelector('[data-go-lessons]');
   const catalogSearch = form.querySelector('[data-catalog-search]');
+  const missingLesson = form.querySelector('[data-missing-lesson]');
   const feedback = form.querySelector('[data-copy-feedback]');
   const fallback = form.querySelector('[data-copy-fallback]');
   const resultContext = directory.querySelector('[data-result-context]');
@@ -509,6 +510,7 @@
       (!request?.subject || !subjects.value || subjects.value === request.subject);
     catalogSearch.hidden = Boolean((request && !widerSearch) || max || visible.size ||
       withoutDuration.size || invalidChoices.size || invalid || !catalogFilters.length);
+    if (missingLesson) missingLesson.hidden = !widerSearch || catalogSearch.hidden;
     if (!catalogSearch.hidden) {
       const catalog = new URLSearchParams();
       if (!widerSearch) catalog.set('type', 'materials');

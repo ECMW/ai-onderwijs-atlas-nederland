@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Een gemiste les melden zonder bronlink
+
+**In de browser vastgesteld.** Bij ‘Casus auteursrecht AI rechten hbo’ en ‘Opdracht middeleeuwse landbouw PO’ kon een docent vanuit de lesgids verder zoeken, de selectie delen of de filters wissen. Een vindplaats voorstellen vraagt een bronlink. Wie zelf nog zoekt kon pas via een omweg feedback geven.
+
+**Keuze.** Houd verder zoeken met dezelfde vraag en sector voorop. Toon daaronder na ‘Wis filters’ een link naar het bestaande feedbackformulier, waar een bron optioneel is. De link geeft geen zoektekst of selectie door. Dezelfde route werkt voor alle sectoren zonder een tweede formulier of extra registratie. Houd de zoekcriteria intact en wacht met een nieuwe rechtenopdracht tot een passende bron is gecontroleerd.
+
+**Controle.** Beide vragen voor en na op 360 en 1280 pixels. De eerste Tab na de melding blijft verder zoeken. De nieuwe link opent ‘Feedback op de website’. Kopiëren, teruggaan, wissen en smalle weergave zijn getest. De link blijft weg bij treffers en bij ongeldige filters. Geen proefinzending gedaan.
+
+**Aanname en vervolg.** Nog onbekend is of docenten hiermee hun vraag kunnen overbrengen. Controleer bij een volgende proef of een docent die wel een bron kent duidelijk kan kiezen tussen een les voorstellen en feedback geven.
+
 ## 16 december 2026 · Werkbladen en opdrachten over beeld
 
 **In de browser vastgesteld.** ‘Opdracht AI-plaatjes herkennen voor groep 7 en 8’ leverde niets op. De vraag naar nepbeelden vond wel materiaal. Bij ‘Werkblad nepnieuws en bronnen checken voor brugklas havo vwo’ bleef een docent met een lege lijst zitten. Voor het [nieuwe werkblad uit #405](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/405) bevestigt de maker vo-onderbouw en bovenbouw en mbo. Een precieze brugklasindeling ontbreekt.
