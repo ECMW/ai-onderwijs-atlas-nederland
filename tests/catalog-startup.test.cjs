@@ -412,6 +412,13 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const wider = guidance.form.querySelector('[data-catalog-search]');
   assert.equal(wider.hidden, false);
   assert.match(wider.textContent, /de hele Atlas/);
+  const missingLesson = page => page.form.querySelector('[data-missing-lesson]');
+  assert.equal(missingLesson(guidance).hidden, false);
+  assert.equal(missingLesson(guidance).getAttribute('href'), 'https://ai-onderwijs-atlas-inzenden.ecmw.chatgpt.site/?soort=feedback');
+  assert.equal(missingLesson(guidance).getAttribute('rel'), 'noreferrer');
+  for (const page of [normal, missingStage, open(examLink + '&minuten=30'), open(examLink + '&language=onbekend')]) {
+    assert.equal(missingLesson(page).hidden, true);
+  }
   const destination = new URL(wider.getAttribute('href'), base);
   assert.equal(destination.pathname, '/');
   assert.match(destination.hash, /^#zoeken\?/);
@@ -434,6 +441,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.equal(normal.form.querySelector('[data-catalog-search]').hidden, true);
   guidance.reset();
   assert.equal(wider.hidden, true);
+  assert.equal(missingLesson(guidance).hidden, true);
   const empty = open(base + '#selectie?sector=MBO&vak=Kunst+%26+cultuur&doel=tekenen');
   const catalog = empty.form.querySelector('[data-catalog-search]');
   assert.equal(catalog.hidden, false);
