@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-16",
   "verification_window_days": 90,
   "sources": [
     {
@@ -2347,6 +2347,34 @@
       "status": "active",
       "atlas_record_ids": [
         "integraal-kwaliteitskader-ai-en-examinering-mbo"
+      ]
+    },
+    {
+      "source_id": "eacea-erasmus-beleidsexperimenten-2027-ai",
+      "title": "European policy experimentations – 2nd Call (ERASMUS-EDU-2027-POL-EXP), Topic 2 – Artificial Intelligence (AI) in education",
+      "author_or_organisation": "European Education and Culture Executive Agency (EACEA)",
+      "publication_date": "2026-12-16",
+      "url_or_doi": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/erasmus/wp-call/2027/call-fiche_erasmus-edu-2027-pol-exp_en.pdf",
+      "source_type": "official_framework",
+      "primary_or_secondary": "primary",
+      "topics": [
+        "Subsidies en financiering",
+        "Toetsing en examinering"
+      ],
+      "jurisdiction": "Europese Unie en geassocieerde Erasmus+-landen",
+      "claims_supported": [
+        "De internationale proeven onderzoeken onder meer of leerlingen basisvaardigheden zelfstandig blijven toepassen, in hoeverre zij denkwerk aan AI uitbesteden en wat er verandert in de werkdruk van leraren.",
+        "Een consortium telt minstens vijf begunstigden uit minstens drie programmalanden, waarvan minimaal twee EU-lidstaten. Een bevoegde onderwijsautoriteit neemt als volwaardige partner deel.",
+        "Het indicatieve budget voor het AI-onderdeel bedraagt €5 miljoen. Per project is de maximale EU-bijdrage €2,5 miljoen bij een financieringspercentage van 80%."
+      ],
+      "reliability_notes": "Officiële oproep, versie 1.0 van 16 december 2026. Het EU Funding & Tenders Portal bevestigde op die datum de openstelling van ERASMUS-EDU-2027-POL-EXP-T02-AI en de deadline van 11 maart 2027 om 17.00 uur Brusselse tijd.",
+      "limitations": "De Europese Commissie kan middelen tussen de twee onderwerpen herverdelen. De beoogde onderzoeksuitkomsten zeggen nog niets over de effecten van AI op leerlingen of leraren.",
+      "legal_effect": "not_applicable",
+      "peer_review_status": "not_applicable",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "atlas_record_ids": [
+        "erasmus-ai-leren-formatief-toetsen-2027"
       ]
     }
   ]

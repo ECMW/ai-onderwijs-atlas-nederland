@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-16",
   "claims": [
     {
       "claim_id": "vo-lichtbreking-ai-uitleg-controleren",
@@ -1226,6 +1226,60 @@
       "assessment": "Pagina 4 noemt het opsporen van hiaten en overlap in fase 1, het contact met externe partijen in fase 3 en de jaarlijkse evaluatie van afspraken in fase 5.",
       "last_reviewed": "2026-12-15",
       "time_sensitive": false
+    },
+    {
+      "claim_id": "erasmus-ai-2027-doel",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-ai-leren-formatief-toetsen-2027",
+        "field": "description"
+      },
+      "claim": "De internationale proeven onderzoeken onder meer of leerlingen basisvaardigheden zelfstandig blijven toepassen, in hoeverre zij denkwerk aan AI uitbesteden en wat er verandert in de werkdruk van leraren.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 12–14 begrenzen het onderzoek tot het leerplichtonderwijs op ISCED-niveaus 1 tot en met 3, inclusief het initiële beroepsonderwijs dat daaronder valt. De oproep geeft onderzoeksvragen.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-ai-2027-deelname",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-ai-leren-formatief-toetsen-2027",
+        "field": "eligibility"
+      },
+      "claim": "Een consortium telt minstens vijf begunstigden uit minstens drie programmalanden, waarvan minimaal twee EU-lidstaten. Een bevoegde onderwijsautoriteit neemt als volwaardige partner deel.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 13 noemt de rol van de onderwijsautoriteit. Pagina 17–18 geven de landenvoorwaarden, het minimumaantal begunstigden en de ECHE-voorwaarde voor hogeronderwijsinstellingen.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-ai-2027-bedrag",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-ai-leren-formatief-toetsen-2027",
+        "field": "fundingAmount"
+      },
+      "claim": "Het indicatieve budget voor het AI-onderdeel bedraagt €5 miljoen. Per project is de maximale EU-bijdrage €2,5 miljoen bij een financieringspercentage van 80%.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 15 splitst het oproepbudget uit per onderwerp. Pagina 27 specificeert het maximum voor de vaste EU-bijdrage per project.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
     }
   ]
 }
