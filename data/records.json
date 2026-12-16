@@ -56284,5 +56284,238 @@
         "summary": "De aanvullende oefenpagina bevestigt driemaal 5 minuten en een totaal van 15 minuten. De cursus richt zich onder meer op promovendi en onderzoekers. Het voorbeeld is uitgeschreven voor de opdracht en is geen modeluitvoer of onderzoeksbewijs."
       }
     ]
+  },
+  {
+    "id": "health-ai-navigator-using-generative-ai-safely",
+    "title": "Using generative AI safely – AI en privacy in de zorg",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Les met een korte casus over patiëntgegevens in de zelftoets",
+    "providerName": "Mr Researcher – Health AI Navigator",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Verpleegkunde",
+      "Zorg en gezondheid"
+    ],
+    "themes": [
+      "Privacy en AVG",
+      "AI-geletterdheid"
+    ],
+    "keywords": [
+      "verpleegkunde",
+      "AI in de zorg",
+      "privacy",
+      "casus",
+      "patiëntgegevens",
+      "herkenbaarheid",
+      "vertrouwelijkheid",
+      "chatbot",
+      "zelftoets"
+    ],
+    "description": "Een collega deelt de leeftijd, afdeling, opnamedag en diagnose van een patiënt met een openbare chatbot. Kan iemand de patiënt herkennen zonder diens naam? In de eerste quizvraag beoordelen studenten verpleegkunde deze casus. De les laat ook zien hoe je een AI-antwoord controleert en je gebruik van AI vastlegt.",
+    "purpose": "Uitleggen welke combinatie van gegevens een patiënt herkenbaar kan maken en wat je daarom buiten een openbare AI-chat houdt.",
+    "availabilityText": "Gratis Engelstalige les zonder account. Ga voor de privacycasus naar de eerste vraag onder ‘Quiz: check yourself’. Het cursusoverzicht vermeldt 25 minuten voor de hele les, inclusief de vijf quizvragen.",
+    "sourceMinutes": 25,
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "sourceUrls": [
+      {
+        "label": "Open les 4 en ga naar de eerste quizvraag over patiëntgegevens",
+        "url": "https://mrresearcher.com/ai/learn/4-using-generative-ai-safely/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het cursusoverzicht geeft 25 minuten voor les 4 van niveau 1. De les noemt verpleegkundestudenten en geeft de tijd bij benadering. Hbo is de Nederlandse indeling van de Atlas. De privacycasus staat in de zelftoets. De uitgebreidere casus in de les gaat over het controleren van toetsvragen.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De les en de zelftoets over herkenbare patiëntgegevens gecontroleerd. De andere lessen van deze aanbieder in de Atlas gaan over gelijke toegang tot zorg en het verpleegkundig oordeel bij een risicoscore."
+      }
+    ]
+  },
+  {
+    "id": "rocva-f-genai-leert-maar-denkt-het-ook",
+    "title": "GenAI leert, maar denkt het ook?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les- en werkmateriaal",
+    "organizationIds": [],
+    "providerName": "ROC van Amsterdam – Flevoland, House of Digital en Team Content Creation",
+    "description": "Hoe beeldt AI een gebruiker van sociale media af als in de trainingsdata vooral jongeren voorkomen? In hoofdstuk 3 voorspellen mbo-studenten de uitkomst en bekijken ze voorbeelden van algoritmische vooroordelen. Edusources deelt de les in bij het domein ICT.",
+    "purpose": "Studenten laten uitleggen hoe de samenstelling van trainingsdata kan doorwerken in AI-beelden en waarom ze de uitkomst moeten controleren.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "De volledige Nederlandstalige les duurt 15 minuten en opent gratis in de browser zonder inloggen. De oefening over bias begint op pagina 16.",
+    "publicationDate": "2026-10-05",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Volledige e-learning",
+        "url": "https://xerte.talnet.nl/play.php?template_id=9012",
+        "sourceType": "official"
+      },
+      {
+        "label": "Oefening over bias en leeftijd op pagina 16",
+        "url": "https://xerte.talnet.nl/play.php?template_id=9012#page16",
+        "sourceType": "official"
+      },
+      {
+        "label": "Edusources over niveau, vakgebied en licentie",
+        "url": "https://edusources.nl/materials/cxp:learning_material:edurep::dGFsbmV0Omh0dHBzOi8veGVydGUudGFsbmV0Lm5sLzkwMTI",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "rocva-f-werken-met-generatieve-ai-lespakket"
+    ],
+    "parentIds": [
+      "rocva-f-werken-met-generatieve-ai-lespakket"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "mbo",
+      "ICT",
+      "informatie en communicatietechnologie",
+      "algoritmische vooroordelen",
+      "bias",
+      "trainingsdata",
+      "leeftijd",
+      "generatieve AI",
+      "hallucinaties",
+      "Xerte"
+    ],
+    "notes": "Edusources noemt mbo 2, 3 en 4, het vakgebied Exact en informatica en het domein Informatie en communicatietechnologie. De les is onderdeel van Werken met generatieve AI. Edusources vermeldt voor deze e-learning CC BY-NC-SA 4.0. Voor apart beeldmateriaal kunnen de specifieke voorwaarden van het lespakket gelden.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op 16 december 2026 zijn de metadata op edusources en de startpagina, hoofdstukindeling en pagina’s 16 en 17 van Xerte gecontroleerd. De directe link naar de meerkeuzevraag werkte ook na herladen. De startpagina noemt 15 minuten voor de hele e-learning. Voor het onderdeel over bias is geen afzonderlijke duur vastgesteld. ICT is de domeinindeling van edusources. De les noemt geen specifieke ICT-opleiding. De controle betrof een deel van de les en geen praktijkproef.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De afzonderlijke e-learning uit het bestaande mbo-lespakket toegevoegd na controle van edusources en de oorspronkelijke oefening over bias in Xerte."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "sourceMinutes": 15
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-slim-bekeken-doorlopende-leerlijn"
+    ],
+    "id": "ai-slim-bekeken-slim-vragen-kritisch-checken",
+    "title": "Slim vragen, kritisch checken – broncheck voor havo en vwo 1",
+    "providerName": "AI, slim bekeken",
+    "subtype": "Les met een oefening in tweetallen",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "sourceMinutes": 50,
+    "keywords": [
+      "onderbouw",
+      "havo",
+      "vwo",
+      "brugklas",
+      "leerjaar 1",
+      "broncheck",
+      "broncontrole",
+      "informatievaardigheden",
+      "bronnen controleren",
+      "factchecken",
+      "chatbot",
+      "hallucinaties",
+      "vervolgprompt"
+    ],
+    "description": "Bestaat het artikel dat de chatbot noemt? Eerst zoekt de klas een titel op uit een verzonnen bronnenlijst over schermtijd en slaap. Daarna kiezen tweetallen twee beweringen uit een chatbotantwoord. Ze controleren die in hun schoolboek of op een betrouwbare website en noteren wat er niet klopte.",
+    "purpose": "Leren nagaan of een bron bestaat, of de bron de bewering ondersteunt en of een onafhankelijke bron die bevestigt.",
+    "availabilityText": "Voor de onderbouw van havo en vwo, leerjaar 1. De hele les duurt 50 minuten. De oefening op dia 9 duurt 12 minuten. Op dia 10 staan de stappen voor de broncheck. De dia’s en docentnotities zijn openbaar. Laat elk tweetal met een schoolaccount de chatbot van school gebruiken of gebruik de voorbeeldantwoorden uit de les.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de oefening op dia 9 en de broncheck op dia 10",
+        "url": "https://www.lessonup.com/nl/lesson/AzGm8Q2xeG8PwME9H",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De openbare lespagina en docentnotities bevestigen leerjaar 1 van havo en vwo, 50 minuten voor de les en 12 minuten voor de oefening op dia 9. Dia 6 bevat de verzonnen bronnenlijst, dia 10 de controlepunten. De Atlas rekent deze oefening tot informatievaardigheden. De maker noemt digitale geletterdheid en burgerschap. De afzonderlijke pdf-handleiding en de interactieve lesstart zijn niet getest.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De les voor de brugklas van havo en vwo afzonderlijk opgenomen na controle van de broncheck en de tijden voor de oefening en de hele les."
+      }
+    ],
+    "publicationDate": null
   }
 ]
