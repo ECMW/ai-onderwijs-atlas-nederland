@@ -287,13 +287,14 @@
     Examencommissies: 'Examencommissielid', Schoolleiders: 'Schoolleider', Bestuurders: 'Bestuurder', Beleidsmakers: 'Beleidsmaker', 'IT-professionals': 'IT-professional',
     Privacyprofessionals: 'Privacyprofessional', Onderzoekers: 'Onderzoeker', Studenten: 'Student', Leerlingen: 'Leerling' }[value] || value);
 
+  // “De makers rekenen op 15 minuten” is a duration, not a maths topic.
   const recordText = record => normalize([
     record.title, record.description, record.purpose, record.providerName, record.availabilityText,
     record.lessonStart ? 'les lesstart lesstarts' : '', record.lessonStart?.question, record.lessonStart?.level,
     record.lessonStart?.task, record.lessonStart?.learningGoal, record.lessonStart?.activityType,
     ...(record.authors || []), record.isbn, record.bookCategory, record.legacyType, record.subtype, record.status, ...(record.audiences || []), ...(record.sectors || []),
     ...(record.subjects || []), ...(record.themes || []), ...(record.keywords || [])
-  ].join(' '));
+  ].join(' ')).replace(/\brekenen (?=op (?:ongeveer |circa )?\d+ (?:minuten|uur)\b)/g, '');
   const recordThemes = record => {
     const explicit = record.themes || [];
     if (explicit.length) return [...new Set(explicit.map(canonicalTheme))];
@@ -489,6 +490,35 @@
     const digits = String(query || '').trim().replace(/^ISBN(?:[ -]?(?:10|13))?[:\s]+/i, '').replace(/[\s\p{Pd}\u00ad]/gu, '').toUpperCase();
     return /^(?:97[89]\d{10}|\d{9}[0-9X])$/.test(digits) ? digits : '';
   }
+  // A question can reach the catalogue intact or after sector/role extraction.
+  // Keep the literal search first. Only the extra reading uses verb forms
+  // and question grammar, and it still requires every subject and condition.
+  function questionGroups(query) {
+    if (!/^(?:hoe|waarom|beoordelen|controleren|verantwoorden)\b|\b(?:tijdens hun|als ai)\b/.test(query) ||
+        !/\b(?:ai|leerlingen|studenten|kinderen)\b/.test(query) || /\b(?:zonder|geen|niet|in de klas)\b/.test(query)) return null;
+    const topic = lessonQuestionTopic(query)
+      .replace(/^hoe (?:beoordeel je|beoordelen jullie) /, 'beoordelen ')
+      .replace(/^(?:controleren je|hoe controleren (?:we|wij)) /, 'controleren ')
+      .replace(/^hoe (?:verantwoord (?:ik|je)|verantwoorden (?:we|wij)) /, 'verantwoorden ')
+      .replace(/^waarom (?:moeten|zouden) /, '')
+      .replace(/\bals ai (?:alles(?: kan)?|kan)\b/g, 'ai')
+      .replace(/\b(?:dat|die) (?:(?:met|door) )?ai (?:is |werd )?geschreven\b/g, 'ai geschreven')
+      .replace(/\b(?:dat|die) geschreven (?:is|werd) (?:(?:met|door) )?ai\b/g, 'geschreven ai')
+      .replace(/\b(?:is|werd) geschreven\b/g, 'geschreven')
+      .replace(/\bnog zelf\b/g, 'zelf');
+    const groups = queryGroups(topic, undefined, true);
+    // “AI met kinderen” alone would match nearly everything for pupils.
+    if (groups.length < 3) return null;
+    const forms = {
+      kinderen: 'leerlingen', uitrekenen: 'rekenen', controleren: 'gecontroleerd',
+      beoordelen: 'beoordeeld', verantwoorden: 'verantwoording'
+    };
+    for (const group of groups) {
+      const word = group[0][0];
+      if (group.length === 1 && group[0].length === 1 && Object.hasOwn(forms, word)) group.push([forms[word]]);
+    }
+    return groups;
+  }
   function searchPlan(query) {
     const isbn = isbnKey(query);
     const normalized = isbn || normalize(query);
@@ -502,6 +532,7 @@
     const learnerAudiences = assignmentRules ? ['Studenten', 'Leerlingen'].filter(role =>
       tokens.includes(normalize(role)) || tokens.includes(normalize(personaLabel(role)))) : [];
     const plan = {normalized, isbn, groups, lessonGroups:lessonQueryGroups(normalized), assignmentRules, learnerAudiences,
+      questionGroups:questionGroups(normalized),
       sectors: sector ? sector[0].split(',') : [], scores: new WeakMap()};
     if (searchPlans.size >= 50) searchPlans.delete(searchPlans.keys().next().value);
     searchPlans.set(cacheKey, plan);
@@ -532,7 +563,10 @@
     const groups = record.offerCategory === 'materials' || record.lessonStart ? plan.lessonGroups : plan.groups;
     const allGroupsMatch = fuzzy => groupsMatch(groups, text, token => tokenMatches(token, fuzzy));
     const sectorMatch = plan.sectors.some(sector => (record.sectors || []).includes(sector));
-    const score = phrasePresent(text, plan.normalized) ? 3 : sectorMatch || allGroupsMatch(false) ? 2 : allGroupsMatch(true) ? 1 : 0;
+    const questionMatch = () => plan.questionGroups && groupsMatch(plan.questionGroups, text, token => tokenMatches(token, false));
+    const score = phrasePresent(text, plan.normalized) ? 3
+      : sectorMatch || allGroupsMatch(false) ? 2
+      : allGroupsMatch(true) || questionMatch() ? 1 : 0;
     plan.scores.set(record, score);
     return score;
   }
@@ -544,6 +578,7 @@
     const query = normalize(criteria.q);
     const title = normalize(record.title);
     let score = queryMatchQuality(record, criteria.q) * 100 + (title === query ? 100 : phrasePresent(title, query) ? 60 : 0);
+    if (searchPlan(criteria.q).questionGroups && query.split(' ').some(word => word.length >= 4 && phrasePresent(title, word))) score += 25;
     if (/^ai in de (?:klas|les)$/.test(query) && record.offerCategory === 'materials' && record.status === 'available') score += 150;
     const terms = queryTerms(criteria.q);
     if (!query.includes(' ') && terms.some(term => phrasePresent(title, term))) score += 100;
@@ -1119,7 +1154,7 @@
     });
     const remaining = residual;
     Object.entries(ROLE_ALIASES).forEach(([alias, role]) => {
-      if (phrasePresent(remaining, alias)) { found.audience.push(role); consume(alias); }
+      if (phrasePresent(remaining, alias)) { found.audience.push(role); consume('als ' + alias); consume(alias); }
     });
     Object.entries(THEME_RULES).forEach(([theme, terms]) => {
       const matches = terms.filter(term => phrasePresent(remaining, term));
@@ -2206,6 +2241,16 @@
   function alternativeSuggestion() {
     if (!state.q || resultRecords.length) return null;
     const question = normalize(state.q);
+    // Assessing the system at procurement is related to vetting its supplier.
+    // Offer a separate search, never count it as a supplier assessment.
+    const terms = lessonQuestionTopic(question).split(' ').filter(word =>
+      !QUERY_STOPWORDS.has(word) && !['als', 'van', 'je'].includes(word));
+    if (terms.length === 3 && terms.includes('ai') && terms.some(word => /^leveranciers?$/.test(word)) &&
+        terms.some(word => /^(?:beoordeel|beoordelen|beoordeling)$/.test(word))) {
+      const candidate = 'AI beoordelen vóór inkoop';
+      const count = recordsForCriteria({...state, q:candidate}).length;
+      if (count) return {candidate, count, related:true};
+    }
     if (/^(?:waar|hoe|wat|welke?|heeft de atlas|hebben jullie|is er|zijn er|bestaat er|ik zoek)\b/.test(question)) {
       const framing = new Set(['er', 'te', 'van', 'vinden', 'vind', 'bestaat', 'is', 'heeft', 'hebben', 'jullie', 'atlas', 'meer', 'materiaal', 'materiaalvoorbeelden', 'beschikbaar']);
       const topic = question.split(' ').filter(word => !REQUEST_WORDS.has(word) && !QUERY_STOPWORDS.has(word) && !framing.has(word)).join(' ');
@@ -2219,6 +2264,7 @@
     if (words.length > 1) {
       // A numbered year qualifies a topic. It is not a useful topic on its own.
       const topics = words.filter((word, i) => word.length >= 4 && !QUERY_STOPWORDS.has(word) && !REQUEST_WORDS.has(word) &&
+        !['zonder', 'geen', 'niet', 'tijdens'].includes(word) &&
         !(['groep', 'klas', 'leerjaar'].includes(word) && /^\d+$/.test(words[i + 1])));
       const bounded = recordsForCriteria({...state, q:''});
       const suggestions = topics.map(candidate => {
@@ -3137,7 +3183,7 @@
     const relaxations = relaxationSuggestions(worksheetCount);
     const notice = worksheetCount ? '<p>Geen andere treffers in de catalogus.</p>' :
       `<span class="eyebrow">Geen exacte match</span><h2>We helpen u verder</h2>${alternative ?
-        `<a class="alternative" href="${escapeHtml(stateHref({ q: alternative.candidate }))}">${alternative.broader ? 'Zoek alleen op' : 'Bedoelde u'} <strong>${escapeHtml(alternative.candidate)}</strong>${alternative.broader ? '' : '?'} <span>${alternative.count} ${alternative.count === 1 ? 'resultaat' : 'resultaten'}</span></a>` :
+        `<a class="alternative" href="${escapeHtml(stateHref({ q: alternative.candidate }))}">${alternative.related ? 'Verwant onderwerp' : alternative.broader ? 'Zoek alleen op' : 'Bedoelde u'} <strong>${escapeHtml(alternative.candidate)}</strong>${alternative.broader || alternative.related ? '' : '?'} <span>${alternative.count} ${alternative.count === 1 ? 'resultaat' : 'resultaten'}</span></a>` :
         `<p>${state.q ? 'Uw zoekopdracht levert binnen deze selectie geen resultaten op.' : 'Er is geen aanbod met deze combinatie van filters.'}</p>`}`;
     return `<div class="empty">${notice}
       ${actions}
