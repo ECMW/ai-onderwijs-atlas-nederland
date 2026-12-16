@@ -748,9 +748,23 @@
     else if (!jump.hidden) goToResults();
     else focusHeading(status);
   });
-  form.addEventListener('reset', () => {
+  // The reset button disappears. Restore keyboard focus without opening a touch keyboard.
+  let keyboardReset = false;
+  reset.onclick = event => { keyboardReset = event.detail === 0; };
+  form.addEventListener('reset', event => {
+    const returnToSearch = keyboardReset;
+    keyboardReset = false;
     questionEdited = false;
-    requestAnimationFrame(() => { invalidChoices.clear(); update(true); });
+    requestAnimationFrame(() => {
+      if (event.defaultPrevented) return;
+      const stillOnReset = returnToSearch && document.activeElement === reset;
+      invalidChoices.clear();
+      update(true);
+      if (stillOnReset) {
+        (query || sector).focus({preventScroll:true});
+        form.scrollIntoView({block:'start', behavior:'instant'});
+      }
+    });
   });
   window.addEventListener('hashchange', readLocation);
   window.addEventListener('pageshow', readLocation);

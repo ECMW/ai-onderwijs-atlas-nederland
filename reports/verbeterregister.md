@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Opnieuw zoeken na ‘Wis filters’
+
+**In de browser vastgesteld.** Met de sector hbo en ‘Casus auteursrecht AI rechten hbo’ gaf wissen de volledige lijst terug. De knop verdween en de toetsenbordfocus ging verloren. De volgende Tab sloeg de zoekvelden over. Hetzelfde gebeurde met alleen hbo geselecteerd, ook bij bestaande treffers.
+
+**Keuze.** Geef na Enter of spatie het lege veld ‘Lesvraag, titel of maker’ de focus als de bezoeker nog op de wisknop staat. Zo kan een docent in elke sector meteen een volgende vraag typen. Behoud de gewone bediening bij tikken en klikken om het schermtoetsenbord niet op te roepen. De bestaande lijst, zoekregels en meldlink blijven intact.
+
+**Controle.** Voor en na op 360 en 1280 pixels. Ook met een lange zoekvraag, 320 pixels breed en 200% zoom. Tab gaat vanuit het zoekveld naar Onderwijssector. Bij tik of muisklik krijgt het tekstveld geen focus. De lijst en de schone link keren terug.
+
+**Aanname en vervolg.** Mobiele bediening is nagebootst. Controleer op een telefoon met schermlezer wat na wissen wordt aangekondigd en of het schermtoetsenbord gesloten blijft bij een tik.
+
 ## 16 december 2026 · Een gemiste les melden zonder bronlink
 
 **In de browser vastgesteld.** Bij ‘Casus auteursrecht AI rechten hbo’ en ‘Opdracht middeleeuwse landbouw PO’ kon een docent vanuit de lesgids verder zoeken, de selectie delen of de filters wissen. Een vindplaats voorstellen vraagt een bronlink. Wie zelf nog zoekt kon pas via een omweg feedback geven.
