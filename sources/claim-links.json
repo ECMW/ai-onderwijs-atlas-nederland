@@ -1280,6 +1280,78 @@
       "last_reviewed": "2026-12-16",
       "time_sensitive": true,
       "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-edtech-2027-doel",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-kwaliteitskader-edtech-2027",
+        "field": "purpose"
+      },
+      "claim": "Publieke en private partners ontwikkelen een Europees kwaliteitskader voor onderwijstechnologie in het leerplichtonderwijs en testen het in minstens drie landen van het consortium.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 10–12 beschrijven het toepassingsgebied, de publiek-private samenwerking en het gebruik van criteria bij inkoop en productontwikkeling. Ook AI-chatbots vallen binnen de reikwijdte.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-edtech-2027-deelname",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-kwaliteitskader-edtech-2027",
+        "field": "eligibility"
+      },
+      "claim": "Een consortium telt minstens vijf begunstigden uit minstens drie programmalanden, waarvan minimaal twee EU-lidstaten. Een bevoegde onderwijsautoriteit neemt als volwaardige partner deel.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 11 benoemt de rol van de onderwijsautoriteit en van de partijen die het kader ontwikkelen en testen. Pagina 17–18 geven de landenvoorwaarden, het minimumaantal begunstigden en de ECHE-voorwaarde.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-edtech-2027-bedrag",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-kwaliteitskader-edtech-2027",
+        "field": "fundingAmount"
+      },
+      "claim": "Het indicatieve budget voor het EdTech-onderdeel bedraagt €5 miljoen. De maximale EU-bijdrage is €2,5 miljoen per project bij een financieringspercentage van 80%.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "Pagina 15 noemt het indicatieve budget per onderwerp. Pagina 27 beschrijft de vaste bijdrage en het maximum per project.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
+    },
+    {
+      "claim_id": "erasmus-edtech-2027-indiening",
+      "location": {
+        "path": "data/records.json",
+        "record_id": "erasmus-kwaliteitskader-edtech-2027",
+        "field": "applicationDeadlineAt"
+      },
+      "claim": "Indienen voor T01-EdTech kan van 16 december 2026 tot 11 maart 2027 om 17.00 uur Nederlandse tijd.",
+      "claim_kind": "source_statement",
+      "evidence_status": "SUPPORTED",
+      "source_ids": [
+        "eacea-erasmus-beleidsexperimenten-2027-ai"
+      ],
+      "assessment": "De planning op pagina 15 komt overeen met de gegevens van het aanvraagportaal op 16 december 2026.",
+      "last_reviewed": "2026-12-16",
+      "time_sensitive": true,
+      "review_by": "2027-03-11"
     }
   ]
 }
