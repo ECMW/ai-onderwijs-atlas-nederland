@@ -2499,5 +2499,79 @@
       "WO"
     ],
     "notes": "Volg de aanvraagperiode en het loket ‘Subsidie aanvragen’ voor Npuls CTL. Controleer bij een wijziging op welke ronde de tekst en het formulier betrekking hebben. Raadpleeg voor ronde vijf ook de gepubliceerde wijzigingsregeling."
+  },
+  {
+    "id": "source-ipon-tussen-de-lessen-door",
+    "name": "IPON – Tussen de lessen door",
+    "owner": "Jaarbeurs",
+    "baseUrl": "https://www.ipon.nl/artikelen/categorien/tussen-de-lessen-door",
+    "organizationId": null,
+    "sourceRole": "discovery",
+    "trustLevel": "official",
+    "enabled": true,
+    "schedule": {
+      "frequency": "daily"
+    },
+    "extraction": {
+      "type": "html",
+      "scope": "page"
+    },
+    "allowedRecordTypes": [
+      "guidance",
+      "practice_example",
+      "training"
+    ],
+    "operational": {
+      "lastSuccessfulCheck": null,
+      "lastContentHash": null,
+      "lastStatus": "never_checked",
+      "consecutiveFailures": 0
+    },
+    "themes": [
+      "Professionalisering",
+      "AI-geletterdheid"
+    ],
+    "sourceType": "official",
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "notes": "Volg de artikelen bij de podcast van IPON en NOT. Ook een vakgesprek over rekenen kan AI behandelen. Controleer de aflevering en de toepassing in het onderwijs. Combineer artikel en aflevering op één kaart en houd lees- en luisterduur apart van lestijd."
+  },
+  {
+    "id": "source-ipon-ai-in-het-onderwijs",
+    "name": "IPON – AI in het onderwijs",
+    "owner": "Jaarbeurs",
+    "baseUrl": "https://www.ipon.nl/artikelen/categorien/ai-in-onderwijs",
+    "organizationId": null,
+    "sourceRole": "discovery",
+    "trustLevel": "official",
+    "enabled": true,
+    "schedule": {
+      "frequency": "daily"
+    },
+    "extraction": {
+      "type": "html",
+      "scope": "page"
+    },
+    "allowedRecordTypes": [
+      "guidance",
+      "practice_example",
+      "training"
+    ],
+    "operational": {
+      "lastSuccessfulCheck": null,
+      "lastContentHash": null,
+      "lastStatus": "never_checked",
+      "consecutiveFailures": 0
+    },
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Professionalisering"
+    ],
+    "sourceType": "official",
+    "sectors": [],
+    "notes": "Controleer nieuwe links op bruikbaar materiaal, praktijkvoorbeelden en scholing. Ga voor aanbod van derden door naar de oorspronkelijke maker. Controleer op overlap met Tussen de lessen door en bestaande Atlas-kaarten."
   }
 ]

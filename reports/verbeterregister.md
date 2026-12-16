@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Waarom blijven leerlingen zelf rekenen als AI het antwoord geeft?
+
+**Gemeld en gecontroleerd.** De [podcastrubriek van IPON en NOT](https://www.ipon.nl/artikelen/categorien/tussen-de-lessen-door) verwijst naar het gesprek over rekenen. Bij controle ontbrak die link in [AI in het onderwijs](https://www.ipon.nl/artikelen/categorien/ai-in-onderwijs). Alleen de AI-rubriek volgen zou dit vakvoorbeeld missen.
+
+**Keuze.** Beide rubrieken gaan mee in de bestaande dagelijkse broncontrole. De [kaart voor po en vo](https://aionderwijsatlas.nl/aanbod/ipon-not-rekenen-en-wiskunde-ai/) koppelt het artikel en de aflevering. Lees- en luisterduur staan bij de links. Een docent kan zo kiezen zonder dat de podcast als les van drie minuten verschijnt.
+
+**Proef.** Op 360 en 1280 pixels gevonden via ‘scharniervragen’, po met Rekenen en ‘breuken’, en vo met Wiskunde en ‘procenten’. Beide rubrieken leverden bij de eerste meting eigen relevante links op. Bij een gesimuleerde nieuwe link vroeg de controle om onderzoek. Bij een al bekende URL verwees het signaal naar de bestaande rekenkaart.
+
+**Vervolg.** Controleer na de eerste nieuwe vakaflevering of de titel genoeg aanwijzingen geeft om die op te merken. Beoordeel dan ook of overlap tussen beide rubrieken onnodig dubbel werk oplevert.
+
 ## 16 december 2026 · Welke korte zorgopdracht laat studenten oefenen met inspreken?
 
 **Browserproef.** Een mbo-docent kiest Zorg en gezondheid en maximaal 15 minuten. Na ‘Naar de resultaten’ begon de titel [Goed inspreken](https://aizorgacademy.nl/spraakgestuurd-rapporteren/goed-inspreken/) op 1.466 pixels van de bovenrand bij 360 × 800 en op 944 pixels bij 1280 × 800. De docent moest eerst langs [een rapportage controleren](https://aizorgacademy.nl/spraakgestuurd-rapporteren/controleren-en-verantwoordelijkheid/) en [een familiegesprek voorbereiden](https://aizorgacademy.nl/ai-in-de-praktijk/familiegesprek-voorbereiden/). Een extra filter op tijd helpt hier weinig.
