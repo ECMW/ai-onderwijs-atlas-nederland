@@ -35304,9 +35304,9 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "Nederlandstalige overzichts- en lespagina met materiaal zijn openbaar toegankelijk. De uitgever biedt ook andere taalversies.",
+    "availabilityText": "Voor de les Verantwoord gebruik rekent Generation AI 120 minuten. Leerlingen hebben een laptop met internet nodig. Het Nederlandstalige lesplan en de handleiding zijn openbaar. Er zijn ook andere taalversies.",
     "publicationDate": null,
-    "lastVerified": "2026-10-23",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -35347,14 +35347,36 @@
     "notes": "Het cursusoverzicht richt zich op 6–8 jaar; de algemene toelichting van de les Verantwoord gebruik noemt 6–12 jaar. De gekoppelde docentenhandleiding is gelabeld 6–8. Voor die les vermeldt de aanbieder 120 minuten en een laptop met internet voor leerlingen. Publicatiedatum en precieze hergebruiklicentie zijn niet vastgesteld.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Officiële detailpagina en beschikbaar materiaal gecontroleerd op 23 oktober 2026 op titel, herkomst, functie, doelgroep, toegang en beperkingen. Vergeleken met de actuele canonieke Atlasdata op titel, bron-URL en inhoud. Dit bevestigt de registratie, niet de effectiviteit of juridische geschiktheid.",
+    "verificationNote": "Het lesplan Verantwoord gebruik vermeldt 120 minuten. De docentenhandleiding voor 6–8 jaar beschrijft de proef met een huisdierendeur. De tijd geldt alleen voor deze les uit de reeks.",
     "changeHistory": [
       {
         "date": "2026-10-23",
         "type": "added",
         "summary": "Toegevoegd op verzoek van Eva na controle van de officiële bronnen en bestaande Atlas-vermeldingen."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Het lesplan Verantwoord gebruik vermeldt 120 minuten. De docentenhandleiding voor 6–8 jaar beschrijft de proef met een huisdierendeur. De tijd geldt alleen voor deze les uit de reeks."
       }
-    ]
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "lessonStart": {
+      "sectors": [
+        "PO"
+      ],
+      "level": "Po · 6 tot 8 jaar",
+      "question": "Laat de slimme dierendeur alleen honden binnen?",
+      "learningGoal": "Uitleggen hoe de voorbeelden waarmee een computer leert invloed hebben op de fouten die hij maakt.",
+      "activityType": "Een model trainen en testen",
+      "preparation": "Open Verantwoord gebruik van Generation AI. Neem de uitdaging vooraf door en zet laptops met internet klaar.",
+      "task": "In de uitdaging van Generation AI train je een model om huisdieren te herkennen. Test of het goed genoeg werkt voor een deurtje waar alleen honden doorheen mogen. Wanneer gaat het mis?",
+      "reflection": "Met welke andere voorbeelden zou je het model kunnen verbeteren?",
+      "sourceUrl": "https://www.elearning.generation-ai.eu/nl/lessons/responsible-use/",
+      "sourceMinutes": 120
+    }
   },
   {
     "id": "experience-ai-understanding-ai-11-14",
@@ -36042,9 +36064,9 @@
       "Lesgeven en leren met AI"
     ],
     "status": "available",
-    "availabilityText": "De gecontroleerde lespagina’s en docentenhandleiding zijn openbaar. Externe tools en artikelen kunnen aanvullende toegang vereisen.",
+    "availabilityText": "Stanford CRAFT geeft 45 minuten voor Can AI help with storytelling?, 30 voor muziek maken met generatieve AI en elk 60 voor verhalend schrijven in de Engelse les en de werking van FaceID. De lespagina’s zijn openbaar. Voor externe artikelen en tools kunnen toegangseisen of kosten gelden.",
     "publicationDate": null,
-    "lastVerified": "2026-11-22",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -36105,7 +36127,7 @@
     "notes": "Steekproef: de storytellinghandleiding van Imama Owaisi, aangepast door Julie Braly, is volledig gelezen. Deze les vraagt externe artikelen en AI-tools; toegang en kosten daarvan kunnen verschillen. De collectie omvat ook materiaal van partners. Geen uniforme hergebruiklicentie vastgesteld; controleer die per les. VO is een redactionele vertaling van de Amerikaanse doelgroep.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Collectie, twee lesdetailpagina’s en de rechtstreeks opgehaalde storytellinghandleiding gecontroleerd. Controle op 6 november 2026; vergeleken met de canonieke Atlas op titel, bron-URL, maker en inhoud. Dit bevestigt het beschreven aanbod en de genoemde toegang, niet de effectiviteit. Niet genoemde onderdelen zijn niet afzonderlijk gecontroleerd.",
+    "verificationNote": "De lespagina en docentenhandleiding van Can AI help with storytelling? vermelden 45 minuten. De afzonderlijke lespagina’s over muziek, verhalend schrijven en FaceID geven respectievelijk 30, 60 en 60 minuten.",
     "changeHistory": [
       {
         "date": "2026-11-06",
@@ -36121,6 +36143,11 @@
         "date": "2026-11-22",
         "type": "updated",
         "summary": "De biologieles over ecosystemen gekoppeld aan een eigen lesvermelding met docentengids en lesstart."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De lespagina en docentenhandleiding van Can AI help with storytelling? vermelden 45 minuten. De afzonderlijke lespagina’s over muziek, verhalend schrijven en FaceID geven respectievelijk 30, 60 en 60 minuten."
       }
     ],
     "subjects": [
@@ -36129,7 +36156,21 @@
       "Muziek",
       "Statistiek",
       "Wiskunde"
-    ]
+    ],
+    "lessonStart": {
+      "sectors": [
+        "VO"
+      ],
+      "level": "Vo · Engels",
+      "question": "Wat is nog van jou als AI je verhaal in beeld brengt?",
+      "learningGoal": "Benoemen welke creatieve keuzes de groep zelf maakte en welke aan een AI-tool werden overgelaten.",
+      "activityType": "Een kort verhaal maken en bespreken",
+      "preparation": "Open Can AI help with storytelling? van Imama Owaisi, bewerkt door Julie Braly. Controleer of de Engelstalige artikelen, de video en de gekozen AI-tool toegankelijk zijn.",
+      "task": "Bespreek in groepjes wat een verhaal boeiend maakt. Schrijf samen een kinderverhaal van drie tot vijf zinnen en gebruik AI voor beeld en vertelstem. Bewaar de prompts en uitkomsten. Toon je verhaal of storyboard aan de klas.",
+      "reflection": "Welke keuzes maakten jullie zelf en wat bepaalde de AI? Zou je bij het delen vermelden dat je AI gebruikte?",
+      "sourceUrl": "https://craft.stanford.edu/resource/can-ai-help-with-storytelling/",
+      "sourceMinutes": 45
+    }
   },
   {
     "id": "ai-pedagogy-project-opdrachten",
@@ -42772,6 +42813,11 @@
         "label": "Mediawijs · lespakket en downloads",
         "url": "https://www.mediawijs.be/nl/onlineinvloeden",
         "sourceType": "official"
+      },
+      {
+        "label": "Open Bubbels en konijnen in de docentenhandleiding (pdf, p. 35)",
+        "url": "https://assets.mediawijs.be/2026-02/_MW_lespakket_online%20invloeden_opdrachten.pdf#page=35",
+        "sourceType": "official"
       }
     ],
     "geographicScope": "Europa",
@@ -42790,12 +42836,12 @@
       "Digitale geletterdheid"
     ],
     "notes": "Ontwikkeld voor de tweede en derde graad van het Vlaamse secundair onderwijs. Spreek vooraf af welke voorbeelden leerlingen willen laten zien. De aanvullende televisiefragmenten zijn optioneel.",
-    "verificationNote": "Op de pagina van de maker en in methodiek 7 zijn doelgroep, benodigdheden, lesduur en de concrete stappen voor de vergelijking gecontroleerd.",
+    "verificationNote": "De handleiding van Mediawijs vermeldt op pagina 35 een duur van 50 minuten bij de werkvorm Bubbels en konijnen. De stappen en bespreekvragen staan op pagina 35 en 36.",
     "recordType": "guidance",
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-11-27",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -42810,9 +42856,28 @@
         "date": "2026-11-27",
         "type": "added",
         "summary": "Opgenomen na controle van de oorspronkelijke bron en de praktische toepassing."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De handleiding van Mediawijs vermeldt op pagina 35 een duur van 50 minuten bij de werkvorm Bubbels en konijnen. De stappen en bespreekvragen staan op pagina 35 en 36."
       }
     ],
-    "publicationDate": null
+    "publicationDate": null,
+    "lessonStart": {
+      "sectors": [
+        "VO"
+      ],
+      "level": "Vo · tweede en derde graad van het Vlaamse secundair onderwijs",
+      "question": "Waarom zien we op dezelfde app andere berichten?",
+      "learningGoal": "Aan de hand van verschillen tussen twee schermen uitleggen hoe aanbevelingen een filterbubbel kunnen vormen.",
+      "activityType": "Berichten en aanbevelingen vergelijken",
+      "preparation": "Open Bubbels en konijnen op pagina 35 van de handleiding van Mediawijs. Leerlingen werken met twee toestellen met toegang tot sociale media. Maak vooraf afspraken over wat zij willen laten zien.",
+      "task": "Open in tweetallen dezelfde app. Noteer drie opvallende overeenkomsten of verschillen tussen de berichten. Vergelijk ook de advertenties. Volg vanaf dezelfde video de aanbevelingen en kijk waar ieder uitkomt.",
+      "reflection": "Hoe verklaar je de verschillen? Wat kun je doen om ook andere meningen tegen te komen?",
+      "sourceUrl": "https://assets.mediawijs.be/2026-02/_MW_lespakket_online%20invloeden_opdrachten.pdf#page=35",
+      "sourceMinutes": 50
+    }
   },
   {
     "id": "hogeschool-rotterdam-beter-leren-schrijven-met-ai",
@@ -44875,9 +44940,9 @@
         "sourceType": "official"
       }
     ],
-    "availabilityText": "Vrij toegankelijke Nederlandstalige PDF. De opdracht vraagt contact met een stagebedrijf en samenwerking tussen studenten.",
+    "availabilityText": "De Nederlandstalige module (pdf) is vrij toegankelijk. Studenten werken in groepjes samen met een stagebedrijf. De gezamenlijke start bestaat uit 30 minuten uitleg en 30 minuten kennismaken. Op pagina 25 staan 120 minuten voor de tussenpresentatie, 90 voor de eindpresentatie en 60 voor de evaluatie. Het werk bij het bedrijf komt daar nog bij.",
     "notes": "Paragraaf 4.1 beschrijft de hbo-opdracht, 4.2 de mbo-opdracht en 4.3 de samenwerking. Hoofdstuk 5 geeft een planning voor het traject.",
-    "verificationNote": "De opdrachten, vereiste bedrijfscontext, rolverdeling en planning zijn in de onderwijsmodule gecontroleerd.",
+    "verificationNote": "De planning op pagina 25 specificeert vier plenaire sessies. Het onderzoek bij het stagebedrijf valt daarbuiten. Voor het hele project is geen vaste duur toegekend.",
     "geographicScope": "Nederland",
     "language": [
       "nl"
@@ -44887,7 +44952,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -44901,6 +44966,11 @@
         "date": "2026-12-08",
         "type": "added",
         "summary": "Opgenomen na controle van de opdracht, doelgroep en toegang bij de maker."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De planning op pagina 25 specificeert vier plenaire sessies. Het onderzoek bij het stagebedrijf valt daarbuiten. Voor het hele project is geen vaste duur toegekend."
       }
     ],
     "publicationDate": null
@@ -48401,7 +48471,7 @@
     ],
     "status": "available",
     "publicationDate": null,
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "relatedIds": [],
     "parentIds": [],
@@ -48433,7 +48503,7 @@
     "subjects": [
       "Digitale geletterdheid"
     ],
-    "availabilityText": "Gratis Engelstalige pdf van 64 pagina's, zonder account. De maker geeft per hulpmiddel een leeftijdsniveau en tijdsduur. Veel opdrachten gebruiken een fictief AI-antwoord of een papieren alternatief; een leerlingaccount of AI-tool is dan niet nodig.",
+    "availabilityText": "Trust or Test? op pagina 21 duurt 10 minuten. Op pagina 25 staat een ander spel van 10 minuten voor jongere kinderen. Voor beide activiteiten volstaat een afdruk van de Engelstalige pagina. De Engelstalige toolkit (64 pagina’s) is gratis te openen zonder account. Per hulpmiddel staan leeftijd en tijdsduur vermeld.",
     "sourceUrls": [
       {
         "label": "Toolkit, inhoudsoverzicht en online spellen bij ENAI",
@@ -48441,8 +48511,8 @@
         "sourceType": "official"
       },
       {
-        "label": "Volledige toolkit (pdf)",
-        "url": "https://www.academicintegrity.eu/wp/wp-content/uploads/2026/12/Responsible-Decision-Making-with-AI-Educator-Toolkit-1.pdf",
+        "label": "Open Trust or Test? op pagina 21 van de volledige toolkit (pdf)",
+        "url": "https://www.academicintegrity.eu/wp/wp-content/uploads/2026/12/Responsible-Decision-Making-with-AI-Educator-Toolkit-1.pdf#page=21",
         "sourceType": "official"
       }
     ],
@@ -48456,15 +48526,35 @@
       "academische integriteit"
     ],
     "license": "Geen open licentie aangetroffen; de uitgave vermeldt © 2026 Centre for Academic Integrity in the UAE.",
-    "verificationNote": "Officiële landingspagina en de volledige pdf gecontroleerd. De inhoudsmatrix, leerlingkaarten, uitgewerkte groep-6-wetenschapscasus, jongere-leerlingenwerkblad, docentantwoorden en debriefprompts zijn inhoudelijk en visueel bekeken. De pdf bevat 13 hulpmiddelen, vijf classroom innovations en papieren alternatieven. De exacte publicatiedag en ruimere hergebruikrechten zijn niet vermeld.",
+    "verificationNote": "Pagina 21 geeft 10 minuten voor het volledige kaartspel Trust or Test? voor grades 5–12. Op pagina 25 staat een afzonderlijk spel van 10 minuten voor jongere kinderen. De toolkit als geheel heeft geen vaste duur.",
     "changeHistory": [
       {
         "date": "2026-12-14",
         "type": "added",
         "summary": "Officiële landingspagina en volledige toolkit gecontroleerd; leeftijdspaden, uitvoerbare werkbladen, docentantwoorden, offline alternatieven en niet-aangetoonde open licentie vastgelegd."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Pagina 21 geeft 10 minuten voor het volledige kaartspel Trust or Test? voor grades 5–12. Op pagina 25 staat een afzonderlijk spel van 10 minuten voor jongere kinderen. De toolkit als geheel heeft geen vaste duur."
       }
     ],
-    "notes": "De voorbeelden zijn ontwikkeld met docenten in de Verenigde Arabische Emiraten. De Atlas duidt PO en VO af uit de expliciete K-12- en grades 4-12-indeling; aanpassing aan Nederlandse schoolafspraken en taal blijft nodig."
+    "notes": "De voorbeelden zijn ontwikkeld met docenten in de Verenigde Arabische Emiraten. De Atlas duidt PO en VO af uit de expliciete K-12- en grades 4-12-indeling; aanpassing aan Nederlandse schoolafspraken en taal blijft nodig.",
+    "lessonStart": {
+      "sectors": [
+        "PO",
+        "VO"
+      ],
+      "level": "Bovenbouw po en vo · Engelstalige kaarten",
+      "question": "Welk bewijs heb je nodig om een AI-antwoord te vertrouwen?",
+      "learningGoal": "Aangeven welk bewijs een bewering ondersteunt en welke woorden te stellig zijn.",
+      "activityType": "Beweringen controleren met vier kaarten",
+      "preparation": "Druk pagina 21 van de ENAI-toolkit af en knip de vier kaarten van Trust or Test? uit. Werk in tweetallen of groepjes. Een AI-account is niet nodig.",
+      "task": "Lees de vier verzonnen AI-antwoorden over onder meer woestijnen en mangroven. Kies per kaart of je het antwoord na controle kunt gebruiken, meer wilt uitzoeken of het afwijst. Vertel welk bewijs je nodig hebt.",
+      "reflection": "Welk bewijs zou je van mening doen veranderen?",
+      "sourceUrl": "https://www.academicintegrity.eu/wp/wp-content/uploads/2026/12/Responsible-Decision-Making-with-AI-Educator-Toolkit-1.pdf#page=21",
+      "sourceMinutes": 10
+    }
   },
   {
     "recordType": "training",
