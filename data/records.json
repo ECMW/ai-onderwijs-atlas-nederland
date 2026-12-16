@@ -56353,5 +56353,92 @@
         "summary": "De les en de zelftoets over herkenbare patiëntgegevens gecontroleerd. De andere lessen van deze aanbieder in de Atlas gaan over gelijke toegang tot zorg en het verpleegkundig oordeel bij een risicoscore."
       }
     ]
+  },
+  {
+    "id": "rocva-f-genai-leert-maar-denkt-het-ook",
+    "title": "GenAI leert, maar denkt het ook?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les- en werkmateriaal",
+    "organizationIds": [],
+    "providerName": "ROC van Amsterdam – Flevoland, House of Digital en Team Content Creation",
+    "description": "Hoe beeldt AI een gebruiker van sociale media af als in de trainingsdata vooral jongeren voorkomen? In hoofdstuk 3 voorspellen mbo-studenten de uitkomst en bekijken ze voorbeelden van algoritmische vooroordelen. Edusources deelt de les in bij het domein ICT.",
+    "purpose": "Studenten laten uitleggen hoe de samenstelling van trainingsdata kan doorwerken in AI-beelden en waarom ze de uitkomst moeten controleren.",
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "De volledige Nederlandstalige les duurt 15 minuten en opent gratis in de browser zonder inloggen. De oefening over bias begint op pagina 16.",
+    "publicationDate": "2026-10-05",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Volledige e-learning",
+        "url": "https://xerte.talnet.nl/play.php?template_id=9012",
+        "sourceType": "official"
+      },
+      {
+        "label": "Oefening over bias en leeftijd op pagina 16",
+        "url": "https://xerte.talnet.nl/play.php?template_id=9012#page16",
+        "sourceType": "official"
+      },
+      {
+        "label": "Edusources over niveau, vakgebied en licentie",
+        "url": "https://edusources.nl/materials/cxp:learning_material:edurep::dGFsbmV0Omh0dHBzOi8veGVydGUudGFsbmV0Lm5sLzkwMTI",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "rocva-f-werken-met-generatieve-ai-lespakket"
+    ],
+    "parentIds": [
+      "rocva-f-werken-met-generatieve-ai-lespakket"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "mbo",
+      "ICT",
+      "informatie en communicatietechnologie",
+      "algoritmische vooroordelen",
+      "bias",
+      "trainingsdata",
+      "leeftijd",
+      "generatieve AI",
+      "hallucinaties",
+      "Xerte"
+    ],
+    "notes": "Edusources noemt mbo 2, 3 en 4, het vakgebied Exact en informatica en het domein Informatie en communicatietechnologie. De les is onderdeel van Werken met generatieve AI. Edusources vermeldt voor deze e-learning CC BY-NC-SA 4.0. Voor apart beeldmateriaal kunnen de specifieke voorwaarden van het lespakket gelden.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op 16 december 2026 zijn de metadata op edusources en de startpagina, hoofdstukindeling en pagina’s 16 en 17 van Xerte gecontroleerd. De directe link naar de meerkeuzevraag werkte ook na herladen. De startpagina noemt 15 minuten voor de hele e-learning. Voor het onderdeel over bias is geen afzonderlijke duur vastgesteld. ICT is de domeinindeling van edusources. De les noemt geen specifieke ICT-opleiding. De controle betrof een deel van de les en geen praktijkproef.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De afzonderlijke e-learning uit het bestaande mbo-lespakket toegevoegd na controle van edusources en de oorspronkelijke oefening over bias in Xerte."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "sourceMinutes": 15
   }
 ]
