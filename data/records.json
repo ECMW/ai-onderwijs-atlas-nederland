@@ -55093,5 +55093,86 @@
         "summary": "De Nederlandse en Engelse instructies vermelden bij het leerdoel 45 minuten voor deze werkvorm. De aanduiding 30–60 minuten bovenaan is de bredere tijdscategorie."
       }
     ]
+  },
+  {
+    "id": "ipon-not-rekenen-en-wiskunde-ai",
+    "title": "AI maakt goed leren rekenen juist belangrijker",
+    "providerName": "IPON en Nationale Onderwijstentoonstelling (NOT)",
+    "subtype": "Artikel en podcast voor leraren",
+    "description": "Een leerling uit 6 vwo loopt vast bij het herleiden van functies. De oorzaak blijkt bij breuken te liggen. Hoe kom je daar als leraar achter? Iris Portegijs en Amber Walraven van NEON bespreken waarom leerlingen zelf moeten kunnen rekenen om een AI-antwoord te beoordelen. Het artikel van Maaike Zweers laat zien hoe je met scharniervragen een denkfout herkent aan het gekozen antwoord.",
+    "purpose": "Bespreek met collega’s wat leerlingen zelf moeten inoefenen en hoe je nagaat of ze een berekening begrijpen. De voorbeelden gaan over hardop voordoen en doorvragen bij een fout antwoord.",
+    "audiences": [
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering"
+    ],
+    "subjects": [
+      "Rekenen",
+      "Wiskunde"
+    ],
+    "keywords": [
+      "Tussen de lessen door",
+      "Rekenen en wiskunde in het AI-tijdperk",
+      "podcast",
+      "rekenonderwijs",
+      "rekenvaardigheid",
+      "breuken en procenten",
+      "scharniervragen",
+      "denkfouten",
+      "AI-antwoord controleren",
+      "basisvaardigheden",
+      "zelfstandig rekenen",
+      "hardop denken",
+      "Iris Portegijs",
+      "Amber Walraven",
+      "NEON"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees het artikel bij IPON (3 min)",
+        "url": "https://www.ipon.nl/artikelen/ai-maakt-goed-leren-rekenen-juist-belangrijker",
+        "sourceType": "official"
+      },
+      {
+        "label": "Luister naar aflevering 7 op Spotify (26 min 47 s)",
+        "url": "https://open.spotify.com/episode/7dtiKY6kZ96XWEmYphxDKE",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het artikel is gratis te lezen zonder account (3 minuten). De podcast Rekenen en wiskunde in het AI-tijdperk duurt 26 minuten en 47 seconden en is te beluisteren via Spotify.",
+    "notes": "Aflevering 7 van Tussen de lessen door verscheen op 10 december 2026. Het artikel van 14 december geeft de voorbeelden uit het gesprek weer. De tijden betreffen lezen en luisteren.",
+    "verificationNote": "Het volledige IPON-artikel, de verwijzing naar aflevering 7, de beschrijving bij de maker, de publicatiedatums en de speelduur in de speler zijn gecontroleerd. De praktijkvoorbeelden komen uit het artikel.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": "2026-12-14",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Artikel voor leraren in po en vo gekoppeld aan de oorspronkelijke aflevering. Leestijd en luisterduur zijn afzonderlijk gecontroleerd."
+      }
+    ]
   }
 ]
