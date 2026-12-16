@@ -18,7 +18,7 @@ const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
     suggestionData, criteriaForQuery, lessonDestination, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
     effectiveStatus, statusLabel, practicalDateRows, trustTone, filterValues, serializeFilterValues,
     accessLabel, accessOptions: Object.values(ACCESS_LABELS), recordThemes, themeOptions, route, syncFactDisclosure,
-    searchForm, bindResultsControls, bindFilterDrawer, bindLessonCopy, sourceActionLabel, sourceCitation, copySourceCitation, meetingSheetMarkup, renderComparison, renderToolChoice,
+    searchForm, bindSearchPage, bindResultsControls, bindFilterDrawer, bindLessonCopy, sourceActionLabel, sourceCitation, copySourceCitation, meetingSheetMarkup, renderComparison, renderToolChoice,
     options: SORT_OPTIONS, getState: () => state, setState: value => { state = value; }
   };`);
 
@@ -419,6 +419,100 @@ test('RIS preserves source author names, Unicode and full dates without allowing
   const sparse = api.paperRis([{...other, id:'not-a-doi', risAuthors:[' '], publicationType:'unclassified'}]);
   assert.match(sparse, /^TY  - GEN\r\nAU  - Ana de la Cruz/);
   assert.doesNotMatch(sparse, /^DO  - /m);
+});
+
+function searchInterestFixture() {
+  const calls = [], location = {hash:'#zoeken?q=xyz&sector=WO&audience=Docenten'};
+  const input = {value:'xyz', setAttribute() {}};
+  const form = {querySelector: selector => selector === 'input' ? input : {}};
+  const filters = {querySelector: selector => selector === '.subject-filter' ? {querySelector: () => ({})} : {}};
+  const fields = {main:{}, '.atlas-search':form, '.atlas-search input':input, '.catalog-grid':{},
+    '#filters':filters, '.mobile-filter':{}, '.site-header':{querySelectorAll:() => []}};
+  const document = {querySelector: selector => fields[selector], querySelectorAll: () => []};
+  let heading, pending, resolveRequest;
+  fields['#results-panel'] = {
+    set innerHTML(html) {
+      if (pending) pending.isConnected = false;
+      pending = html.includes('data-pending-papers') ? {isConnected:true, remove() {}} : null;
+      const attrs = new Set(html.match(/data-atlas-(?:empty-search|search-hits)/g));
+      heading = {hasAttribute: key => attrs.has(key), setAttribute: key => attrs.add(key), querySelector: () => ({})};
+      fields['.result-head h2'] = {closest:() => heading, focus() {}};
+    },
+    querySelector: selector => ({'.result-head':heading, '[data-pending-papers]':pending, '.results-content':{}})[selector],
+    querySelectorAll: () => []
+  };
+  const interest = {
+    keuze: (key, value) => calls.push([key,value]),
+    zoek: value => { calls.push(['submit',value]); return result => calls.push(['result',result]); }
+  };
+  const api = load([],location.hash,{document, location, URL, CSS:{escape:value => value},
+    window:{ATLAS_RECORDS:{records:[],metadata:{}}, AtlasInteresse:interest},
+    fetch: () => new Promise(resolve => {resolveRequest = resolve;}),
+    history:{pushState(_state,_title,hash) {location.hash = hash;}}, clearTimeout() {}, setTimeout() {}});
+  api.bindSearchPage();
+  return {calls, location, interest,
+    type(value,isTrusted = true) { input.value = value; input.oninput({isTrusted}); },
+    submit(isTrusted = true) { form.onsubmit({isTrusted, preventDefault() {}}); },
+    filter(facet,value,checked = true,isTrusted = true) {
+      filters.onchange({isTrusted,target:{dataset:{facet},value,checked}});
+    },
+    async papers(papers) {
+      const ready = api.requestPaperEdition();
+      resolveRequest({ok:papers !== null, json:async () => ({papers})});
+      await ready;
+    }
+  };
+}
+
+test('only deliberate search edits and positive facet selections reach the local interest counter', () => {
+  const ui = searchInterestFixture();
+  ui.submit(); // A shared query with a role and sector is not a new edit.
+  ui.type('xyz',false); ui.submit();
+  ui.type('xyz'); ui.submit(false);
+  ui.type('xyz'); ui.filter('sector','WO',false); ui.submit(); // Result refresh replaced the input.
+  ui.filter('audience','Docenten',false);
+  ui.filter('organization','PRIVATE');
+  ui.filter('sector','HBO',true,false);
+  ui.filter('sector','HBO',false);
+  assert.deepEqual(ui.calls,[]);
+  ui.filter('sector','MBO');
+  ui.filter('audience','Studenten');
+  ui.filter('theme','AI-geletterdheid');
+  ui.filter('type','materials');
+  ui.filter('scholingsvorm','Zelfstudie');
+  assert.deepEqual(ui.calls,[['sector','MBO'],['doelgroep','Studenten'],['thema','AI-geletterdheid'],
+    ['type','materials'],['scholing','Zelfstudie']]);
+  ui.type('zzz'); ui.submit(); ui.submit();
+  assert.deepEqual(ui.calls.slice(5),[['submit','zzz'],['result','leeg']]);
+  ui.interest.zoek = ui.interest.keuze = () => { throw Error('unavailable'); };
+  ui.filter('sector','VO');
+  ui.type('abc'); ui.submit();
+  assert.match(ui.location.hash,/q=abc/);
+});
+
+test('only the current submitted search receives the deferred paper outcome, direct routes stay distinct', async () => {
+  const ui = searchInterestFixture();
+  ui.filter('sector','WO',false); ui.filter('audience','Docenten',false);
+  ui.type('earlier'); ui.submit();
+  ui.type('uniquetitle'); ui.submit();
+  assert.deepEqual(ui.calls,[['submit','earlier'],['submit','uniquetitle']]);
+  await ui.papers([{title:'Uniquetitle',published:'2026-11-22',url:'https://doi.org/10.1234/term'}]);
+  assert.deepEqual(ui.calls.slice(2),[['result','treffers']]);
+  ui.type('toetsvormen vergelijken'); ui.submit();
+  assert.deepEqual(ui.calls.slice(3),[['submit','toetsvormen vergelijken'],['result','direct']]);
+  assert.match(ui.location.hash,/^#toetsafspraak/);
+});
+
+test('a failed paper lookup is not reported as an empty search', async () => {
+  for (const available of [true,false]) {
+    const ui = searchInterestFixture();
+    ui.filter('sector','WO',false); ui.filter('audience','Docenten',false);
+    ui.type('unknownword'); ui.submit();
+    assert.deepEqual(ui.calls,[['submit','unknownword']]);
+    if (available) await ui.papers([]);
+    else await assert.rejects(ui.papers(null), /Paperlijst niet beschikbaar/);
+    assert.deepEqual(ui.calls.slice(1),available ? [['result','leeg']] : []);
+  }
 });
 
 test('usage markers distinguish real catalogue outcomes and official actions', () => {

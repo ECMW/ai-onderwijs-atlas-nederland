@@ -1,6 +1,6 @@
 # Dagelijkse bezoekersmeting
 
-Deze editie schakelt dagelijkse bezoekersmeting in op het door Eva opgegeven
+De Atlas meet dagelijks bezoeken via het door Eva opgegeven
 account `https://ecmw.goatcounter.com/`. Eva heeft publicatie en controle van de
 eerste meting op 9 september 2026 expliciet goedgekeurd. Het ingelogde dashboard
 is gecontroleerd: privé, alleen Sessions verzamelen. Eva heeft daarna expliciet
@@ -28,15 +28,16 @@ aantal unieke mensen. GoatCounter herkent herhaalde bezoeken aan hetzelfde pad
 binnen een sessie van ongeveer acht uur. Dezelfde persoon kan later opnieuw
 meetellen; mensen met vergelijkbare browserkenmerken achter hetzelfde netwerk
 kunnen samenvallen. Privacyinstellingen, blokkades en bots beïnvloeden de telling.
-Gebruik de vaste Atlas-pagina voor de historische bezoekreeks. De pilot heeft
-een eigen groep gebeurtenissen in hetzelfde privédashboard.
+Gebruik de vaste Atlas-pagina voor de historische bezoekreeks. Hetzelfde
+privédashboard toont de gebeurtenissen rond zoeken en gebruik apart.
 
-## Vierweekse pilot, 22 november t/m 19 december 2026
+## Doorlopende meting van het gebruik
 
-Na publicatie loopt de pilot tot 20 december 2026 om 00.00 uur Nederlandse tijd.
-Bij elk signaal controleert de browser de eindtijd opnieuw, ook in een open tab.
-Daarna blijft voor ongetagde bezoeken alleen de gewone bezoekmeting actief.
-De afzonderlijke, vaste updatelink hieronder heeft geen einddatum.
+De meting van herkomst, laadtijd en gebruik begon op 22 november 2026 als
+proef van vier weken, oorspronkelijk gepland tot en met 19 december 2026.
+In deze versie loopt de meting door zonder vaste einddatum. De nieuwe
+zoekcategorieën leveren pas vanaf publicatie van deze versie gegevens op.
+Eerdere zoekvragen zijn hieruit niet terug te halen.
 Het laatst gecontroleerde gegevensprofiel verzamelt uitsluitend Sessions.
 
 | Vraag | Vaste gebeurtenisnamen in GoatCounter | Wat ze meten |
@@ -86,7 +87,7 @@ die, dan is er voor die groep in die periode geen waargenomen signaal.
 
 Vanaf de publicatie van 11 december 2026 tellen ook de vaste pagina’s van openbaar les- en werkmateriaal onder `/aanbod/<id>/` mee op het vertrouwde Atlas-pad. Ook eerder gedeelde links tellen vanaf deze publicatie mee. Een stijging over de invoeringsdatum kan deels door de ruimere meting komen.
 
-Open op een materiaalpagina **Deel dit materiaal** en kopieer de link voor LinkedIn of WhatsApp. Vanaf een interactieve materiaalkaart staat de keuze bij **Deellinks voor LinkedIn en WhatsApp**. De parameter is steeds `?via=linkedin` of `?via=whatsapp`. De pagina blijft bereikbaar op het gewone adres. De meting en deellinks voor deze materiaalpagina’s lopen door na de pilot.
+Open op een materiaalpagina **Deel dit materiaal** en kopieer de link voor LinkedIn of WhatsApp. Vanaf een interactieve materiaalkaart staat de keuze bij **Deellinks voor LinkedIn en WhatsApp**. De parameter is steeds `?via=linkedin` of `?via=whatsapp`. De pagina blijft bereikbaar op het gewone adres. De meting en deellinks voor deze materiaalpagina’s hebben geen vaste einddatum.
 
 In het privédashboard vindt de beheerder drie overzichten:
 
@@ -113,7 +114,7 @@ staan twee vaste gebeurtenissen.
   lesgids. Navigatie tussen Atlas-schermen binnen dat document mag voorafgaan
   aan de keuze. Bij een nieuw document eindigt de koppeling.
 
-Deze twee signalen blijven ook na 19 december 2026 werken. Beide verzenden
+Deze twee signalen hebben geen vaste einddatum. Beide verzenden
 alleen hun vaste code en omschrijving. De campagne gebruikt geen cookies,
 browseropslag, bron- of materiaaltitel, zoekterm, URL, referrer of extra
 bezoekerskenmerk. Het openen van een doorgestuurde link telt ook. De cijfers
@@ -154,15 +155,18 @@ omschrijving te passen; de voorwaarden van de aanbieder blijven van toepassing.
 ## Technische afbakening
 
 `analytics.js` gebruikt de gedocumenteerde browser-GET naar `/count`. Het vaste
-pad `/ai-onderwijs-atlas-nederland/` bundelt de Atlas, de lesgids en de vaste materiaalpagina’s.
+pad `/ai-onderwijs-atlas-nederland/` bundelt de Atlas, de lesgids met sectoroverzichten,
+de vaste materiaalpagina’s en de keuzegids AI en toetsing.
 Het gewone bezoek stuurt `p`, de vaste Atlas-titel in `t`, een lege `r` en
-`rnd`. Pilotgebeurtenissen gebruiken `e=1`, een lege `r` en `rnd`. Bij
+`rnd`. Gebeurtenissen gebruiken `e=1`, een lege `r` en `rnd`. Bij
 algemene signalen zijn `p` en `t` vaste Nederlandse categorieën. Bij een
 gekozen lesmateriaalbron bevat `p` de openbare materiaalcode met
 `materiaal-` ervoor en `t` de bijbehorende openbare titel uit de catalogus.
 De permanente materiaal- en kanaaltellers gebruiken eveneens de openbare materiaalcode.
-Andere record-ID's en titels, echte URL's, zoektermen, filterwaarden, exacte
-tijdmetingen en schermformaten worden nooit meegestuurd. De verwijzer wordt alleen lokaal
+Voor zoekinteresse en keuzes zijn alleen vooraf vastgelegde codes en labels toegestaan.
+Andere record-ID's en titels, echte URL's, ingevoerde tekst, filtercombinaties,
+opgeslagen profielvoorkeuren, exacte tijdmetingen en schermformaten worden nooit
+meegestuurd. De verwijzer wordt alleen lokaal
 omgezet in een categorie. De integratie gebruikt geen cookies of browseropslag;
 een tijdelijke verzameling vaste namen in het geheugen voorkomt dubbeltellingen. `credentials:
 'omit'` en `referrerPolicy: 'no-referrer'` sluiten cookies en de Referer-header uit.
@@ -179,7 +183,7 @@ De controles vóór publicatie blijven ook dit JavaScriptbestand strikt validere
 Tests simuleren de verzoeken lokaal;
 er worden geen fictieve bezoeken naar een echte teller gestuurd.
 
-De startdocumenten, de lesgids met de vijf sectoroverzichten en de vaste materiaalpagina’s mogen op het eigen domein en het oorspronkelijke GitHub Pages-projectpad tellen, ook met `index.html`. Bezoeken aan sectoroverzichten gebruiken hetzelfde vaste telpad als de lesgids.
+De startdocumenten, de lesgids met de vijf sectoroverzichten, de vaste materiaalpagina’s en de keuzegids AI en toetsing mogen op het eigen domein en het oorspronkelijke GitHub Pages-projectpad tellen, ook met `index.html`. Bezoeken aan sectoroverzichten gebruiken hetzelfde vaste telpad als de lesgids.
 Het startdocument vereist een werkende Atlas, de lesgids zijn directorymarkering en een materiaalpagina een gepubliceerde materiaalcode die bij het pad past. Do Not Track, Global Privacy Control,
 `navigator.webdriver`, verborgen documenten, prerendering en iframes zijn uitgesloten. Eigen bezoeken
 kunnen per opening worden overgeslagen met `?atlas-no-count=1` vóór de hash.
@@ -211,7 +215,60 @@ het bezoekentotaal wordt sinds 6 november 2026 niet meer op de Atlas getoond. Bi
 blijft een live controle nodig: een geslaagde lokale test bewijst geen ontvangst.
 Ontwikkelbroncode bewijst geen specifieke productieconfiguratie.
 
-## Zoekkeuzes en lesmateriaal in de proef
+## Zoekinteresse en keuzes
+
+De hoofdzoekbalk en het veld **Lesvraag, titel of maker** in de lesgids
+gebruiken dezelfde vaste thema’s en begrippen. Een zoekopdracht telt hier
+pas als iemand zelf tekst invoert en de zoekopdracht bevestigt. In de lesgids
+kan dat via **Naar de resultaten** of door het formulier te versturen.
+Alleen typen, een suggestie aanklikken, een gedeelde link openen of een
+filter kiezen telt hier niet als tekstzoekopdracht. Bij nul treffers verdwijnt
+de resultatenknop in de lesgids. Een bezoeker die dan de vraag verandert
+zonder die met Enter te bevestigen, levert geen signaal voor die eerste vraag.
+De bredere telling van zoekselecties staat hieronder.
+
+De browser herkent in de eerste 512 tekens hoogstens één thema en één
+bijbehorend begrip. Bij meerdere treffers geldt de volgorde van de vaste
+lijst in `analytics.js`. Zo kunnen ‘toetsing’ en ‘toetsen’ beide onder
+`zoekvraag-toetsen` vallen. De codes zijn dus geen letterlijke zoekwoorden.
+De oorspronkelijke vraag en opgeslagen profielvoorkeuren blijven buiten de meting.
+Open de volgende overzichten in het privédashboard en kies steeds hetzelfde
+datumbereik.
+
+| Overzicht | Code | Betekenis |
+|---|---|---|
+| [Zoekthema’s](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekthema-) | `zoekthema-<code>` | Een herkend thema. Onder `overig` vallen zoekopdrachten waarvoor de Atlas geen vast thema herkent. |
+| [Herkende begrippen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekvraag-) | `zoekvraag-<code>` | Een begrip uit de vaste lijst. De code bevat geen ingevoerde vraag. |
+| [Zonder resultaat](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekleeg-) | `zoekleeg-<code>` | Een zoekopdracht binnen dit thema leverde geen treffer op. |
+| [Met resultaat](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoektreffer-) | `zoektreffer-<code>` | Er was minstens één treffer binnen dit thema. Of die bruikbaar was, blijft onbekend. |
+| [Directe routes](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekroute-) | `zoekroute-<code>` | De Atlas verwees bij dit thema rechtstreeks naar een andere pagina of voorziening. |
+| [Gekozen doelgroepen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekdoelgroep-) | `zoekdoelgroep-<code>` | Voor welke doelgroep iemand aanbod kiest. |
+| [Gekozen sectoren](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoeksector-) | `zoeksector-<code>` | Voor welke onderwijssector iemand aanbod kiest. |
+| [Genoemde doelgroepen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoektekstdoelgroep-) | `zoektekstdoelgroep-<code>` | Eén herkenbare doelgroep in de vraag, bijvoorbeeld docenten. |
+| [Genoemde niveaus](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoektekstsector-) | `zoektekstsector-<code>` | Eén herkenbaar onderwijsniveau in de vraag. |
+| [Gekozen onderwerpen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekfilterthema-) | `zoekfilterthema-<code>` | Welk onderwerp iemand aanvinkt. |
+| [Soorten aanbod](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoektype-) | `zoektype-<code>` | Welke aanbodsoort iemand kiest, zoals lesmateriaal of training. |
+| [Scholingsvormen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekscholing-) | `zoekscholing-<code>` | Bijvoorbeeld zelfstudie of een training met begeleider. |
+
+De Atlas verzendt elke code hoogstens één keer per geladen document.
+Iemand kan binnen hetzelfde thema eerst niets vinden en daarna wel.
+Beide uitkomsten kunnen dan meetellen. Eén zoekopdracht kan ook in
+verschillende overzichten voorkomen. Tel de rijen daarom niet op om
+het aantal zoekopdrachten of bezoekers te bepalen. Bereken hieruit ook
+geen succespercentage. Een niet afgeronde zoekactie, bijvoorbeeld bij een
+mislukte opvraag van de paperlijst, kan zonder uitkomst blijven.
+
+Alleen vooraf vastgelegde keuzes tellen mee. Bij meerdere herkende doelgroepen
+in één tekst blijft de vermelding van de doelgroep buiten de telling. Hetzelfde
+geldt voor het niveau. De indeling kan een onderwerp missen of verkeerd duiden.
+Doelgroep en sector tellen afzonderlijk mee wanneer iemand die zelf kiest.
+In de lesgids gaat dit om de onderwijssector en de keuze voor klas of team
+onder **Wie gaat ermee werken?** De Atlas maakt geen combinatie van thema,
+begrip, doelgroep en sector. Wie aanbod voor
+docenten zoekt, kan dat voor een collega doen. De cijfers geven dus
+geen uitsluitsel over beroep, identiteit of werkplek.
+
+## Zoekselecties en lesmateriaal
 
 Vergelijk de tellers binnen hetzelfde datumbereik. Elke teller neemt per geladen document hoogstens eenmaal toe.
 

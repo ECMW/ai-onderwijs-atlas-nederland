@@ -6,8 +6,8 @@ const { test } = require('node:test');
 const code = fs.readFileSync(path.join(__dirname, '../analytics.js'), 'utf8');
 
 const pilot = '2026-11-22T00:00:00+01:00';
-const afterPilot = '2026-12-20T00:00:00+01:00';
-function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now = afterPilot,
+const formerCutoff = '2026-12-20T00:00:00+01:00';
+function run({ site = 'atlas-test', href = 'https://aionderwijsatlas.nl/', now = formerCutoff,
   navigator = {}, status = 'ready', blocked = false, embedded = false, prerendering = false,
   directory = false, directoryLinks = [], records = [], empty = false, visibilityState = 'visible', referrer = 'https://private.example/?secret=PRIVATE',
   navigation = {type:'navigate',loadEventStart:500}, fetchSupported = true, detail = null, hits = false,
@@ -72,8 +72,9 @@ test('disabled or invalid configuration never sends data', () => {
 
 test('daily counter sends only a fixed Atlas path and no visitor search state or credentials', () => {
   const app = run({ href: 'https://aionderwijsatlas.nl/?q=PRIVATE&utm_source=PRIVATE#zoeken?q=PRIVATE&sector=PO' });
-  assert.equal(app.measurementRequests().length, 1);
-  assert.equal(app.requests.length, 1);
+  assert.deepEqual(app.events(), ['herkomst-overig','laadtijd-tot-2s']);
+  assert.equal(app.measurementRequests().length, 3);
+  assert.equal(app.requests.length, 3);
   const { url, options } = app.measurementRequests()[0];
   const request = new URL(url);
   assert.equal(request.origin, 'https://atlas-test.goatcounter.com');
@@ -81,7 +82,7 @@ test('daily counter sends only a fixed Atlas path and no visitor search state or
   assert.deepEqual([...request.searchParams.keys()].sort(), ['p', 'r', 'rnd', 't']);
   assert.equal(request.searchParams.get('p'), '/ai-onderwijs-atlas-nederland/');
   assert.equal(request.searchParams.get('r'), '');
-  assert.ok(!url.includes('PRIVATE'));
+  assert.ok(app.requests.every(req => !req.url.includes('PRIVATE')));
   assert.equal(options.credentials, 'omit');
   assert.equal(options.referrerPolicy, 'no-referrer');
   assert.equal(options.mode, 'no-cors');
@@ -91,8 +92,9 @@ test('daily counter sends only a fixed Atlas path and no visitor search state or
 test('both public entry documents use the same historical counter path', () => {
   for (const root of ['https://aionderwijsatlas.nl/', 'https://ecmw.github.io/ai-onderwijs-atlas-nederland/']) {
     for (const entry of ['', 'index.html']) {
-      const requests = run({href: root + entry + '#papers'}).requests;
-      assert.equal(requests.length, 1);
+      const {requests, events} = run({href: root + entry + '#papers'});
+      assert.deepEqual(events(), ['herkomst-overig','laadtijd-tot-2s']);
+      assert.equal(requests.length, 3);
       assert.equal(new URL(requests[0].url).searchParams.get('p'), '/ai-onderwijs-atlas-nederland/');
     }
   }
@@ -116,7 +118,8 @@ test('local copies, other sites, opt-outs, automated visits and failed startups 
 test('an older cached page without the footer disclosure still shows its privacy notice', () => {
   const app = run({footerDisclosure:false, now:pilot});
   assert.equal(app.notices.length, 1);
-  assert.match(app.notices[0].textContent, /19 december 2026/);
+  assert.match(app.notices[0].textContent, /GoatCounter/);
+  assert.doesNotMatch(app.notices[0].textContent, /19 december/);
 });
 
 test('a blocked analytics service does not break Atlas startup or navigation', async () => {
@@ -128,19 +131,25 @@ test('a blocked analytics service does not break Atlas startup or navigation', a
 function click(app, marker, attrs = {}) {
   app.fire(attrs.type || 'click', {isTrusted:true, button:0, target:{closest: () => ({dataset:{atlasUsage:marker}})}, ...attrs});
 }
-test('the four-week pilot stops at Dutch midnight even in a tab kept open; regular visits continue', () => {
-  for (const now of ['2026-11-21T23:59:59+01:00', afterPilot]) {
+test('ordinary visits, channels, load times and usage no longer depend on a pilot date', () => {
+  for (const now of ['2026-11-21T23:59:59+01:00', pilot, formerCutoff, '2028-07-01T10:00:00+02:00']) {
     const app = run({now});
     click(app,'lesson-open');
-    assert.equal(app.requests.length,1);
+    assert.equal(app.requests.length,4);
+    assert.equal(new URL(app.requests[0].url).searchParams.get('p'), '/ai-onderwijs-atlas-nederland/');
+    assert.deepEqual(app.events(),['herkomst-overig','laadtijd-tot-2s','gebruik-lesmateriaal-open']);
     assert.doesNotMatch(app.notices[0].textContent,/19 december/);
   }
+});
+
+test('an open tab continues tracking distinct actions across the former Dutch midnight cutoff', () => {
   const app = run({now:'2026-12-19T23:59:59.999+01:00'});
-  assert.match(app.notices[0].textContent,/19 december/);
   click(app,'lesson-open');
-  app.setTime(afterPilot);
+  app.setTime(formerCutoff);
+  click(app,'lesson-open');
   click(app,'funding-open'); app.fire('atlas-ris-downloaded'); app.dom.empty = true; app.fire('atlas-empty-search');
-  assert.deepEqual(app.events(),['herkomst-overig','laadtijd-tot-2s','gebruik-lesmateriaal-open']);
+  assert.deepEqual(app.events(),['herkomst-overig','laadtijd-tot-2s','gebruik-lesmateriaal-open',
+    'gebruik-subsidie-open','gebruik-literatuurlijst','route-zoekselectie','gebruik-zoeken-zonder-resultaat']);
 });
 
 test('external channels use a fixed category; internal navigation and reloads do not become referrals', () => {
@@ -266,9 +275,9 @@ test('material choices use only the public canonical code and title and deduplic
   const optOut = run({now:pilot,records,navigator:{globalPrivacyControl:true}});
   selectLink(optOut,materialLink(other.id,other.title,href));
   assert.equal(optOut.requests.length,0);
-  wrong.setTime(afterPilot);
+  wrong.setTime(formerCutoff);
   selectLink(wrong,materialLink(study.id,study.title,href));
-  assert.equal(materialRequests(wrong).length,0);
+  assert.deepEqual(materialRequests(wrong).map(p=>p.get('p')),['materiaal-les-een']);
 
   const link = materialLink(study.id,study.title,href);
   const staticApp = run({now:pilot,href:'https://aionderwijsatlas.nl/lesmateriaal/',directory:true,directoryLinks:[link]});
@@ -288,25 +297,28 @@ test('public material visits count on the historic path and attribute real maker
   const material = {dataset:{atlasPublicMaterial:id, atlasMaterialTitle:'Kaart voor teams'},
     querySelectorAll:() => [maker]};
   const click = (app,link=maker) => app.fire('click',{button:0,isTrusted:true,target:{closest:()=>link}});
-  for (const [suffix,referrer,channel] of [
-    ['?via=whatsapp&tekst=PRIVATE','', 'whatsapp'],
-    ['index.html?via=linkedin#delen','', 'linkedin'],
-    ['', 'https://www.linkedin.com/feed/PRIVATE', 'linkedin'],
-    ['', 'https://web.whatsapp.com/PRIVATE', 'whatsapp'],
-    ['?via=linkedin', 'https://web.whatsapp.com/', 'linkedin'],
-    ['', '', null], ['', 'https://fakelinkedin.com/PRIVATE', null],
-    ['?via=PRIVATE','', null], ['?via=linkedin&via=whatsapp','', null]
+  for (const [suffix,referrer,channel,origin] of [
+    ['?via=whatsapp&tekst=PRIVATE','', 'whatsapp','onbekend'],
+    ['index.html?via=linkedin#delen','', 'linkedin','onbekend'],
+    ['', 'https://www.linkedin.com/feed/PRIVATE', 'linkedin','sociaal'],
+    ['', 'https://web.whatsapp.com/PRIVATE', 'whatsapp','overig'],
+    ['?via=linkedin', 'https://web.whatsapp.com/', 'linkedin','overig'],
+    ['', '', null,'onbekend'], ['', 'https://fakelinkedin.com/PRIVATE', null,'overig'],
+    ['?via=PRIVATE','', null,'onbekend'], ['?via=linkedin&via=whatsapp','', null,'onbekend']
   ]) {
     const app = run({href:href+suffix,referrer,material,status:null});
     assert.equal(new URL(app.requests[0].url).searchParams.get('p'), '/ai-onderwijs-atlas-nederland/');
     const opening = ['materiaalbezoek-'+id];
     if (channel) opening.push('deel-'+channel+'-open-'+id);
+    opening.push('herkomst-'+origin);
     assert.deepEqual(app.events(),opening);
     click(app,{href:maker.href});
     app.fire('click',{button:0,isTrusted:false,target:{closest:()=>maker}});
     assert.deepEqual(app.events(),opening);
     click(app); click(app);
-    assert.deepEqual(app.events(),channel ? [...opening,'deel-'+channel+'-bron-'+id] : opening);
+    const expected = [...opening];
+    if (channel) expected.push('deel-'+channel+'-bron-'+id);
+    assert.deepEqual(app.events(),[...expected,'gebruik-lesmateriaal-open','materiaal-'+id]);
     for (const request of app.requests) {
       assert.doesNotMatch(request.url,/PRIVATE|example\.org|https%3A/i);
       assert.equal(request.options.credentials,'omit');
@@ -323,8 +335,9 @@ test('public material visits count on the historic path and attribute real maker
   }
   for (const type of ['reload','back_forward']) {
     const app = run({href:href+'?via=linkedin',material,navigation:{type}});
-    click(app);
     assert.deepEqual(app.events(),[]);
+    click(app);
+    assert.deepEqual(app.events(),['gebruik-lesmateriaal-open','materiaal-'+id]);
   }
   const old = run({href:href+'?via=whatsapp',material});
   old.fire('pagehide'); click(old);
@@ -333,7 +346,7 @@ test('public material visits count on the historic path and attribute real maker
   assert.equal(background.requests.length,0);
   background.context.document.visibilityState = 'visible';
   background.fire('visibilitychange'); background.fire('visibilitychange');
-  assert.deepEqual(background.events(),['materiaalbezoek-'+id,'deel-whatsapp-open-'+id]);
+  assert.deepEqual(background.events(),['materiaalbezoek-'+id,'deel-whatsapp-open-'+id,'herkomst-overig']);
 });
 const updateEvents = app => app.events().filter(name => name.startsWith('linkedin-update-'));
 test('only a new visible canonical update-link visit starts the durable campaign', () => {
@@ -350,9 +363,10 @@ test('only a new visible canonical update-link visit starts the durable campaign
     app.fire('atlas-ris-downloaded');
     assert.deepEqual(updateEvents(app),[],JSON.stringify(options));
   }
-  const app = run({href:updateHref+'&trk=PRIVATE&ref=PRIVATE',referrer:'https://private.example/?PRIVATE',now:afterPilot});
-  assert.deepEqual(app.events(),['linkedin-update-bezoek']);
-  assert.equal(app.requests.length,2);
+  const app = run({href:updateHref+'&trk=PRIVATE&ref=PRIVATE',referrer:'https://private.example/?PRIVATE',now:formerCutoff});
+  const opening = ['linkedin-update-bezoek','herkomst-overig','laadtijd-tot-2s'];
+  assert.deepEqual(app.events(),opening);
+  assert.equal(app.requests.length,4);
   assert.match(app.notices[0].textContent,/LinkedIn-updatelink/);
   app.context.location.hash='#zoeken?q=PRIVATE';
   const wrong = {href:'https://example.org/PRIVATE',dataset:{}};
@@ -363,19 +377,22 @@ test('only a new visible canonical update-link visit starts the durable campaign
   assert.deepEqual(updateEvents(app),['linkedin-update-bezoek']);
   selectLink(app,{href:'https://aionderwijsatlas.nl/lesmateriaal/',dataset:{}});
   app.fire('atlas-ris-downloaded');
-  assert.deepEqual(app.events(),['linkedin-update-bezoek','linkedin-update-vervolgstap']);
+  assert.deepEqual(app.events(),[...opening,'linkedin-update-vervolgstap','gebruik-literatuurlijst']);
   for (const req of app.requests.slice(1)) {
     const params = new URL(req.url).searchParams;
     assert.deepEqual([...params.keys()].sort(), ['e','p','r','rnd','t']);
     assert.equal(params.get('e'),'1'); assert.equal(params.get('r'),'');
-    assert.ok(['LinkedIn-update · link geopend','LinkedIn-update · vervolgstap gekozen'].includes(params.get('t')));
+    assert.ok(['LinkedIn-update · link geopend','LinkedIn-update · vervolgstap gekozen','Herkomst · overige externe website',
+      'Laadtijd · tot en met 2 seconden','Gebruik · download literatuurlijst gestart'].includes(params.get('t')));
     assert.equal(req.options.credentials,'omit'); assert.equal(req.options.referrerPolicy,'no-referrer');
     assert.doesNotMatch(req.url,/PRIVATE|via=|trk=|private\.example/);
   }
 });
 
-test('each real qualifying update-link action counts one generic next step; pilot expiry never enables extra tracking', () => {
-  for (const kind of ['lesson-open','funding-open','paper-doi-open','ris-download']) {
+test('each real qualifying update-link action counts one generic next step alongside regular usage', () => {
+  const opening = ['linkedin-update-bezoek','herkomst-overig','laadtijd-tot-2s'];
+  for (const [kind, usage] of [['lesson-open','gebruik-lesmateriaal-open'],['funding-open','gebruik-subsidie-open'],
+    ['paper-doi-open','gebruik-paper-open'],['ris-download','gebruik-literatuurlijst']]) {
     const app = run({now:'2027-03-01T10:00:00Z',href:updateHref});
     if (kind === 'ris-download') app.fire('atlas-ris-downloaded');
     else {
@@ -383,21 +400,21 @@ test('each real qualifying update-link action counts one generic next step; pilo
       for (const attrs of [{isTrusted:false},{defaultPrevented:true},{type:'auxclick',button:2}]) {
         click(app,kind,{target:{closest:()=>link},...attrs});
       }
-      assert.deepEqual(app.events(),['linkedin-update-bezoek']);
+      assert.deepEqual(app.events(),opening);
       selectLink(app,link); selectLink(app,link);
     }
-    assert.deepEqual(app.events(),['linkedin-update-bezoek','linkedin-update-vervolgstap']);
+    assert.deepEqual(app.events(),[...opening,usage,'linkedin-update-vervolgstap']);
   }
   const app = run({now:'2026-12-19T23:59:59+01:00',href:updateHref});
-  app.setTime(afterPilot); app.fire('atlas-ris-downloaded');
+  app.setTime(formerCutoff); app.fire('atlas-ris-downloaded');
   assert.deepEqual(updateEvents(app),['linkedin-update-bezoek','linkedin-update-vervolgstap']);
-  assert.ok(!app.events().includes('gebruik-literatuurlijst'));
-  const optedOut = run({now:afterPilot, href:updateHref});
+  assert.ok(app.events().includes('gebruik-literatuurlijst'));
+  const optedOut = run({now:formerCutoff, href:updateHref});
   optedOut.context.navigator.globalPrivacyControl = true; optedOut.fire('atlas-ris-downloaded');
-  assert.deepEqual(optedOut.events(),['linkedin-update-bezoek']);
-  const returned = run({now:afterPilot, href:updateHref});
+  assert.deepEqual(optedOut.events(),opening);
+  const returned = run({now:formerCutoff, href:updateHref});
   returned.fire('pagehide'); returned.fire('pageshow',{persisted:true}); returned.fire('atlas-ris-downloaded');
-  assert.deepEqual(returned.events(),['linkedin-update-bezoek']);
+  assert.deepEqual(returned.events(),[...opening,'gebruik-literatuurlijst']);
 });
 
 test('every verified public material with an official external source can be ranked, independently of sector and record type', () => {
@@ -498,4 +515,123 @@ test('the assessment guide counts fresh openings and a single direct maker choic
   assert.ok(app.requests.every(request => !/PRIVATE|example\.org/.test(request.url)));
   assert.deepEqual(run({href,assessmentGuide,navigation:{type:'reload'}}).events(), []);
   assert.equal(run({href:href+'?atlas-no-count=1',assessmentGuide}).requests.length, 0);
+});
+
+const interestEvents = app => app.events().filter(name => name.startsWith('zoek'));
+
+test('only recognised terms are counted and mentions never become chosen filters', () => {
+  for (const [question, theme, term] of [
+    ['Detectie van deepfakes', 'bronnen','deepfake'],
+    ['les zonder account', 'onderwijs','zonder-account'],
+    ['desinformatie in de klas','bronnen','desinformatie'],
+    ['Teamtraining AI','professionalisering','teamtraining'],
+    ['AI-geletterdheid','geletterdheid','ai-geletterdheid']
+  ]) {
+    const app = run();
+    app.context.AtlasInteresse.zoek(question + ' docent@hbo.nl https://example.org/stage/mbo/student');
+    assert.deepEqual(interestEvents(app), ['zoekthema-' + theme, 'zoekvraag-' + term]);
+  }
+  const app = run();
+  const api = app.context.AtlasInteresse;
+  api.zoek('les voor mbo en hbo voor docenten en studenten');
+  assert.deepEqual(interestEvents(app), ['zoekthema-onderwijs','zoekvraag-lesmateriaal']);
+  api.zoek('les voor hbo-docenten');
+  api.keuze('thema', 'AI-geletterdheid');
+  api.keuze('scholing', 'Zelfstudie');
+  api.keuze('type', 'Training');
+  assert.deepEqual(interestEvents(app).slice(2), ['zoektekstsector-hbo','zoektekstdoelgroep-docenten',
+    'zoekfilterthema-ai-geletterdheid','zoekscholing-zelfstudie','zoektype-training']);
+});
+
+test('only explicit sector and audience values produce individual, deduplicated categories', () => {
+  for (const options of [{}, {directory:true, status:null, href:'https://aionderwijsatlas.nl/lesmateriaal/'}]) {
+    const app = run(options);
+    const api = app.context.AtlasInteresse;
+    const before = app.requests.length;
+    for (const [key,value] of [
+      ['sector','MBO,HBO'], ['doelgroep','Docenten,Leerlingen'], ['sector','MBO&secret=PRIVATE'],
+      ['doelgroep','Docenten\nPRIVATE'], ['sector','Docenten'], ['doelgroep','MBO'],
+      ['__proto__','MBO'], ['sector','constructor'], ['toString','Docenten'], ['doelgroep','__proto__'],
+      ['sector',['MBO']], ['sector',null], ['vak','PRIVATE'], ['PRIVATE','MBO']
+    ]) api.keuze(key,value);
+    assert.equal(app.requests.length, before);
+    for (let n = 0; n < 2; n++) {
+      api.keuze('sector','MBO');
+      api.keuze('doelgroep','Docenten');
+    }
+    assert.deepEqual(interestEvents(app), ['zoeksector-mbo','zoekdoelgroep-docenten']);
+    assert.equal(app.requests.length, before + 2);
+  }
+});
+
+test('search outcomes are final per submitted query and deduplicated per category per document', () => {
+  const app = run({href:'https://aionderwijsatlas.nl/#zoeken?q=nakijken&sector=MBO',hits:true});
+  const api = app.context.AtlasInteresse;
+  assert.deepEqual(interestEvents(app),[]);
+  const done = api.zoek('nakijken met AI');
+  assert.deepEqual(interestEvents(app).sort(),['zoekthema-toetsing','zoekvraag-nakijken']);
+  const before = app.requests.length;
+  for (const value of ['constructor','__proto__','treffers&PRIVATE','onbekend']) done(value);
+  assert.equal(app.requests.length, before);
+  done('treffers'); done('leeg'); done('direct');
+  assert.deepEqual(interestEvents(app).filter(name=>/^zoek(treffer|leeg|route)-/.test(name)),['zoektreffer-toetsing']);
+  api.zoek('nakijken met AI')('leeg');
+  api.zoek('nakijken met AI')('direct');
+  api.zoek('nakijken met AI')('treffers');
+  assert.deepEqual(interestEvents(app).sort(),['zoekleeg-toetsing','zoekroute-toetsing','zoekthema-toetsing',
+    'zoektreffer-toetsing','zoekvraag-nakijken']);
+});
+
+test('free text cannot enter a search event through the label, path, additional parameters or request body', () => {
+  const measure = (raw) => {
+    const app = run({href:'https://aionderwijsatlas.nl/?secret=PRIVATE#zoeken?q=PRIVATE'});
+    const before = app.requests.length;
+    app.context.AtlasInteresse.zoek(raw)('treffers');
+    return app.requests.slice(before).map(({url,options}) => {
+      const request = new URL(url);
+      assert.equal(request.origin + request.pathname,'https://atlas-test.goatcounter.com/count');
+      assert.equal(request.hash,'');
+      const params = request.searchParams;
+      assert.deepEqual([...params.keys()].sort(),['e','p','r','rnd','t']);
+      assert.equal(params.get('e'),'1');
+      assert.equal(params.get('r'),'');
+      assert.ok(Number.isFinite(Number(params.get('rnd'))));
+      assert.equal(options.credentials,'omit');
+      assert.equal(options.referrerPolicy,'no-referrer');
+      assert.equal(options.method,'GET');
+      assert.equal(options.body,undefined);
+      assert.doesNotMatch(decodeURIComponent(url)+JSON.stringify(options), /PRIVATE|example\.org|0612345678/i);
+      return [params.get('p'),params.get('t')];
+    });
+  };
+  const unknown = measure('zqxvw');
+  assert.deepEqual(unknown.map(row=>row[0]),['zoekthema-overig','zoektreffer-overig']);
+  const secret = 'PRIVATE@example.org 0612345678 <img> ?p=PRIVATE&r=PRIVATE#PRIVATE';
+  assert.deepEqual(measure(secret),unknown);
+  assert.deepEqual(measure('nakijken met AI '+secret),measure('nakijken met AI'));
+});
+
+test('search analytics respect both initial exclusions and changes while an outcome is pending', () => {
+  for (const options of [
+    {href:'https://aionderwijsatlas.nl/?atlas-no-count=1'}, {navigator:{doNotTrack:'1'}},
+    {navigator:{globalPrivacyControl:true}}, {navigator:{webdriver:true}}, {visibilityState:'hidden'},
+    {embedded:true}, {prerendering:true}, {status:'failed'}, {fetchSupported:false},
+    {href:'https://aionderwijsatlas.nl/lesmateriaal/?atlas-no-count=1',directory:true},
+    {href:'https://aionderwijsatlas.nl/thema/ai-en-toetsing/',assessmentGuide:{querySelectorAll:()=>[]}},
+    {href:'https://aionderwijsatlas.nl/aanbod/test/',material:{dataset:{atlasPublicMaterial:'test'},querySelectorAll:()=>[]}}
+  ]) assert.equal(run(options).context.AtlasInteresse, undefined);
+  for (const optOut of [
+    ctx => { ctx.navigator.globalPrivacyControl = true; }, ctx => { ctx.navigator.doNotTrack = '1'; },
+    ctx => { ctx.location.search = '?atlas-no-count=1'; }, ctx => { ctx.document.visibilityState = 'hidden'; }
+  ]) {
+    const app = run();
+    const api = app.context.AtlasInteresse;
+    const done = api.zoek('nakijken met AI');
+    const before = app.requests.length;
+    optOut(app.context);
+    done('treffers');
+    api.keuze('sector','MBO');
+    api.zoek('zqxvw')?.('leeg');
+    assert.equal(app.requests.length, before);
+  }
 });

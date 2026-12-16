@@ -18,9 +18,6 @@
     document.querySelector('main [data-assessment-guide]');
   if (!root || (!assessmentGuide && !materialPage && !directory && ![root, root + 'index.html'].includes(location.pathname))) return;
 
-  const pilotStart = Date.parse('2026-11-22T00:00:00+01:00');
-  const pilotEnd = Date.parse('2026-12-20T00:00:00+01:00');
-  const withinPilot = () => Date.now() >= pilotStart && Date.now() < pilotEnd;
   const via = new URLSearchParams(location.search).getAll('via');
   const updateLink = location.origin === 'https://aionderwijsatlas.nl' && location.pathname === '/' &&
     !location.hash && via.length === 1 && via[0] === 'linkedin-update';
@@ -95,10 +92,8 @@
     window.addEventListener('pagehide', () => { activeChannel = null; }, {once:true});
     onFirstSource(material.querySelectorAll('a[data-material-source]'), () => {
       if (activeChannel) event('deel-' + activeChannel + '-bron-', 'Bron bij de maker geopend');
-      if (withinPilot()) {
-        send({p:'gebruik-lesmateriaal-open', t:'Gebruik · lesmateriaalbron geopend', e:'1'});
-        if (validMaterialTitle(title)) event('materiaal-', title);
-      }
+      send({p:'gebruik-lesmateriaal-open', t:'Gebruik · lesmateriaalbron geopend', e:'1'});
+      if (validMaterialTitle(title)) event('materiaal-', title);
     });
   }
   function onFirstSource(links, onChoose) {
@@ -119,6 +114,125 @@
     return typeof title === 'string' && title.trim().length >= 2 && title.length <= 160 &&
       !/[\x00-\x1f\x7f-\x9f\u2028\u2029]|https?:\/\/|www\./i.test(title);
   }
+
+  // Only public, preselected terms can become event names. No matched text,
+  // query fragments, profile values or combined audiences leave the browser.
+  function searchCounters(sendOnce) {
+    // Order is intentional: a specific task takes precedence over a format.
+    // Report one topic and at most one recognised term, even in a long question.
+    const topics = [
+      ['toetsing', 'Toetsing en examinering', [
+        ['nakijken', 'nakijken|nakijkt|nagekeken'], ['beoordelen', 'beoordelen|beoordeling|beoordelingscriteria|rubric|rubrics'],
+        ['toetsontwerp', 'toetsontwerp|toetsherontwerp|toets ontwerpen|toets herontwerpen'],
+        ['fraude', 'fraude|toetsfraude|examenfraude'], ['plagiaat', 'plagiaat|plagiaatcontrole'], ['examen', 'examen|examens|examinering|examencommissie|examencommissies|tentamen|tentamens'],
+        ['toetsen', 'toets|toetsen|toetsing|toetsvorm|toetsvormen|toetsbeleid|toetsafspraken|ai waaier']]],
+      ['bronnen', 'Bronnen en informatievaardigheden', [
+        ['deepfake', 'deepfake|deepfakes'], ['nepbeelden', 'nepbeeld|nepbeelden|nepfoto|nepfotos|nepvideo'], ['desinformatie', 'nepnieuws|desinformatie|misinformatie'],
+        ['broncontrole', 'bronnen controleren|broncontrole|factcheck|factchecken'], ['bronnen', 'bronnen|bronvermelding'],
+        ['hallucinaties', 'hallucinaties|hallucineren'], ['ai-detectie', 'ai detectie|ai detector|ai detectoren'],
+        ['mediawijsheid', 'mediawijsheid|informatievaardigheden']]],
+      ['wetgeving', 'AI Act en wetgeving', [['ai-act', 'ai act|ai verordening|ai wet'], ['auteursrecht', 'auteursrecht|copyright'], ['wetgeving', 'wetgeving|data act|regelgeving']]],
+      ['privacy', 'Privacy en gegevensbescherming', [['dpia', 'dpia|gegevensbeschermingseffectbeoordeling'], ['avg', 'avg|gdpr'], ['privacy', 'privacy|gegevensbescherming|persoonsgegevens']]],
+      ['beleid', 'Beleid en governance', [
+        ['teamafspraken', 'schoolafspraken|teamafspraken|afspraken|spelregels|gedragscode'],
+        ['governance', 'governance|regie|regievermogen|bestuurbaarheid|toezicht'],
+        ['beleid', 'beleid|voorbeeldbeleid|beleidskader|beleidsplan|schoolplan|richtlijn|richtlijnen']]],
+      ['geletterdheid', 'AI-geletterdheid', [['digitale-geletterdheid', 'digitale geletterdheid'], ['ai-geletterdheid', 'ai geletterdheid|aigeletterdheid|ai literacy|ai vaardigheden|ai competenties']]],
+      ['financiering', 'Subsidies en financiering', [['beurs', 'beurs|beurzen|promotiebeurs|lerarenbeurs|fellowship'], ['subsidie', 'subsidie|subsidies|financiering|call|calls|bekostiging|subsidieaanvraag']]],
+      ['professionalisering', 'Professionalisering', [
+        ['teamtraining', 'teamscholing|teamtraining|teamtrainingen|studiedag|studiedagen|teamsessie|teamworkshop|workshopkit|trainerskit|team scholen'],
+        ['workshop', 'workshop|workshops|masterclass|webinar'], ['training', 'training|trainingen|trainer|trainers|cursus|cursussen|scholing|professionalisering|zelfstudie']]],
+      ['onderzoek', 'Onderzoek en schrijven', [['schrijven', 'wetenschappelijk schrijven|schrijfvaardigheid|schrijven|scriptie|scripties'], ['promoveren', 'promoveren|promotieonderzoek'], ['onderzoek', 'onderzoek|onderzoeksopzet|onderzoeken|onderzoeksmethoden|paper|papers|literatuuronderzoek']]],
+      ['waarden', 'Publieke waarden en ethiek', [['ethiek', 'ethiek|ethisch|ethische|bias|discriminatie|publieke waarden|autonomie|verantwoorde ai']]],
+      ['infrastructuur', 'Data en infrastructuur', [['veiligheid', 'veilige ai|veiligheid|beveiliging|veilige omgeving|ai werkplek'], ['infrastructuur', 'infrastructuur|soevereiniteit|interoperabiliteit|standaarden|open source']]],
+      ['onderwijs', 'Lesgeven en leren met AI', [
+        ['lesontwerp', 'lesontwerp|lesvoorbereiding|les voorbereiden|les ontwerpen|lesplan|lesplanning'],
+        ['feedback', 'feedback|peerfeedback|feedback geven'], ['zonder-computer', 'unplugged|zonder computer|zonder computers'], ['zonder-account', 'zonder account|accountvrij'],
+        ['werkblad', 'werkblad|werkbladen|leerlingblad|knipblad'], ['lesmateriaal', 'lesmateriaal|lesmaterialen|lespakket|lespakketten|lesidee|werkvorm|werkvormen|les|lessen|lesgeven|oefening|opdracht|didactiek'],
+        ['curriculum', 'curriculum|leerplan|leerdoelen|leerdoel|leerlijn|kerndoelen']]],
+      ['hulpmiddelen', 'AI-hulpmiddelen', [['prompten', 'prompt|prompts|prompting|prompten'], ['chatgpt', 'chatgpt|chat gpt'], ['copilot', 'copilot'], ['gemini', 'gemini'], ['tools', 'software|hulpmiddel|hulpmiddelen|tool|tools|chatbot|chatbots']]],
+      ['praktijk', 'Praktijkvoorbeelden en invoering', [['voorbeeld', 'praktijkvoorbeeld|praktijkvoorbeelden|casus|voorbeelden|pilot'], ['implementatie', 'implementatie|adoptie|opschaling|invoering']]],
+      ['boeken', 'Boeken', [['boek', 'boek|boeken|handboek|leesboek']]],
+      ['basis', 'AI algemeen', [['generatieve-ai', 'generatieve ai|genai|taalmodel|taalmodellen|llm'], ['machine-learning', 'machine learning'], ['ai', 'ai|kunstmatige intelligentie|artificial intelligence']]]
+    ];
+    const choices = new Map([
+      ['sector', ['PO', 'VO', 'MBO', 'HBO', 'WO', 'Onderzoek', 'Overheid']],
+      ['doelgroep', ['Docenten', 'Bestuurders', 'Onderzoekers', 'Beleidsmakers', 'Onderwijsontwikkelaars', 'Studenten',
+        'Schoolleiders', 'IT-professionals', 'Leerlingen', 'Onderwijsadviseurs', 'Onderwijsinstellingen', 'Onderwijsprofessionals',
+        'Examencommissies', 'Privacyprofessionals', 'Informatiemanagers', 'Lerarenopleiders', 'Leraren', 'Promovendi',
+        'Juristen', 'Consortia', 'Toetsmakers', 'Ondersteunend personeel', 'Hogescholen', 'Bedrijven', 'Medewerkers',
+        'Beleidsadviseurs', 'Toetsdeskundigen', 'ICT-professionals', 'Curriculumontwikkelaars', 'Universiteiten', 'klas', 'team']],
+      ['thema', ['AI-geletterdheid', 'Lesgeven en leren met AI', 'Toetsing en examinering', 'Privacy en AVG',
+        'AI Act en wetgeving', 'Beleid en governance', 'Veilige AI-omgeving', 'Implementatie en adoptie',
+        'Professionalisering', 'Curriculumontwikkeling', 'Onderzoek', 'Data en infrastructuur',
+        'Standaarden en interoperabiliteit', 'Subsidies en financiering', 'Praktijkvoorbeelden', 'Publieke waarden en ethiek']],
+      ['type', ['software', 'materials', 'knowledge', 'unclassified', 'Training', 'Boek', 'Organisatie', 'Praktijkvoorbeeld',
+        'Subsidie', 'Subsidie of call', 'Subsidie of call,Subsidie', 'Pilot', 'Wetgeving', 'Programma', 'Community', 'Standaard', 'Raamwerk', 'Beleidsdocument']],
+      ['scholing', ['Met begeleider', 'Zelf een teamsessie geven', 'Zelfstudie', 'Met begeleider,Zelf een teamsessie geven']]
+    ]);
+    // A term in a question ("voor mbo") is different from selecting a filter.
+    // Skip ambiguous matches; never concatenate the dimensions into one code.
+    const levels = [
+      ['po', 'po|basisschool|basisonderwijs|primair onderwijs'],
+      ['vo', 'vo|voortgezet onderwijs|havo|vwo|vmbo|brugklas'],
+      ['mbo', 'mbo|middelbaar beroepsonderwijs'], ['hbo', 'hbo|hoger beroepsonderwijs'],
+      ['wo', 'wo|wetenschappelijk onderwijs']
+    ];
+    const audiences = [
+      ['docenten', 'docent|docenten|leraar|leraren|leerkracht|leerkrachten'],
+      ['leerlingen', 'leerling|leerlingen'], ['studenten', 'student|studenten'],
+      ['examencommissies', 'examencommissie|examencommissies'], ['toetsmakers', 'toetsmaker|toetsmakers'],
+      ['onderzoekers', 'onderzoeker|onderzoekers|promovendi'], ['schoolleiders', 'schoolleider|schoolleiders|schoolleiding'],
+      ['bestuurders', 'bestuurder|bestuurders|schoolbestuur'], ['beleidsmakers', 'beleidsmaker|beleidsmakers|beleidsadviseur'],
+      ['onderwijsontwikkelaars', 'onderwijsontwikkelaar|onderwijsontwikkelaars']
+    ];
+    function mentions(words, aliases) {
+      return aliases.split('|').some(term => words.includes(' ' + term + ' '));
+    }
+    function countMention(words, list, prefix, title) {
+      const matches = list.filter(([, aliases]) => mentions(words, aliases));
+      if (matches.length === 1) sendOnce(prefix + matches[0][0], title + matches[0][0]);
+    }
+    function keuze(group, value) {
+      if (!allowed()) return;
+      const label = choices.get(group)?.find(item => item === value);
+      if (!label) return;
+      // Separate manually chosen themes from themes inferred from a search.
+      const prefix = group === 'thema' ? 'filterthema' : group;
+      sendOnce('zoek' + prefix + '-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), 'Keuze · ' + group + ' · ' + label);
+    }
+    // The callback can outlive a render while the paper catalogue loads.
+    // Keep only the predefined category in its closure.
+    function resultFor(code, label) {
+      let done = false;
+      return result => {
+        if (done || !allowed()) return;
+        if (result === 'treffers') sendOnce('zoektreffer-' + code, 'Met resultaat · ' + label);
+        else if (result === 'leeg') sendOnce('zoekleeg-' + code, 'Zonder resultaat · ' + label);
+        else if (result === 'direct') sendOnce('zoekroute-' + code, 'Rechtstreekse route · ' + label);
+        else return;
+        done = true;
+      };
+    }
+    function zoek(text) {
+      if (!allowed() || typeof text !== 'string' || !text.trim()) return;
+      const words = ' ' + text.slice(0, 512).toLowerCase().split(/\s+/)
+        .filter(token => !/@|:\/\/|www\./.test(token)).join(' ').normalize('NFD')
+        .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ';
+      countMention(words, levels, 'zoektekstsector-', 'Genoemd onderwijsniveau · ');
+      countMention(words, audiences, 'zoektekstdoelgroep-', 'Genoemde doelgroep · ');
+      for (const [code, label, terms] of topics) {
+        const match = terms.find(([, aliases]) => mentions(words, aliases));
+        if (!match) continue;
+        sendOnce('zoekthema-' + code, 'Zoekthema · ' + label);
+        sendOnce('zoekvraag-' + match[0], 'Zoekbegrip · ' + match[0]);
+        return resultFor(code, label);
+      }
+      sendOnce('zoekthema-overig', 'Zoekthema · niet herkend');
+      return resultFor('overig', 'niet herkend');
+    }
+    return Object.freeze({keuze, zoek});
+  }
   function count() {
     if (!ready()) return;
     const notice = document.createElement('p');
@@ -126,9 +240,11 @@
       (materialPage ? 'Bij materiaalpagina’s tellen de openbare materiaalcode en, als die herkenbaar is, LinkedIn of WhatsApp mee. Ook tellen we of vanuit zo’n deellink een bron bij de maker wordt geopend. ' : '') +
       (assessmentGuide ? 'Bij de keuzegids AI en toetsing tellen we openingen, de eerste gekozen Atlas-kaart en de eerste klik naar een maker. Bij de herkenbare LinkedIn-link tellen we ook openingen en of een kaart of maker wordt gekozen. ' : '') +
       (updateLink ? 'Bij de gedeelde LinkedIn-updatelink tellen we ook een opening en hoogstens één bronkeuze, bezoek aan de lesgids of gestarte bibliografiedownload binnen dit document. ' : '') +
-      (withinPilot() && materialPage ? 'Tot en met 19 december 2026 tellen ook de globale herkomst en de titel van het gekozen materiaal mee. ' : '') +
-      (withinPilot() && !materialPage && !assessmentGuide ? 'Tot en met 19 december 2026 tellen we ook de globale herkomst en laadtijd, zoekacties met of zonder resultaat, gebruik van de lesgids, geopende leskaarten en bronnen, terugklikken en gestarte bibliografiedownloads. Bij een klik op een lesmateriaalbron tellen de openbare materiaalcode en titel mee. ' : '') +
-      'Zoektermen, filterwaarden, bronadressen en verwijzende websites worden niet meegestuurd. GoatCounter verwerkt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen.';
+      (materialPage ? 'Ook de globale herkomst en de titel van het gekozen materiaal tellen mee. ' : '') +
+      (!materialPage && !assessmentGuide ? 'We tellen de globale herkomst, laadtijd, het gebruik van de lesgids en keuzes van kaarten en bronnen. Bij lesmateriaal kan de openbare materiaalcode en titel meetellen. ' +
+        'Bij een bevestigde zoekvraag herkent uw browser vaste begrippen, zoals toetsing. We tellen per thema of er resultaten waren. We tellen genoemde en gekozen doelgroepen en onderwijssectoren apart. ' +
+        (directory ? '' : 'Ook het soort aanbod, de scholingsvorm, terugklikken en gestarte bibliografiedownloads tellen mee. ') : '') +
+      'Uw zoektekst, opgeslagen profiel, volledige filterkeuze, bronadressen en verwijzende websites worden niet meegestuurd. GoatCounter verwerkt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen.';
     const link = document.createElement('a');
     link.href = 'https://www.goatcounter.com/help/privacy';
     link.textContent = ' Privacy bij GoatCounter';
@@ -164,19 +280,17 @@
     }
     if (materialPage) {
       countMaterial(freshNavigation);
-      if (withinPilot() && freshNavigation) {
+      if (freshNavigation) {
         const category = events[entryChannel()];
         if (category) send({p:category[0], t:category[1], e:'1'});
       }
       return;
     }
-    if (!withinPilot() && !updateLink) return;
     let campaign = updateLink && freshNavigation;
     if (campaign) {
       send({p:'linkedin-update-bezoek', t:'LinkedIn-update · link geopend', e:'1'});
       window.addEventListener('pagehide', () => { campaign = false; }, {once:true});
     }
-    if (!withinPilot() && !campaign) return;
 
     const sent = new Set();
     function campaignStep() {
@@ -185,14 +299,15 @@
       send({p:'linkedin-update-vervolgstap', t:'LinkedIn-update · vervolgstap gekozen', e:'1'});
     }
     function sendOnce(path, title) {
-      if (sent.has(path) || !withinPilot() || !allowed()) return;
+      if (sent.has(path) || !allowed()) return;
       sent.add(path);
       send({p:path, t:title, e:'1'});
     }
     function once(label) {
       if (Object.hasOwn(events, label)) sendOnce(...events[label]);
     }
-    if (freshNavigation && withinPilot()) {
+    window.AtlasInteresse = searchCounters(sendOnce);
+    if (freshNavigation) {
       once(entryChannel());
       const ms = navigation.loadEventStart;
       if (Number.isFinite(ms) && ms > 0) once(ms <= 2000 ? 'load-0-2s' : ms <= 5000 ? 'load-2-5s' : 'load-over-5s');
@@ -238,7 +353,7 @@
         once(kind);
         if (campaign && externalAddress(link.href)) campaignStep();
       } else if (campaign && link?.href === 'https://aionderwijsatlas.nl/lesmateriaal/') campaignStep();
-      if (kind === 'lesson-open' && withinPilot() && allowed()) {
+      if (kind === 'lesson-open' && allowed()) {
         const item = selectedMaterial(link);
         if (item && typeof item.id === 'string' && /^[a-z0-9][a-z0-9-]{1,99}$/.test(item.id) && validMaterialTitle(item.title)) {
           sendOnce('materiaal-' + item.id, item.title);
@@ -248,10 +363,9 @@
     window.addEventListener('click', sourceClick);
     window.addEventListener('auxclick', sourceClick);
     window.addEventListener('atlas-ris-downloaded', () => { once('ris-download'); campaignStep(); });
-    if (!withinPilot()) return;
     let activeDetail = null, choseSource = false;
     function observeRoute() {
-      if (!withinPilot() || !allowed()) return;
+      if (!allowed()) return;
       if (directory) { once('guide-view'); return; }
       if (document.querySelector('[data-atlas-search-hits]')) {
         once('search-selection');
@@ -268,7 +382,7 @@
       }
     }
     function routeClick(event) {
-      if (!withinPilot() || !allowed() || !event.isTrusted || event.defaultPrevented ||
+      if (!allowed() || !event.isTrusted || event.defaultPrevented ||
           (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
       const link = event.target.closest?.('a');
       if (!link) return;
