@@ -1,5 +1,11 @@
 # Onderzoekslog bronbasis
 
+## 16 december 2026 · Erasmus+ en AI in het leerplichtonderwijs
+
+Het [Europese aanvraagportaal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-POL-EXP-T02-AI) vermeldt voor T02-AI de opening op 16 december 2026 en de sluiting op 11 maart 2027 om 17.00 uur Brusselse tijd. De [oproep voor Europese beleidsexperimenten](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/erasmus/wp-call/2027/call-fiche_erasmus-edu-2027-pol-exp_en.pdf#page=12) beschrijft op pagina 12–14 de proeven in scholen. Onderzoekers kunnen onder meer nagaan of leerlingen basisvaardigheden zelfstandig blijven toepassen. De effecten moeten nog worden onderzocht.
+
+De voorwaarden voor deelnemende instellingen staan op pagina 17–18. De proeven richten zich op het leerplichtonderwijs. Hogescholen en universiteiten met een ECHE kunnen deelnemen aan het consortium. Het indicatieve budget van €5 miljoen op pagina 15 geldt voor het hele AI-onderdeel. Per project is volgens pagina 27 maximaal €2,5 miljoen beschikbaar.
+
 ## 15 december 2026 · Wie maakt afspraken over AI bij mbo-examens?
 
 Het [kwaliteitskader van het kernteam](https://community-data-ai.npuls.nl/attachment/entity/a925f675-8cb3-46be-a812-0d84c2578a35) staat bij de [materialen van de landelijke werkbijeenkomst](https://community-data-ai.npuls.nl/groups/view/781f4910-87c0-4030-a1d7-c477ebf6ea34/toetsing-en-examinering/blog/view/8f5a9352-c366-499a-95ad-922af5b7194f/goodiebag-landelijke-werkbijeenkomst-ai-en-toetsing-examinering-in-het-mbo-2026). De vier pagina’s zijn zonder account te openen. De datum van de bijeenkomst en de bestandsnaam geven geen zekerheid over de eerste publicatiedag.
