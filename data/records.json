@@ -5554,7 +5554,7 @@
       "org-kennisnet"
     ],
     "providerName": "Kennisnet",
-    "description": "Nederlandstalige handreiking met een beslisboom voor het kiezen van toetsvormen in het voortgezet onderwijs. De beslisboom onderscheidt besluitvormende en ontwikkelingsgerichte toetsing en helpt bepalen welke rol AI krijgt en hoe het eigen werk van leerlingen zichtbaar wordt.",
+    "description": "Hoe zie je bij een werkstuk wat een leerling zelf kan? Kennisnet bespreekt de beperkingen van AI-detectie bij vermoedens van fraude. De handreiking laat zien hoe je leerlingen hun keuzes mondeling laat verdedigen en welke afspraken je kunt vastleggen in het toetsbeleid en het examenreglement. De beslisboom helpt je een toetsvorm te kiezen voor besluitvormende of ontwikkelingsgerichte toetsing.",
     "purpose": "Docenten en toetsmakers helpen om vanuit het toetsdoel passende toetsvormen en afspraken over AI-gebruik te kiezen.",
     "audiences": [
       "Docenten",
@@ -5573,7 +5573,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-01-15",
-    "lastVerified": "2026-11-18",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -5613,12 +5613,17 @@
       "toetsontwerp",
       "validiteit",
       "beslisboom",
-      "toetsvormen"
+      "toetsvormen",
+      "toetsbeleid",
+      "examenreglement",
+      "fraude",
+      "fraudedetectie",
+      "mondeling verdedigen"
     ],
     "notes": "Auteurs van de handreiking: Michel Cents en Eugenie Zwanenburg. Voor de beslisboom is geen afzonderlijke open licentie vastgesteld. Raadpleeg voor bewerken of verspreiden de gebruiksvoorwaarden van Kennisnet.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële handreiking, de volledige beslisboom van één pagina en de auteursrechtvoorwaarden van Kennisnet zijn gecontroleerd. De publicatiedatum betreft de handreiking.",
+    "verificationNote": "De officiële handreiking, de volledige beslisboom van één pagina en de auteursrechtvoorwaarden van Kennisnet zijn gecontroleerd. De publicatiedatum betreft de handreiking. De handreiking bespreekt fraudedetectie, het examenreglement en de rol van schoolafspraken. De beslisboom ondersteunt de keuze van een toetsvorm.",
     "changeHistory": [
       {
         "date": "2026-07-12",
@@ -5629,6 +5634,11 @@
         "date": "2026-11-18",
         "type": "updated",
         "summary": "Directe beslisboom, publicatiedatum, toegang en thema toegevoegd na controle van de Kennisnet-bronnen. Ingedeeld als les- en werkmateriaal vanwege de bruikbare beslisboom."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De handreiking en beslisboom opnieuw gecontroleerd. De beschrijving en zoekwoorden verwijzen nu ook naar de passages over toetsbeleid en vermoedens van fraude."
       }
     ]
   },
