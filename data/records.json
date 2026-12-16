@@ -56866,5 +56866,79 @@
       }
     ],
     "publicationDate": null
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Verenigde Staten",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "id": "davidson-needfinding-interviews",
+    "title": "Needfinding – interviews samenvatten met AI",
+    "providerName": "Katy Williams, Davidson College",
+    "subtype": "Opdracht voor kwalitatief gebruikersonderzoek",
+    "sectors": [
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "subjects": [
+      "Informatica"
+    ],
+    "keywords": [
+      "kwalitatief onderzoek",
+      "gebruikersonderzoek",
+      "mens-computerinteractie",
+      "bachelorstudenten",
+      "bachelor",
+      "interviewen",
+      "interviews afnemen",
+      "data-analyse",
+      "transcript",
+      "transcriptie",
+      "samenvatten",
+      "empathy map",
+      "werkvorm",
+      "interviewvragen",
+      "transcriptanalyse"
+    ],
+    "description": "Bachelorstudenten informatica stellen interviewvragen op en interviewen minstens drie mensen over het gebruik van persoonlijke gezondheidsgegevens. Met aparte toestemming van de deelnemer mogen ze AI gebruiken om een transcript samen te vatten. De studenten analyseren de interviews zelf. Ze brengen voor één gesprek in kaart wat iemand zegt, denkt, doet en voelt en onderbouwen opvallende verschillen met citaten.",
+    "purpose": "Leren doorvragen, tegenstrijdigheden herkennen en aan de hand van een empathy map bepalen wat gebruikers nodig hebben.",
+    "availabilityText": "De Engelstalige opdracht is gratis te lezen zonder account. Elk interview duurt 20 tot 60 minuten. Daar komen voorbereiding en analyse bij. Het voorbeeldformulier vraagt geen toestemming voor AI-gebruik. Regel dat volgens stap 3 apart en controleer vooraf de afspraken van de eigen instelling over interviewgegevens. De inleverroute via Moodle hoort bij de cursus.",
+    "sourceUrls": [
+      {
+        "label": "Open Homework 2 – Needfinding bij Katy Williams",
+        "url": "https://kawilliams.github.io/teaching/hci/assignments/hw2",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Katy Williams beschrijft de interviewopdracht voor CSC 363 Human-Computer Interaction bij Davidson College. De Atlas duidt het niveau als bachelor. Stappen 2 en 3 noemen de duur per interview en de voorwaarde voor AI-gebruik. Stappen 4 tot en met 6 vragen om een verslag zonder herkenbare details en een eigen analyse met een empathy map. De totale opdrachtduur en de voorbereidingstijd voor docenten zijn onbekend.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De interviewopdracht, de voorwaarden voor optionele AI-hulp en het bijbehorende voorbeeldformulier gecontroleerd. De tijdsduur geldt per interview."
+      }
+    ],
+    "publicationDate": null
   }
 ]
