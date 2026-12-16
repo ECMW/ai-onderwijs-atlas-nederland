@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Een hele vraag intypen in plaats van trefwoorden raden
+
+**In de browser vastgesteld.** Met de eigen sector geselecteerd gaven vijf proefvragen op 360 en 1280 pixels geen treffers. Zo vond een vo-docent met ‘verslag beoordelen’ wel materiaal, maar met ‘Hoe beoordeel ik een verslag dat met AI is geschreven?’ niets. Dit zijn redactionele proeven. Hoe vaak bezoekers hierop vastlopen is onbekend.
+
+**Keuze.** Herken ook vraagvormen en vervoegingen binnen de bestaande zoekfunctie. Zo blijven de bronnen op één plaats te onderhouden en hoeven docenten en onderzoekers de termen van de maker niet te kennen. Behoud de filters en geef letterlijke overeenkomsten voorrang. Een tijdsaanduiding als ‘rekenen op 15 minuten’ telt niet als rekenonderwijs. Brede uitwisselbaarheid van leverancier en inkoop zou misleiden.
+
+**Proef.** Op beide breedtes kwam de passende bron bovenaan voor [zelf rekenen als AI kan rekenen](https://www.ipon.nl/artikelen/ai-maakt-goed-leren-rekenen-juist-belangrijker) (po), [een verslag beoordelen](https://www.boom.nl/actueel-item/80-4633_Toetsing-in-tijden-van-AI-praktische-tips) (vo), [AI en stagegegevens](https://ecio.nl/handreiking/ai-en-privacy/) (mbo) en [AI-gebruik bij kwalitatief onderzoek controleren](https://aicards.uni-goettingen.de/ai-tools-for-research/) (wo). Bij de hbo-vraag van een schoolleider over een AI-leverancier blijft een exacte treffer uit. Via ‘AI beoordelen vóór inkoop’ bereikt diegene met behoud van rol en sector [RAISE van Npuls](https://npuls.nl/kennisbank/raise-raamwerk-voor-risicobeoordeling-van-ai) voor de risico’s van het systeem. Ook toetsenbord, terugkeer naar de kaart, herladen en de ruimte bij 200% zoom zijn gecontroleerd.
+
+**Vervolg.** Probeer nieuwe formuleringen met een vak en een voorwaarde zoals ‘zonder account’. Controleer of de bron die voorwaarde echt dekt. De vijf proeven geven geen aanleiding om de wissel op 21 december aan te passen. De huidige lesgids, de vorige toetsafspraak en de komende toolkeuze zijn op mobiel en desktop doorgelopen.
+
 ## 16 december 2026 · Is de broncontrole van de materiaalkaart afgerond?
 
 **Geconstateerd.** Bij [#358](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/358) en [#380](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/380) volgde de samenvoeging vóór afronding van de afzonderlijke broncontrole. Een stappenplan voor het uitvoeren van een pilot werd als pilotaanbod gezien. De tweede vermelding gebruikte een onbekend thema.

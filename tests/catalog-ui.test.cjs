@@ -3606,6 +3606,81 @@ test('teacher questions and short searches find existing materials in all five s
   }
 });
 
+test('complete practical questions surface the relevant source with and without explicit sectors', () => {
+  const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(rows);
+  for (const [sector, id, ...questions] of [
+    ['PO', 'ipon-not-rekenen-en-wiskunde-ai',
+      'Hoe leer ik kinderen rekenen als AI alles kan uitrekenen?',
+      'Hoe leer ik in het po kinderen rekenen als AI alles kan uitrekenen?',
+      'Waarom moeten leerlingen nog zelf leren rekenen?'],
+    ['VO', 'barend-last-toetsing-in-tijden-van-ai',
+      'Hoe beoordeel ik een verslag dat met AI is geschreven?',
+      'Hoe beoordeel je een reflectieverslag met AI?',
+      'Hoe beoordelen we een verslag dat geschreven is met AI?',
+      'Hoe beoordeel ik in het vo een verslag dat door AI werd geschreven?'],
+    ['MBO', 'ecio-ai-en-privacy-stagegegevens',
+      'Hoe laat ik mbo-studenten AI gebruiken tijdens hun stage?',
+      'Hoe kan ik AI gebruiken tijdens mijn stage?'],
+    ['WO', 'goettingen-ai-tools-research-disclosure-log',
+      'Hoe controleer ik AI-gebruik bij kwalitatief onderzoek?',
+      'Hoe controleren we AI-gebruik bij kwalitatief onderzoek?']
+  ]) {
+    for (const question of questions) {
+      for (const base of [{sector}, {}]) {
+        const criteria = api.criteriaForQuery(question, base);
+        api.setState(criteria);
+        const matches = api.sortRecords(api.recordsForCriteria(criteria));
+        assert.equal(matches[0]?.id, id, question);
+        if (base.sector) assert.ok(matches.every(item => item.sectors.includes(sector)));
+      }
+    }
+  }
+});
+
+test('procurement is an optional related search with the same filters, never a supplier verdict', () => {
+  const rows = [{...record('inkoop', undefined, 'AI beoordelen voor inkoop'), audiences:['Bestuurders']}];
+  const api = load(rows);
+  for (const q of ['Hoe beoordeel ik als schoolleider een AI-leverancier?', 'AI-leverancier beoordelen',
+    'Hoe beoordelen we AI-leveranciers?']) {
+    const state = api.criteriaForQuery(q, {sector:'HBO'});
+    api.setState(state);
+    if (q.includes('schoolleider')) assert.equal(state.audience, 'Bestuurders');
+    assert.equal(api.recordsForCriteria(state).length, 0);
+    const href = api.resultsMarkup().match(/class="alternative" href="([^"]+)">Verwant onderwerp/);
+    assert.ok(href, q);
+    const next = load(rows, href[1].replaceAll('&amp;', '&')).getState();
+    assert.equal(next.q, 'AI beoordelen vóór inkoop');
+    assert.equal(next.sector, 'HBO');
+    assert.equal(next.audience, state.audience || '');
+    assert.equal(next.afgeleid, state.afgeleid);
+    assert.equal(api.recordsForCriteria(next)[0].id, 'inkoop');
+  }
+  for (const extra of [{type:'Boek'}, {q:'AI-leverancier beoordelen zonder keurmerk'}]) {
+    api.setState({sector:'HBO', q:'AI-leverancier beoordelen', ...extra});
+    assert.doesNotMatch(api.resultsMarkup(), /Verwant onderwerp|<strong>zonder<\/strong>/);
+  }
+  const direct = load([...rows, record('supplier', undefined, 'AI-leverancier beoordelen')], '#zoeken?sector=HBO&q=AI-leverancier+beoordelen');
+  assert.doesNotMatch(direct.resultsMarkup(), /Verwant onderwerp/);
+  assert.match(direct.resultsMarkup(), /data-record-id="supplier"/);
+});
+
+test('question wording preserves constraints, classroom context and the distinction between time and maths', () => {
+  const api = load([]);
+  const guidance = {...record('lesson', undefined, 'Leerlingen leren rekenen met AI'), audiences:['Leerlingen']};
+  const query = 'Hoe leer ik kinderen rekenen met AI';
+  assert.ok(api.queryMatches(guidance, query));
+  for (const condition of ['zonder computer', 'groep 7', 'in 2027', 'met breuken', 'en procenten', 'niet met een chatbot']) {
+    assert.ok(!api.queryMatches(guidance, query + ' ' + condition), condition);
+  }
+  const other = {...guidance, title:'AI en privacy', description:'De makers rekenen op ongeveer 15 minuten.'};
+  for (const q of [query, 'rekenen met AI', 'AI en privacy in de klas', 'Hoe bespreek ik AI met kinderen?']) {
+    assert.ok(!api.queryMatches(other, q), q);
+  }
+  assert.ok(api.queryMatches(other, '15 minuten'));
+});
+
 test('lesson questions keep their task when the catalogue extracts a sector or theme', () => {
   const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
