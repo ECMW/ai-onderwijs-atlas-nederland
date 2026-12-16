@@ -42564,15 +42564,19 @@
       "fictieve casus",
       "patiëntgegevens",
       "stagebegeleiding",
-      "privacy"
+      "privacy",
+      "AI tijdens stage",
+      "AI gebruiken tijdens de stage",
+      "BPV",
+      "stagegegevens beschermen"
     ],
     "notes": "Stem de opdracht af op de afspraken van de eigen opleiding en stageorganisatie.",
-    "verificationNote": "De doelgroepafbakening, zeven controlevragen en het onderdeel over privacy bij lessen en opdrachten op de ECIO-pagina gelezen. De maker noemt cliënt-, patiënt- en stagegegevens, indirecte herkenbaarheid en een uitgewerkt instructievoorbeeld. De publicatiedatum komt uit de paginametadata.",
+    "verificationNote": "De checklist en de voorbeeldinstructie van ECIO behandelen vertrouwelijke gegevens bij stages. Zoektermen voor stage en beroepspraktijkvorming zijn toegevoegd.",
     "recordType": "guidance",
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-11-27",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -42586,6 +42590,11 @@
         "date": "2026-11-27",
         "type": "added",
         "summary": "Opgenomen na controle van de oorspronkelijke bron, doelgroep en praktische toepassing."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De checklist en de voorbeeldinstructie van ECIO behandelen vertrouwelijke gegevens bij stages. Zoektermen voor stage en beroepspraktijkvorming zijn toegevoegd."
       }
     ]
   },
@@ -52749,7 +52758,7 @@
     "startDate": null,
     "endDate": null,
     "publicationDate": "2026-12-11",
-    "lastVerified": "2026-12-15",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -52795,16 +52804,23 @@
       "publieke waarden",
       "Techwijzer",
       "stopbesluit",
-      "schoolontwikkeling"
+      "schoolontwikkeling",
+      "pilot opzetten",
+      "pilot evalueren"
     ],
     "notes": "Het stappenplan behandelt technologische innovatie breder dan AI, maar gebruikt AI-agents, AI-tutoren en robots als expliciete toepassingen. Openbare toegang is geen bewijs van een open hergebruiklicentie; kosten en commerciële status zijn niet afzonderlijk vermeld.",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De volledige officiële pagina, de gekoppelde Techwijzer en de route naar het al opgenomen Ethiekkompas zijn op 15 december 2026 gecontroleerd. De bron vermeldt PO, VO en MBO, een bijgewerkdatum van 11 december 2026 en concrete eisen voor een onderzoeksplan. Er is geen onafhankelijk effectonderzoek vastgesteld.",
+    "verificationNote": "Het stappenplan en de Techwijzer zijn opnieuw geopend. Stap 4 beschrijft hoe een school zelf een pilot opzet en evalueert. Het stappenplan is openbaar beschikbaar.",
     "changeHistory": [
       {
         "date": "2026-12-15",
         "type": "added",
         "summary": "Stappenplan, sectorlabels, AI-toepassingen, Techwijzer en pilotcriteria gecontroleerd bij Kennisnet; kosten en hergebruiklicentie blijven onbekend."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Het stappenplan en de Techwijzer zijn opnieuw geopend. Stap 4 beschrijft hoe een school zelf een pilot opzet en evalueert. Het stappenplan is openbaar beschikbaar."
       }
     ],
     "offerCategory": "materials"
@@ -53944,7 +53960,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-15",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -53978,7 +53994,10 @@
       "profielwerkstuk",
       "conceptversies",
       "denkproces",
-      "procesbeoordeling"
+      "procesbeoordeling",
+      "verslag beoordelen",
+      "reflectieverslag beoordelen",
+      "verslag geschreven met AI"
     ],
     "description": "Hoe pas je een toets aan als studenten AI gebruiken voor een essay of scriptie? Barend Last beschrijft hoe je tussentijds conceptversies bespreekt en studenten mondeling hun keuzes laat toelichten. Een andere optie is om juist te beoordelen hoe ze een eerste AI-versie verbeteren.",
     "purpose": "Bepalen welk deel van het denkwerk je tijdens het schrijven wilt zien en welke vragen je daarover kunt stellen.",
@@ -53992,12 +54011,17 @@
       }
     ],
     "publicationDate": "2025-06-19",
-    "verificationNote": "Het openbare artikel bij Boom van 19 juni 2025 is afzonderlijk gecontroleerd op voorbeelden van procesbeoordeling, conceptversies en mondelinge toelichting. Sectorindeling op basis van de voorbeelden. Aanleiding was KlasCement 220687 over een ander artikel van dezelfde auteur.",
+    "verificationNote": "Het artikel bij Boom beschrijft hoe een docent bij een reflectieverslag het denkproces beoordeelt via logboeken, conceptversies en mondelinge toelichting. Zoekwoorden voor verslagen zijn toegevoegd.",
     "changeHistory": [
       {
         "date": "2026-12-15",
         "type": "added",
         "summary": "Het openbare artikel bij Boom van 19 juni 2025 is afzonderlijk gecontroleerd op voorbeelden van procesbeoordeling, conceptversies en mondelinge toelichting. Sectorindeling op basis van de voorbeelden. Aanleiding was KlasCement 220687 over een ander artikel van dezelfde auteur."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "Het artikel bij Boom beschrijft hoe een docent bij een reflectieverslag het denkproces beoordeelt via logboeken, conceptversies en mondelinge toelichting. Zoekwoorden voor verslagen zijn toegevoegd."
       }
     ]
   },
@@ -54877,7 +54901,7 @@
     "themes": [
       "Onderzoek",
       "AI-geletterdheid",
-      "Privacy en databescherming",
+      "Privacy en AVG",
       "Publieke waarden en ethiek"
     ],
     "status": "available",
@@ -54915,7 +54939,9 @@
       "openbaarmaking",
       "peer review",
       "research integrity",
-      "LOCAD"
+      "LOCAD",
+      "dataminimalisatie",
+      "databescherming"
     ],
     "description": "Mag deze onderzoekstaak naar AI? Auteurs, reviewers en redacteuren lopen vóór gebruik beperkingen, verantwoordelijkheid en vertrouwelijkheid na, controleren tijdens het werk de uitkomsten en leggen vóór publicatie tool, modelversie, taak en menselijk toezicht vast.",
     "purpose": "Per onderzoekstaak bepalen of en onder welke controle AI verantwoord kan worden gebruikt en beschreven.",
@@ -54935,12 +54961,17 @@
         "sourceType": "official"
       }
     ],
-    "verificationNote": "Beide pagina’s van versie 1.0 zijn volledig gecontroleerd op de vijf stappen, uitvoerbare controlevragen, doelgroep en bronverwijzingen. De officiële toelichting van EDP Sciences bevestigt de publicatiedatum, vrije beschikbaarheid en CC BY 4.0-licentie. De Atlas heeft de checklist niet als juridische of institutionele norm beoordeeld.",
+    "verificationNote": "De checklist vraagt op pagina 2 welke invoer nodig is en hoe persoonsgegevens en vertrouwelijk materiaal beschermd worden. Hiervoor is het bestaande Atlas-thema Privacy en AVG gebruikt. De kaart doet geen uitspraak over naleving.",
     "changeHistory": [
       {
         "date": "2026-12-16",
         "type": "added",
         "summary": "Beide pagina’s van versie 1.0 zijn volledig gecontroleerd op de vijf stappen, uitvoerbare controlevragen, doelgroep en bronverwijzingen. De officiële toelichting van EDP Sciences bevestigt de publicatiedatum, vrije beschikbaarheid en CC BY 4.0-licentie."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "updated",
+        "summary": "De checklist vraagt op pagina 2 welke invoer nodig is en hoe persoonsgegevens en vertrouwelijk materiaal beschermd worden. Hiervoor is het bestaande Atlas-thema Privacy en AVG gebruikt. De kaart doet geen uitspraak over naleving."
       }
     ]
   },
@@ -55172,6 +55203,93 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "Artikel voor leraren in po en vo gekoppeld aan de oorspronkelijke aflevering. Leestijd en luisterduur zijn afzonderlijk gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "labxchange-taalmodellen-tekst-voorspellen",
+    "title": "Interactive Lesson: How Do AI Language Models Predict Text?",
+    "providerName": "LabXchange (Harvard University)",
+    "subtype": "Interactieve les over taalmodellen",
+    "description": "Hoe voorspelt een chatbot het volgende woord? Leerlingen splitsen zinnen in tokens en laten een model tekst maken op basis van losse woorden, woordparen en drietallen. Ze onderzoeken welke invloed de trainingsdata en de omliggende woorden hebben op de voorspelling.",
+    "purpose": "Uitleggen hoe een taalmodel patronen gebruikt om tekst aan te vullen en hoe eenzijdige trainingsdata de uitkomst kunnen beïnvloeden.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [
+      "Informatica",
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "tekst voorspellen",
+      "taalmodel",
+      "taalmodellen",
+      "woordvoorspelling",
+      "volgende woord voorspellen",
+      "hoe werkt een chatbot",
+      "tokens",
+      "tokenisatie",
+      "kansrekening",
+      "trainingsdata",
+      "bias",
+      "LLM",
+      "AI",
+      "n-grammen",
+      "context",
+      "self-attention"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Start de les bij LabXchange via ‘Launch interactive’",
+        "url": "https://www.labxchange.org/library/items/lb:LabXchange:0439652a:lx_simulation:1",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de informatie voor docenten",
+        "url": "https://about.labxchange.org/teacher-resources",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de leeftijdsgrens en gebruiksvoorwaarden van LabXchange",
+        "url": "https://about.labxchange.org/tos",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Gratis Engelstalige les. De interactieve oefening start zonder account. LabXchange hanteert een minimumleeftijd van 13 jaar en noemt voor de les geen vereiste voorkennis.",
+    "notes": "De Atlas koppelt de les aan het voortgezet onderwijs op basis van de doelgroep van LabXchange en de leeftijdsgrens voor het platform. De maker geeft geen vaste lestijd op.",
+    "verificationNote": "De lespagina, de beschrijving van de vier onderdelen, de start van de interactieve les en de informatie voor docenten zijn gecontroleerd. De sector is een Nederlandse duiding. Er is geen leerresultaat gemeten.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": "2026-09-29",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De originele les van LabXchange over tekstvoorspelling is toegevoegd na controle van de lespagina en een proef met de interactieve oefening zonder account."
       }
     ]
   }
