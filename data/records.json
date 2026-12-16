@@ -55292,5 +55292,253 @@
         "summary": "De originele les van LabXchange over tekstvoorspelling is toegevoegd na controle van de lespagina en een proef met de interactieve oefening zonder account."
       }
     ]
+  },
+  {
+    "id": "grtd-rcc-research-ethics-ai-templates",
+    "title": "RCC Research Ethics Framework – AI documentation and validation templates",
+    "providerName": "GRTD Research Commissioning Centre",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Onderzoeksethiekkader met AI-sjablonen",
+    "offerCategory": "materials",
+    "organizationIds": [],
+    "description": "Hoe maakt een onderzoeksteam AI-gebruik controleerbaar? De bijlagen bieden een risicoscreening, een documentatiesjabloon voor tool, taak, gegevens en bias, minimale rapportage voor menselijke validatie en een voorbeeldtekst voor openbaarmaking. Het bredere kader behandelt ethiek gedurende de hele onderzoekscyclus.",
+    "purpose": "AI-gebruik in onderzoek vooraf screenen en de menselijke controle, fouten en resterende beperkingen herleidbaar rapporteren.",
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Onderzoekscommissies",
+      "Subsidieaanvragers"
+    ],
+    "sectors": [
+      "HBO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek",
+      "Privacy en AVG"
+    ],
+    "status": "available",
+    "availabilityText": "Versie 1 van oktober 2026 is als Engelstalige pdf van 49 pagina’s publiek beschikbaar. De AI-documentatie- en validatiesjablonen staan in Annex C.",
+    "publicationDate": "2026-10-01",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het volledige kader en de vier bijlagen zijn gelezen, met gerichte controle van de AI-verplichtingen in sectie 9 en de documentatie- en validatiesjablonen in Annex C. Versie, doelgroep en ontwikkelstatus zijn uit de publicatie overgenomen.",
+    "sourceUrls": [
+      {
+        "label": "Open het RCC Research Ethics Framework (pdf)",
+        "url": "https://www.grtd.fcdo.gov.uk/wp-content/uploads/2026/11/GRTD-RCC-Research-Ethics-Framework.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "notes": "Het kader is gemaakt voor door het RCC gefinancierd onderzoek, met bijzondere aandacht voor onderzoek in lage- en middeninkomenslanden en kwetsbare contexten. De sjablonen kunnen onderzoeksteams helpen, maar vervangen geen Nederlandse wetgeving, lokale ethische toetsing of instellingsbeleid. Het RCC noemt dit een eerste versie die in de daaropvolgende twaalf maanden verder wordt ontwikkeld.",
+    "geographicScope": "Internationaal",
+    "language": [
+      "en"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "keywords": [
+      "onderzoeksethiek",
+      "AI documenteren",
+      "menselijke validatie",
+      "onderzoeksmethode",
+      "AI disclosure",
+      "dubbel coderen",
+      "steekproef",
+      "fouten rapporteren",
+      "gevoelige gegevens",
+      "named accountable researcher"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "edp-sciences-locad-checklist"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Het volledige kader, de AI-risicoscreening en de sjablonen voor documentatie, validatie en openbaarmaking zijn bij de maker gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "nolai-not2027-ai-onderwijsprogramma",
+    "title": "NOLAI op de NOT2027 – zes sessies over AI in onderwijs",
+    "providerName": "Nationaal Onderwijslab AI (NOLAI) · Radboud Universiteit",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Presentaties en panelgesprekken op de NOT",
+    "organizationIds": [],
+    "description": "Zes opeenvolgende sessies behandelen duurzame educatieve AI, AI en leesonderwijs, de stem van leerlingen, verschillen tussen educatieve en algemene AI, professionalisering en bescherming van onderwijswaarden. Bezoekers kunnen de afzonderlijke programmadelen op de NOT volgen.",
+    "purpose": "Onderwijsprofessionals laten kiezen welke onderzoeks- en praktijkinzichten zij voor AI-geletterdheid en onderwijswaarden willen verdiepen.",
+    "audiences": [
+      "Leraren",
+      "Schoolleiders",
+      "Bestuurders",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-21",
+    "endDate": "2027-01-21",
+    "availabilityText": "Gratis op 21 januari 2027 van 10.30 tot 16.15 uur in Jaarbeurs Utrecht. Een gratis toegangsbewijs voor de NOT is verplicht en publiek aan te vragen.",
+    "eligibility": "De NOT verwelkomt onderwijsprofessionals, pedagogisch professionals, bestuurders en innovators en richt zich op kinderopvang, primair en voortgezet onderwijs. De NOLAI-sessies zijn onderdeel van het beursprogramma.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 21 januari 2027 · 10.30–16.15 uur · Jaarbeurs Utrecht · Gratis NOT-ticket vereist",
+      "sessions": [
+        {
+          "date": "2027-01-21",
+          "label": "Jaarbeurs Utrecht · zes NOLAI-sessies van 10.30–16.15 uur · Gratis NOT-ticket vereist"
+        }
+      ],
+      "publicRegistration": {
+        "checkedOn": "2026-12-16",
+        "dates": [
+          "2027-01-21"
+        ],
+        "validBefore": "2027-01-21"
+      }
+    },
+    "publicationDate": null,
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële Radboud-agenda bevestigt alle zes onderwerpen, tijden, plaats, organisator en gratis toegang. De NOT-site bevestigt de doelgroep en een openbare route naar gratis tickets. Er is niets ingevuld of verstuurd.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het NOLAI-programma bij Radboud Universiteit",
+        "url": "https://www.ru.nl/over-ons/agenda/ontmoet-nolai-op-de-not2027",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vraag een gratis toegangsbewijs aan bij de NOT",
+        "url": "https://www.not-online.nl/",
+        "sourceType": "official"
+      }
+    ],
+    "notes": "De pagina beschrijft presentaties en panelgesprekken, geen afzonderlijke workshopmaterialen of bewezen onderwijseffect. De Atlas beperkt de sectoren tot po en vo op basis van de expliciete doelgroep van de NOT.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "keywords": [
+      "NOT2027",
+      "NOLAI",
+      "AI en leesonderwijs",
+      "onderwijswaarden",
+      "leerlingstem",
+      "AI-professionalisering",
+      "educatieve AI",
+      "Jaarbeurs Utrecht"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Programma, tijden, locatie, doelgroep, gratis toegang en openbare ticketroute zijn bij NOLAI/Radboud en de NOT gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "kvlo-ai-kans-bedreiging-bewegingsonderwijs",
+    "title": "AI, kans of bedreiging? – bewegingsonderwijs",
+    "providerName": "Koninklijke Vereniging voor Lichamelijke Opvoeding (KVLO)",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Vakpodcast en themanummer voor docenten LO",
+    "offerCategory": "knowledge",
+    "organizationIds": [],
+    "description": "Wat verandert AI in de gymles? De podcast bespreekt lesvoorbereiding, bewegingsanalyse, leerlinggebruik, privacy, veiligheid en de professionaliteit van de docent. Het bijbehorende themanummer van LO Magazine voegt praktijkervaringen uit po, vo en de ALO, juridische aandachtspunten en AI-bestendige opdrachten toe.",
+    "purpose": "Vakdocenten laten bepalen welke AI-toepassingen in bewegingsonderwijs bruikbaar zijn en welke menselijke, privacy- en veiligheidsgrenzen zij moeten bewaken.",
+    "audiences": [
+      "Vakdocenten",
+      "Lerarenopleiders",
+      "Schoolleiders"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "HBO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Privacy en AVG"
+    ],
+    "status": "available",
+    "availabilityText": "De Nederlandstalige podcastaflevering duurt 41 minuten en is openbaar te beluisteren. KVLO ontsluit het themanummer LO Magazine 8 van 2026 via het openbare magazinearchief.",
+    "publicationDate": "2026-12-14",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële KVLO-podcastbeschrijving en samenvatting van LO Magazine 8 zijn gelezen; Apple Podcasts bevestigt uitgiftedatum en speelduur. De aflevering is in deze ronde niet integraal beluisterd en de afzonderlijke magazineartikelen zijn niet allemaal volledig gelezen.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk aflevering 18 en de toelichting bij KVLO",
+        "url": "https://www.kvlo.nl/nieuws/artikel/detail.aspx?item=923&title=videopodcast-artifici%C3%ABle-intelligentie-kans-of-bedreiging",
+        "sourceType": "official"
+      },
+      {
+        "label": "Luister naar de aflevering van 41 minuten",
+        "url": "https://podcasts.apple.com/nl/podcast/artifici%C3%ABle-intelligentie-kans-of-bedreiging/id1790827140?i=1000806953356",
+        "sourceType": "authoritative"
+      },
+      {
+        "label": "Open LO Magazine 8 van 2026 via het KVLO-archief",
+        "url": "https://www.kvlo.nl/wat-we-doen/lo-magazine/magazine.aspx",
+        "sourceType": "official"
+      }
+    ],
+    "notes": "De podcast en het themanummer bieden vakinhoudelijke reflectie en praktijkervaringen; de Atlas heeft geen effectmeting of volledige juridische controle vastgesteld. De 41 minuten zijn luisterduur en geen lestijd of voorbereidingstijd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "keywords": [
+      "bewegingsonderwijs",
+      "gymles",
+      "lichamelijke opvoeding",
+      "ALO",
+      "AI bewegingsanalyse",
+      "leerlinggegevens",
+      "veiligheid",
+      "AI-bestendige opdracht",
+      "podcast",
+      "LO Magazine"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De officiële KVLO-beschrijvingen van podcast en themanummer en de bevestigde speelduur zijn als één vakinhoudelijke kaart opgenomen."
+      }
+    ]
   }
 ]
