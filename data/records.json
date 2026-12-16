@@ -56321,7 +56321,7 @@
       "chatbot",
       "zelftoets"
     ],
-    "description": "Een collega voert de leeftijd, afdeling, opnamedag en diagnose van een patiënt in een openbare chatbot in. Kan iemand de patiënt herkennen zonder diens naam? In de eerste quizvraag beoordelen studenten verpleegkunde deze casus. De les laat ook zien hoe je een AI-antwoord controleert en je gebruik van AI vastlegt.",
+    "description": "Een collega deelt de leeftijd, afdeling, opnamedag en diagnose van een patiënt met een openbare chatbot. Kan iemand de patiënt herkennen zonder diens naam? In de eerste quizvraag beoordelen studenten verpleegkunde deze casus. De les laat ook zien hoe je een AI-antwoord controleert en je gebruik van AI vastlegt.",
     "purpose": "Uitleggen welke combinatie van gegevens een patiënt herkenbaar kan maken en wat je daarom buiten een openbare AI-chat houdt.",
     "availabilityText": "Gratis Engelstalige les zonder account. Ga voor de privacycasus naar de eerste vraag onder ‘Quiz: check yourself’. Het cursusoverzicht vermeldt 25 minuten voor de hele les, inclusief de vijf quizvragen.",
     "sourceMinutes": 25,
@@ -56351,75 +56351,6 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "De les en de zelftoets over herkenbare patiëntgegevens gecontroleerd. De andere lessen van deze aanbieder in de Atlas gaan over gelijke toegang tot zorg en het verpleegkundig oordeel bij een risicoscore."
-      }
-    ]
-  },
-  {
-    "id": "wac-cultural-inquiry-report-interview",
-    "title": "Cultural Inquiry Report – een onderzoeksinterview oefenen met AI",
-    "recordType": "guidance",
-    "legacyType": "Handreiking",
-    "offerCategory": "materials",
-    "subtype": "Werkvorm voor kwalitatief onderzoek met een fictieve gesprekspartner",
-    "providerName": "Shakil Rabbi (Virginia Tech) – The WAC Clearinghouse",
-    "organizationIds": [],
-    "status": "available",
-    "sectors": [
-      "WO"
-    ],
-    "audiences": [
-      "Docenten",
-      "Studenten"
-    ],
-    "subjects": [
-      "Communicatie",
-      "Informatievaardigheden"
-    ],
-    "themes": [
-      "Onderzoek",
-      "AI-geletterdheid"
-    ],
-    "keywords": [
-      "kwalitatief onderzoek",
-      "onderzoeksmethoden",
-      "werkvorm",
-      "bachelor",
-      "bachelorstudenten",
-      "eerstejaars",
-      "interviewvragen",
-      "interviewen",
-      "oefeninterview",
-      "interculturele communicatie"
-    ],
-    "description": "Hoe stel je een open vraag over iemands culturele achtergrond? Eerstejaars bachelorstudenten bereiden minstens vijf vragen voor. In week 2 oefenen ze met een AI die een fictieve gesprekspartner speelt. Na het echte interview onderzoeken ze welke betekenis een pauze of een culturele verwijzing kan hebben en wat AI daarbij mist.",
-    "purpose": "Oefenen met open vragen en beoordelen welke context bij het analyseren van een interview met generatieve AI verloren kan gaan.",
-    "availabilityText": "De Engelstalige opdracht is gratis te lezen. Onder ‘For Practicing Interviews’ staat de prompt voor het oefengesprek. Daarvoor heb je een AI-chat nodig en kun je met fictieve gegevens werken. De volledige opdracht duurt ongeveer vier weken en vraagt ook om een echt interview, een transcript, een verslag en een reflectie.",
-    "geographicScope": "Verenigde Staten",
-    "language": [
-      "en"
-    ],
-    "accessType": "public",
-    "costType": "free",
-    "commercialStatus": "unknown",
-    "sourceUrls": [
-      {
-        "label": "Open het weekschema en de prompt voor het oefeninterview",
-        "url": "https://wacclearinghouse.org/repository/collections/continuing-experiments/august-2025/rhetorical-engagements/cultural-inquiry-report/",
-        "sourceType": "official"
-      }
-    ],
-    "lastVerified": "2026-12-16",
-    "verificationStatus": "verified",
-    "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Shakil Rabbi beschrijft gebruik in twee universitaire cursussen voor undergraduates en noemt het eerste studiejaar. De Atlas duidt dit als wo-bachelor. De prompt en de instructies voor week 2 staan op de openbare opdrachtpagina. Alleen voor het echte interview geeft de maker circa 30 minuten op. De oefentijd en voorbereidingstijd zijn onbekend.",
-    "parentIds": [],
-    "childIds": [],
-    "relatedIds": [],
-    "changeHistory": [
-      {
-        "date": "2026-12-16",
-        "type": "added",
-        "summary": "Doelgroep, leerdoelen, tijdschema en beide prompts gecontroleerd. Deze werkvorm richt zich op interviewvragen oefenen en de beperkingen van AI bij interpretatie. De eerdere werkvorm van NCRM gaat over het vergelijken van coderingen."
       }
     ]
   }
