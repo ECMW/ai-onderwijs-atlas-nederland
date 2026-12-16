@@ -2,8 +2,8 @@
 
 De Atlas meet dagelijks bezoeken via het door Eva opgegeven
 account `https://ecmw.goatcounter.com/`. Eva heeft publicatie en controle van de
-eerste meting op 9 september 2026 expliciet goedgekeurd. Het ingelogde dashboard
-is gecontroleerd: privé, alleen Sessions verzamelen. Eva heeft daarna expliciet
+eerste meting op 9 september 2026 expliciet goedgekeurd. Bij de start was het
+dashboard privé en stond alleen Sessions aan. Eva heeft daarna expliciet
 gevraagd het bezoekentotaal ook op de Atlas te tonen als sociaal bewijs; daarvoor
 is destijds de openbare teller aangezet terwijl het dashboard privé bleef.
 Op 6 november 2026 heeft Eva gevraagd het bezoekentotaal weer van de site te
@@ -35,10 +35,9 @@ privédashboard toont de gebeurtenissen rond zoeken en gebruik apart.
 
 De meting van herkomst, laadtijd en gebruik begon op 22 november 2026 als
 proef van vier weken, oorspronkelijk gepland tot en met 19 december 2026.
-In deze versie loopt de meting door zonder vaste einddatum. De nieuwe
-zoekcategorieën leveren pas vanaf publicatie van deze versie gegevens op.
+Sinds 16 december 2026 loopt de meting door zonder vaste einddatum. De nieuwe
+zoekcategorieën leveren pas vanaf de publicatie op die datum gegevens op.
 Eerdere zoekvragen zijn hieruit niet terug te halen.
-Het laatst gecontroleerde gegevensprofiel verzamelt uitsluitend Sessions.
 
 | Vraag | Vaste gebeurtenisnamen in GoatCounter | Wat ze meten |
 | --- | --- | --- |
@@ -135,9 +134,12 @@ omschrijving te passen; de voorwaarden van de aanbieder blijven van toepassing.
 2. De accountinstellingen zijn op 9 september 2026 gecontroleerd en opgeslagen:
    tijdzone Nederland, dashboard alleen voor ingelogde gebruikers. **Allow adding
    visitor counts on your website** is op 22 november 2026 uitgezet.
-   Onder **Data collection** staat alleen **Sessions** aan.
-   **Individual pageviews**, **Referrer**, **User-Agent**, **Size**, **Country**,
-   **Region** en **Language** staan uit. Sessions gebruikt nog steeds tijdelijk
+   Op 16 december 2026 is het privédashboard opnieuw gecontroleerd.
+   Onder **Data collection** stonden **Sessions**, **Referrer**, **User-Agent**
+   en **Size** aan. **Individual pageviews**, **Country**, **Region** en
+   **Language** stonden uit. De Atlas stuurt geen verwijzend adres of
+   schermformaat mee. GoatCounter leidt uit de browserkenmerken totalen per
+   browser en besturingssysteem af. Sessions gebruikt tijdelijk
    IP-adres en browserkenmerken voor ontdubbeling. **Your site** staat op
    `https://ecmw.github.io`, omdat GoatCounter het gemeten Atlas-pad zelf toevoegt.
    Bevestiging van het accountadres gebeurt via de e-mail van GoatCounter.
