@@ -56440,5 +56440,82 @@
       "Informatica"
     ],
     "sourceMinutes": 15
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-slim-bekeken-doorlopende-leerlijn"
+    ],
+    "id": "ai-slim-bekeken-slim-vragen-kritisch-checken",
+    "title": "Slim vragen, kritisch checken – broncheck voor havo en vwo 1",
+    "providerName": "AI, slim bekeken",
+    "subtype": "Les met een oefening in tweetallen",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "sourceMinutes": 50,
+    "keywords": [
+      "onderbouw",
+      "havo",
+      "vwo",
+      "brugklas",
+      "leerjaar 1",
+      "broncheck",
+      "broncontrole",
+      "informatievaardigheden",
+      "bronnen controleren",
+      "factchecken",
+      "chatbot",
+      "hallucinaties",
+      "vervolgprompt"
+    ],
+    "description": "Bestaat het artikel dat de chatbot noemt? Eerst zoekt de klas een titel op uit een verzonnen bronnenlijst over schermtijd en slaap. Daarna kiezen tweetallen twee beweringen uit een chatbotantwoord. Ze controleren die in hun schoolboek of op een betrouwbare website en noteren wat er niet klopte.",
+    "purpose": "Leren nagaan of een bron bestaat, of de bron de bewering ondersteunt en of een onafhankelijke bron die bevestigt.",
+    "availabilityText": "Voor de onderbouw van havo en vwo, leerjaar 1. De hele les duurt 50 minuten. De oefening op dia 9 duurt 12 minuten. Op dia 10 staan de stappen voor de broncheck. De dia’s en docentnotities zijn openbaar. Laat elk tweetal met een schoolaccount de chatbot van school gebruiken of gebruik de voorbeeldantwoorden uit de les.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de oefening op dia 9 en de broncheck op dia 10",
+        "url": "https://www.lessonup.com/nl/lesson/AzGm8Q2xeG8PwME9H",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De openbare lespagina en docentnotities bevestigen leerjaar 1 van havo en vwo, 50 minuten voor de les en 12 minuten voor de oefening op dia 9. Dia 6 bevat de verzonnen bronnenlijst, dia 10 de controlepunten. De Atlas rekent deze oefening tot informatievaardigheden. De maker noemt digitale geletterdheid en burgerschap. De afzonderlijke pdf-handleiding en de interactieve lesstart zijn niet getest.",
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "De les voor de brugklas van havo en vwo afzonderlijk opgenomen na controle van de broncheck en de tijden voor de oefening en de hele les."
+      }
+    ],
+    "publicationDate": null
   }
 ]
