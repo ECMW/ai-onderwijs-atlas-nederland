@@ -119,6 +119,7 @@ test('an older cached page without the footer disclosure still shows its privacy
   const app = run({footerDisclosure:false, now:pilot});
   assert.equal(app.notices.length, 1);
   assert.match(app.notices[0].textContent, /GoatCounter/);
+  assert.match(app.notices[0].textContent, /totalen per browser en besturingssysteem/);
   assert.doesNotMatch(app.notices[0].textContent, /19 december/);
 });
 

@@ -244,7 +244,8 @@
       (!materialPage && !assessmentGuide ? 'We tellen de globale herkomst, laadtijd, het gebruik van de lesgids en keuzes van kaarten en bronnen. Bij lesmateriaal kan de openbare materiaalcode en titel meetellen. ' +
         'Bij een bevestigde zoekvraag herkent uw browser vaste begrippen, zoals toetsing. We tellen per thema of er resultaten waren. We tellen genoemde en gekozen doelgroepen en onderwijssectoren apart. ' +
         (directory ? '' : 'Ook het soort aanbod, de scholingsvorm, terugklikken en gestarte bibliografiedownloads tellen mee. ') : '') +
-      'Uw zoektekst, opgeslagen profiel, volledige filterkeuze, bronadressen en verwijzende websites worden niet meegestuurd. GoatCounter verwerkt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen.';
+      'De meting verstuurt geen zoektekst, opgeslagen profiel, volledige filterkeuze, bronadressen of verwijzende websites. ' +
+      'GoatCounter gebruikt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen. We zien ook totalen per browser en besturingssysteem.';
     const link = document.createElement('a');
     link.href = 'https://www.goatcounter.com/help/privacy';
     link.textContent = ' Privacy bij GoatCounter';

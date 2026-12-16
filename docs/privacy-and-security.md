@@ -57,12 +57,12 @@ URL-querystrings, fragmenten en verwijzende websites worden niet meegestuurd.
 De meetverzoeken gebruiken geen cookies, inloggegevens, browseropslag of
 extern JavaScript.
 
-De aanbieder ontvangt daarbij technisch wel het IP-adres en browserkenmerken
-(User-Agent).
-GoatCounter gebruikt die tijdelijk om herhaalde bezoeken te herkennen. Dit is
-dus geen garantie dat er nergens persoonsgegevens worden verwerkt. Gebruik de
-minimale accountinstellingen en controleer het actuele
-[privacybeleid van GoatCounter](https://www.goatcounter.com/help/privacy).
+GoatCounter ontvangt bij een meetverzoek het IP-adres en browserkenmerken
+(User-Agent). De dienst gebruikt die tijdelijk om herhaalde bezoeken te
+herkennen en houdt totalen per browser en besturingssysteem bij.
+Bij de controle op 16 december 2026 stond de opslag van individuele
+paginaweergaven uit. Dit geeft geen garantie dat er nergens persoonsgegevens
+worden verwerkt. Zie het [privacybeleid van GoatCounter](https://www.goatcounter.com/help/privacy).
 De website toont na activering een korte toelichting in de footer.
 
 Do Not Track, Global Privacy Control, automatische browsercontroles, lokale
