@@ -47,6 +47,12 @@
   const synonyms = indexTerms(SYNONYMS);
   const lessonSynonyms = indexTerms([...SYNONYMS, ...LESSON_TERMS]);
   function queryGroups(normalized, terms = synonyms, question = false) {
+    // "Nakijken met AI" and "AI gebruiken bij nakijken" can describe the same
+    // task. Keep AI, the action and all other conditions, including "zonder".
+    if (/\b(?:nakijken|beoordelen)\b/.test(normalized) &&
+        !/\b(?:boek|boeken|training(?:en)?|cursus|workshops?)\b/.test(normalized)) {
+      normalized = normalized.replace(/\bmet ai\b/g, 'ai');
+    }
     const tokens = normalized.split(' ').filter(Boolean), groups = [];
     for (let i = 0; i < tokens.length;) {
       const synonym = terms.find(item => item.tokens.every((token, offset) => tokens[i + offset] === token));

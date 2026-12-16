@@ -1,5 +1,13 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 16 december 2026 · Toetsen nakijken met AI
+
+**In de browser vastgesteld.** Een mbo-docent vindt het stappenplan van SURF met ‘toetsen nakijken mbo’. Zowel ‘toetsen nakijken met AI mbo’ als ‘gratis handreiking toetsen nakijken met AI mbo voor docenten’ gaf nul treffers. Het losse woord ‘met’ moest ergens in de bronbeschrijving staan. Een andere woordvolgorde bij de maker maakte zo een passende bron onvindbaar.
+
+**Keuze en controle.** Bij nakijken en beoordelen blijft AI een zoekvoorwaarde. Het voorzetsel in ‘met AI’ hoeft niet letterlijk terug te komen. Eén kleine aanpassing in de gedeelde zoekfunctie volstaat. Beide vragen geven nu op 360 en 1280 pixels de SURF-handreiking. Ook de stap vanuit de lesgids, de bronlink, toetsenbord, deellink en smalle weergave zijn getest. De handreiking valt af bij studenten, Engels, betaald, vo of een vraag over nakijken zonder AI. Een klasgesprek over nakijken blijft zelf lesmateriaal.
+
+**Aanname en vervolg.** Nog onbekend is of een docent die alleen ‘nakijken’ schrijft een teamafspraak of een les zoekt. Vraag bij een volgende proef naar het gewenste gebruik. Voor wo staat de [interviewopdracht uit #403](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/403) nu apart van de eerdere observatieopdracht. Controleer voor de brugklas of er een werkblad bestaat waarmee leerlingen bronnen bij nepnieuws controleren. Een algemeen werkblad over AI-antwoorden bewijst dat niet.
+
 ## 16 december 2026 · De taal van de bron of het vak Engels
 
 **In de browser vastgesteld.** Een mbo-docent zoekt op ‘AI gebruiken bij nakijken van toetsen in het mbo’. Met ‘gratis in het Nederlands’ erbij verdween de Nederlandse SURF-handreiking. Met ‘in het Engels’ bleef ze staan doordat het voorbeeld over een examen Engels gaat. Ook bij wo viel de Engelstalige opdracht over kwalitatief onderzoek weg als de vraag met ‘Gratis Engelstalige werkvorm’ begon.
