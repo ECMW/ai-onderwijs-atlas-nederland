@@ -1,5 +1,112 @@
 [
   {
+    "id": "vu-ctl-shorts-genai-januari-2027",
+    "title": "VU CTL Shorts – GenAI-workshops januari 2027",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Los te volgen workshops",
+    "organizationIds": [
+      "vrije-universiteit-amsterdam"
+    ],
+    "providerName": "Vrije Universiteit Amsterdam · Centre for Teaching & Learning",
+    "description": "VU-docenten kiezen uit drie korte workshops: geavanceerde prompts en eenvoudige agentic workflows, het afwegen van de milieu-impact van GenAI, of het analyseren van perspectieven en aannames over de maatschappelijke rol van GenAI.",
+    "purpose": "Een concrete technische, ecologische of maatschappelijke afweging over GenAI uitwerken voor de eigen onderwijspraktijk.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Publieke waarden en ethiek",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": null,
+    "endDate": null,
+    "availabilityText": "Drie los te volgen workshops op 7, 14 en 21 januari 2027, telkens van 11.00 tot 12.30 uur op de VU-campus. Externe deelnemers zijn niet toegelaten; de exacte ruimte wordt bij de inschrijving bekend.",
+    "eligibility": "Voor docenten van de Vrije Universiteit Amsterdam. De organisator vermeldt geen tarief en laat geen externe deelnemers toe.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Per workshop inschrijven · VU-campus · 11.00–12.30 uur · Alleen VU-docenten · Kosten onbekend",
+      "startDates": [
+        "2027-01-07",
+        "2027-01-14",
+        "2027-01-21"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-07",
+          "label": "Prompten voor gevorderden · 11.00–12.30 uur · VU-campus · Alleen VU-docenten"
+        },
+        {
+          "date": "2027-01-14",
+          "label": "Milieu-impact van GenAI · 11.00–12.30 uur · VU-campus · Alleen VU-docenten"
+        },
+        {
+          "date": "2027-01-21",
+          "label": "Maatschappelijke impact van GenAI · 11.00–12.30 uur · VU-campus · Alleen VU-docenten"
+        }
+      ]
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk Prompten voor gevorderden en open het inschrijfformulier bij de VU",
+        "url": "https://vu.nl/nl/agenda/2027/prompten-voor-gevorderden",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk Milieu-impact van GenAI bij de VU",
+        "url": "https://vu.nl/nl/agenda/2027/milieu-impact-van-genai",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk Maatschappelijke impact van GenAI bij de VU",
+        "url": "https://vu.nl/nl/agenda/2027/maatschappelijke-impact-van-genai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-16",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De drie officiële VU-agendapagina's bevestigen inhoud, datum, tijd, campusuitvoering, taal, beperking tot eigen docenten en een gezamenlijke inschrijfroute. Het formulier op Formdesk was openbaar bereikbaar, maar vereiste JavaScript en is daarom niet inhoudelijk uitgelezen; niets is ingevuld of verstuurd. Tarief, precieze ruimte en resterende plaatsen zijn niet gepubliceerd.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "vu-workshops-generatieve-ai-onderwijsteams",
+      "npuls-ai-duurzaamheid-verkenning-2026"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "VU CTL Shorts",
+      "prompten",
+      "agentic AI",
+      "milieu-impact",
+      "maatschappelijke impact",
+      "duurzaamheid",
+      "publieke waarden",
+      "docenten"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-16",
+        "type": "added",
+        "summary": "Drie losse VU-workshops voor januari 2027 gecontroleerd op programma, doelgroep, datum, tijd, campusuitvoering en bereikbare inschrijfroute. Het JavaScript-formulier is niet inhoudelijk uitgelezen; tarief, precieze ruimte en resterende plaatsen zijn niet gepubliceerd."
+      }
+    ]
+  },
+  {
     "id": "ministerie-van-onderwijs-cultuur-en-wetenschap",
     "title": "Ministerie van Onderwijs, Cultuur en Wetenschap",
     "recordType": "organization",
@@ -19531,13 +19638,14 @@
       "Professionalisering",
       "Lesgeven en leren met AI"
     ],
-    "status": "available",
-    "availabilityText": "Aanmelden voor 24 september 2026",
+    "status": "archived",
+    "availabilityText": "De eenmalige workshop vond plaats op 24 september 2026.",
     "startDate": "2026-09-24",
     "endDate": "2026-09-24",
     "publicationDate": null,
-    "lastVerified": "2026-08-01",
+    "lastVerified": "2026-12-16",
     "verificationStatus": "verified",
+    "verificationNote": "De geregistreerde eenmalige datum is verstreken. De algemene VU-professionaliseringspagina is bereikbaar, maar vermeldt deze oude workshopeditie niet meer.",
     "sourceUrls": [
       {
         "label": "Officiële bron",
@@ -19584,6 +19692,11 @@
         "date": "2026-08-01",
         "type": "updated",
         "summary": "Vervangen door de unieke, concrete VU-workshop Prompten voor beginners van 24 september 2026; titel, inhoud, toegang, kosten en bron gecorrigeerd."
+      },
+      {
+        "date": "2026-12-16",
+        "type": "archived",
+        "summary": "Gearchiveerd omdat de eenmalige workshop van 24 september 2026 is verstreken; de VU publiceert nieuwe CTL Shorts afzonderlijk."
       }
     ]
   },
