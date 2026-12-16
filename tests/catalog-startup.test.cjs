@@ -366,6 +366,26 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   assert.deepEqual(open(await classroom.share()).visible(), ['doelles']);
   assert.deepEqual(open(base + '#selectie?gebruik=team').visible(), ['ander-doel']);
   assert.deepEqual(open(base + '#selectie?gebruik=onbekend').visible(), []);
+  const examQuestion = 'AI gebruiken bij nakijken van toetsen in het mbo';
+  const examLink = base + '#selectie?q=' + encodeURIComponent(examQuestion);
+  const guidance = open(examLink + '&language=nl&cost=Gratis');
+  const wider = guidance.form.querySelector('[data-catalog-search]');
+  assert.equal(wider.hidden, false);
+  assert.match(wider.textContent, /de hele Atlas/);
+  const destination = new URL(wider.getAttribute('href'), base);
+  assert.equal(destination.pathname, '/');
+  assert.match(destination.hash, /^#zoeken\?/);
+  const search = new URLSearchParams(destination.hash.split('?')[1]);
+  assert.deepEqual(Object.fromEntries(search), {q:examQuestion, language:'nl', cost:'Gratis', sector:'MBO'});
+  for (const suffix of ['&sector=VO', '&gebruik=klas', '&doel=schrijven', '&activiteit=schrijven',
+    '&minuten=30', '+zonder+computer', '+in+1+lesuur', '&language=onbekend']) {
+    assert.equal(open(examLink + suffix).form.querySelector('[data-catalog-search]').hidden, true, suffix);
+  }
+  // An existing suggestion with an unconfirmed level keeps the materials-only link.
+  assert.match(missingStage.form.querySelector('[data-catalog-search]').getAttribute('href'), /type=materials/);
+  assert.equal(normal.form.querySelector('[data-catalog-search]').hidden, true);
+  guidance.reset();
+  assert.equal(wider.hidden, true);
   const empty = open(base + '#selectie?sector=MBO&vak=Kunst+%26+cultuur&doel=tekenen');
   const catalog = empty.form.querySelector('[data-catalog-search]');
   assert.equal(catalog.hidden, false);

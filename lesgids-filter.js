@@ -494,12 +494,28 @@
     if (!clearDuration.hidden) clearDuration.textContent = 'Bekijk ' + withoutDuration.size +
       (withoutDuration.size === 1 ? ' resultaat' : ' resultaten') + ' zonder tijdslimiet';
     const catalogFilters = ['sector', 'vak', 'q', 'language', 'cost'].filter(key => params.has(key));
-    catalogSearch.hidden = Boolean(request || max) || visible.size > 0 || withoutDuration.size > 0 || invalidChoices.size > 0 || invalid || !catalogFilters.length;
+    // A teacher question may need guidance outside the lesson directory.
+    // Never broaden a time limit, a classroom requirement or a conflicting filter.
+    const widerSearch = params.has('q') && !goal.length && !activity.length && !users.length &&
+      !needs.length && !askMinutes && !possible.size && (!explore || explore.hidden) &&
+      !request?.cost && !request?.language &&
+      (!request?.sector || !sectorChoices.length || sectorChoices.includes(request.sector)) &&
+      (!request?.subject || !subjects.value || subjects.value === request.subject);
+    catalogSearch.hidden = Boolean((request && !widerSearch) || max || visible.size ||
+      withoutDuration.size || invalidChoices.size || invalid || !catalogFilters.length);
     if (!catalogSearch.hidden) {
-      const catalog = new URLSearchParams({type:'materials'});
+      const catalog = new URLSearchParams();
+      if (!widerSearch) catalog.set('type', 'materials');
       for (const key of catalogFilters) catalog.set(key, params.get(key));
+      if (widerSearch && request?.sector) catalog.set('sector', request.sector);
+      if (widerSearch && request?.subject) catalog.set('vak', request.subject);
       catalogSearch.setAttribute('href', '../#zoeken?' + catalog);
-      catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.map(key => ({q:'trefwoord', language:'taal', cost:'kosten'})[key] || key).join(' en ');
+      if (widerSearch) {
+        status.textContent = 'Geen lesmateriaal gevonden. De Atlas bevat ook handreikingen en andere bronnen.';
+        catalogSearch.textContent = 'Zoek met dezelfde vraag in de hele Atlas';
+      } else {
+        catalogSearch.textContent = 'Doorzoek alle lesmaterialen op ' + catalogFilters.map(key => ({q:'trefwoord', language:'taal', cost:'kosten'})[key] || key).join(' en ');
+      }
     }
     jump.hidden = !visible.size;
     if (jumps) jumps.hidden = !visible.size;
