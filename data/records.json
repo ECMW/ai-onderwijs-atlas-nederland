@@ -59830,5 +59830,103 @@
         "summary": "Interview over digitale autonomie gekoppeld aan een waardenspel en achtergrond over investeringen in AI."
       }
     ]
+  },
+  {
+    "id": "aim-pro-intelligent-sqd-ai-scholing",
+    "title": "Intelligent-SQD – AI-scholing voor leraren",
+    "providerName": "AIM-PRO",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Interview en systematisch literatuuronderzoek",
+    "organizationIds": [],
+    "description": "Hoe organiseer je AI-scholing die verder gaat dan één studiedag? Jo Tondeur bespreekt hoe leraren samen aan voorbeelden uit hun eigen vak werken en hoe schoolleiders ruimte maken voor twijfels. Het Intelligent-SQD-model helpt teams nagaan of leraren ook AI-antwoorden beoordelen, samen lessen ontwerpen en die in de klas uitproberen.",
+    "purpose": "Bespreek met het team welke onderdelen van de scholing al aan bod komen en waar leraren nog gelegenheid nodig hebben om te oefenen en ervaringen uit te wisselen.",
+    "availabilityText": "Het Nederlandse interview en de Engelstalige congresbijdrage zijn gratis te lezen zonder account. Voor de volledige tekst van het latere tijdschriftartikel kan toegang via een instelling of betaling nodig zijn.",
+    "audiences": [
+      "Lerarenopleiders",
+      "Schoolleiders",
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Professionalisering",
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees het interview ‘Leraren klaarstomen voor AI: wat werkt echt?’ (Nederlands, gratis)",
+        "url": "https://zenodo.org/records/23011895",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de strategieën in tabel 1 van de congresbijdrage (Engels, gratis)",
+        "url": "https://zenodo.org/records/22875125",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het artikel in Computers & Education (Engels, volledige tekst mogelijk betaald)",
+        "url": "https://doi.org/10.1016/j.compedu.2026.105820",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-12-10",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De publicatiedatum betreft het online verschenen tijdschriftartikel van Tian Zhou, Jo Tondeur en Thibaut Cromphaut. Titel, auteurs, DOI en samenvatting zijn bij de uitgever gecontroleerd. Het interview uit september en de eerdere congresbijdrage zijn op Zenodo volledig ingezien. De review bundelt kwalitatieve bevindingen uit 29 studies. Dat zegt niet hoeveel leerwinst een scholing oplevert.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "Intelligent SQD",
+      "Intelligent-SQD-model",
+      "iSQD",
+      "SQD2",
+      "Tian Zhou",
+      "Jo Tondeur",
+      "Thibaut Cromphaut",
+      "Vrije Universiteit Brussel",
+      "Leraren klaarstomen voor AI",
+      "AI-competenties",
+      "AI-scholing",
+      "nascholing",
+      "docentprofessionalisering",
+      "teamtraining",
+      "studiedag AI",
+      "professionalisering van leraren",
+      "AI-training voor docenten",
+      "samen lessen ontwerpen",
+      "The Intelligent SQD-model: Strategies for the development of teachers’ AI competencies"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "kennisnet-effectieve-professionalisering-digitalisering",
+      "unesco-ai-competency-framework-teachers-2024"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Intelligent-SQD ontsloten met het open interview, de congresbijdrage en de verwijzing naar het latere tijdschriftartikel."
+      }
+    ]
   }
 ]
