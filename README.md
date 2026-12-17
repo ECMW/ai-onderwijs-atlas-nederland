@@ -70,7 +70,9 @@ bronmonitoring en ontdekking.
 
 ## Dagelijks onderhoud
 
-De sectie [Papers over AI en onderwijs](https://aionderwijsatlas.nl/#papers) toont de eerste online publicatiedatum, auteurs en DOI. De actuele selectie en de laatste geslaagde controle per tijdschrift staan in dezelfde publieke editie. De ochtendronde van het bestaande brononderhoud vraagt om 06.17 UTC een verversing aan via GitHub Pages. Daarvoor hoeft er geen computer van een beheerder aan te staan.
+De sectie [Papers over AI en onderwijs](https://aionderwijsatlas.nl/#papers) toont de publicatiedatum, auteurs en DOI. De actuele selectie en de laatste geslaagde controle per tijdschrift staan in dezelfde publieke editie. De ochtendronde van het bestaande brononderhoud vraagt om 06.17 UTC een verversing aan via GitHub Pages. Daarvoor hoeft er geen computer van een beheerder aan te staan.
+
+Voor [Computers & Education](https://www.sciencedirect.com/journal/computers-and-education) levert OpenAlex de kandidaten van de afgelopen 60 dagen. De Atlas controleert de tijdschriftidentiteit en vraagt de titels en auteurs op bij Crossref. Een precieze online publicatiedatum van de uitgever gaat voor. Als die ontbreekt, staat bij het artikel dat de datum van [OpenAlex](https://help.openalex.org/data/works/attributes/#publication_date) komt. Deze kan op de DOI-registratie zijn gebaseerd. Een maand of jaartal volstaat niet. De Atlas koppelt een paper aan een publieke kaart als de officiële DOI-link overeenkomt.
 
 De verversing gebruikt `scripts/paper_sources.py` en `scripts/update_papers.py`. De ingecheckte `data/papers.json` is de starteditie. Gewone publicaties nemen de meest recente gecontroleerde editie per tijdschrift over. Als een bron onbereikbaar is, blijven de laatste geslaagde resultaten en hun oorspronkelijke controledatum beschikbaar. GitHub controleert de checksum van de gepubliceerde selectie. De optie `refresh_papers` in de bestaande Pages-workflow kan dezelfde verversing op aanvraag uitvoeren.
 

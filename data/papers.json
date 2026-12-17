@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-22",
+  "checkedAt": "2026-12-17",
   "sources": [
     {
       "name": "Educational Technology Research and Development",
@@ -20,9 +20,167 @@
       "name": "British Journal of Educational Technology",
       "url": "https://bera-journals.onlinelibrary.wiley.com/journal/14678535",
       "checkedAt": "2026-11-22"
+    },
+    {
+      "name": "Computers & Education",
+      "url": "https://www.sciencedirect.com/journal/computers-and-education",
+      "checkedAt": "2026-12-17"
     }
   ],
   "papers": [
+    {
+      "id": "10.1016/j.compedu.2026.105822",
+      "title": "Large language models approach human expert performance in coding self-regulated learning strategies",
+      "authors": [
+        "Matúš Brziak",
+        "Kamila Urban",
+        "Veronika Hein",
+        "Marek Urban"
+      ],
+      "published": "2026-12-14",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105822",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Brziak, Matúš",
+        "Urban, Kamila",
+        "Hein, Veronika",
+        "Urban, Marek"
+      ]
+    },
+    {
+      "id": "10.1016/j.compedu.2026.105818",
+      "title": "Shifting from learning product-oriented to process-oriented assessment: A pipeline from multidimensional evidence to interpretable feedback using explainable and generative AI",
+      "authors": [
+        "Luzhen Tang",
+        "Kejie Shen",
+        "Naping Chen",
+        "Zijian Li",
+        "Mengyu Xia",
+        "Dragan Gašević",
+        "Danijela Gasevic",
+        "Yizhou Fan"
+      ],
+      "published": "2026-12-14",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105818",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Tang, Luzhen",
+        "Shen, Kejie",
+        "Chen, Naping",
+        "Li, Zijian",
+        "Xia, Mengyu",
+        "Gašević, Dragan",
+        "Gasevic, Danijela",
+        "Fan, Yizhou"
+      ]
+    },
+    {
+      "id": "10.1016/j.compedu.2026.105821",
+      "title": "Preservice elementary teachers’ AI teaching efficacy following a computational thinking module incorporating AI education",
+      "authors": [
+        "Erdogan Kaya",
+        "Dai Gu",
+        "Ezgi Yesilyurt",
+        "Eter Mjavanadze",
+        "Hasan Deniz"
+      ],
+      "published": "2026-12-11",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105821",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Kaya, Erdogan",
+        "Gu, Dai",
+        "Yesilyurt, Ezgi",
+        "Mjavanadze, Eter",
+        "Deniz, Hasan"
+      ]
+    },
+    {
+      "id": "10.1016/j.compedu.2026.105813",
+      "title": "Tacit regulation in human–AI collaborative learning: How AI peer personas shape collaboration, performance, and safety",
+      "authors": [
+        "Lixiang Yan",
+        "Xibin Han",
+        "Yu Zhang",
+        "Samuel Greiff",
+        "Inge Molenaar",
+        "Roberto Martinez-Maldonado",
+        "Yizhou Fan",
+        "Linxuan Zhao",
+        "Xinyu Li",
+        "Yueqiao Jin",
+        "Dragan Gašević"
+      ],
+      "published": "2026-12-11",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105813",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Yan, Lixiang",
+        "Han, Xibin",
+        "Zhang, Yu",
+        "Greiff, Samuel",
+        "Molenaar, Inge",
+        "Martinez-Maldonado, Roberto",
+        "Fan, Yizhou",
+        "Zhao, Linxuan",
+        "Li, Xinyu",
+        "Jin, Yueqiao",
+        "Gašević, Dragan"
+      ]
+    },
+    {
+      "id": "10.1016/j.compedu.2026.105820",
+      "title": "The Intelligent SQD-model: Strategies for the development of teachers’ AI competencies",
+      "authors": [
+        "Tian Zhou",
+        "Jo Tondeur",
+        "Thibaut Cromphaut"
+      ],
+      "published": "2026-12-10",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105820",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Zhou, Tian",
+        "Tondeur, Jo",
+        "Cromphaut, Thibaut"
+      ],
+      "summary": "Hoe zet je AI-scholing voor leraren op? De auteurs bundelen 29 studies in het Intelligent-SQD-model. Ze beschrijven hoe leraren AI-antwoorden beoordelen en samen lessen ontwerpen. Hoeveel leerlingen daarvan leren, is met deze review niet vast te stellen."
+    },
+    {
+      "id": "10.1016/j.compedu.2026.105817",
+      "title": "Integrating a generative AI-powered tutor agent with adaptive and fixed heuristic scaffolding: Effects on primary school students’ learning outcomes, AI literacy, dialogue depth, and human-AI dialogue transition patterns",
+      "authors": [
+        "Yuru Lin",
+        "Yi Zhang",
+        "Yun-Fang Tu",
+        "Yijie Lu",
+        "Qing Li",
+        "Liyong Wan"
+      ],
+      "published": "2026-12-09",
+      "source": "Computers & Education",
+      "publicationType": "journal-article",
+      "url": "https://doi.org/10.1016/j.compedu.2026.105817",
+      "dateSource": "OpenAlex",
+      "risAuthors": [
+        "Lin, Yuru",
+        "Zhang, Yi",
+        "Tu, Yun-Fang",
+        "Lu, Yijie",
+        "Li, Qing",
+        "Wan, Liyong"
+      ]
+    },
     {
       "id": "10.1007/s11423-026-10749-1",
       "title": "Utilizing a GPT-based exam assistant to support practice and assessment in higher education: an exploratory study on learner engagement and perceptions",
