@@ -3738,6 +3738,78 @@ test('teacher questions and short searches find existing materials in all five s
   }
 });
 
+test('alternative source-check wording finds the same materials while respecting sector and extra terms', () => {
+  const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(rows);
+  const hits = (query, base = {}) => {
+    const state = api.criteriaForQuery(query, {sort:'relevant', ...base});
+    api.setState(state);
+    return Array.from(api.sortRecords(api.recordsForCriteria(state)), row => row.id);
+  };
+  const expected = new Set(hits('broncontrole'));
+  const exercise = 'european-ai-tools-ai-bronnen-controleren-oefening';
+  assert.ok(expected.has(exercise));
+  assert.ok(expected.has('wur-citation-log-genai-literatuur'));
+  for (const q of ['bronverificatie', 'bronnencontrole', 'bronnen checken', 'bronnen verifiëren',
+    'bron-check', 'Hoe verifieer ik bronnen?', 'Hoe kunnen we bronnen controleren?']) {
+    assert.deepEqual(new Set(hits(q)), expected, q);
+  }
+  assert.ok(hits('bronverificatie').slice(0, 3).includes(exercise));
+  const filtered = hits('bronverificatie', {sector:'HBO'});
+  assert.ok(filtered.slice(0, 3).includes(exercise));
+  assert.ok(filtered.every(id => rows.find(row => row.id === id).sectors.includes('HBO')));
+  assert.deepEqual(new Set(hits('Hoe verifieer ik bronnen in het hbo?')), new Set(filtered));
+  assert.ok(!expected.has('ad-fontes-keuzehulp-handschriftherkenning'));
+  assert.ok(!expected.has('ai-zorg-academy-familiegesprek-voorbereiden'));
+  assert.ok(hits('Hoe controleer ik of bronnen echt bestaan?').slice(0, 3).includes('flair-ai-source-checking-lab'));
+  assert.equal(hits('bronverificatie sterrenkunde').length, 0);
+
+  const params = q => Object.fromEntries(new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]));
+  assert.deepEqual(params('Les over verificatie van bronnen hbo'), {sector:'HBO', q:'verificatie van bronnen'});
+  assert.deepEqual(params('Bronverificatie in het mbo binnen 45 minuten zonder account'),
+    {sector:'MBO', q:'bronverificatie zonder account', minuten:'45'});
+  assert.deepEqual(params('Werkblad voor bronverificatie in hbo geschiedenis'),
+    {sector:'HBO', vak:'Geschiedenis', q:'werkblad bronverificatie'});
+});
+
+test('alternative spelling and number find relevant published cards without dropping the remaining words', () => {
+  const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(rows);
+  for (const [q, id] of [
+    ['promotiebeurzen voor leraren 2027', 'nwo-promotiebeurs-voor-leraren-2027-i'],
+    ['fake news bingo', 'isditwaar-nepnieuwsbingo'],
+    ['informatievaardigheid', 'european-ai-tools-ai-bronnen-controleren-oefening'],
+    ['beeldcheck', 'mediawijs-hoe-kan-je-beelden-controleren'],
+    ['examenregels', 'toetsing-en-generatieve-ai-in-het-voortgezet-onderwijs'],
+    ['multiplechoicevragen', 'uantwerpen-genai-meerkeuzevragen'],
+    ['multiple choice vragen', 'uantwerpen-genai-meerkeuzevragen']
+  ]) {
+    const state = api.criteriaForQuery(q, {sort:'relevant'});
+    api.setState(state);
+    assert.ok(api.sortRecords(api.recordsForCriteria(state)).slice(0, 3).some(r => r.id === id), q);
+  }
+  const funding = rows.find(row => row.id === 'nwo-promotiebeurs-voor-leraren-2027-i');
+  for (const q of ['lerarenbeurs', 'promotiebeurzen voor leraren 2026']) assert.ok(!api.queryMatches(funding, q), q);
+  assert.ok(api.queryMatches(record('literacy', null, 'AI-geletterdheid'), 'aigeletterdheid'));
+});
+
+test('source checks and multi-word alternatives need evidence for the entire concept', () => {
+  const api = load();
+  const card = title => ({...record('example', null, title), offerCategory:'materials'});
+  for (const title of ['Broncode op fouten controleren', 'Bronvermelding en de toetsen controleren',
+    'Feiten controleren', 'Factchecken', 'De bron van het geluid en huiswerk controleren']) {
+    assert.ok(!api.queryMatches(card(title), 'bronverificatie'), title);
+  }
+  assert.ok(!api.queryMatches(card('Fake afbeeldingen in een newsletter'), 'nepnieuws'));
+  assert.ok(!api.queryMatches(card('Multiple choice met open vragen'), 'meerkeuzevragen'));
+  assert.ok(api.queryMatches(card('Bronnen verifiëren'), 'broncontrole'));
+  assert.ok(!api.queryMatches(card('Broncontrole'), 'bronverificatie zonder account'));
+  assert.ok(!api.queryMatches(card('Broncontrole'), 'bronverificatie groep 7'));
+  assert.ok(!api.queryMatches(card('Broncontrole'), 'bronverificatie voor geschiedenis'));
+});
+
 test('teacher tasks keep their meaning with an explicit or typed sector', () => {
   const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;

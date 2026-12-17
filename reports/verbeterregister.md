@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 17 december 2026 · Bronverificatie en andere woorden voor dezelfde taak
+
+**Waarneming.** In de browser leverde de proefvraag ‘bronverificatie’ geen resultaten op en ‘broncontrole’ 36. De oude zoekregels lieten ook een kaart over het controleren van een transcriptie door, omdat elders op die kaart het woord ‘bronnen’ stond.
+
+**Wijziging.** De catalogus en de lesgids herkennen onder meer ‘bronverificatie’, ‘bronnencontrole’ en ‘bronnen checken’ als één taak. Woorden in vaste uitdrukkingen moeten bij elkaar staan. Een vraag naar bronvermelding of het bestaan van verzonnen referenties heeft een ander doel. Ook voor onder meer beeldcontrole, nepnieuws, meerkeuzevragen, examenregels en promotiebeurzen zijn gerichte varianten toegevoegd.
+
+**Controle.** In de lokale vergelijking op dezelfde openbare gegevens vonden ‘bronverificatie’ en ‘broncontrole’ dezelfde 29 kaarten. Bij ‘Hoe verifieer ik bronnen?’ staat de oefening met vier voorbeeldzinnen van European AI Tools bovenaan. ‘Fake news bingo’ levert de Nepnieuwsbingo op. Het jaar in ‘promotiebeurzen voor leraren 2027’ blijft bepalend. De tegenproeven controleren ook vak, onderwijssector, tijd, accountvereisten en de combinatie van broncode met een los werkwoord.
+
+**Vervolg.** Deze redactionele proeven laten zien wat de zoekfunctie teruggeeft. Controleer bij terugkerende gemiste vragen of het juiste materiaal in de eerste drie resultaten komt met de woorden die een docent zou gebruiken.
+
 ## 17 december 2026 · Zoekvragen buiten de vaste thema’s
 
 **Vraag.** Welke onderwijswoorden komen voor in bevestigde zoekvragen die de Atlas onder ‘overig’ telt, en wanneer ontbreken er treffers?
