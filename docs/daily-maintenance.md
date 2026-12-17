@@ -308,6 +308,8 @@ Controleer bij een gewijzigde bron ook de bijbehorende lesvraag, toetsopdracht o
 
 Gebruik bij herhaalde zoekacties zonder resultaat de bestaande [geaggregeerde tellers](visitor-statistics.md#zoekinteresse-en-keuzes) en vrijwillig gemelde voorbeelden. De categorie ‘overig’ kan bij een afgeronde zoekactie één vooraf gekozen onderwijswoord aanwijzen. Een woord kan deel zijn van een langere vraag of samengaan met filters. Controleer een concrete verbetering met een zelfbedachte zoekvraag, een passend lesmateriaal en de oorspronkelijke bron. De beslisregels hierboven blijven gelden voor wijzigingen in de reikwijdte en voor privacykeuzes.
 
+Controleer bij zo’n gemiste vraag eerst of het materiaal al in de Atlas staat onder een andere naam. Probeer dezelfde taak in alledaagse woorden, met de vakterm en waar relevant in enkelvoud en meervoud. Houd de filters gelijk. Vergelijk de eerste drie resultaten in de catalogus en controleer bij lessen ook de lesgids. Blijft een passende bron buiten beeld door de formulering, voeg dan alleen aantoonbaar gelijkwaardige varianten toe aan de gedeelde zoekregels. Test ook een verwante maar andere taak en een extra voorwaarde die de treffer moet uitsluiten. Gebruik hiervoor openbare termen en zelfbedachte voorbeelden. Houd de bezoekersgegevens buiten de repository.
+
 ### Dagelijkse productverbetering
 
 Open elke dag de actuele uitgave op het publieke domein, het [verbeterregister](../reports/verbeterregister.md), de open PR's en issues en de vorige taakuitkomst. Gebruik de resultaten van de bestaande broncontroles. Ligt een wijziging nog ter beoordeling, controleer de kandidaat en de publieke versie apart.

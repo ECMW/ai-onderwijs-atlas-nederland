@@ -2,7 +2,31 @@
   'use strict';
   const normalize = value => String(value || '').normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // These expressions describe one task. Matching "bron" in "broncode" and
+  // "controleren" elsewhere on a card would give a different task.
+  const SOURCE_CHECKS = [
+    'broncontrole', 'bronnencontrole', 'bronverificatie', 'bronnenverificatie', 'broncheck', 'bronnencheck',
+    'bron controleren', 'bronnen controleren', 'bron verifiëren', 'bronnen verifiëren',
+    'bron checken', 'bronnen checken', 'bron natrekken', 'bronnen natrekken',
+    'controle van bronnen', 'verificatie van bronnen', 'verifiëren van bronnen', 'controleren van bronnen',
+    'bron verificatie', 'bron controle', 'bron check',
+    'source check', 'source checking'
+  ];
+  const FACT_CHECKS = ['factchecken', 'feiten controleren', 'feiten checken', 'factchecking', 'factcheck', 'feitencheck'];
+  const NEWS = ['nepnieuws', 'nepnieuwsbericht', 'nepnieuwsberichten', 'fake news', 'fakenews'];
+  const MULTIPLE_CHOICE = ['meerkeuzevragen', 'meerkeuzevraag', 'multiplechoicevragen', 'multiplechoicevraag',
+    'multiple choice vragen', 'multiple choice vraag'];
+  // Compile the fixed phrases once. Never interpolate a visitor's input.
+  // A lesson on fact-checking can use source checks, but the reverse would
+  // include activities that only check facts, without any sources.
+  const exactGroups = new Map([SOURCE_CHECKS, [...FACT_CHECKS, ...SOURCE_CHECKS], NEWS, MULTIPLE_CHOICE]
+    .map(terms => [terms[0], new RegExp('(?:^| )(?:' + terms.map(normalize).join('|') + ')(?: |$)')]));
   const SYNONYMS = [
+    SOURCE_CHECKS, NEWS, MULTIPLE_CHOICE,
+    ['beeldcontrole', 'beeldverificatie', 'beeldcheck'],
+    ['informatievaardigheden', 'informatievaardigheid'],
+    ['examenreglement', 'examenreglementen', 'examenregels'],
+    ['promotiebeurs', 'promotiebeurzen'],
     ['transcriberen', 'transcriptie', 'transcripties', 'transcribing'],
     ['dpia', 'gegevensbeschermingseffectbeoordeling', 'data protection impact assessment'],
     ['unplugged', 'zonder computer', 'zonder computers', 'zonder leerlinglaptop', 'zonder leerlinglaptops'],
@@ -10,7 +34,7 @@
     ['deepfake', 'deepfakes', 'nepbeeld', 'nepbeelden'],
     ['bericht aan ouders', 'ouderbrief', 'oudermail'],
     ['werkblad', 'werkbladen', 'leerlingblad', 'knipblad'],
-    ['ai literacy', 'ai geletterdheid'], ['toetsen', 'toetsing', 'examinering'],
+    ['ai literacy', 'ai geletterdheid', 'aigeletterdheid'], ['toetsen', 'toetsing', 'examinering'],
     ['lesontwerp', 'lesvoorbereiding', 'lesplanning', 'lesplan', 'lesplannen'],
     ['privacy', 'avg', 'persoonsgegevens'], ['ai wet', 'ai act', 'ai verordening'],
     ['veilige ai', 'ai werkplek', 'veilige omgeving'], ['subsidie', 'subsidies', 'financiering', 'call', 'calls', 'regeling'],
@@ -39,7 +63,7 @@
     ['geschiedenisles', 'geschiedenis'], ['rekenles', 'rekenen'],
     ['vooroordeel', 'vooroordelen', 'vooringenomenheid', 'bias'], ['bronnenonderzoek', 'brononderzoek'],
     ['algoritme', 'algoritmes', 'algoritmen', 'algoritmisch', 'algoritmische'],
-    ['broncheck', 'broncontrole', 'bronnen controleren', 'bron controleren', 'factchecken', 'feiten controleren'],
+    FACT_CHECKS,
     ['bachelorstudent', 'bachelorstudenten', 'bachelor studenten', 'bachelorniveau'],
     ['percentage', 'percentages', 'procenten', 'procentuele'],
     ['stijging', 'toename', 'gestegen'], ['daling', 'gedaald']
@@ -87,6 +111,7 @@
   const lessonOpening = /^(?:(?:ik zoek|waar vind ik|waar kan ik) )?(?:een )?(?:les(?:sen|materiaal|opdracht)?|werkvorm|oefening|klasopdracht|lesactiviteit)\b/;
   function lessonQuestionTopic(normalized) {
     let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
+      .replace(/^hoe (?:controleer|check|verifieer|controleren|checken|verifieren) (?:ik|je|we|wij) (?:de |een |mijn )?(bronnen|bron)\b/, '$1 controleren')
       .replace(/^hoe (?:controleer|check) (?:ik |we |wij )?/, 'controleren ')
       .replace(/^hoe (?:beoordeel ik|beoordelen (?:we|wij)) /, 'beoordelen ')
       .replace(/^hoe (?:selecteer ik|selecteren (?:we|wij)) /, 'selecteren ')
@@ -172,10 +197,13 @@
     });
   }
   function groupsMatch(groups, text, matchesToken) {
-    return groups.every(group =>
-      group.some(alternative => alternative[0] === 'zonder' && alternative.length > 1
+    return groups.every(group => {
+      const exact = group.length > 1 && exactGroups.get(group[0][0]);
+      if (exact) return exact.test(text);
+      return group.some(alternative => alternative[0] === 'zonder' && alternative.length > 1
         ? phrasePresent(text, alternative.join(' '))
-        : alternative.every(token => matchesToken(token))));
+        : alternative.every(token => matchesToken(token)));
+    });
   }
   // Extra context can refine a worksheet or learning goal match. A detail
   // from an exercise or the wider course cannot supply the entire match.
@@ -266,8 +294,10 @@
     const framing = text.replace(/^(?:ik heb|(?:wij|we) hebben)(?: nog| maar)?\b/, '')
       .replace(/^(?:waar vind ik|ik zoek) (?:een )?casus /, 'casus ')
       .replace(/^welke les(?: kan ik| kunnen (?:wij|we))?\b/, '').replace(/\bles geven\b/, 'les').trim();
-    const topic = lessonQuestionTopic(framing).split(' ').filter(word => word && !QUERY_STOPWORDS.has(word) &&
-      !QUESTION_WORDS.has(word) && !['les', 'lessen', 'lesmateriaal'].includes(word)).join(' ')
+    const tokens = lessonQuestionTopic(framing).split(' ');
+    const keep = lessonPhraseWords(tokens);
+    const topic = tokens.filter((word, i) => keep.has(i) || (word && !QUERY_STOPWORDS.has(word) &&
+      !QUESTION_WORDS.has(word) && !['les', 'lessen', 'lesmateriaal'].includes(word))).join(' ')
       .replace(/\bgroep ([1-8]) ([1-8])\b/g, 'groep $1 en $2');
     return {sector, subject, topic, minutes, lessonHour, needs:[...needs], cost, language};
   }
