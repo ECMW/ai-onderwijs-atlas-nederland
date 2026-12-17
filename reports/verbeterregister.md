@@ -960,3 +960,11 @@ Ook via de startpagina met de sector in de zoekvraag stond de bedoelde kaart bij
 De proef via Uitgelicht leidde naar de biologieles voor PO over dieren indelen en via de vorige editie naar de eigen toetsvraag. Op beide breedtes leidde de gesimuleerde wissel van 21 december naar de vergelijking tussen dicteren en uitschrijven en terug naar de lesgids. De nieuwe studies geven geen aanleiding om de bestaande keuze voor die datum te wijzigen.
 
 Volgende proef is een docent zonder voorbeeldzoekterm de broncontrole laten vinden en het antwoordvrije werkblad laten aanwijzen. Vindbaarheid in deze proef zegt nog niets over gebruik in een les of leerresultaat.
+
+## 17 december 2026 — Etalia vinden als hulpmiddel en als pilot
+
+Een docent zoekt software voor oefenvragen per leerdoel. Een onderzoeker wil bij dezelfde aanbieder een pilot bespreken. In de publieke editie ontbrak Etalia. Twee afzonderlijke kaarten zouden het aanbod dubbel tellen en kunnen uiteenlopen zodra de deelnamevoorwaarden veranderen.
+
+De redactionele uitzondering geldt voor één vermelding. De bestaande filters combineren de vorm AI-software met het type Pilot. In de lokale browserproef op 390 en 1280 pixels gaven beide ingangen dezelfde kaart. De combinatie van Onderzoek en de status Pilot werkte ook. De selectietest controleert beide ingangen en bewaakt de uitsluitingen voor andere software. Publicatie van het aanbod volgt via de afzonderlijke broncontrole.
+
+[Etalia](https://etalia.nl/for-institutions) beschrijft de pilot bij een faculteit. Het blijft onbekend welke instellingen daadwerkelijk kunnen deelnemen. Controleer bij de volgende bronronde of het contactformulier beide keuzes nog biedt en of de aanbieder voorwaarden bekendmaakt.

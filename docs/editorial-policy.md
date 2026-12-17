@@ -37,6 +37,12 @@ Op 19 november 2026 is IRIS Connect AI-Inzichten opnieuw toegelaten als
 software voor professionele ontwikkeling door reflectie op lesopnames.
 Deze uitzondering geldt voor dit specifieke aanbod.
 
+Op 17 december 2026 is Etalia afzonderlijk toegelaten als oefenplatform
+met een mogelijkheid voor een pilot of onderzoekssamenwerking. Eén kaart
+hoort bij zowel AI-software als Pilots. Belangstelling doorgeven aan de
+aanbieder geeft geen zekerheid over deelname, kosten of leerresultaten.
+Andere software blijft onder de bestaande selectieafspraken vallen.
+
 Boeken en materialen blijven onderdeel van de volledige zoekcatalogus en de
 filters. Zij hebben op verzoek van Eva geen afzonderlijke link in het hoofdmenu;
 bestaande links naar het boekenoverzicht blijven werken.
