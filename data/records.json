@@ -59928,5 +59928,96 @@
         "summary": "Intelligent-SQD ontsloten met het open interview, de congresbijdrage en de verwijzing naar het latere tijdschriftartikel."
       }
     ]
+  },
+  {
+    "id": "smartium",
+    "title": "Smartium – oefenvragen en AI-chat voor geneeskunde",
+    "providerName": "Consultium",
+    "recordType": "product",
+    "legacyType": "Product",
+    "offerCategory": "software",
+    "subtype": "Studieplatform voor geneeskundestudenten",
+    "organizationIds": [],
+    "description": "Geneeskundestudenten in Rotterdam begonnen met het delen van hun aantekeningen. Daaruit ontstond Smartium. Per onderwijsblok kunnen studenten een casus bestuderen, begrippen herhalen met flashcards en een oefententamen maken. Wie de AI-chat om uitleg vraagt, krijgt verwijzingen naar de samenvattingen van Smartium voor dat blok. De makers gebruiken ook AI om samenvattingen en oefenstof te maken.",
+    "purpose": "De stof van een onderwijsblok herhalen, vragen stellen over een casus en oefenen voor het tentamen.",
+    "availabilityText": "De oefenvragen over gezondheidsethiek in blok 1 zijn zonder inloggen te openen. De aanbieder vermeldt dat de AI-chat bij elk betaald abonnement hoort.",
+    "eligibility": "Een account aanmaken is gratis. Om een heel blok in één keer te oefenen of eerdere fouten opnieuw te bekijken, moet je inloggen. Controleer in de app welke onderdelen je gratis kunt gebruiken.",
+    "audiences": [
+      "Studenten"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "subjects": [
+      "Geneeskunde"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "status": "available",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De website en de pagina over de oprichters beschrijven de herkomst en de AI-functies. De eerste vraag van de reeks over gezondheidsethiek was zonder account bereikbaar. De chat verwijst naar eigen samenvattingen van Smartium. De inhoudelijke juistheid van de antwoorden en het effect op studieresultaten zijn niet onderzocht door de Atlas.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de studiemiddelen en de AI-chat van Smartium",
+        "url": "https://www.smartium.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe Rotterdamse geneeskundestudenten Smartium begonnen",
+        "url": "https://www.smartium.nl/over-ons",
+        "sourceType": "official"
+      },
+      {
+        "label": "Probeer de oefenvragen over gezondheidsethiek uit blok 1",
+        "url": "https://app.smartium.nl/oefenvragen?lme=blok1-week1-casus1-introductie-gezondheidsethiek",
+        "sourceType": "official"
+      }
+    ],
+    "accessType": "registration_required",
+    "costType": "freemium",
+    "commercialStatus": "commercial",
+    "commercialEvidence": {
+      "url": "https://www.smartium.nl/",
+      "note": "Consultium biedt Smartium aan als eigen product en verkoopt abonnementen met toegang tot de AI-chat. Een deel van de oefenstof is vrij te gebruiken.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "studenteninitiatief",
+      "voor en door studenten",
+      "Rotterdam",
+      "tentamenvoorbereiding",
+      "oefentoets",
+      "oefententamens",
+      "meerkeuzevragen",
+      "gezondheidsethiek",
+      "AI-chat",
+      "casussen",
+      "anatomie",
+      "farmacologie",
+      "samenvattingen",
+      "flashcards",
+      "zelfstudie"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Studieplatform van Rotterdamse geneeskundestudenten toegevoegd met een directe link naar oefenvragen uit het eerste blok."
+      }
+    ]
   }
 ]
