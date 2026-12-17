@@ -2505,7 +2505,16 @@ test('excluded software stays out of results and filters while materials and leg
   const irisRecord = data.find(item => item.id === iris);
   const irisPublished = irisRecord.changeHistory.some(entry => entry.date >= '2026-11-19');
   const publicApps = educationApps.filter(id => data.some(item => item.id === id && !item.publicationExclusion));
-  assert.deepEqual(software.sort(), (irisPublished ? [...publicApps, iris] : publicApps).sort());
+  if (irisPublished) publicApps.push(iris);
+  const etalia = data.find(item => item.id === 'etalia' && !item.publicationExclusion);
+  if (etalia) {
+    assert.equal(etalia.recordType, 'pilot');
+    assert.equal(etalia.providerName, 'Etalia');
+    assert.ok(ids({type:'Pilot'}).includes(etalia.id));
+    assert.ok(ids({theme:'Onderzoek', status:'Pilot'}).includes(etalia.id));
+    publicApps.push(etalia.id);
+  }
+  assert.deepEqual(software.sort(), publicApps.sort());
   for (const sector of ['PO', 'HBO']) {
     assert.equal(ids({ theme: 'Professionalisering', sector }).includes(iris), irisPublished, sector);
   }
