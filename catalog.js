@@ -1210,8 +1210,10 @@
     const remainingQuery = residual.trim();
     const topic = structured && !practice && remainingQuery.startsWith('hoe ')
       ? lessonQuestionTopic(remainingQuery) : remainingQuery;
-    const rest = topic.split(/\s+/).filter(token => token && !QUERY_STOPWORDS.has(token) &&
-      !REQUEST_WORDS.has(token) && !(practice && token === 'ai'));
+    const words = topic.split(/\s+/);
+    const keep = structured && !practice ? window.AtlasSearch.lessonPhraseWords(words) : null;
+    const rest = words.filter((token, i) => keep?.has(i) ||
+      (token && !QUERY_STOPWORDS.has(token) && !REQUEST_WORDS.has(token) && !(practice && token === 'ai')));
     if (practice?.keyword) rest.push(practice.keyword);
     if (!rest.length && practice?.fallback) rest.push(practice.fallback);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };

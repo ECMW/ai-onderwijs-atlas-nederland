@@ -928,3 +928,25 @@ Een mbo-zorgdocent zoekt een korte spreekopdracht voor studenten. Op 390 en 1280
 De leszoekfunctie herkent de twee korte formuleringen nu als dezelfde handeling. De overige zoektermen blijven bepalend in langere formuleringen. In de kandidaat verscheen dezelfde kaart als enige resultaat op beide breedtes. Bij acht minuten bleef de kaart buiten de selectie en vermeldde de gids de kortste bekende duur. Bij ‘zonder account’ onderscheidde de gids ontbrekende informatie van een bevestigde treffer. Bij ‘zonder zelf inspreken’ en bij het hbo-filter bleef de kaart buiten de resultaten. De brede proef ‘AI in de zorg’ hield dezelfde twintig treffers zonder sectorfilter. De langere fictieve docentvraag bleef leeg.
 
 De volgende proef is een mbo-docent zonder opgegeven titel of zoektermen de opdracht laten vinden en de voorbereiding laten benoemen. Daarmee kunnen we vaststellen welke formuleringen docenten zelf gebruiken. Gebruik van de opdracht en leerresultaten zijn nog onbekend.
+
+## 17 december 2026 — Docenttaken zoeken met een sector en tijdslimiet
+
+Een hbo-docent wil in een kwartier een AI-uitspraak laten controleren aan de hand van de oorspronkelijke bron. In de lesgids gaven ‘AI-uitspraak checken aan oorspronkelijke bron’ en vier andere proefvragen op 390 en 1280 pixels geen treffer in hun sector. De materialen stonden al in de Atlas. De zoekproef is in de browser uitgevoerd met zelfgekozen formuleringen. Hoe vaak docenten ze gebruiken is onbekend.
+
+De [vergelijking van taken per vak](https://scale.stanford.edu/research-in-action/how-highly-active-k12-educators-are-using-magicschool-part-2) onder intensieve Amerikaanse gebruikers gaf aanleiding om ook feedback en voorbereiding te testen. Het onderzoek in [#421](https://github.com/ECMW/ai-onderwijs-atlas-nederland/pull/421) beschrijft gebruik van functies. Het onderbouwt geen rangorde van Nederlandse zoekvragen. Het loont om korte woordgroepen bij de bestaande zoektermen te bewaren. Zo blijven ook bij een meegetypte sector de handeling en de overige eisen staan. Dit vraagt geen extra navigatie of tweede verzameling materiaal.
+
+In de kandidaat gaf de lesgids op beide breedtes per sector één treffer.
+
+| Sector | Zoekvraag | Gevonden taak |
+| --- | --- | --- |
+| PO | bericht aan ouders | Een ouderbericht beoordelen met het Britse trainingsmateriaal |
+| VO | Hoe maak ik een tekst makkelijker? | Een vaktekst op B1 laten herschrijven en controleren |
+| MBO | opdracht opnieuw ontwerpen | Een opdracht met een chatbot uitproberen en herzien |
+| HBO | AI-uitspraak checken aan oorspronkelijke bron | Vier uitspraken vergelijken met Eurostat |
+| WO | schrijffeedback | Feedback op een Franse tekst beoordelen |
+
+Ook via de startpagina met de sector in de zoekvraag stond de bedoelde kaart bij de eerste drie resultaten. Bij hbo bevestigt [European AI Tools](https://europeanaitools.com/nl/gidsen/ai-bronnen-controleren-oefening/#broncheck-oefening) de 15 minuten. Met 14 minuten of de extra eis ‘koken’ viel de opdracht weg. Getest met aanraking, toetsenbord, vergroting, terugnavigatie en een gekopieerde selectielink. Een losse ‘uitspraak’ krijgt geen extra betekenis.
+
+De proef via Uitgelicht leidde naar de biologieles voor PO over dieren indelen en via de vorige editie naar de eigen toetsvraag. Op beide breedtes leidde de gesimuleerde wissel van 21 december naar de vergelijking tussen dicteren en uitschrijven en terug naar de lesgids. De nieuwe studies geven geen aanleiding om de bestaande keuze voor die datum te wijzigen.
+
+Volgende proef is een docent zonder voorbeeldzoekterm de broncontrole laten vinden en het antwoordvrije werkblad laten aanwijzen. Vindbaarheid in deze proef zegt nog niets over gebruik in een les of leerresultaat.
