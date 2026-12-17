@@ -57800,5 +57800,452 @@
     "subjects": [
       "Digitale geletterdheid"
     ]
+  },
+  {
+    "id": "ai-ontcijferd-kijk-in-de-black-box",
+    "title": "AI Ontcijferd – les 1 · Kijk in de black box",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met PowerPoint en docentnotities",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "De klas voorspelt het volgende woord in een zin. Daarna stelt de docent twee keer dezelfde vraag aan een chatbot. In duo’s zoeken leerlingen en studenten een verzonnen detail in een antwoord over een plek die ze kennen.",
+    "purpose": "Uitleggen hoe een taalmodel tekst voorspelt en met een tweede bron controleren of een antwoord klopt.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Gebruik pagina 3–6 van het werkboekje op aigesnapt.nl/kraakkit/. Test de schoolchatbot en probeer de vraag over een bekende plek vooraf. Gebruik een beamer en per duo een telefoon of laptop. De notities bevatten antwoorden. Deel alleen het werkboekje met de klas.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Download les 1 voor docenten met antwoorden (PowerPoint, 9 dia’s)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-Les-1-Kijk-in-de-black-box.pptx?v=20261217",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI Ontcijferd",
+      "kraakkit",
+      "AI gesnapt",
+      "Didactech",
+      "lesmateriaal",
+      "werkboekje",
+      "taalmodel",
+      "kansberekening",
+      "woorden voorspellen",
+      "chatbot",
+      "hallucinaties",
+      "AI verzint feiten",
+      "betrouwbaarheid",
+      "bronnen controleren"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld ‘AI Ontcijferd: lessen bij de kraakkit’ van AI gesnapt (Denise Brilman). Alleen niet-commercieel hergebruik, met dezelfde licentie voor bewerkingen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de makerspagina en in de PowerPoint zijn de titel, de docentdia met het lesverloop, de notities en de bijbehorende pagina’s van het werkboekje gecontroleerd. De 50 minuten gelden voor les 1. De maker noemt geen voorbereidingstijd in minuten. Externe oefeningen zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les 1 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 50
+  },
+  {
+    "id": "ai-ontcijferd-echt-of-nep",
+    "title": "AI Ontcijferd – les 2 · Echt of nep?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met PowerPoint en docentnotities",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "De klas stemt welke foto door AI is gemaakt. Daarna zoeken leerlingen en studenten met Google Lens waar een foto eerder verscheen. Ze controleren de afzender en de context van het beeld.",
+    "purpose": "Onderbouwen of de herkomst van een foto past bij het verhaal waarin die wordt gedeeld.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Gebruik pagina 7–10 van het werkboekje op aigesnapt.nl/kraakkit/. Probeer de beeldtest en zoek vooraf een foto terug met Google Lens. Gebruik een beamer en per duo een telefoon of laptop. De notities bevatten antwoorden. Deel alleen het werkboekje met de klas.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Download les 2 voor docenten met antwoorden (PowerPoint, 10 dia’s)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-Les-2-Echt-of-nep.pptx?v=20261217",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI Ontcijferd",
+      "kraakkit",
+      "AI gesnapt",
+      "Didactech",
+      "lesmateriaal",
+      "werkboekje",
+      "nepfoto",
+      "AI-plaatjes",
+      "AI-beelden herkennen",
+      "beeldtest",
+      "beeldherkenning",
+      "nepbeelden",
+      "deepfakes",
+      "factcheck",
+      "nepnieuws",
+      "omgekeerd zoeken",
+      "Google Lens",
+      "broncontrole",
+      "bronnen controleren",
+      "mediawijsheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld ‘AI Ontcijferd: lessen bij de kraakkit’ van AI gesnapt (Denise Brilman). Alleen niet-commercieel hergebruik, met dezelfde licentie voor bewerkingen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de makerspagina en in de PowerPoint zijn de titel, de docentdia met het lesverloop, de notities en de bijbehorende pagina’s van het werkboekje gecontroleerd. De 50 minuten gelden voor les 2. De maker noemt geen voorbereidingstijd in minuten. Externe oefeningen zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les 2 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Mediawijsheid"
+    ],
+    "sourceMinutes": 50
+  },
+  {
+    "id": "ai-ontcijferd-slim-en-eerlijk-leren",
+    "title": "AI Ontcijferd – les 3 · Slim en eerlijk leren",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met PowerPoint en docentnotities",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Hoe verandert de uitleg over btw als je een gerichte prompt schrijft? Leerlingen en studenten vergelijken antwoorden van verschillende AI-modellen. Met een stoplicht bespreken ze wanneer AI bij schoolwerk is toegestaan.",
+    "purpose": "Een vraag aan AI verbeteren en de afspraken van de eigen school toepassen op concrete leersituaties.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Gebruik pagina 11–14 van het werkboekje op aigesnapt.nl/kraakkit/. Test Eye2.ai vooraf. Vul de dia over toegestane AI-hulp in met de afspraken van de school of opleiding. Voor de demonstratie is een beamer nodig. De notities bevatten antwoorden. Deel alleen het werkboekje met de klas.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Download les 3 voor docenten met antwoorden (PowerPoint, 10 dia’s)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-Les-3-Slim-en-eerlijk-leren.pptx?v=20261217",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI Ontcijferd",
+      "kraakkit",
+      "AI gesnapt",
+      "Didactech",
+      "lesmateriaal",
+      "werkboekje",
+      "AI-stoplicht",
+      "prompts schrijven",
+      "PROF",
+      "prompten",
+      "chatbots vergelijken",
+      "AI-afspraken",
+      "huiswerk",
+      "zelfstandig leren",
+      "studievaardigheden",
+      "schoolregels"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld ‘AI Ontcijferd: lessen bij de kraakkit’ van AI gesnapt (Denise Brilman). Alleen niet-commercieel hergebruik, met dezelfde licentie voor bewerkingen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de makerspagina en in de PowerPoint zijn de titel, de docentdia met het lesverloop, de notities en de bijbehorende pagina’s van het werkboekje gecontroleerd. De 50 minuten gelden voor les 3. De maker noemt geen voorbereidingstijd in minuten. Externe oefeningen zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les 3 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 50
+  },
+  {
+    "id": "ai-ontcijferd-wie-zit-er-in-de-data",
+    "title": "AI Ontcijferd – les 4 · Wie zit er in de data?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met PowerPoint en docentnotities",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Leerlingen en studenten wijzen aan welke informatie in een chat privé hoort te blijven. Ze bekijken de instellingen van een chatbot en vergelijken hoe AI mensen met verschillende beroepen voorstelt. Wie ontbreekt er?",
+    "purpose": "Persoonsgegevens in een chat herkennen en voorbeelden van stereotypering in AI-uitkomsten aanwijzen.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Privacy en AVG",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Gebruik pagina 15–18 van het werkboekje op aigesnapt.nl/kraakkit/. Controleer vooraf welke tools de school toestaat en test de opdracht in Eye2.ai. Voor de demonstratie van instellingen heeft de docent een eigen account bij een chatbot en een beamer nodig. De notities bevatten antwoorden. Deel alleen het werkboekje met de klas.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Download les 4 voor docenten met antwoorden (PowerPoint, 10 dia’s)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-Les-4-Wie-zit-er-in-de-data.pptx?v=20261217",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI Ontcijferd",
+      "kraakkit",
+      "AI gesnapt",
+      "Didactech",
+      "lesmateriaal",
+      "werkboekje",
+      "privacy",
+      "persoonsgegevens",
+      "chatgeschiedenis",
+      "instellingen",
+      "bias",
+      "vooroordelen",
+      "stereotypen",
+      "discriminatie",
+      "trainingsdata",
+      "beroepen"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld ‘AI Ontcijferd: lessen bij de kraakkit’ van AI gesnapt (Denise Brilman). Alleen niet-commercieel hergebruik, met dezelfde licentie voor bewerkingen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de makerspagina en in de PowerPoint zijn de titel, de docentdia met het lesverloop, de notities en de bijbehorende pagina’s van het werkboekje gecontroleerd. De 50 minuten gelden voor les 4. De maker noemt geen voorbereidingstijd in minuten. Externe oefeningen zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les 4 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 50
+  },
+  {
+    "id": "ai-ontcijferd-ai-en-de-aarde",
+    "title": "AI Ontcijferd – les 5 · AI en de aarde",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met PowerPoint en docentnotities",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Leerlingen en studenten vergelijken schattingen van het energiegebruik bij het maken van tekst, beeld en video met AI. Ze onderzoeken waarvoor water nodig is en noteren hun eigen AI-gebruik. Samen maken ze een afspraak over zuinig gebruik.",
+    "purpose": "Het verschil in energiegebruik tussen AI-toepassingen bespreken en aangeven waarom de cijfers schattingen zijn.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Gebruik pagina 19–23 van het werkboekje op aigesnapt.nl/kraakkit/. De maker vraagt de docent vooraf één dag het eigen AI-gebruik bij te houden en de kluis te testen. Voor de gezamenlijke afsluiting zijn ook de vier eerdere codes nodig. Gebruik een beamer en per duo een telefoon of laptop. De notities bevatten antwoorden. Deel alleen het werkboekje met de klas.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Download les 5 voor docenten met antwoorden (PowerPoint, 11 dia’s)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-Les-5-AI-en-de-aarde.pptx?v=20261217",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI Ontcijferd",
+      "kraakkit",
+      "AI gesnapt",
+      "Didactech",
+      "lesmateriaal",
+      "werkboekje",
+      "energieverbruik",
+      "waterverbruik",
+      "duurzaamheid",
+      "milieu",
+      "klimaat",
+      "stroom",
+      "ecologische voetafdruk",
+      "EcoLogits",
+      "datacenters",
+      "AI-meter",
+      "schattingen"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld ‘AI Ontcijferd: lessen bij de kraakkit’ van AI gesnapt (Denise Brilman). Alleen niet-commercieel hergebruik, met dezelfde licentie voor bewerkingen.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Op de makerspagina en in de PowerPoint zijn de titel, de docentdia met het lesverloop, de notities en de bijbehorende pagina’s van het werkboekje gecontroleerd. De 50 minuten gelden voor les 5. De maker noemt geen voorbereidingstijd in minuten. Externe oefeningen zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les 5 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "sourceMinutes": 50
   }
 ]
