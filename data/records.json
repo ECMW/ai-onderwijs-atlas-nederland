@@ -59510,5 +59510,101 @@
         "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
       }
     ]
+  },
+  {
+    "id": "etalia",
+    "title": "Etalia – oefenvragen en feedback per leerdoel",
+    "providerName": "Etalia",
+    "recordType": "pilot",
+    "legacyType": "Pilot",
+    "offerCategory": "software",
+    "subtype": "Oefenplatform met AI en mogelijkheid voor onderzoekssamenwerking",
+    "organizationIds": [],
+    "description": "Met Etalia maakt een docent oefenvragen bij de leerdoelen van een vak. Studenten beantwoorden open vragen of meerkeuzevragen en krijgen persoonlijke AI-feedback. De docent bekijkt per vraag waar studenten vastlopen en kan daar in het volgende college op terugkomen. Via het contactformulier van Etalia kunt u belangstelling melden voor een pilot of onderzoekssamenwerking. Deelname en kosten staan daarmee nog niet vast. De bronnen geven geen uitsluitsel over leerwinst.",
+    "purpose": "Formatief oefenen en bepalen welke onderwerpen in een volgend college extra uitleg vragen.",
+    "availabilityText": "Voor een pilot bij uw instelling kiest u in het Engelstalige formulier ‘A pilot at my institution’. Voor onderzoek kiest u ‘Research collaboration’. Etalia neemt vervolgens contact op. Er is geen bevestigde sluitingsdatum.",
+    "eligibility": "Etalia beschrijft een pilot bij één afdeling of faculteit. Kies ‘A pilot at my institution’ of ‘Research collaboration’ in het contactformulier. Vraag vooraf naar de kosten, de voorwaarden voor deelname en de verwerking van studentgegevens.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers",
+      "Schoolleiders"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI",
+      "Praktijkvoorbeelden",
+      "Onderzoek"
+    ],
+    "status": "pilot",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De aanbieder beschrijft op de platform-, docenten- en instellingspagina het oefenen, de feedback en de pilot. Het interesseformulier bevat aparte keuzes voor pilots en onderzoek. Geen onafhankelijk bewijs van een onderwijseffect of tijdwinst.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het oefenplatform van Etalia",
+        "url": "https://www.etalia.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe een instelling een pilot kan starten",
+        "url": "https://etalia.nl/for-institutions",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk hoe docenten feedback en groepsresultaten gebruiken",
+        "url": "https://www.etalia.nl/for-teachers",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vraag contact over een pilot of onderzoekssamenwerking",
+        "url": "https://tally.so/r/rD6Y1v",
+        "sourceType": "official"
+      }
+    ],
+    "accessType": "unknown",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "AI-software",
+      "formatief toetsen",
+      "formatieve feedback",
+      "oefenvragen maken",
+      "oefentoets",
+      "persoonlijke feedback",
+      "leerdoelen",
+      "foutenanalyse",
+      "onderwijsonderzoek",
+      "onderzoekssamenwerking",
+      "pilot",
+      "hoorcollege",
+      "open vragen",
+      "oefenmateriaal",
+      "feedback geven"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De software en de mogelijkheid om een pilot of onderzoekssamenwerking te bespreken staan samen op één kaart."
+      }
+    ]
   }
 ]
