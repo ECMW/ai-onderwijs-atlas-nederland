@@ -59606,5 +59606,229 @@
         "summary": "De software en de mogelijkheid om een pilot of onderzoekssamenwerking te bespreken staan samen op één kaart."
       }
     ]
+  },
+  {
+    "id": "utwente-heeft-chatgpt-altijd-gelijk",
+    "title": "Hoe zit UT: Heeft ChatGPT altijd gelijk?",
+    "providerName": "Universiteit Twente",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Korte video en uitlegartikel",
+    "organizationIds": [],
+    "description": "Waarom kan een fout antwoord van ChatGPT zo overtuigend klinken? Carlijn van den Heuvel legt uit hoe een chatbot tot een antwoord komt en waarom je aan de formulering alleen niet kunt zien of een bewering klopt.",
+    "purpose": "Open een gesprek met leerlingen of studenten over het verschil tussen een geloofwaardig antwoord en een bewering die je bij de bron hebt gecontroleerd.",
+    "availabilityText": "De tekst is gratis te lezen zonder account. De video duurt 59 seconden. Voor het afspelen kan toestemming voor cookies nodig zijn.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees de uitleg bij de UT of bekijk de video van 59 seconden",
+        "url": "https://www.utwente.nl/stories/wetenschap/1221726/hoe-zit-ut-heeft-chatgpt-altijd-gelijk/?tag=data-ai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-12-15",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het artikel en de videogegevens van de UT vermelden een video van 59 seconden (PT59S). De publicatiedatum op de pagina en in de Science Stories-feed is 15 december. De eerdere wijzigingsdatum van 2 november is niet als publicatiedatum gebruikt.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Hoe zit UT",
+      "Science Stories",
+      "Carlijn van den Heuvel",
+      "ChatGPT fouten",
+      "hallucinaties",
+      "AI-antwoorden controleren",
+      "kritisch denken",
+      "betrouwbaarheid",
+      "kan ik ChatGPT vertrouwen",
+      "informatie controleren",
+      "mediawijsheid"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "european-ai-tools-ai-bronnen-controleren-oefening",
+      "vu-accuse-ai-antwoord-nakijken",
+      "ai-slim-bekeken-slim-vragen-kritisch-checken"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "UT-uitleg gekoppeld aan oefeningen voor het controleren van antwoorden en bronnen. De tijd betreft de video."
+      }
+    ]
+  },
+  {
+    "id": "utwente-wat-moeten-studenten-zelf-kunnen",
+    "title": "Wat moeten studenten nog zelf kunnen in het AI-tijdperk?",
+    "providerName": "Universiteit Twente",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Artikel met hoogleraar Kim Schildkamp",
+    "organizationIds": [],
+    "description": "Als een student AI een tekst laat samenvatten, welk denkwerk blijft er dan over? Kim Schildkamp bespreekt waarom studenten vakkennis nodig hebben om een antwoord te beoordelen en te beslissen wanneer ze AI inzetten.",
+    "purpose": "Bepaal met collega’s bij een bestaande opdracht wat de student zelfstandig moet kunnen uitleggen en waar AI mag helpen.",
+    "availabilityText": "Gratis te lezen zonder account. De UT geeft een leestijd van 6 minuten.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Studenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees het artikel bij de UT (6 minuten)",
+        "url": "https://www.utwente.nl/stories/wetenschap/866572/wat-moeten-studenten-nog-zelf-kunnen-in-het-ai-tijdperk/?tag=bahaviour-society&tag=data-ai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-03-27",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Artikel, auteur, uitspraken van Kim Schildkamp en leestijd gecontroleerd bij de UT. Gepubliceerd op 27 maart en bijgewerkt op 24 juli 2026. De voorbeelden uit de hackathon zijn geen effectmeting.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Science Stories",
+      "Kim Schildkamp",
+      "Carlijn van den Heuvel",
+      "zelfstandig denken",
+      "zelfstandig oordelen",
+      "kritisch denken",
+      "voorkennis",
+      "AI bij opdrachten",
+      "leerdoelen",
+      "wat moeten studenten zelf kunnen",
+      "afhankelijkheid van AI"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "ai-waaier-voor-toetsen",
+      "toolkit-ai-in-je-toetsontwerp"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Achtergrond bij keuzes over zelfstandig werken met verwijzingen naar de AI-waaier en de toolkit voor toetsontwerp."
+      }
+    ]
+  },
+  {
+    "id": "utwente-europa-autonoom-ai-race",
+    "title": "Hoe blijft Europa autonoom in een internationale AI-race?",
+    "providerName": "Universiteit Twente",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Interview over digitale autonomie",
+    "organizationIds": [],
+    "description": "Wat gebeurt er als je vaste AI-aanbieder de prijs verhoogt of de toegang beperkt? In gesprek met Robin Kwakman legt Thijs van Ede uit waarom hij voor open modellen pleit en welke rol grote technologiebedrijven spelen in de Europese AI-markt.",
+    "purpose": "Bespreek met ICT en bestuur welke onderwijsactiviteiten afhankelijk zijn van één aanbieder en of de instelling kan overstappen.",
+    "availabilityText": "Gratis te lezen zonder account. De UT geeft een leestijd van 5 minuten.",
+    "audiences": [
+      "ICT-professionals",
+      "Bestuurders",
+      "Beleidsadviseurs",
+      "Docenten"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Data en infrastructuur",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees het interview bij de UT (5 minuten)",
+        "url": "https://www.utwente.nl/stories/wetenschap/1311943/hoe-blijft-europa-autonoom-in-een-internationale-ai-race/?tag=data-ai",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-12-04",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Interview, auteur, publicatiedatum en leestijd gecontroleerd bij de UT. Het pleidooi voor open modellen is de visie van de geïnterviewde. De toepassing op de keuze van een leverancier is de onderwijscontext van de Atlas.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "Science Stories",
+      "Thijs van Ede",
+      "Robin Kwakman",
+      "Europese AI",
+      "digitale autonomie",
+      "digitale soevereiniteit",
+      "open source",
+      "leveranciersafhankelijkheid",
+      "vendor lock-in",
+      "overstappen",
+      "AI-infrastructuur"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "surf-waardenwijzer-het-spel",
+      "aigo-ai-kapitaalkringloop"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Interview over digitale autonomie gekoppeld aan een waardenspel en achtergrond over investeringen in AI."
+      }
+    ]
   }
 ]
