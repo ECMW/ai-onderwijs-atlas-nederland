@@ -57736,19 +57736,24 @@
       "Professionalisering"
     ],
     "status": "available",
-    "availabilityText": "Na aanmelding en bevestiging per e-mail ontvangt u 40 schoolweken lang één gratis A3-pdf per week. De reeks begint bij poster 1. De gedrukte A2-set kost geld en is ook in de stijl van de kraakkit verkrijgbaar.",
+    "availabilityText": "Bekijk de voorbeeldposters direct zonder inschrijving. Voor de volledige reeks meldt u zich aan en bevestigt u uw e-mailadres. U ontvangt dan 40 schoolweken lang één gratis A3-pdf per week, vanaf poster 1. De gedrukte A2-set kost geld en is ook verkrijgbaar in de stijl van de kraakkit.",
     "publicationDate": null,
     "lastVerified": "2026-12-17",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
-        "label": "Bekijk de voorbeelden en meld u aan voor de gratis reeks",
-        "url": "https://aigesnapt.nl/",
+        "label": "Bekijk de voorbeeldposters zonder inschrijving",
+        "url": "https://aigesnapt.nl/#posters",
         "sourceType": "official"
       },
       {
         "label": "Bekijk de eerste poster met de Onzin-test (afbeelding)",
         "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-01-de-onzin-test-mail.jpg",
+        "sourceType": "official"
+      },
+      {
+        "label": "Meld u bij de maker aan voor de gratis wekelijkse pdf",
+        "url": "https://aigesnapt.nl/#aanmelden",
         "sourceType": "official"
       }
     ],
@@ -57756,7 +57761,13 @@
       "ai-gesnapt-ai-ontcijferd-kraakkit"
     ],
     "parentIds": [],
-    "childIds": [],
+    "childIds": [
+      "ai-gesnapt-de-anti-kopieer-opdracht",
+      "ai-gesnapt-differentieren",
+      "ai-gesnapt-de-slijmtest",
+      "ai-gesnapt-de-ai-detector-mythe",
+      "ai-gesnapt-de-sparringpartner"
+    ],
     "geographicScope": "Nederland",
     "accessType": "registration_required",
     "costType": "free",
@@ -57789,12 +57800,17 @@
     "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De maker toont de opzet van de reeks en een uitgewerkte eerste poster. Het formulier vraagt voornaam, e-mailadres en schoolregio. De gratis reeks vereist e-mailbevestiging. Er is geen inschrijving of bestelling gedaan. De vermelding betreft de digitale reeks voor docenten.",
+    "verificationNote": "De voorbeelden en het formulier staan op aparte plekken op de makerspagina. Zonder inschrijving zijn de voorbeeldopdrachten te lezen. Het formulier voor de volledige reeks vraagt voornaam, schoolregio en e-mailadres. Geen aanmelding of bestelling gedaan.",
     "changeHistory": [
       {
         "date": "2026-12-17",
         "type": "added",
         "summary": "Posterreeks met teamwerkvormen toegevoegd na controle van de eerste poster en de toegangsvoorwaarden."
+      },
+      {
+        "date": "2026-12-17",
+        "type": "updated",
+        "summary": "Voorbeelden en aanmelding voor de volledige reeks onderscheiden en de vijf losse werkvormen aan de reeks gekoppeld."
       }
     ],
     "subjects": [
@@ -58660,5 +58676,258 @@
       "Burgerschap"
     ],
     "sourceMinutes": 50
+  },
+  {
+    "id": "ai-gesnapt-de-ai-detector-mythe",
+    "title": "De AI-Detector Mythe",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Werkvorm voor de docentenkamer",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Hoe beoordelen twee AI-detectoren dezelfde tekst die u zelf vóór 2022 schreef? Vergelijk de uitkomsten met elkaar en met wat u weet over de herkomst van de tekst. Bespreek welke conclusies u uit zo’n score kunt trekken.",
+    "purpose": "Met collega’s nagaan hoe voorzichtig je een detectorscore moet interpreteren bij een vermoeden van AI-gebruik.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Toetsing en examinering"
+    ],
+    "status": "available",
+    "availabilityText": "Poster 31 is zonder inschrijving als afbeelding te openen. Kies uitsluitend eigen tekst die u openbaar mag delen, zonder persoonsgegevens. Gebruik geen werk van leerlingen of studenten. De oefening verwijst naar GPTZero en ZeroGPT. Controleer vooraf of u die diensten mag gebruiken.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open poster 31 met de werkvorm (jpg)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-31-de-ai-detector-mythe-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI gesnapt",
+      "docententeam",
+      "teamoverleg",
+      "docentenkamer",
+      "poster",
+      "AI-detectie",
+      "AI-detector",
+      "detectiesoftware",
+      "fraude",
+      "vals positief",
+      "foutpositief",
+      "GPTZero",
+      "ZeroGPT",
+      "eigen werk",
+      "beoordelen",
+      "toetsing"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De openbare voorbeeldposter 31 is volledig gelezen. De opdracht staat op de afbeelding. De aanmelding geldt voor de wekelijkse pdf-reeks. De maker geeft geen vaste duur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Werkvorm van poster 31 apart vindbaar gemaakt met een rechtstreekse link naar het gratis voorbeeld."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-31-de-ai-detector-mythe-mail.jpg",
+      "note": "De poster vermeldt Denise Brilman, het non-profitkarakter en de licentie CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-17"
+    }
+  },
+  {
+    "id": "ai-gesnapt-de-sparringpartner",
+    "title": "De sparringpartner",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Werkvorm voor de docentenkamer",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Test met een eigen idee of een chatbot drie kritische vragen stelt en daarna uw reactie afwacht. Wat gebeurt er als u toch om een oplossing vraagt? Beoordeel of u de voorbeeldprompt kunt opnemen in de studiehandleiding.",
+    "purpose": "Studenten hun plan zelf laten verbeteren met vragen van een chatbot.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Poster 33 is zonder inschrijving als afbeelding te openen. Probeer de prompt eerst als docent met een voorbeeld dat u mag delen in een toegestane chatbot.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open poster 33 met de werkvorm (jpg)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-33-de-sparringpartner-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI gesnapt",
+      "docententeam",
+      "teamoverleg",
+      "docentenkamer",
+      "poster",
+      "sparringpartner",
+      "kritische vragen",
+      "studiehandleiding",
+      "feedback op een plan",
+      "zelf nadenken",
+      "AI-tutor",
+      "doorvragen",
+      "kritisch denken",
+      "voorbeeldprompt"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De openbare voorbeeldposter 33 is volledig gelezen. De opdracht staat op de afbeelding. De aanmelding geldt voor de wekelijkse pdf-reeks. De maker geeft geen vaste duur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Werkvorm van poster 33 apart vindbaar gemaakt met een rechtstreekse link naar het gratis voorbeeld."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-33-de-sparringpartner-mail.jpg",
+      "note": "De poster vermeldt Denise Brilman, het non-profitkarakter en de licentie CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-17"
+    }
+  },
+  {
+    "id": "didactech-rol-de-dobbelsteen",
+    "title": "Rol de dobbelsteen – AI en jij",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Gespreksspel op papier",
+    "organizationIds": [],
+    "providerName": "Didactech (Denise Brilman)",
+    "description": "Wanneer wordt AI bij huiswerk spieken? Hoe controleer je een antwoord dat overtuigend klinkt? Leerlingen en studenten gooien twee keer met een dobbelsteen. De eerste worp bepaalt de rij en de tweede de kolom. Ze bespreken de vraag uit het vakje en vragen door naar elkaars redenen.",
+    "purpose": "Een eigen standpunt over AI op school, betrouwbaarheid, privacy of eerlijk gebruik toelichten.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Print pagina 2 voor de 36 vragen over AI. Pagina 1 bevat 36 andere vragen over digitale geletterdheid. Speel in tweetallen of groepjes met een dobbelsteen. Deelnemers hebben geen scherm of account nodig.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open het spel en de spelregels (pdf, AI op pagina 2)",
+        "url": "https://didactech.nl/wp-content/uploads/2026/11/Rol-de-dobbelsteen-digitale-geletterdheid-en-AI-Didactech.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het spel voor vo en mbo bij de maker",
+        "url": "https://didactech.nl/downloads/#materiaal-rol-de-dobbelsteen",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "dobbelspel",
+      "dobbelsteen",
+      "spelvorm",
+      "gespreksspel",
+      "klasgesprek",
+      "discussievragen",
+      "mentorles",
+      "huiswerk",
+      "spieken",
+      "deepfakes",
+      "kritisch denken",
+      "zonder scherm",
+      "zonder account",
+      "AI en jij"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Beide pagina’s en de spelregels gecontroleerd. De maker noemt vo en mbo en biedt het bestand gratis aan. De maker noemt geen lesduur of voorbereidingstijd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Gespreksspel voor vo en mbo toegevoegd met een verwijzing naar het AI-spelbord op de tweede pagina."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Mediawijsheid"
+    ]
   }
 ]
