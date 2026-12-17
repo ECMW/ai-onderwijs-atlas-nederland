@@ -57607,5 +57607,198 @@
         "summary": "De officiële PO-Raad-pagina bevestigt datum, tijd, locatie, kosten, doelgroep, AI-thema en de openbare aanmeldroute."
       }
     ]
+  },
+  {
+    "id": "ai-gesnapt-ai-ontcijferd-kraakkit",
+    "title": "AI Ontcijferd – de kraakkit",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Escape-boekje met QR-opdrachten",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Leerlingen in het vo en studenten in het mbo kraken vijf codes in vijftien missies. Ze onderzoeken een verzonnen chatbotantwoord, controleren de herkomst van een foto en testen een AI-model op vooroordelen. Met de codes openen ze samen de online kluis.",
+    "purpose": "Zelfstandig oefenen met het controleren van AI-uitkomsten en beslissen wat je met een chatbot deelt.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Print versie 4.0 op zes vellen A4, liggend en dubbelzijdig langs de korte zijde. Vouw en niet de vellen tot een boekje. Voor de QR-opdrachten is een telefoon of laptop nodig, delen kan. Voor zelfstandig werken is geen vaste duur vermeld. De vijf optionele lessen duren elk 50 minuten. Gedrukte boekjes bestellen kost geld.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Print het werkboekje voor de klas (pdf, versie 4.0)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/AI-Ontcijferd-printversie-A4-boekje-v4.0-1.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Printinstructies en licentie bij de maker",
+        "url": "https://aigesnapt.nl/kraakkit/#printen",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vijf lessen met docentnotities en antwoorden",
+        "url": "https://aigesnapt.nl/kraakkit/#lesmateriaal",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/kraakkit/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "kraakkit",
+      "AI ontcijferd",
+      "AI gesnapt",
+      "Didactech",
+      "escape room",
+      "escaperoom",
+      "escapespel",
+      "escape game",
+      "spel",
+      "werkboekje",
+      "lespakket",
+      "QR-codes",
+      "AI-beelden",
+      "nepbeelden",
+      "bronnen controleren",
+      "hallucinaties",
+      "prompts",
+      "privacy",
+      "bias",
+      "energieverbruik",
+      "mediawijsheid",
+      "huiswerk",
+      "online kluis",
+      "printen"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Printversie 4.0 gecontroleerd op omslag, inhoud, gebruik van QR-codes, kluis en afsluitende AI-check. De pdf bevat twaalf liggende A4-pagina’s in boekjesvolgorde. De vijf docentpresentaties vermelden een eigen lesduur. De kluispagina is bereikbaar. De missies zijn niet met een klas uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Zelfstandig inzetbaar werkboekje voor vo en mbo opgenomen na controle van printversie, kluis en begeleide lessen."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Mediawijsheid"
+    ]
+  },
+  {
+    "id": "ai-gesnapt-posters-docentenkamer",
+    "title": "Posters voor de docentenkamer – 40 werkvormen van AI gesnapt",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Posterreeks met korte werkvormen",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Een chatbot krijgt een vraag over een verzonnen onderwijsmodel. Gaat hij mee in de aanname? Met deze oefening uit de eerste poster onderzoeken collega’s hoe overtuigend een onjuist antwoord kan klinken. Elke poster bevat een stelling, uitleg en een korte werkvorm.",
+    "purpose": "Met het docententeam AI-uitkomsten beoordelen en bespreken wat die betekenen voor lesgeven en toetsen.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering"
+    ],
+    "status": "available",
+    "availabilityText": "Na aanmelding en bevestiging per e-mail ontvangt u 40 schoolweken lang één gratis A3-pdf per week. De reeks begint bij poster 1. De gedrukte A2-set kost geld en is ook in de stijl van de kraakkit verkrijgbaar.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de voorbeelden en meld u aan voor de gratis reeks",
+        "url": "https://aigesnapt.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de eerste poster met de Onzin-test (afbeelding)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-01-de-onzin-test-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-ai-ontcijferd-kraakkit"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/",
+      "note": "AI gesnapt vermeldt bij dit materiaal dat het een non-profitproject van Didactech is.",
+      "checkedOn": "2026-12-17"
+    },
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "poster",
+      "posters",
+      "docentenkamer",
+      "lerarenkamer",
+      "personeelskamer",
+      "docententeam",
+      "schoolteam",
+      "teamoverleg",
+      "AI-geletterdheid",
+      "gespreksstarter",
+      "werkvorm",
+      "onzin-test",
+      "hallucinaties",
+      "AI gesnapt",
+      "Didactech"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker toont de opzet van de reeks en een uitgewerkte eerste poster. Het formulier vraagt voornaam, e-mailadres en schoolregio. De gratis reeks vereist e-mailbevestiging. Er is geen inschrijving of bestelling gedaan. De vermelding betreft de digitale reeks voor docenten.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Posterreeks met teamwerkvormen toegevoegd na controle van de eerste poster en de toegangsvoorwaarden."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ]
   }
 ]
