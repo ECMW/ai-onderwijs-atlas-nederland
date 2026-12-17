@@ -96,6 +96,8 @@
     // Parse phrases before skipping prepositions in a question.
     let topic = lessonQuestionTopic(normalized);
     const question = topic !== normalized;
+    // In a short speaking task, "zelf" describes who speaks. Keep it in other contexts.
+    if (/^zelf (?:laten )?inspreken$/.test(topic)) topic = 'inspreken';
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
     const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
