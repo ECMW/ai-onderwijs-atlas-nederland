@@ -59510,5 +59510,103 @@
         "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
       }
     ]
+  },
+  {
+    "id": "etalia",
+    "title": "Etalia – oefenvragen en feedback per leerdoel",
+    "providerName": "Etalia",
+    "recordType": "pilot",
+    "legacyType": "Pilot",
+    "offerCategory": "software",
+    "subtype": "Oefenplatform met AI en mogelijkheid voor onderzoekssamenwerking",
+    "organizationIds": [],
+    "description": "Etalia maakt met AI oefenvragen bij de dia’s van een college. De docent controleert de voorgestelde vragen, modelantwoorden en leerdoelen vóór publicatie. Studenten antwoorden in eigen woorden en krijgen AI-feedback. De docent ziet welke fouten per leerdoel vaak voorkomen. Via het contactformulier van Etalia kunt u belangstelling melden voor een pilot of onderzoekssamenwerking. Deelname en kosten staan daarmee nog niet vast. De demo gebruikt fictieve gegevens. De leerwinst is niet vastgesteld.",
+    "purpose": "Formatief oefenen en bepalen welke onderwerpen in een volgend college extra uitleg vragen.",
+    "availabilityText": "Voor een pilot bij uw instelling kiest u in het Engelstalige formulier ‘A pilot at my institution’. Voor onderzoek kiest u ‘Research collaboration’. Etalia neemt vervolgens contact op. Er is geen bevestigde sluitingsdatum.",
+    "eligibility": "Etalia beschrijft een pilot bij één afdeling of faculteit. Kies ‘A pilot at my institution’ of ‘Research collaboration’ in het contactformulier. Vraag vooraf naar de kosten, de voorwaarden voor deelname en de verwerking van studentgegevens.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers",
+      "Schoolleiders"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI",
+      "Praktijkvoorbeelden",
+      "Onderzoek"
+    ],
+    "status": "pilot",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het instellingsaanbod en de openbare demonstratie van 17 december 2026 beschrijven de werkwijze. Het gekoppelde interesseformulier biedt aparte keuzes voor pilots en onderzoek. Geen effectmeting, deelnamegarantie of vastgesteld tarief.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het oefenplatform van Etalia",
+        "url": "https://www.etalia.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe een instelling een pilot kan starten",
+        "url": "https://etalia.nl/for-institutions",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de demo met fictieve studentgegevens (3 minuten)",
+        "url": "https://www.youtube.com/watch?v=FQtB_ej5-Co",
+        "sourceType": "official"
+      },
+      {
+        "label": "Vraag contact over een pilot of onderzoekssamenwerking",
+        "url": "https://tally.so/r/rD6Y1v",
+        "sourceType": "official"
+      }
+    ],
+    "accessType": "unknown",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "AI-software",
+      "formatief toetsen",
+      "formatieve feedback",
+      "oefenvragen maken",
+      "oefenvragen genereren",
+      "oefentoets",
+      "persoonlijke feedback",
+      "leerdoelen",
+      "veelgemaakte fouten",
+      "foutenanalyse",
+      "onderwijsonderzoek",
+      "onderzoekssamenwerking",
+      "pilot",
+      "hoorcollege",
+      "open vragen",
+      "oefenmateriaal",
+      "feedback geven"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De software en de mogelijkheid om een pilot of onderzoekssamenwerking te bespreken staan samen op één kaart."
+      }
+    ]
   }
 ]
