@@ -1504,6 +1504,27 @@
       "decision": "rejected",
       "decidedAt": "2026-12-16T08:40:00+01:00",
       "reason": "Het verdwenen NWO-overzichtssignaal verwijst naar de gesloten ronde Onderzoek naar Open Science met een deadline in 2025. De Atlas bevat geen gekoppeld record dat correctie vraagt; de verwijdering uit het actuele calloverzicht is daarom geen nieuwe publiceerbare wijziging."
+    },
+    {
+      "proposalId": "proposal-1b8b8626c6a80f98",
+      "evidenceHash": "e3bcbeb840e11d067880343fba772a23fa0cb1620be13f088a46fd1cee9f0b30",
+      "decision": "rejected",
+      "decidedAt": "2026-12-17T02:42:42+01:00",
+      "reason": "Het signaal vergelijkt wisselende onderdelen van het SIA-overzicht. De bestaande Professional Doctorate-call staat nog op het actuele overzicht en de officiële detailpagina is bereikbaar. De toegevoegde CIIIC Start-ronde betreft immersive experiences en bewijst geen specifieke AI-onderwijsfinanciering die een Atlas-record vraagt."
+    },
+    {
+      "proposalId": "proposal-affcb70c19921df3",
+      "evidenceHash": "7cff56598df0659b7373f017d1dea761e6e5166085c3f206f1832e0130450503",
+      "decision": "rejected",
+      "decidedAt": "2026-12-17T02:42:42+01:00",
+      "reason": "Het NKO-overzicht liet een verstreken intentieverklaringsdeadline van 2 december 2026 weg. De overige gecontroleerde deadlines bleven staan; dit levert geen nieuwe of gewijzigde Atlas-vermelding op."
+    },
+    {
+      "proposalId": "proposal-cbf421534c658b48",
+      "evidenceHash": "b64e96fcd0b129628e6ef598d5a691391cc02428b8749d43cbcfa47e3a07fc23",
+      "decision": "rejected",
+      "decidedAt": "2026-12-17T02:42:42+01:00",
+      "reason": "De geregistreerde SIA-detailpagina voor Financiering Professional Doctorate-kandidaten 2026-2027 is rechtstreeks bereikbaar en de ronde staat nog op het actuele open-rondesoverzicht. Het verdwijnsignaal uit een momentopname is daarom geen bronuitval."
     }
   ]
 }
