@@ -15,7 +15,7 @@ const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
     facet, bindFacetLists, facetSelectionLabel, contributionFormUrl, contributionPrompt, teaserCard, booksMarkup, bookContextMarkup,
     recordContextMarkup, queryMatchQuality, queryMatches, sortRecords,
     homeFilterPanel, catalogFilterPanel, recordsForCriteria, renderDetail, researchPage, renderAssessment, readAssessmentDraft, assessmentParts, renderTeamTrial,
-    suggestionData, criteriaForQuery, lessonDestination, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
+    lessonQueryGroups: window.AtlasSearch.lessonQueryGroups, suggestionData, criteriaForQuery, lessonDestination, relatedThemes, renderPracticeRules, filterKeys: FILTER_KEYS,
     effectiveStatus, statusLabel, practicalDateRows, trustTone, filterValues, serializeFilterValues,
     accessLabel, accessOptions: Object.values(ACCESS_LABELS), recordThemes, themeOptions, route, syncFactDisclosure,
     searchForm, bindSearchPage, bindResultsControls, bindFilterDrawer, bindLessonCopy, sourceActionLabel, sourceCitation, copySourceCitation, meetingSheetMarkup, renderComparison, renderToolChoice,
@@ -44,6 +44,16 @@ function load(records = [], hash = '#zoeken', overrides = {}) {
   context.window.testCatalogue.parseState();
   return context.window.testCatalogue;
 }
+
+test('short speaking tasks match inspreken while other uses of zelf keep their terms', () => {
+  const {lessonQueryGroups} = load();
+  const groups = query => JSON.parse(JSON.stringify(lessonQueryGroups(query)));
+  for (const phrase of ['zelf inspreken', 'zelf laten inspreken']) {
+    assert.deepEqual(groups(phrase), [[['inspreken']]]);
+  }
+  assert.deepEqual(groups('zonder zelf inspreken'), [[['zonder']], [['zelf']], [['inspreken']]]);
+  assert.deepEqual(groups('zelf beoordelen'), [[['zelf']], [['beoordelen']]]);
+});
 
 test('only an unambiguous end time retires a meeting on the day, in Dutch local time', () => {
   const date = '2026-12-16', end = Date.parse(date + 'T09:00:00Z');
