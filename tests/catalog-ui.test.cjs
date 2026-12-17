@@ -3738,6 +3738,35 @@ test('teacher questions and short searches find existing materials in all five s
   }
 });
 
+test('teacher tasks keep their meaning with an explicit or typed sector', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  const hits = (query, sector = '') => {
+    const state = api.criteriaForQuery(query, {sector, sort:'relevant'});
+    api.setState(state);
+    return api.sortRecords(api.recordsForCriteria(state)).map(row => row.id);
+  };
+  for (const [sector, id, ...queries] of [
+    ['PO', 'uk-dfe-ai-education-support-materials', 'bericht aan ouders', 'oudermail'],
+    ['VO', 'ai-gesnapt-differentieren', 'Hoe maak ik een tekst makkelijker?', 'tekst vereenvoudigen'],
+    ['MBO', 'ai-gesnapt-de-anti-kopieer-opdracht', 'opdracht opnieuw ontwerpen', 'opdracht herontwerpen'],
+    ['HBO', 'european-ai-tools-ai-bronnen-controleren-oefening',
+      'AI-uitspraak checken aan oorspronkelijke bron', 'Hoe controleer ik een AI-uitspraak aan de oorspronkelijke bron?'],
+    ['WO', 'uantwerpen-chatgpt-taalcoach-frans', 'schrijffeedback', 'Hoe geef ik feedback op schrijfwerk?']
+  ]) {
+    for (const query of queries) {
+      assert.ok(hits(query, sector).slice(0, 3).includes(id), sector + ' / ' + query);
+      assert.ok(hits(query + ' ' + sector).slice(0, 3).includes(id), query + ' ' + sector);
+    }
+  }
+  const eurostat = 'european-ai-tools-ai-bronnen-controleren-oefening';
+  for (const query of ['uitspraak', 'AI-uitspraak oefenen', 'AI-uitspraak checken aan oorspronkelijke bron koken']) {
+    assert.ok(!hits(query, 'HBO').includes(eurostat), query);
+  }
+  assert.ok(!hits('opdracht opnieuw inleveren', 'MBO').includes('ai-gesnapt-de-anti-kopieer-opdracht'));
+});
+
 test('complete practical questions surface the relevant source with and without explicit sectors', () => {
   const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;

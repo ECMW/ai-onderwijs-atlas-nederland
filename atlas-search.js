@@ -8,6 +8,7 @@
     ['unplugged', 'zonder computer', 'zonder computers', 'zonder leerlinglaptop', 'zonder leerlinglaptops'],
     ['ecosysteem', 'ecosystemen'], ['beslisboom', 'beslisbomen'],
     ['deepfake', 'deepfakes', 'nepbeeld', 'nepbeelden'],
+    ['bericht aan ouders', 'ouderbrief', 'oudermail'],
     ['werkblad', 'werkbladen', 'leerlingblad', 'knipblad'],
     ['ai literacy', 'ai geletterdheid'], ['toetsen', 'toetsing', 'examinering'],
     ['lesontwerp', 'lesvoorbereiding', 'lesplanning', 'lesplan', 'lesplannen'],
@@ -29,6 +30,9 @@
     ['recensie', 'recensies', 'review', 'reviews'],
     ['slechte recensie', 'negatieve recensie', 'kritische recensie', 'slechte review', 'negatieve review', 'kritische review'],
     ['checken', 'controleren', 'verifiëren'], ['referentie', 'referenties'], ['bestaan', 'bestaat'],
+    ['tekst makkelijker maken', 'tekst eenvoudiger maken', 'tekst vereenvoudigen', 'vaktekst vereenvoudigen'],
+    ['opdracht opnieuw ontwerpen', 'opdracht herontwerpen'],
+    ['schrijffeedback', 'feedback op schrijfwerk', 'feedback schrijfvaardigheid tekst'],
     ['bericht', 'berichten'], ['ontwerpkeuze', 'ontwerpkeuzes'],
     ['indelen', 'classificeren', 'classificatie'], ['afval sorteren', 'afvalsorteerder', 'afvalherkenner'],
     ['schrijfles', 'schrijfvaardigheid'], ['burgerschapsles', 'burgerschap'],
@@ -46,6 +50,16 @@
     .sort((a, b) => b.tokens.length - a.tokens.length);
   const synonyms = indexTerms(SYNONYMS);
   const lessonSynonyms = indexTerms([...SYNONYMS, ...LESSON_TERMS]);
+  // Keep the words of a known phrase together when extracting sector filters.
+  function lessonPhraseWords(tokens) {
+    const keep = new Set();
+    for (let i = 0; i < tokens.length; i++) {
+      const phrase = lessonSynonyms.find(item => item.tokens.length > 1 &&
+        item.tokens.every((word, offset) => tokens[i + offset] === word));
+      if (phrase) phrase.tokens.forEach((_, offset) => keep.add(i + offset));
+    }
+    return keep;
+  }
   function queryGroups(normalized, terms = synonyms, question = false) {
     // "Nakijken met AI" and "AI gebruiken bij nakijken" can describe the same
     // task. Keep AI, the action and all other conditions, including "zonder".
@@ -77,6 +91,8 @@
       .replace(/^hoe (?:beoordeel ik|beoordelen (?:we|wij)) /, 'beoordelen ')
       .replace(/^hoe (?:selecteer ik|selecteren (?:we|wij)) /, 'selecteren ')
       .replace(/^hoe (?:bereid ik|bereiden (?:we|wij)) (.+) voor\b/, 'voorbereiden $1')
+      .replace(/^hoe geef ik (?=(?:schrijffeedback|feedback op schrijfwerk)\b)/, '')
+      .replace(/^hoe maak ik (?:een |de )?tekst (makkelijker|eenvoudiger)\b/, 'tekst $1 maken')
       .replace(/^hoe (?:laat|bespreek|kan|kunnen|leren|leer|leg|maak) (?:ik |we |wij )?/, '')
       .replace(lessonOpening, '').replace(/ in de klas$/, '').trim();
     if (/^waar kan ik\b/.test(normalized)) topic = topic.replace(/ vinden$/, '');
@@ -100,6 +116,11 @@
     if (/^zelf (?:laten )?inspreken$/.test(topic)) topic = 'inspreken';
     topic = topic.replace(/\bstroom en waterverbruik\b/g, 'stroomverbruik en waterverbruik');
     if (/\b(?:literatuurverwijzingen|referenties|bronnen)\b/.test(topic)) topic = topic.replace(/\becht bestaan\b/, 'bestaan');
+    // Only equate an AI statement with a claim when checking it against a source.
+    const sourceCheck = /\b(?:checken|controleren|verifieren)\b/.test(topic) && /\bbron\b/.test(topic);
+    if (sourceCheck) {
+      topic = topic.replace(/\baan (?:de )?(?=(?:oorspronkelijke |originele )?bron\b)/g, '');
+    }
     const groups = queryGroups(topic || normalized, lessonSynonyms, question || goal);
     // Only a recognition task can also be described as checking a fake photo.
     const images = groups.find(group => group[0].join(' ') === 'ai plaatjes');
@@ -107,6 +128,7 @@
     if (checkImages) images.push(['ai', 'nepbeeld'], ['ai', 'nepfoto']);
     for (const group of groups) {
       const word = group[0][0];
+      if (sourceCheck && word === 'uitspraak' && /\bai uitspraak\b/.test(topic)) group.push(['bewering']);
       if (word === 'bronnen' && /\b(?:bestaan|bestaat)\b/.test(topic)) {
         group.push(['literatuurverwijzingen'], ['referenties']);
       }
@@ -254,5 +276,5 @@
       request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
+  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonPhraseWords, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
 })();
