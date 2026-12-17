@@ -288,6 +288,19 @@ test('paper list sorts by the published day, keeps equal dates stable and distin
   assert.throws(() => api.papersMarkup({metadata:{}}));
 });
 
+test('papers show indexed dates and link only to published cards with the same official DOI', () => {
+  const url = 'https://doi.org/10.1016/j.compedu.2026.105820';
+  const paper = {title:'Example AI', published:'2026-12-10', dateSource:'OpenAlex', url};
+  const card = {...record('sqd', '2026-12-10', 'Leraren & AI'),
+    sourceUrls:[{url:'https://example.org/', sourceType:'official'}, {url, sourceType:'official'}]};
+  const render = (row, work) => load([row], '#papers', {URL}).papersMarkup({papers:[work]});
+  assert.match(render(card, paper), /Datum volgens OpenAlex/);
+  assert.match(render(card, paper), /href="#item\/sqd">Bekijk in de Atlas – Leraren &amp; AI/);
+  assert.doesNotMatch(render(card, {...paper, url:url+'1', dateSource:null}), /#item\/sqd|Datum volgens/);
+  assert.doesNotMatch(render({...card, publicationExclusion:{}}, paper), /#item\/sqd/);
+  assert.doesNotMatch(render({...card, sourceUrls:[card.sourceUrls[0], {url, sourceType:'other'}]}, paper), /#item\/sqd/);
+});
+
 test('a pilot sheet leaves missing evidence and the mandate visible in all three decisions', () => {
   const api = load([]);
   const entries = {doel:' Fictieve documenten ', rollen:'Opleidingsmanager beslist', bewijs:'', herzien:'De docent kan stoppen'};

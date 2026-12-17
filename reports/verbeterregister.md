@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 17 december 2026 · Computers & Education en de route naar AIM-PRO
+
+**Waarneming.** Een lerarenopleider zoekt via Papers de publicatie van Zhou, Tondeur en Cromphaut over het ontwerpen van AI-scholing. Op 390 en 1280 pixels bevatte de openbare editie vier tijdschriften en zeventien papers. [Het artikel](https://doi.org/10.1016/j.compedu.2026.105820) ontbrak. De uitgever meldt 10 december 2026 als eerste online datum. Het tijdschriftnummer verschijnt in april 2027.
+
+**Keuze.** Computers & Education krijgt maximaal zes eigen plaatsen in de bestaande ochtendcontrole. De selectie gebruikt OpenAlex en controleert tijdschrift, DOI, titel en auteurs bij Crossref. Een datum uit de index is herkenbaar en kan een schatting zijn. Bij een overeenkomende officiële DOI leidt de paper naar de bestaande Atlas-kaart. Zo zijn ook het interview en de congresbijdrage van AIM-PRO bereikbaar. Het project levert verschillende soorten publicaties en vraagt per vondst een inhoudelijke beoordeling in de materiaalronde.
+
+**Controle.** De proef met alle vijf tijdschriften leverde 23 papers op. Op beide schermbreedtes leidde de route vanaf de startpagina naar de paper, de kaart en de twee open bronnen. Ook de zoekopdracht op DOI, de terugknop, het openaccessfilter en de gedownloade RIS-verwijzing zijn gecontroleerd. De publicatie van Zhou kreeg geen openaccesslabel.
+
+**Volgende proef.** Controleer na de eerstvolgende geplande verversing per tijdschrift de datum en de DOI’s. Vergelijk in de materiaalronde de nieuwe projectversies met de reeds opgenomen bronnen. Of lerarenopleiders het materiaal bij hun scholingsontwerp gebruiken, is onbekend.
+
 ## 17 december 2026 · Bronverificatie en andere woorden voor dezelfde taak
 
 **Waarneming.** In de browser leverde de proefvraag ‘bronverificatie’ geen resultaten op en ‘broncontrole’ 36. De oude zoekregels lieten ook een kaart over het controleren van een transcriptie door, omdat elders op die kaart het woord ‘bronnen’ stond.

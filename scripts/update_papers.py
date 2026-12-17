@@ -9,10 +9,10 @@ import re
 from time import sleep
 from urllib.request import Request, urlopen
 
-from paper_sources import PAPER_SOURCES, SUMMARIES, get_papers
+from paper_sources import MAX_PER_SOURCE, PAPER_SOURCES, SUMMARIES, get_papers
 
 SITE = "https://aionderwijsatlas.nl"
-LIMIT = 20
+LIMIT = sum(source.get("limit", MAX_PER_SOURCE) for source in PAPER_SOURCES)
 MAX_BYTES = 512_000
 DOI = re.compile(r"10\.\d{4,9}/[-._;()/:a-zA-Z0-9]+", re.I)
 
@@ -48,6 +48,8 @@ def paper_row(raw, source_name, today):
             result[key] = clean_text(raw[key], maximum)
     if raw.get("access") == "open":
         result["access"] = "open"
+    if raw.get("dateSource") == "OpenAlex":
+        result["dateSource"] = "OpenAlex"
     if "risAuthors" in raw:
         names = raw["risAuthors"]
         if not isinstance(names, list) or len(names) != len(authors):
