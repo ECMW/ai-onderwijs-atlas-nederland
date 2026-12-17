@@ -60019,5 +60019,93 @@
         "summary": "Studieplatform van Rotterdamse geneeskundestudenten toegevoegd met een directe link naar oefenvragen uit het eerste blok."
       }
     ]
+  },
+  {
+    "id": "u-today-zes-lessen-ai-ut-onderwijs",
+    "title": "Zes lessen om te leren, nu AI de kaarten opnieuw schudt voor ons onderwijs",
+    "providerName": "U-Today",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Journalistiek artikel met interviews en een enquête",
+    "organizationIds": [],
+    "description": "Een student laat AI van de vakliteratuur een podcast maken. Hoe merkt die student dat de uitleg afwijkt van het origineel? In dit artikel van Rense Kuipers vertellen studenten en docenten van de Universiteit Twente hoe ze met AI oefenen, waar de regels onduidelijk zijn en waarom werkstukken steeds meer op elkaar kunnen lijken.",
+    "purpose": "Bespreek met studenten wanneer AI helpt bij het leren en welk denkwerk ze zelf moeten doen. Het voorbeeld van de podcast staat in deel 5. Deel 6 gaat over de eigen stem van studenten in hun werk.",
+    "availabilityText": "Het artikel is gratis te lezen in het Nederlands en Engels, zonder account.",
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderwijsontwikkelaars",
+      "Examencommissies"
+    ],
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees het artikel bij U-Today (Nederlands)",
+        "url": "https://www.utoday.nl/spotlight/77554/zes-lessen-om-te-leren-nu-ai-de-kaarten-opnieuw-schudt-voor-ons-onderwijs",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de Engelse versie bij U-Today",
+        "url": "https://www.utoday.nl/spotlight/77555/six-lessons-as-ai-reshuffles-the-deck-of-cards-for-ut-education",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-12-17",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Beide taalversies, de voorbeelden en de verantwoording van U-Today zijn gecontroleerd. De enquête onder 52 studenten en 45 docenten van de Universiteit Twente is indicatief. De ervaringen geven geen uitsluitsel over het effect van AI op leerprestaties.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl",
+      "en"
+    ],
+    "keywords": [
+      "U-Today",
+      "Universiteit Twente",
+      "Rense Kuipers",
+      "Six lessons as AI reshuffles the deck of cards for UT education",
+      "studeren met AI",
+      "AI-samenvatting controleren",
+      "AI-podcast",
+      "vakliteratuur",
+      "oefententamens",
+      "zelfstandig denken",
+      "cognitieve uitbesteding",
+      "cognitieve schuld",
+      "meeliften",
+      "tentamenfraude",
+      "eigen stem",
+      "eenvormigheid",
+      "AI-gebruik door studenten"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "utwente-wat-moeten-studenten-zelf-kunnen",
+      "vu-accuse-ai-antwoord-nakijken",
+      "ai-waaier-voor-toetsen"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De Nederlandstalige en Engelstalige reportage over AI-gebruik aan de UT samengebracht op één kenniskaart."
+      }
+    ]
   }
 ]
