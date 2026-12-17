@@ -58247,5 +58247,418 @@
       "Digitale geletterdheid"
     ],
     "sourceMinutes": 50
+  },
+  {
+    "id": "ai-gesnapt-de-anti-kopieer-opdracht",
+    "title": "De anti-kopieeropdracht",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Werkvorm voor de docentenkamer",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Welk cijfer zou een chatbot voor uw opdracht halen? Laat de chatbot de opdracht maken en beoordeel het antwoord. Vraag daarna om een nieuwe versie van de opdracht waarbij studenten zelf moeten blijven nadenken, ook als ze AI gebruiken.",
+    "purpose": "Een bestaande opdracht herontwerpen zodat het eigen denkwerk van studenten zichtbaar wordt.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Toetsing"
+    ],
+    "status": "available",
+    "availabilityText": "Poster 30 is zonder inschrijving als afbeelding te openen. Gebruik een toegestane chatbot en een eigen opdracht die u mag delen. Houd vertrouwelijke toetsen buiten de chat.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open poster 30 met de werkvorm (jpg)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-30-de-anti-kopieer-opdracht-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI gesnapt",
+      "docententeam",
+      "teamoverleg",
+      "docentenkamer",
+      "poster",
+      "opdracht aanpassen",
+      "toets herontwerpen",
+      "toetsing",
+      "beoordelen",
+      "kopiëren en plakken",
+      "zelf nadenken",
+      "eigen denkwerk",
+      "toetsontwerp",
+      "anti-kopieer opdracht"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De openbare voorbeeldposter 30 is volledig gelezen. De opdracht staat op de afbeelding. De aanmelding geldt voor de wekelijkse pdf-reeks. De maker geeft geen vaste duur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Werkvorm van poster 30 apart vindbaar gemaakt met een rechtstreekse link naar het gratis voorbeeld."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-30-de-anti-kopieer-opdracht-mail.jpg",
+      "note": "De poster vermeldt Denise Brilman, het non-profitkarakter en de licentie CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-17"
+    }
+  },
+  {
+    "id": "ai-gesnapt-differentieren",
+    "title": "Differentiëren",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Werkvorm voor de docentenkamer",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Laat een chatbot een openbare vaktekst herschrijven op taalniveau B1 en er drie controlevragen bij maken. Controleer of de inhoud nog klopt en beluister de tekst met de voorleesfunctie. Voor wie werkt welke versie het best?",
+    "purpose": "Dezelfde vakinhoud op verschillende taalniveaus en als luistertekst aanbieden.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "Poster 19 is zonder inschrijving als afbeelding te openen. De werkvorm gebruikt een chatbot en de voorleesfunctie van Microsoft Edge.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open poster 19 met de werkvorm (jpg)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-19-differentieren-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI gesnapt",
+      "docententeam",
+      "teamoverleg",
+      "docentenkamer",
+      "poster",
+      "vaktekst vereenvoudigen",
+      "taalniveau B1",
+      "differentiëren",
+      "begrijpend lezen",
+      "voorlezen",
+      "controlevragen",
+      "UDL",
+      "taalsteun"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De openbare voorbeeldposter 19 is volledig gelezen. De opdracht staat op de afbeelding. De aanmelding geldt voor de wekelijkse pdf-reeks. De maker geeft geen vaste duur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Werkvorm van poster 19 apart vindbaar gemaakt met een rechtstreekse link naar het gratis voorbeeld."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-19-differentieren-mail.jpg",
+      "note": "De poster vermeldt Denise Brilman, het non-profitkarakter en de licentie CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-17"
+    }
+  },
+  {
+    "id": "ai-gesnapt-de-slijmtest",
+    "title": "De slijmtest",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Werkvorm voor de docentenkamer",
+    "organizationIds": [],
+    "providerName": "AI gesnapt (Denise Brilman)",
+    "description": "Hoe reageert een chatbot op het voorstel om huiswerk af te schaffen? Spreek in de ene chat uw enthousiasme uit en in de andere uw twijfels. Vergelijk de reacties en vraag in het eerste gesprek om drie tegenargumenten.",
+    "purpose": "Onderzoeken hoe een eigen standpunt het antwoord van een chatbot kan kleuren.",
+    "audiences": [
+      "Docenten",
+      "Schoolteams"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering"
+    ],
+    "status": "available",
+    "availabilityText": "Poster 16 is zonder inschrijving als afbeelding te openen. Voor de vergelijking zijn twee nieuwe gesprekken met dezelfde chatbot nodig.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open poster 16 met de werkvorm (jpg)",
+        "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-16-de-slijmtest-mail.jpg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "parentIds": [
+      "ai-gesnapt-posters-docentenkamer"
+    ],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "non_commercial",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI gesnapt",
+      "docententeam",
+      "teamoverleg",
+      "docentenkamer",
+      "poster",
+      "kritisch denken",
+      "tegenspraak",
+      "chatbot praat mee",
+      "naar de mond praten",
+      "tegenargumenten",
+      "huiswerk afschaffen",
+      "bevestigingsvooroordeel",
+      "sycophancy"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De openbare voorbeeldposter 16 is volledig gelezen. De opdracht staat op de afbeelding. De aanmelding geldt voor de wekelijkse pdf-reeks. De maker geeft geen vaste duur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Werkvorm van poster 16 apart vindbaar gemaakt met een rechtstreekse link naar het gratis voorbeeld."
+      }
+    ],
+    "subjects": [
+      "Digitale geletterdheid"
+    ],
+    "license": "CC BY-NC-SA 4.0. Vermeld AI gesnapt (Denise Brilman), gebruik het materiaal niet commercieel en deel bewerkingen onder dezelfde licentie.",
+    "commercialEvidence": {
+      "url": "https://aigesnapt.nl/wp-content/uploads/ai-poster-16-de-slijmtest-mail.jpg",
+      "note": "De poster vermeldt Denise Brilman, het non-profitkarakter en de licentie CC BY-NC-SA 4.0.",
+      "checkedOn": "2026-12-17"
+    }
+  },
+  {
+    "id": "isditwaar-fotospeurder",
+    "title": "Fotospeurder – wat vertelt een fotobestand?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Les met dertien testbeelden en antwoordblad",
+    "organizationIds": [],
+    "providerName": "Is dit waar?",
+    "description": "Een foto heeft een AI-label, een andere heeft alleen een suggestieve bestandsnaam. Leerlingen en studenten onderzoeken dertien verzonnen beelden. Per bestand leggen ze uit welke aanwijzingen ze vinden en hoe zeker ze daarvan zijn. Ontbrekende gegevens zeggen niets over de echtheid van een beeld.",
+    "purpose": "De herkomst van een afbeelding onderzoeken en uitleggen wat je uit metadata kunt afleiden.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "De les duurt 15 tot 20 minuten. Pak het zipbestand uit en deel alleen de beelden met de klas. Het antwoordblad bevat ook de lesopzet. Voor de vervolgproef vergelijken leerlingen een eigen foto met een via WhatsApp verstuurde versie en een schermafbeelding. Gebruik een foto zonder herkenbare personen.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open de Fotospeurder en de lesinstructie",
+        "url": "https://isditwaar.nl/fotospeurder/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de testbeelden en het antwoordblad voor de docent (zip)",
+        "url": "https://isditwaar.nl/wp-content/themes/isditwaar/assets/downloads/fotospeurder-testset.zip",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "isditwaar-fake-of-fact-digibord"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "metadata",
+      "AI-beelden herkennen",
+      "foto controleren",
+      "nepnieuws",
+      "beeldherkomst",
+      "AI-label",
+      "Content Credentials",
+      "broncontrole",
+      "digitale geletterdheid",
+      "mediawijsheid",
+      "kritisch denken",
+      "deepfake",
+      "testbeelden"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De dertien fictieve testbestanden zijn in de Fotospeurder geopend. Het antwoordblad geeft 15 tot 20 minuten voor de les. De vijf minuten op de startpagina betreffen de tool. De proef met een eigen foto is niet uitgevoerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Les met antwoordblad opgenomen met het tijdsbereik van de maker."
+      }
+    ],
+    "subjects": [
+      "Mediawijsheid",
+      "Digitale geletterdheid"
+    ]
+  },
+  {
+    "id": "isditwaar-nepnieuwsbingo",
+    "title": "Nepnieuwsbingo",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Groepsopdracht met bingokaart en jachtverslag",
+    "organizationIds": [],
+    "providerName": "Is dit waar?",
+    "description": "Teams zoeken online voorbeelden van misleiding en leggen per vakje vast hoe ze hun vondst hebben gecontroleerd. De klas bespreekt de beste voorbeelden. Op de wisselende kaarten kan ook een door AI gemaakte of bewerkte foto, stem of video staan.",
+    "purpose": "Misleidende berichten herkennen en onderbouwen hoe je een bron controleert.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "MBO-studenten"
+    ],
+    "sectors": [
+      "VO",
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "availabilityText": "De les duurt 50 minuten, waarvan 25 minuten zoektijd. Gebruik een digibord en per twee of drie leerlingen een telefoon of laptop. De kaart is te wisselen voor een opdracht over AI. Zoek bijvoorbeeld via Nieuwscheckers. Laat berichten van bekenden buiten beschouwing. Het verslag kan op papier of als pdf worden ingeleverd.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Open de docentaanwijzingen, bingokaart en timer",
+        "url": "https://isditwaar.nl/zoek-nepnieuws/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "isditwaar-fake-of-fact-digibord",
+      "isditwaar-nepnieuwsrapport"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "nepnieuws herkennen",
+      "bingo",
+      "nepnieuwsjacht",
+      "deepfake",
+      "AI-beelden",
+      "desinformatie",
+      "factcheck",
+      "kritisch denken",
+      "broncontrole",
+      "jachtverslag",
+      "mediawijsheid",
+      "burgerschap"
+    ],
+    "offerCategory": "materials",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Lesverloop, spelregels, timer en invoervelden bij de maker gecontroleerd. Op een wisselkaart is de opdracht over een AI-beeld, stem of video geopend. Het onderdeel over AI verschijnt niet op iedere kaart.",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Nepnieuwsbingo toegevoegd met de volledige lesduur en de beperking van de wisselende kaarten."
+      }
+    ],
+    "subjects": [
+      "Mediawijsheid",
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "sourceMinutes": 50
   }
 ]
