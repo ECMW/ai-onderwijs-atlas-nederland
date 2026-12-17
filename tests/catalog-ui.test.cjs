@@ -2514,6 +2514,14 @@ test('excluded software stays out of results and filters while materials and leg
     assert.ok(ids({theme:'Onderzoek', status:'Pilot'}).includes(etalia.id));
     publicApps.push(etalia.id);
   }
+  const smartium = data.find(item => item.id === 'smartium' && !item.publicationExclusion);
+  if (smartium) {
+    assert.equal(smartium.recordType, 'product');
+    assert.equal(smartium.providerName, 'Consultium');
+    assert.ok(ids({type:'software', sector:'WO', audience:'Studenten', vak:'Geneeskunde'}).includes(smartium.id));
+    assert.ok(!ids({type:'Pilot'}).includes(smartium.id));
+    publicApps.push(smartium.id);
+  }
   assert.deepEqual(software.sort(), publicApps.sort());
   for (const sector of ['PO', 'HBO']) {
     assert.equal(ids({ theme: 'Professionalisering', sector }).includes(iris), irisPublished, sector);

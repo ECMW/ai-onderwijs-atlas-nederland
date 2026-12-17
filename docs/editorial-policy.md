@@ -43,6 +43,11 @@ hoort bij zowel AI-software als Pilots. Belangstelling doorgeven aan de
 aanbieder geeft geen zekerheid over deelname, kosten of leerresultaten.
 Andere software blijft onder de bestaande selectieafspraken vallen.
 
+Op 17 december 2026 is Smartium afzonderlijk toegelaten als studieplatform
+voor geneeskundestudenten. De kaart beschrijft hoe studenten in Rotterdam
+het initiatief namen en vermeldt Consultium als aanbieder. De toelating
+geldt alleen voor Smartium.
+
 Boeken en materialen blijven onderdeel van de volledige zoekcatalogus en de
 filters. Zij hebben op verzoek van Eva geen afzonderlijke link in het hoofdmenu;
 bestaande links naar het boekenoverzicht blijven werken.
