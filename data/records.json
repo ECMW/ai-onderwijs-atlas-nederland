@@ -55222,6 +55222,83 @@
     ]
   },
   {
+    "id": "ipon-not-leesbegrip-ai-elvira-pont",
+    "title": "Elvira Pont: stop met begrijpend lezen, begin met begrijpen",
+    "providerName": "IPON en Nationale Onderwijstentoonstelling (NOT)",
+    "subtype": "Artikel en podcast voor leraren",
+    "description": "Leesexpert Elvira Pont bespreekt hoe leraren leerlingen vanaf groep 3 tot in het voortgezet onderwijs kunnen leren opmerken waar hun tekstbegrip vastloopt. Het artikel verbindt leesbegrip aan verschillende vakken en beschrijft hoe AI leraren kan helpen om de kwaliteit van teksten te beoordelen en teksten te verrijken.",
+    "purpose": "Bespreek met collega’s hoe leerlingen actief leren controleren of zij een tekst begrijpen en welke rol vakdocenten en AI daarbij kunnen hebben.",
+    "audiences": [
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering"
+    ],
+    "subjects": [
+      "Nederlands"
+    ],
+    "keywords": [
+      "Tussen de lessen door",
+      "Stop met begrijpend lezen, start met begrijpen",
+      "podcast",
+      "leesonderwijs",
+      "leesbegrip",
+      "begrijpend lezen",
+      "rijke teksten",
+      "tekstkwaliteit",
+      "AI en teksten",
+      "vakdocenten",
+      "groep 3",
+      "Elvira Pont"
+    ],
+    "sourceUrls": [
+      {
+        "label": "Lees het artikel bij IPON (4 min)",
+        "url": "https://www.ipon.nl/artikelen/elvira-pont-stop-met-begrijpend-lezen-begin-met-begrijpen",
+        "sourceType": "official"
+      },
+      {
+        "label": "Luister naar aflevering 8 op Spotify (26 min 26 s)",
+        "url": "https://open.spotify.com/episode/78aYjdqGF0zPqWPl72bjeX",
+        "sourceType": "official"
+      }
+    ],
+    "availabilityText": "Het artikel is gratis te lezen zonder account (4 minuten). De podcast Stop met begrijpend lezen, start met begrijpen duurt 26 minuten en 26 seconden en is te beluisteren via Spotify.",
+    "notes": "Aflevering 8 van Tussen de lessen door en het artikel verschenen op 15 december 2026. De tijden betreffen lezen en luisteren. Het genoemde commerciële product Werken aan LeesInzicht is niet als materiaal beoordeeld of opgenomen.",
+    "verificationNote": "Het volledige IPON-artikel, de podcastbeschrijving bij IPON, de publicatiedatum en de speelduur en releasedatum in de Spotify-speler zijn gecontroleerd. De kaart ontsluit het gesprek als kennis voor professionals; het afzonderlijk genoemde betaalde product is niet inhoudelijk geverifieerd.",
+    "geographicScope": "Nederland",
+    "language": [
+      "nl"
+    ],
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "organizationIds": [],
+    "status": "available",
+    "publicationDate": "2026-12-15",
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "verificationMethod": "agent_primary_source_review",
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "IPON-artikel voor leraren in po en vo gekoppeld aan de oorspronkelijke aflevering. Leestijd en luisterduur zijn afzonderlijk gecontroleerd; het genoemde commerciële product is niet als materiaal opgenomen."
+      }
+    ]
+  },
+  {
     "id": "labxchange-taalmodellen-tekst-voorspellen",
     "title": "Interactive Lesson: How Do AI Language Models Predict Text?",
     "providerName": "LabXchange (Harvard University)",
