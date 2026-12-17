@@ -155,6 +155,60 @@
       ['boeken', 'Boeken', [['boek', 'boek|boeken|handboek|leesboek']]],
       ['basis', 'AI algemeen', [['generatieve-ai', 'generatieve ai|genai|taalmodel|taalmodellen|llm'], ['machine-learning', 'machine learning'], ['ai', 'ai|kunstmatige intelligentie|artificial intelligence']]]
     ];
+    // Independent of the live catalogue. Keep these reviewed public terms literal:
+    // no names of people, free input, automatic imports or hashes of unknown words.
+    const otherWords = new Map(`
+      toetsmatrijs toetsmatrijzen toetsprogramma toetsvaliditeit toetsplan toetsscan toetsvragen
+      toetsvraag toetskwaliteit toetsontwikkeling toetsopdracht toetsconstructie
+      toetsvisie toetskader toetsanalyse toetstaken praktijkexamen examenreglement examenvragen
+      beoordelingsrubric beoordelingsformulier procesbeoordeling formatief summatief portfolio
+      portfolioassessment assessment assessments proctoring integriteit bewijsvoering
+      mondeling herkansing leeruitkomst leeruitkomsten eindtermen beoordelingsmodel
+      burgerschap burgerschapsles inhoudslijnen leerlijnen geletterdheid basisvaardigheden
+      algoritme algoritmen algoritmes programmeren coderen beeldherkenning beeldverificatie
+      beeldgenerator broncheck bronbeoordeling bronverificatie brononderzoek bronnenonderzoek
+      mediageletterdheid datageletterdheid nieuwsbegrip
+      nepstem nepstemmen nepfilmpje nepfilmpjes nepnieuwsrapport beeldmanipulatie
+      vooroordeel vooroordelen vooringenomenheid cyberveiligheid
+      informatievaardigheid datavaardigheden robotica tintara
+      onderzoeksfinanciering onderzoekssubsidie onderzoekssubsidies subsidieronde subsidierondes
+      financieringsprogramma cofinanciering fellowships indieningsronde onderzoeksgeld
+      consortium consortia lectoraat lectoraten onderwijsonderzoek praktijkonderzoek
+      onderzoeksplan onderzoeksproject onderzoekspartner onderzoeksvoorstel onderzoeksaanvraag
+      onderwijsinnovatie innovatieprogramma onderzoeksbeurs promotiebeurzen beursaanvraag
+      subsidieaanvragen subsidieoproep subsidievoorwaarden regeling regelingen
+      beslisboom beslisbomen handreiking handreikingen stappenplan checklist docentenhandleiding
+      gesprekskaart gesprekskaarten gespreksstarter dialoogkaart lesstart lessenreeks lessenserie
+      lesbrief lesbrieven lesplannen lesopzet lesdoelen lesactiviteiten lesvoorbeelden
+      werkvormenboek werkboek studieboek handleiding kaartspel rollenspel bordspel
+      spelvorm spelletjes quiz quizvragen escaperoom simulatie instructie differentiatie
+      taalvaardigheid taalonderwijs taalontwikkeling schrijfles
+      leesvaardigheid leesbegrip leesonderwijs schrijfopdracht schrijfproces schrijfonderwijs
+      rekenen rekenles wiskunde rekenvaardigheid geschiedenis geschiedenisles aardrijkskunde
+      natuurkunde scheikunde biologie economie filosofie maatschappijleer informatica
+      techniekonderwijs kunstonderwijs vreemdetalenonderwijs vakdidactiek pedagogiek
+      zelfregulatie metacognitie motivatie kansengelijkheid inclusie toegankelijkheid
+      duurzaamheid energieverbruik stroomverbruik elektriciteitsverbruik
+      waterverbruik transcriberen transcriptie transcripties ondertiteling
+      samenvatten samenvatting vertalen voorlezen spraakherkenning tekstgenerator
+      bronverwijzing literatuurlijst referentie referenties citeren literatuurstudie
+      dataanalyse datavisualisatie dataveiligheid dataminimalisatie risicoanalyse
+      gedragscodes schoolbeleid beleidsadvies inkoop
+      inkoopvoorwaarden contracten verwerkersovereenkomst algoritmeregister
+      professionaliseringstraject nascholing scholingsaanbod intervisie
+      basistraining leerplatform leeromgeving leermiddelen leermateriaal
+      onderwijsontwerp kennisbank toolbox toolkit promptbibliotheek promptkaarten
+      notebooklm perplexity edugenai taaltechnologie
+    `.trim().split(/\s+/).map(word => [word, word]));
+    function otherWord(text) {
+      // Only a short plain-language question. Skip numbers, links, addresses,
+      // punctuation inside words and long input instead of splitting it into clues.
+      if (text.length > 512 || !/^[\p{L} ]+[?!]?$/u.test(text)) return;
+      for (const token of text.toLowerCase().replace(/[?!]$/, '').split(' ')) {
+        const fixed = otherWords.get(token);
+        if (fixed) return fixed;
+      }
+    }
     const choices = new Map([
       ['sector', ['PO', 'VO', 'MBO', 'HBO', 'WO', 'Onderzoek', 'Overheid']],
       ['doelgroep', ['Docenten', 'Bestuurders', 'Onderzoekers', 'Beleidsmakers', 'Onderwijsontwikkelaars', 'Studenten',
@@ -203,7 +257,7 @@
     }
     // The callback can outlive a render while the paper catalogue loads.
     // Keep only the predefined category in its closure.
-    function resultFor(code, label) {
+    function resultFor(code, label, word) {
       let done = false;
       return result => {
         if (done || !allowed()) return;
@@ -212,6 +266,7 @@
         else if (result === 'direct') sendOnce('zoekroute-' + code, 'Rechtstreekse route · ' + label);
         else return;
         done = true;
+        if (word) sendOnce('zoekwoord-' + result + '-' + word, 'Overig · ' + result + ' · ' + word);
       };
     }
     function zoek(text) {
@@ -229,7 +284,7 @@
         return resultFor(code, label);
       }
       sendOnce('zoekthema-overig', 'Zoekthema · niet herkend');
-      return resultFor('overig', 'niet herkend');
+      return resultFor('overig', 'niet herkend', otherWord(text));
     }
     return Object.freeze({keuze, zoek});
   }
@@ -242,9 +297,11 @@
       (updateLink ? 'Bij de gedeelde LinkedIn-updatelink tellen we ook een opening en hoogstens één bronkeuze, bezoek aan de lesgids of gestarte bibliografiedownload binnen dit document. ' : '') +
       (materialPage ? 'Ook de globale herkomst en de titel van het gekozen materiaal tellen mee. ' : '') +
       (!materialPage && !assessmentGuide ? 'We tellen de globale herkomst, laadtijd, het gebruik van de lesgids en keuzes van kaarten en bronnen. Bij lesmateriaal kan de openbare materiaalcode en titel meetellen. ' +
-        'Bij een bevestigde zoekvraag herkent uw browser vaste begrippen, zoals toetsing. We tellen per thema of er resultaten waren. We tellen genoemde en gekozen doelgroepen en onderwijssectoren apart. ' +
+        'Bij een bevestigde zoekvraag herkent uw browser vaste begrippen, zoals toetsing. We tellen per thema of er resultaten waren. ' +
+        'Bij een onbekend thema kan één woord uit een vaste onderwijswoordenlijst meetellen met de uitkomst, bijvoorbeeld ‘toetsmatrijs’ zonder treffers. ' +
+        'We tellen genoemde en gekozen doelgroepen en onderwijssectoren apart. ' +
         (directory ? '' : 'Ook het soort aanbod, de scholingsvorm, terugklikken en gestarte bibliografiedownloads tellen mee. ') : '') +
-      'De meting verstuurt geen zoektekst, opgeslagen profiel, volledige filterkeuze, bronadressen of verwijzende websites. ' +
+      'We versturen geen vrije tekst, opgeslagen profiel, volledige filterkeuze, bronadressen of verwijzende websites. ' +
       'GoatCounter gebruikt het IP-adres en browserkenmerken tijdelijk om herhaalde bezoeken te herkennen. We zien ook totalen per browser en besturingssysteem.';
     const link = document.createElement('a');
     link.href = 'https://www.goatcounter.com/help/privacy';

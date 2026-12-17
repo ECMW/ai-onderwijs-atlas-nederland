@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 17 december 2026 · Zoekvragen buiten de vaste thema’s
+
+**Vraag.** Welke onderwijswoorden komen voor in bevestigde zoekvragen die de Atlas onder ‘overig’ telt, en wanneer ontbreken er treffers?
+
+**Keuze.** Herken uitsluitend het eerste passende woord uit een tweede vaste lijst. Tel de uitkomst pas als de zoekactie is afgerond. De gewone zoekfunctie en de bestaande thematelling blijven gelijk. Vrije tekst en onbekende woorden gaan niet naar de teller.
+
+**Controle.** De lokale tests simuleren de catalogus, de lesgids en de telverzoeken. Ze controleren onder meer de voorrang van thema’s, vertraagde resultaten, privacykeuzes, dubbeltellingen en invoer met contactgegevens.
+
+**Aanname en vervolg.** Eén woord verklaart niet waarom een hele selectie geen treffers had. Controleer terugkerende signalen met zelfbedachte voorbeelden. Houd de lijst beperkt tot beoordeelde, openbare vakwoorden.
+
 ## 16 december 2026 · Opnieuw zoeken na ‘Wis filters’
 
 **In de browser vastgesteld.** Met de sector hbo en ‘Casus auteursrecht AI rechten hbo’ gaf wissen de volledige lijst terug. De knop verdween en de toetsenbordfocus ging verloren. De volgende Tab sloeg de zoekvelden over. Hetzelfde gebeurde met alleen hbo geselecteerd, ook bij bestaande treffers.

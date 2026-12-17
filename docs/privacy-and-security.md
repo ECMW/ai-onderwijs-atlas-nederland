@@ -45,7 +45,12 @@ Voor deze tellingen ontvangt GoatCounter alleen vooraf bepaalde codes en
 labels, elk hoogstens eenmaal per geladen document. De Atlas stuurt geen
 ingetypte vraag, vrije tekst, opgeslagen profiel of combinatie van voorkeuren
 mee. Bij een onbekend thema telt de vaste themacategorie `overig` mee.
-De onbekende tekst blijft buiten de meting.
+De browser kan dan hoogstens één woord uit een tweede, vooraf gecontroleerde
+onderwijswoordenlijst herkennen. De vaste code vermeldt het woord en de
+uitkomst. Bij een vraag van één herkend woord kan de code daardoor hetzelfde
+woord tonen. Er is geen aanduiding of dit de hele vraag was. Onbekende woorden
+blijven op het apparaat, ook als er geen resultaat is. De meting verstuurt
+ook geen hashes van zulke woorden.
 De zoekfunctie zelf kan zoals voorheen een selectie opnemen in het
 deelbare adres en in de browsergeschiedenis. Controleer het adres vóór het delen.
 

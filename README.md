@@ -26,7 +26,8 @@ De AI & Onderwijs Atlas Nederland is een gratis, open en brongebaseerde wegwijze
 - in [Mijn profiel](https://aionderwijsatlas.nl/#mijn-atlas) kunt u uw rol, sector of vak bewaren voor uw volgende bezoek in dezelfde browser. **Doorzoek de hele Atlas** opent het volledige aanbod. U kunt uw voorkeuren zelf wijzigen of wissen;
 - er zijn geen cookies, externe autocomplete of eigen backend nodig;
 - GoatCounter telt bezoeken en vaste categorieën voor zoekinteresse en resultaten.
-  De browser deelt geen zoektekst of opgeslagen profiel. Bewust gekozen doelgroepen,
+  Bij ‘overig’ kan één herkenbaar woord uit een vaste onderwijswoordenlijst
+  samen met de uitkomst meetellen. De browser deelt geen vrije tekst of opgeslagen profiel. Bewust gekozen doelgroepen,
   sectoren, thema’s, aanbodsoorten en scholingsvormen tellen afzonderlijk mee.
   De website toont geen openbaar bezoekentotaal.
   Het uitgebreide dashboard is privé en de koppeling kan worden uitgeschakeld.

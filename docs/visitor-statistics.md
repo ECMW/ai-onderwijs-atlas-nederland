@@ -234,6 +234,8 @@ bijbehorend begrip. Bij meerdere treffers geldt de volgorde van de vaste
 lijst in `analytics.js`. Zo kunnen ‘toetsing’ en ‘toetsen’ beide onder
 `zoekvraag-toetsen` vallen. De codes zijn dus geen letterlijke zoekwoorden.
 De oorspronkelijke vraag en opgeslagen profielvoorkeuren blijven buiten de meting.
+Bij een onbekend thema kan de browser vanaf 17 december 2026 één woord
+uit de aanvullende lijst herkennen. Eerdere tellingen zijn niet uit te splitsen.
 Open de volgende overzichten in het privédashboard en kies steeds hetzelfde
 datumbereik.
 
@@ -241,6 +243,9 @@ datumbereik.
 |---|---|---|
 | [Zoekthema’s](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekthema-) | `zoekthema-<code>` | Een herkend thema. Onder `overig` vallen zoekopdrachten waarvoor de Atlas geen vast thema herkent. |
 | [Herkende begrippen](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekvraag-) | `zoekvraag-<code>` | Een begrip uit de vaste lijst. De code bevat geen ingevoerde vraag. |
+| [Overig zonder treffers](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekwoord-leeg-) | `zoekwoord-leeg-<woord>` | Een herkend onderwijswoord in een vraag zonder treffers. |
+| [Overig met treffers](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekwoord-treffers-) | `zoekwoord-treffers-<woord>` | Een herkend onderwijswoord in een vraag met minstens één treffer. |
+| [Overig met directe route](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekwoord-direct-) | `zoekwoord-direct-<woord>` | De vraag leidde rechtstreeks naar een andere pagina of voorziening. |
 | [Zonder resultaat](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekleeg-) | `zoekleeg-<code>` | Een zoekopdracht binnen dit thema leverde geen treffer op. |
 | [Met resultaat](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoektreffer-) | `zoektreffer-<code>` | Er was minstens één treffer binnen dit thema. Of die bruikbaar was, blijft onbekend. |
 | [Directe routes](https://ecmw.goatcounter.com/?group=day&filter=is%3Aevent%20in%3Apath%20at%3Astart%20zoekroute-) | `zoekroute-<code>` | De Atlas verwees bij dit thema rechtstreeks naar een andere pagina of voorziening. |
@@ -269,6 +274,26 @@ onder **Wie gaat ermee werken?** De Atlas maakt geen combinatie van thema,
 begrip, doelgroep en sector. Wie aanbod voor
 docenten zoekt, kan dat voor een collega doen. De cijfers geven dus
 geen uitsluitsel over beroep, identiteit of werkplek.
+
+### Welk woord valt op binnen ‘overig’?
+
+Alleen als de gewone themalijst niets herkent, zoekt de browser het eerste
+volledige woord uit `otherWords` in [analytics.js](../analytics.js) in de volgorde
+waarin de bezoeker de woorden heeft ingevuld. De extra telling geldt alleen
+voor maximaal 512 tekens met letters, spaties en eventueel een vraagteken
+of uitroepteken aan het eind. De lijst maakt geen onderscheid tussen
+hoofdletters en kleine letters. Er is geen extra telling bij cijfers,
+e-mailadressen, webadressen, een onbekend woord zonder lijsttreffer of een
+ontbrekende uitkomst. Alleen de vaste woordcode en de uitkomst tellen mee.
+
+Bijvoorbeeld, als ‘toetsmatrijs voor burgerschap’ geen treffers geeft, telt
+`zoekwoord-leeg-toetsmatrijs` naast `zoekthema-overig` en `zoekleeg-overig`.
+Dat zegt niets over het resultaat voor ‘toetsmatrijs’ op zichzelf. Tel de
+cijfers niet bij elkaar op. Een lege filter kan andere rijen tonen. Controleer
+daarom het exacte voorvoegsel van iedere rij. Gebruik voor de evaluatie
+alleen totalen in het privédashboard. Toets een vermoeden met een zelfbedacht
+voorbeeld. Breid de woordenlijst alleen handmatig uit met openbare vakwoorden.
+Importeer geen bezoekersvragen, namen of lijsten uit een statistiekdienst.
 
 ## Zoekselecties en lesmateriaal
 
