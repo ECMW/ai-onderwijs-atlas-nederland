@@ -6141,7 +6141,7 @@
       "org-surf"
     ],
     "providerName": "Npuls en SURF",
-    "description": "Gecontroleerde pilotomgeving waarin instellingen veilige en verantwoorde generatieve AI testen en de toekomstige dienst gezamenlijk verbeteren.",
+    "description": "Gecontroleerde pilotomgeving waarin instellingen veilige en verantwoorde generatieve AI testen en de toekomstige dienst gezamenlijk verbeteren. De brede livegang is uitgesteld tot 1 maart 2027; SURF gebruikt de extra tijd om technische risico's en het gebruik door 16- en 17-jarigen zorgvuldig af te handelen.",
     "purpose": "Praktijkervaring opdoen met generatieve AI die aansluit op onderwijsdoelen, privacy en digitale autonomie.",
     "audiences": [
       "Studenten",
@@ -6161,16 +6161,21 @@
       "Publieke waarden en ethiek"
     ],
     "status": "pilot",
-    "availabilityText": "Pilot wordt in 2026 gefaseerd uitgebreid",
+    "availabilityText": "De pilot loopt door. De brede livegang van eduGenAI is uitgesteld tot 1 maart 2027. Bestaande pilotdeelnemers kunnen de omgeving onder voorwaarden tot en met 31 maart 2027 blijven gebruiken.",
     "startDate": "2026-05-01",
     "endDate": null,
     "publicationDate": "2026-04-20",
-    "lastVerified": "2026-07-12",
+    "lastVerified": "2026-12-17",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
         "label": "Officiële bron",
         "url": "https://npuls.nl/nieuws/edu-gen-ai-breidt-pilot-uit",
+        "sourceType": "official"
+      },
+      {
+        "label": "SURF – uitstel livegang en planning",
+        "url": "https://www.surf.nl/nieuws/update-surf-ai-edugenai-langer-in-pilotfase-ai-hub-live-in-januari",
         "sourceType": "official"
       }
     ],
@@ -6210,6 +6215,11 @@
         "date": "2026-07-12",
         "type": "added",
         "summary": "Toegevoegd in officiële inhoudstranche Nederlandse AI-onderwijsbronnen, batch 1."
+      },
+      {
+        "date": "2026-12-17",
+        "type": "updated",
+        "summary": "SURF meldt dat eduGenAI langer in de pilotfase blijft en dat de brede livegang is uitgesteld tot 1 maart 2027. Bestaande pilotdeelnemers kunnen onder voorwaarden tot en met 31 maart doorgaan."
       }
     ]
   },
@@ -50202,7 +50212,7 @@
     "organizationIds": [
       "surf"
     ],
-    "description": "Wat moet je binnen je instelling regelen om SURF AI te gebruiken? Leg je vragen voor aan SURF. Op 15 december ligt de nadruk op het voldoen aan regels en afspraken. Op 5 januari is er opnieuw een vragenuur. Voor aanmelden heb je SURFconext nodig.",
+    "description": "Wat moet je binnen je instelling regelen nu de AI Hub in januari beschikbaar komt en de brede livegang van eduGenAI is uitgesteld tot 1 maart 2027? Leg je vragen op 5 januari voor aan SURF. Voor aanmelden heb je SURFconext nodig.",
     "purpose": "Nagaan welke technische, juridische en organisatorische vragen je instelling nog moet beantwoorden voor de invoering van SURF AI.",
     "audiences": [
       "ICT-professionals",
@@ -50221,36 +50231,37 @@
       "Implementatie en adoptie"
     ],
     "status": "planned",
-    "startDate": "2026-12-15",
+    "startDate": "2027-01-05",
     "endDate": "2027-01-05",
-    "availabilityText": "Twee losse online bijeenkomsten op 15 december 2026 en 5 januari 2027, beide van 13.00 tot 14.00 uur. Gratis na aanmelding via SURFconext.",
+    "availabilityText": "Online vragenuur op 5 januari 2027 van 13.00 tot 14.00 uur. Gratis na aanmelding via SURFconext.",
     "eligibility": "Voor medewerkers van bij SURF aangesloten onderwijs- en onderzoeksinstellingen. Geen voorkennis nodig. Controleer de beschikbare momenten na de instellingslogin.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 15 december 2026 of 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext",
+      "participation": "Gratis · 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext",
       "sessions": [
         {
-          "date": "2026-12-15",
-          "label": "Online over compliance · 13.00–14.00 uur · Aanmelden via SURFconext"
-        },
-        {
           "date": "2027-01-05",
-          "label": "Online vragenuur · 13.00–14.00 uur · Aanmelden via SURFconext"
+          "label": "Online over de gewijzigde planning van SURF AI · 13.00–14.00 uur · Aanmelden via SURFconext"
         }
       ]
     },
     "publicationDate": null,
     "sourceUrls": [
       {
-        "label": "Bekijk de twee vragenuurtjes en meld je aan bij SURF",
+        "label": "Bekijk het vragenuur en meld je aan bij SURF",
         "url": "https://www.surf.nl/agenda/online-qa-surf-ai",
+        "sourceType": "official"
+      },
+      {
+        "label": "SURF – uitleg over de gewijzigde planning",
+        "url": "https://www.surf.nl/nieuws/update-surf-ai-edugenai-langer-in-pilotfase-ai-hub-live-in-januari",
         "sourceType": "official"
       }
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-17",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De SURF-agenda bevestigt beide data, tijd, gratis deelname en de aandacht voor compliance op 15 december. De inschrijfroute vraagt om SURFconext. Beschikbaarheid na inloggen is niet gecontroleerd.",
+    "verificationNote": "De SURF-agenda bevestigt het resterende vragenuur op 5 januari, de tijd en gratis deelname. Het nieuwsbericht van 17 december bevestigt dat SURF daar de gewijzigde planning toelicht. De inschrijfroute vraagt om SURFconext; beschikbaarheid na inloggen is niet gecontroleerd.",
     "parentIds": [],
     "childIds": [],
     "relatedIds": [],
@@ -50281,6 +50292,11 @@
         "date": "2026-12-14",
         "type": "updated",
         "summary": "Beide losse vragenuurtjes zijn met hun eigen datum vastgelegd volgens de agenda van SURF."
+      },
+      {
+        "date": "2026-12-17",
+        "type": "updated",
+        "summary": "Het verstreken vragenuur van 15 december verwijderd. Het resterende vragenuur op 5 januari gekoppeld aan SURF's nieuwe planning voor de AI Hub en eduGenAI."
       }
     ]
   },
@@ -57506,6 +57522,89 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "De officiële SURF-beschrijving, publicatiedatum en luisterduur gecontroleerd; de aflevering als kennis voor professionals opgenomen."
+      }
+    ]
+  },
+  {
+    "id": "onderwijsinzicht-2027-ai-governance-funderend-onderwijs",
+    "title": "OnderwijsInzicht 2027 – richting geven aan digitalisering",
+    "providerName": "Kennisnet, SIVON, PO-Raad en VO-raad",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Congres",
+    "organizationIds": [],
+    "description": "Bestuurders, schoolleiders en digitaliseringsprofessionals verkennen AI en innovatie, governance, informatiebeveiliging en publieke verantwoordelijkheid in het funderend onderwijs.",
+    "purpose": "Bestuurlijke keuzes over AI en digitalisering verbinden met governance, veiligheid en publieke verantwoordelijkheid.",
+    "audiences": [
+      "Bestuurders",
+      "Schoolleiders",
+      "Informatiemanagers",
+      "ICT-professionals",
+      "Beleidsadviseurs",
+      "Privacyprofessionals"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Publieke waarden en ethiek",
+      "Data en infrastructuur",
+      "Professionalisering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-15",
+    "endDate": "2027-01-15",
+    "availabilityText": "Congres op 15 januari 2027 van 09.30 tot 16.30 uur in Spant, Bussum. Deelname kost € 170 per persoon of € 450 voor drie personen. Aanmelden via de officiële congrespagina.",
+    "eligibility": "Voor professionals met verantwoordelijkheid voor digitalisering in het funderend onderwijs, waaronder bestuurders, schoolleiders, i-coaches, informatiemanagers, ICT-coördinatoren en privacyprofessionals.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Betaald · 15 januari 2027 · 09.30–16.30 uur · Spant, Bussum · Aanmelden via de organisator",
+      "sessions": [
+        {
+          "date": "2027-01-15",
+          "label": "Congres in Bussum · 09.30–16.30 uur · € 170 per persoon of € 450 voor drie deelnemers"
+        }
+      ]
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk programma, kosten en aanmelding bij de PO-Raad",
+        "url": "https://www.poraad.nl/onderwijsinzicht-2027-richting-geven-aan-digitalisering-in-het-onderwijs-15-januari-2027",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële PO-Raad-pagina bevestigt datum, tijd, locatie, kosten, doelgroep, AI-thema en de openbare route naar de congreswebsite. De actuele beschikbaarheid van plaatsen is niet vastgesteld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "OnderwijsInzicht",
+      "AI-beleid",
+      "digitalisering",
+      "governance",
+      "informatiebeveiliging",
+      "publieke verantwoordelijkheid",
+      "schoolbestuur",
+      "funderend onderwijs"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De officiële PO-Raad-pagina bevestigt datum, tijd, locatie, kosten, doelgroep, AI-thema en de openbare aanmeldroute."
       }
     ]
   }

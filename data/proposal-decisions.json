@@ -1525,6 +1525,27 @@
       "decision": "rejected",
       "decidedAt": "2026-12-17T02:42:42+01:00",
       "reason": "De geregistreerde SIA-detailpagina voor Financiering Professional Doctorate-kandidaten 2026-2027 is rechtstreeks bereikbaar en de ronde staat nog op het actuele open-rondesoverzicht. Het verdwijnsignaal uit een momentopname is daarom geen bronuitval."
+    },
+    {
+      "proposalId": "proposal-40218b496c2321eb",
+      "evidenceHash": "09a3544bcd3ef1976122a9c54761eec013e0460ff334b3b98488081c6918020f",
+      "decision": "rejected",
+      "decidedAt": "2026-12-17T15:00:00+01:00",
+      "reason": "De LAK25-pagina is een terugblik op een workshop uit maart 2025. De openbare pagina bevat een samenvatting en literatuurlinks, maar geen compleet zelfstandig inzetbaar workshop- of lespakket."
+    },
+    {
+      "proposalId": "proposal-f0a64cb88c51f524",
+      "evidenceHash": "707180f68244e8e8aa8834ae06ec0ae0c2da30327fdef3cc8ee6468b03e20f05",
+      "decision": "rejected",
+      "decidedAt": "2026-12-17T15:00:00+01:00",
+      "reason": "De oproep voor sessievoorstellen voor de 54e MBO Digitaal Conferentie gaat over brede digitalisering en vier conferentiesporen, maar de officiële pagina bevestigt geen specifieke AI-relatie."
+    },
+    {
+      "proposalId": "proposal-fb6007a57ea1abdc",
+      "evidenceHash": "ac7267a169c9e019e8a75950551cb9cf7190957cf083399d4a95207f1c6006e5",
+      "decision": "accepted",
+      "decidedAt": "2026-12-17T15:00:00+01:00",
+      "reason": "Het officiële SURF-bericht bevestigt dat de AI Hub in januari beschikbaar komt, dat de brede livegang van eduGenAI naar 1 maart 2027 verschuift en dat het vragenuur van 5 januari de gewijzigde planning toelicht. De twee gekoppelde Atlas-records zijn bijgewerkt."
     }
   ]
 }
