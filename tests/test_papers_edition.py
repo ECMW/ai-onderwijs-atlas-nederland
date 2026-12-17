@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import sys
 import unittest
@@ -33,6 +33,24 @@ class CommittedPapersTests(unittest.TestCase):
         normalized, _ = edition.build_edition(seed, None, day, False)
         self.assertEqual(seed, normalized)
         self.assertEqual({s["name"] for s in seed["sources"]}, {s["name"] for s in edition.PAPER_SOURCES})
+
+    def test_new_journal_failure_retains_complete_previous_selection_and_date(self):
+        source = next(s for s in edition.PAPER_SOURCES if s.get("openalex"))
+        name = source["name"]
+        rows = [dict(row(name, str(i)), dateSource="OpenAlex") for i in range(6)]
+        live = {"sources": [{**source, "checkedAt": "2026-11-20"}], "papers": rows}
+
+        def fetch(journal, today):
+            if journal == source:
+                raise OSError("offline")
+            return [row(journal["name"], f"{journal.get('journal', 'bjet')}-{i}", today.isoformat())
+                    for i in range(journal.get("limit", 6))]
+
+        result, count = edition.build_edition(None, live, DAY, True, fetch)
+        self.assertEqual(count, 4)
+        self.assertEqual(len(result["papers"]), 26)
+        self.assertTrue(all(item in result["papers"] for item in rows))
+        self.assertEqual(next(s for s in result["sources"] if s["name"] == name)["checkedAt"], "2026-11-20")
 
 
 class PapersEditionTests(unittest.TestCase):
@@ -67,7 +85,9 @@ class PapersEditionTests(unittest.TestCase):
         def fetch(source, today):
             if source["name"] == "B":
                 return []
-            return [row(slug=f"test{i:02d}", published=f"2026-11-{i:02d}") for i in range(1, 23)] + [row(slug="test20")]
+            entries = [row(slug=f"test{i:02d}", published=(DAY - timedelta(days=i)).isoformat())
+                       for i in range(edition.LIMIT + 2)]
+            return entries + [entries[0]]
         built, successes = edition.build_edition(None, None, DAY, True, fetch)
         self.assertEqual(successes, 2)
         self.assertEqual(len(built["papers"]), edition.LIMIT)

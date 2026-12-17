@@ -894,6 +894,12 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function papersMarkup(data, papers = listedPapers(data)) {
+    const cardsByUrl = new Map();
+    for (const card of records) {
+      for (const source of officialSources(card)) {
+        if (source.url.startsWith('https://doi.org/')) cardsByUrl.set(source.url.toLowerCase(), card);
+      }
+    }
     const types = {preprint:'Preprint', 'journal-article':'Gepubliceerd tijdschriftartikel', 'peer-reviewed':'Peer-reviewed artikel'};
     const sources = Array.isArray(data.sources) ? data.sources.filter(item => typeof item?.name === 'string' && item.name.trim()) : [];
     const sourceList = sources.map(item => {
@@ -905,11 +911,14 @@
       const authors = paperAuthors(paper).join(', ');
       const publicationType = Object.hasOwn(types, paper.publicationType) ? types[paper.publicationType] : 'Publicatietype niet vastgesteld';
       const url = paperUrl(paper.url);
+      const card = cardsByUrl.get(url.toLowerCase());
+      const origin = paper.dateSource === 'OpenAlex' ? ' <span>· Datum volgens OpenAlex</span>' : '';
       const citation = [`${authors || 'Auteurs niet vermeld'} (${paper.published.slice(0, 4)}).`, paper.title, paper.source, url].filter(Boolean).join('\n');
-      return `<li><article><p class="paper-meta">${paperDate(paper.published)} <span>· ${publicationType}</span>${paper.access === 'open' ? ' <span>· Open access</span>' : ''}</p>
+      return `<li><article><p class="paper-meta">${paperDate(paper.published)}${origin} <span>· ${publicationType}</span>${paper.access === 'open' ? ' <span>· Open access</span>' : ''}</p>
         <h2><a href="${escapeHtml(url)}"${paperUsage(url)} target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)} <span aria-hidden="true">↗</span></a></h2>
         <p class="paper-byline">${escapeHtml(authors || 'Auteurs niet vermeld')}${paper.source ? ` · <cite>${escapeHtml(paper.source)}</cite>` : ''}</p>
         ${typeof paper.summary === 'string' && paper.summary.trim() ? `<p class="paper-summary">${escapeHtml(paper.summary)}</p>` : ''}
+        ${card ? `<p><a href="#item/${encodeURIComponent(card.id)}">Bekijk in de Atlas – ${escapeHtml(card.title)}</a></p>` : ''}
         <div class="paper-citation"><button class="btn secondary" type="button" data-copy-paper="${escapeHtml(citation)}" aria-label="Kopieer bronvermelding: ${escapeHtml(paper.title)}">Kopieer bronvermelding</button>
           <span role="status"></span><textarea rows="4" readonly hidden aria-label="Bronvermelding van ${escapeHtml(paper.title)}"></textarea></div></article></li>`;
     }).join('');
@@ -998,7 +1007,7 @@
     main.innerHTML = `<section class="new-offers papers-page"><header class="page-intro"><h1 id="papers-heading" tabindex="-1">Papers over AI en onderwijs</h1>
       <details class="papers-sources"><summary>Hoe kiest de Atlas de papers?</summary>
         <p>De Atlas controleert de gevolgde tijdschriften dagelijks op oorspronkelijk onderzoek, overzichtsartikelen en overige tijdschriftartikelen met een expliciete AI-term in de titel.</p>
-        <p>Elke geslaagde broncontrole bestrijkt de afgelopen 60 dagen. U ziet maximaal 6 papers per tijdschrift en 20 in totaal. Ze staan van nieuw naar oud op eerste publicatiedatum, waar bekend die van de online publicatie.</p></details>
+        <p>Per tijdschrift ziet u maximaal 6 papers uit de laatste 60 dagen tot en met de controledatum. De nieuwste staan bovenaan. We gebruiken waar mogelijk de eerste online publicatiedatum. Ontbreekt die bij Computers &amp; Education, dan tonen we de datum van OpenAlex. Die kan op de registratie van de DOI zijn gebaseerd.</p></details>
       <p><a href="#wat-werkt">Drie onderzoeken over leren met AI</a> · <a href="#onderzoek">Onderzoek doen of promoveren</a></p>
       </header><div role="status" aria-live="polite" data-paper-status></div><div data-papers></div></section>`;
     const panel = main.querySelector('[data-papers]');

@@ -150,7 +150,7 @@ class PaperSourcesTests(unittest.TestCase):
 
 
 class WileyPaperTests(unittest.TestCase):
-    source = papers.PAPER_SOURCES[-1]
+    source = next(s for s in papers.PAPER_SOURCES if s.get("issn") == "1467-8535")
 
     def work(self, **overrides):
         record = {"DOI": "10.1111/BJET.70100", "type": "journal-article",
@@ -191,6 +191,68 @@ class WileyPaperTests(unittest.TestCase):
                 self.result(self.work(**change))
         with self.assertRaises(ValueError):
             self.result()
+
+
+class ComputersEducationTests(unittest.TestCase):
+    source = next(s for s in papers.PAPER_SOURCES if s.get("issn") == "0360-1315")
+    today = date(2026, 12, 17)
+    doi = "10.1016/j.compedu.2026.105820"
+
+    def setUp(self):
+        self.work = {"type": "article", "publication_date": "2026-12-10", "publication_date_precision": "day",
+                     "doi": "https://doi.org/" + self.doi, "is_retracted": False, "is_pulled": False,
+                     "primary_location": {"source": {"id": "https://openalex.org/S4210172634", "issn_l": "0360-1315"}}}
+        self.metadata = {"type": "journal-article", "title": ["The Intelligent SQD-model for teachers’ AI competencies"],
+                         "DOI": self.doi, "container-title": ["Computers &amp; Education"],
+                         "author": [{"given": "Tian", "family": "Zhou"}, {"given": "Jo", "family": "Tondeur"}],
+                         "published-print": {"date-parts": [[2027, 4]]}}
+
+    def fetch(self, works, items):
+        responses = [json.dumps({"results": works}).encode(), json.dumps({
+            "status": "ok", "message-type": "work-list", "message": {"items": items}}).encode()]
+        with patch.object(papers, "_fetch", side_effect=responses) as requests:
+            result = papers.get_papers(self.source, self.today)
+        self.calls = [call.args[0] for call in requests.call_args_list]
+        return result
+
+    def test_indexed_day_precedes_issue_and_metadata_comes_from_crossref(self):
+        paper, = self.fetch([self.work, self.work], [self.metadata])
+        self.assertEqual(paper["published"], "2026-12-10")
+        self.assertEqual(paper["dateSource"], "OpenAlex")
+        self.assertEqual(paper["risAuthors"], ["Zhou, Tian", "Tondeur, Jo"])
+        self.assertEqual(paper["publicationType"], "journal-article")
+        self.assertNotIn("access", paper)
+        self.assertEqual(len(self.calls), 2)
+        self.assertIn("2026-10-19", self.calls[0])
+        self.assertIn("api.crossref.org/journals/0360-1315/works?", self.calls[1])
+        self.assertEqual(self.calls[1].count("105820"), 1)
+        dated = {**self.metadata, "published-online": {"date-parts": [[2026, 12, 9]]}}
+        paper, = self.fetch([self.work], [dated])
+        self.assertEqual(paper["published"], "2026-12-09")
+        self.assertNotIn("dateSource", paper)
+
+    def test_unreliable_results_trigger_last_good_edition(self):
+        for change in ({"publication_date_precision": "month"}, {"publication_date": "2026-10-18"},
+                       {"publication_date": "2026-12-18"}, {"doi": "https://unrelated.invalid/10.1016/j.compedu.2026.105820"},
+                       {"primary_location": {"source": {"id": "https://openalex.org/S4210172634", "issn_l": "0000-0000"}}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.fetch([{**self.work, **change}], [self.metadata])
+        for change in ({"DOI": "10.1016/j.compedu.2026.105821"}, {"container-title": ["Computers & Education: AI"]},
+                       {"author": []}, {"published-online": {"date-parts": [[2027, 4]]}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.fetch([self.work], [{**self.metadata, **change}])
+        with self.assertRaises(ValueError):
+            self.fetch([], [])
+        with self.assertRaises(ValueError):
+            self.fetch([self.work, dict(self.work, doi=self.doi[:-1]+"1")], [self.metadata])
+
+    def test_omits_notices_retractions_and_non_ai_titles(self):
+        for flag in ("is_retracted", "is_pulled"):
+            self.assertEqual(self.fetch([{**self.work, flag: True}], [self.metadata]), [])
+            self.assertEqual(len(self.calls), 1)
+        for change in ({"title": ["Editorial: AI"]}, {"title": ["Learning with a pen"]},
+                       {"relation": {"is-retracted-by": [{"id": "notice"}]}}):
+            self.assertEqual(self.fetch([self.work], [{**self.metadata, **change}]), [])
 
 
 if __name__ == "__main__":

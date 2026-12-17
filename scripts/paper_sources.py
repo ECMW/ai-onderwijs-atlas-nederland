@@ -7,6 +7,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from datetime import date, timedelta
+from html import unescape
 from html.parser import HTMLParser
 from time import monotonic
 from urllib.parse import urlencode
@@ -19,7 +20,11 @@ PAPER_SOURCES = (
     {"name": "Journal of Science Education and Technology", "journal": "10956",
      "url": "https://link.springer.com/journal/10956/articles"},
     {"name": "British Journal of Educational Technology", "issn": "1467-8535", "limit": 4,
+     "doi_pattern": r"10\.1111/bjet\.\d+",
      "url": "https://bera-journals.onlinelibrary.wiley.com/journal/14678535"},
+    {"name": "Computers & Education", "issn": "0360-1315", "openalex": "S4210172634",
+     "doi_pattern": r"10\.1016/j\.compedu\.\d{4}\.\d{1,9}",
+     "url": "https://www.sciencedirect.com/journal/computers-and-education"},
 )
 WINDOW_DAYS = 60
 MAX_PER_SOURCE = 6
@@ -36,6 +41,10 @@ RESEARCH_TYPES = {"originalpaper", "reviewpaper", "researcharticle", "reviewarti
 METADATA_FIELDS = {"citation_title", "citation_author", "citation_online_date", "citation_doi",
                    "citation_language", "citation_journal_title", "dc.type"}
 SUMMARIES = {
+    "10.1016/j.compedu.2026.105820":
+        "Hoe zet je AI-scholing voor leraren op? De auteurs bundelen 29 studies in het "
+        "Intelligent-SQD-model. Ze beschrijven hoe leraren AI-antwoorden beoordelen en samen "
+        "lessen ontwerpen. Hoeveel leerlingen daarvan leren, is met deze review niet vast te stellen.",
     "10.1007/s11423-026-10749-1":
         "Dertig bachelorstudenten aan een Duitse universiteit oefenden met een GPT-examenassistent "
         "en later met Moodle. "
@@ -145,11 +154,54 @@ NOTICE = re.compile(
 )
 
 
-def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
+def _openalex_dates(source: dict, start: date, today: date) -> dict[str, date]:
+    """Find recent papers even when the publisher deposits only a future print issue."""
+    journal = source["openalex"]
     query = urlencode({
-        "filter": f"from-online-pub-date:{start},until-online-pub-date:{today},type:journal-article",
+        "filter": f"primary_location.source.id:{journal},from_publication_date:{start},to_publication_date:{today}",
+        "sort": "publication_date:desc", "per_page": 100,
+        "select": "doi,publication_date,publication_date_precision,primary_location,type,is_retracted,is_pulled",
+    })
+    results = json.loads(_fetch(f"https://api.openalex.org/works?{query}")).get("results")
+    if not isinstance(results, list) or not results:
+        raise ValueError("Geen controleerbare tijdschrifteditie bij OpenAlex")
+    dates = {}
+    withdrawn = 0
+    for work in results:
+        if work.get("type") not in {"article", "review"}:
+            continue
+        location = work["primary_location"]["source"]
+        if location["id"] != f"https://openalex.org/{journal}" or location["issn_l"] != source["issn"]:
+            raise ValueError("Onverwacht tijdschrift bij OpenAlex")
+        if work["is_retracted"] is True or work["is_pulled"] is True:
+            withdrawn += 1
+            continue
+        if work["is_retracted"] is not False or work["is_pulled"] is not False:
+            raise ValueError("Onbekende intrekkingsstatus bij OpenAlex")
+        doi = (work.get("doi") or "").lower().removeprefix("https://doi.org/")
+        if not re.fullmatch(source["doi_pattern"], doi) or work.get("publication_date_precision") != "day":
+            continue
+        published = _online_date(work["publication_date"])
+        if start <= published <= today:
+            dates[doi] = published
+    if not dates and withdrawn != len(results):
+        raise ValueError("Geen tijdschriftartikelen met een verifieerbare DOI en dag")
+    return dates
+
+
+def _crossref_papers(source: dict, start: date, today: date) -> list[dict]:
+    # Crossref supplies publisher titles and author order. For Computers & Education
+    # a filter on published-online alone misses articles already available online.
+    indexed = _openalex_dates(source, start, today) if "openalex" in source else {}
+    if "openalex" in source and not indexed:
+        return []
+    filters = (",".join(f"doi:{doi}" for doi in indexed) if indexed else
+               f"from-online-pub-date:{start},until-online-pub-date:{today},type:journal-article")
+    query = urlencode({
+        "filter": filters,
         "select": "DOI,title,author,published-online,container-title,type,update-to,relation",
-        "sort": "published-online", "order": "desc", "rows": 50,
+        **({} if indexed else {"sort": "published-online", "order": "desc"}),
+        "rows": len(indexed) or 50,
     })
     url = f"https://api.crossref.org/journals/{source['issn']}/works?{query}"
     response = json.loads(_fetch(url))
@@ -159,6 +211,7 @@ def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
     if not isinstance(items, list) or not items:
         raise ValueError("De tijdschriftopvraag bevat geen recente publicaties")
     found = {}
+    matched = set()
     readable = False
     incomplete = False
     for item in items:
@@ -172,8 +225,13 @@ def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
         title = " ".join("".join(parser.text).split())
         title = re.sub(r"\s+([‐‑–:;,.])", r"\1", title)
         journal = item.get("container-title", [])
-        if not title or not isinstance(journal, list) or source["name"] not in journal:
+        if not title or not isinstance(journal, list) or not any(
+                isinstance(name, str) and unescape(name) == source["name"] for name in journal):
             continue
+        doi = str(item.get("DOI") or "").lower()
+        if indexed and doi not in indexed:
+            continue
+        matched.add(doi)
         relations = item.get("relation") or {}
         is_notice = bool(NOTICE.search(title) or item.get("update-to")
                          or any("correct" in key or "retract" in key for key in relations))
@@ -181,7 +239,7 @@ def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
         published_data = item.get("published-online")
         parts = published_data.get("date-parts", []) if isinstance(published_data, dict) else []
         try:
-            published = date(*parts[0])
+            published = indexed[doi] if indexed and not published_data else date(*parts[0])
         except (ValueError, TypeError, IndexError):
             incomplete |= relevant
             continue
@@ -190,7 +248,6 @@ def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
         readable = True
         if not relevant:
             continue
-        doi = str(item.get("DOI") or "").lower()
         author_list = item.get("author")
         if not isinstance(author_list, list) or not author_list:
             incomplete = True
@@ -204,15 +261,20 @@ def _wiley_papers(source: dict, start: date, today: date) -> list[dict]:
                 break
             authors.append(name)
             ris_authors.append(author.get("name") or ", ".join(filter(None, (author.get("family"), author.get("given")))))
-        if not re.fullmatch(r"10\.1111/bjet\.\d+", doi) or len(authors) != len(author_list):
+        if not re.fullmatch(source["doi_pattern"], doi) or len(authors) != len(author_list):
             incomplete = True
             continue
         found[doi] = {"id": doi, "title": title, "authors": authors, "risAuthors": ris_authors, "published": published.isoformat(),
                       "source": source["name"], "publicationType": "journal-article",
                       "url": "https://doi.org/" + doi}
+        if indexed and not published_data:
+            found[doi]["dateSource"] = "OpenAlex"
+    if indexed and matched != set(indexed):
+        raise ValueError("Crossref bevestigt de tijdschriftselectie niet volledig")
     if not readable or (not found and incomplete):
         raise ValueError("Geen verifieerbare actuele tijdschriftmetadata voor de passende publicaties")
-    return sorted(found.values(), key=lambda paper: (paper["published"], paper["id"]), reverse=True)[:source["limit"]]
+    limit = source.get("limit", MAX_PER_SOURCE)
+    return sorted(found.values(), key=lambda paper: (paper["published"], paper["id"]), reverse=True)[:limit]
 
 
 def _article(source: dict, doi: str, start: date, today: date, timeout: float) -> dict | None:
@@ -255,7 +317,7 @@ def get_papers(source: dict, today: date) -> list[dict]:
         raise ValueError("Onbekende tijdschriftbron")
     start = today - timedelta(days=WINDOW_DAYS - 1)
     if "issn" in source:
-        return _wiley_papers(source, start, today)
+        return _crossref_papers(source, start, today)
     deadline = monotonic() + SOURCE_TIMEOUT
     journal = source["journal"]
     raw = _fetch(f"https://link.springer.com/search.rss?facet-journal-id={journal}&query=")
