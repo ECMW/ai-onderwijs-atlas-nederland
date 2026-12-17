@@ -120,6 +120,7 @@ test('an older cached page without the footer disclosure still shows its privacy
   assert.equal(app.notices.length, 1);
   assert.match(app.notices[0].textContent, /GoatCounter/);
   assert.match(app.notices[0].textContent, /totalen per browser en besturingssysteem/);
+  assert.match(app.notices[0].textContent, /één woord uit een vaste onderwijswoordenlijst/);
   assert.doesNotMatch(app.notices[0].textContent, /19 december/);
 });
 
@@ -583,6 +584,51 @@ test('search outcomes are final per submitted query and deduplicated per categor
     'zoektreffer-toetsing','zoekvraag-nakijken']);
 });
 
+test('catalogue and lesson guide count only the first listed whole word for a completed other search', () => {
+  for (const options of [{}, {directory:true, status:null, href:'https://aionderwijsatlas.nl/lesmateriaal/'}]) {
+    const app = run(options);
+    const api = app.context.AtlasInteresse;
+    const finish = api.zoek('Ik zoek BRONVERIFICATIE en burgerschap');
+    assert.deepEqual(interestEvents(app), ['zoekthema-overig']);
+    for (const invalid of ['constructor', '__proto__', 'leeg&PRIVATE', null]) finish(invalid);
+    assert.deepEqual(interestEvents(app), ['zoekthema-overig']);
+    finish('leeg');
+    finish('treffers');
+    api.zoek('bronverificatie')('leeg');
+    assert.deepEqual(interestEvents(app).sort(), ['zoekleeg-overig', 'zoekthema-overig', 'zoekwoord-leeg-bronverificatie']);
+    api.zoek('burgerschap en bronverificatie')('leeg');
+    api.zoek('bronverificatie')('treffers');
+    api.zoek('toetsmatrijs')('direct');
+    assert.deepEqual(interestEvents(app).sort(), [
+      'zoekleeg-overig', 'zoekroute-overig', 'zoekthema-overig', 'zoektreffer-overig',
+      'zoekwoord-direct-toetsmatrijs', 'zoekwoord-leeg-bronverificatie', 'zoekwoord-leeg-burgerschap',
+      'zoekwoord-treffers-bronverificatie'
+    ]);
+  }
+});
+
+test('an existing search theme takes precedence over any extra word, also when the theme comes last', () => {
+  const app = run({href:'https://aionderwijsatlas.nl/#zoeken?q=bronverificatie',hits:true});
+  assert.deepEqual(interestEvents(app), []);
+  app.context.AtlasInteresse.zoek('toetsmatrijs voor een examen')('leeg');
+  assert.deepEqual(interestEvents(app).sort(), ['zoekleeg-toetsing','zoekthema-toetsing','zoekvraag-examen']);
+});
+
+test('unknown words, substrings, contact details, numbers, links and long input stay out of the extra counter', () => {
+  for (const text of [
+    'zqxvw', 'constructor', '__proto__', 'xbronverificatie', 'bronverificatiexyz',
+    'bronverificatie PRIVATE@example.org', 'tintara@example.org', '0612345678 burgerschap',
+    'toetsmatrijs 2027', 'bronverificatie https://example.org', 'www.example.org burgerschap',
+    'https://example.org/tintara', 'bronverificatie ' + 'x'.repeat(497),
+    'burgerschap.nl', 'bronverificatie@example.net', 'bijlage/toetsmatrijs', 'bronverificatie+tag',
+    'bronverificatie\u200btest', 'bronverificatie\nPRIVATE', 'toetsmatrijs&secret=PRIVATE'
+  ]) {
+    const app = run();
+    app.context.AtlasInteresse.zoek(text)('leeg');
+    assert.deepEqual(interestEvents(app), ['zoekthema-overig','zoekleeg-overig'], text);
+  }
+});
+
 test('free text cannot enter a search event through the label, path, additional parameters or request body', () => {
   const measure = (raw) => {
     const app = run({href:'https://aionderwijsatlas.nl/?secret=PRIVATE#zoeken?q=PRIVATE'});
@@ -610,6 +656,10 @@ test('free text cannot enter a search event through the label, path, additional 
   const secret = 'PRIVATE@example.org 0612345678 <img> ?p=PRIVATE&r=PRIVATE#PRIVATE';
   assert.deepEqual(measure(secret),unknown);
   assert.deepEqual(measure('nakijken met AI '+secret),measure('nakijken met AI'));
+  const extra = measure('onderzoeksfinanciering');
+  assert.ok(extra.some(([path]) => path === 'zoekwoord-treffers-onderzoeksfinanciering'));
+  assert.deepEqual(measure('PRIVATE onderzoeksfinanciering zqxvw'),extra);
+  assert.deepEqual(measure('onderzoeksfinanciering '+secret),unknown);
 });
 
 test('search analytics respect both initial exclusions and changes while an outcome is pending', () => {
@@ -628,11 +678,14 @@ test('search analytics respect both initial exclusions and changes while an outc
     const app = run();
     const api = app.context.AtlasInteresse;
     const done = api.zoek('nakijken met AI');
+    const other = api.zoek('bronverificatie');
     const before = app.requests.length;
     optOut(app.context);
     done('treffers');
+    other('leeg');
     api.keuze('sector','MBO');
     api.zoek('zqxvw')?.('leeg');
+    api.zoek('burgerschap')?.('direct');
     assert.equal(app.requests.length, before);
   }
 });

@@ -306,7 +306,7 @@ Gebruik het [verbeterregister](../reports/verbeterregister.md) voor productverbe
 
 Controleer bij een gewijzigde bron ook de bijbehorende lesvraag, toetsopdracht of onderzoekssamenvatting in [Hulp bij AI-vragen](https://aionderwijsatlas.nl/#praktijkgids). De bron- en claimkoppelingen in `sources/` leggen vast op welke uitkomst, doelgroep of gebruiksvoorwaarde de tekst berust. Geef bij lesduur aan welke concrete bronles de aanbieder heeft getimed. Houd een ervaring van één instelling herkenbaar als praktijkverslag.
 
-Gebruik bij herhaalde zoekacties zonder resultaat de bestaande geaggregeerde tellers en vrijwillig gemelde voorbeelden. De telling bevat geen zoekwoorden. Controleer een concrete verbetering met een zoekvraag, een passend lesmateriaal en de oorspronkelijke bron. De beslisregels hierboven blijven gelden voor wijzigingen in de reikwijdte en voor privacykeuzes.
+Gebruik bij herhaalde zoekacties zonder resultaat de bestaande [geaggregeerde tellers](visitor-statistics.md#zoekinteresse-en-keuzes) en vrijwillig gemelde voorbeelden. De categorie ‘overig’ kan bij een afgeronde zoekactie één vooraf gekozen onderwijswoord aanwijzen. Een woord kan deel zijn van een langere vraag of samengaan met filters. Controleer een concrete verbetering met een zelfbedachte zoekvraag, een passend lesmateriaal en de oorspronkelijke bron. De beslisregels hierboven blijven gelden voor wijzigingen in de reikwijdte en voor privacykeuzes.
 
 ### Dagelijkse productverbetering
 

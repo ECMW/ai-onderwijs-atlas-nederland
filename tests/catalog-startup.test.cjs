@@ -730,6 +730,28 @@ test('confirmed catalogue input reaches the real counter as separate fixed categ
   assert.equal(app.context.ATLAS_STARTUP.status, 'ready');
 });
 
+test('only a submitted other query can add a fixed word with its actual catalogue outcome', async () => {
+  const requests = [];
+  const app = boot({href:'https://aionderwijsatlas.nl/#zoeken?q=burgerschap',
+    withCounter:true, fetch:async url => {
+      if (String(url).startsWith('https://ecmw.goatcounter.com/')) requests.push(url);
+      return {ok:true,json:async () => ({papers:[]})};
+    }});
+  const words = () => requests.map(url => new URL(url).searchParams.get('p')).filter(s=>s.startsWith('zoekwoord-'));
+  const form = app.document.querySelector('.atlas-search');
+  const input = form.querySelector('input');
+  input.value = 'bronverificatie zqxvw';
+  input.oninput({isTrusted:true});
+  assert.deepEqual(words(), []);
+  form.onsubmit({isTrusted:true, preventDefault() {}});
+  assert.deepEqual(words(), []); // The paper results are still pending.
+  app.document.querySelector('[data-pending-papers]').isConnected = true;
+  await new Promise(setImmediate);
+  assert.deepEqual(words(), ['zoekwoord-leeg-bronverificatie']);
+  assert.doesNotMatch(decodeURIComponent(JSON.stringify(requests)), /zqxvw|burgerschap/i);
+  assert.deepEqual(app.errors, []);
+});
+
 function assertFailure(app) {
   assert.equal(app.context.ATLAS_STARTUP.status, 'failed');
   assert.match(app.main.innerHTML, /De atlas kon niet worden geladen/);
