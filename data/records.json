@@ -58929,5 +58929,415 @@
       "Digitale geletterdheid",
       "Mediawijsheid"
     ]
+  },
+  {
+    "id": "stanford-magicschool-onderwijsniveau",
+    "title": "Welke taken doen leraren met AI? MagicSchool per onderwijsniveau",
+    "providerName": "Stanford",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "offerCategory": "knowledge",
+    "subtype": "Onderzoeksbericht over platformgebruik, deel 1",
+    "organizationIds": [],
+    "description": "Waarvoor gebruiken leraren op verschillende scholen dezelfde AI-omgeving? Bij de Amerikaanse basisschoolleraren in dit onderzoek lag het accent op leerlingondersteuning, communicatie en administratie. In het voortgezet onderwijs ging het vaker om lesmateriaal maken, feedback geven en beoordelen.",
+    "purpose": "Met het schoolteam bepalen voor welke terugkerende taken collega’s ondersteuning willen en wat dat voor scholing betekent.",
+    "availabilityText": "De onderzoekers bekeken de 5% actiefste Amerikaanse gebruikers, ongeveer 87.000 onderwijsprofessionals. Zij bezochten MagicSchool op minstens 52 verschillende dagen tussen mei 2023 en november 2025. De cijfers zeggen niets over leerwinst of de gebruiksfrequentie in Nederland.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Vergelijk het gebruik per onderwijsniveau bij Stanford (deel 1)",
+        "url": "https://scale.stanford.edu/research-in-action/how-highly-active-k12-educators-are-using-magicschool-part-1",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-08-26",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "J. P. Martinez Claeys, V. Pihl, A. T. Ribeiro, C. Agnew en S. Loeb. Opzet en selectie gecontroleerd. De gegevens combineren zelf opgegeven onderwijsniveaus met platformactiviteit. De gebruikscategorieën zijn door MagicSchool ingedeeld.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "How Highly Active K-12 Educators Are Using MagicSchool Part 1",
+      "Stanford SCALE",
+      "SCALE Initiative",
+      "AI Hub for Education",
+      "AI-gebruik leraren",
+      "werkprocessen",
+      "lesmateriaal aanpassen",
+      "teksten herschrijven",
+      "e-mail schrijven",
+      "professionalisering",
+      "schoolteam",
+      "basisonderwijs"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "stanford-magicschool-schoolvakken",
+      "eef-aila-lesvoorbereiding",
+      "eef-chatgpt-lesvoorbereiding-science"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
+      }
+    ]
+  },
+  {
+    "id": "stanford-magicschool-schoolvakken",
+    "title": "Waarvoor gebruiken vakdocenten AI? MagicSchool per schoolvak",
+    "providerName": "Stanford",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "offerCategory": "knowledge",
+    "subtype": "Onderzoeksbericht over platformgebruik, deel 2",
+    "organizationIds": [],
+    "description": "Van de onderzochte docenten Engelse taal en literatuur gebruikte 45% de functie Writing Feedback, tegenover 17% van de andere vakdocenten. Bij de overige vakken lag het accent vaker op lesmateriaal maken of aanpassen. De verschillen binnen die groep zijn groot.",
+    "purpose": "In de vaksectie bespreken wanneer docenten hulp zoeken bij schrijfwerk, beoordeling of het maken van lesmateriaal.",
+    "availabilityText": "Dit vervolgonderzoek gaat over ongeveer 41.000 zeer actieve gebruikers uit de eerste studie. Zij geven les op Amerikaanse middle en high schools. De percentages gaan over gebruik van één functie. Ze geven geen uitsluitsel over de kwaliteit van de feedback of het leren van leerlingen.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de vergelijking per schoolvak bij Stanford (deel 2)",
+        "url": "https://scale.stanford.edu/research-in-action/how-highly-active-k12-educators-are-using-magicschool-part-2",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-10-07",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "J. P. Martinez Claeys, V. Pihl, A. T. Ribeiro, C. Agnew en S. Loeb. Deelgroep, vakindeling, figuur 1 en toelichting gecontroleerd. De groepen zijn gebaseerd op zelf gerapporteerde vakken. De studie meet gebruik van functies.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "How Highly Active K-12 Educators Are Using MagicSchool Part 2",
+      "AI Hub for Education",
+      "Stanford SCALE",
+      "SCALE Initiative",
+      "schrijffeedback",
+      "feedback op schrijfwerk",
+      "schrijfopdrachten",
+      "Writing Feedback",
+      "English Language Arts",
+      "beoordelen",
+      "toetsing",
+      "vaksectie",
+      "lesmateriaal aanpassen",
+      "vakdidactiek"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "stanford-magicschool-onderwijsniveau",
+      "meyer-schrijfadvies-docent-ai-2026"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
+      }
+    ]
+  },
+  {
+    "id": "eef-aila-lesvoorbereiding",
+    "title": "Hoeveel voorbereidingstijd scheelt Aila op de basisschool?",
+    "providerName": "NFER",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "offerCategory": "knowledge",
+    "subtype": "Gerandomiseerd onderzoek naar lesvoorbereiding",
+    "organizationIds": [],
+    "description": "Basisschoolleraren in Engeland hielden tien weken bij hoeveel tijd ze aan lesvoorbereiding besteedden. De groep die Aila mocht inzetten rapporteerde gemiddeld ongeveer 49 minuten minder per week dan de groep zonder Aila. Beoordelaars vonden het lesmateriaal van de Aila-groep minstens even goed.",
+    "purpose": "Met het team afwegen hoe u bij een proef met AI de voorbereidingstijd en de kwaliteit van lesmateriaal afzonderlijk kunt volgen.",
+    "availabilityText": "De hoofdanalyse omvatte 416 leraren. Beide groepen mochten andere generatieve AI gebruiken. Het verschil geldt per week voor de onderzochte groepen. Hoeveel tijd één les kost en wat leerlingen ervan leren, volgt hier niet uit.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "PO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees de onderzoeksopzet en de resultaten bij EEF",
+        "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/aila-teacher-choices-trial/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het evaluatierapport van NFER (pdf)",
+        "url": "https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/aila-lesson-planning_teacher-choices_evaluation-report.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de studie in de onderzoeksbank van Stanford",
+        "url": "https://scale.stanford.edu/ai/repository/lesson-planning-using-ai-lesson-assistant-aila-teacher-choices-trial-evaluation-report",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2026-10-05",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De primaire analyse telt volgens tabel 11 van het evaluatierapport 416 leraren. Het aantal scholen verschilt tussen de projectkop en de onderzoeksbeschrijving en is daarom weggelaten. De datum betreft het openbare rapport.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "Lesson planning using AI lesson assistant Aila",
+      "Teacher Choices trial",
+      "les voorbereiden",
+      "lessen voorbereiden",
+      "lesvoorbereiding",
+      "lestijd plannen",
+      "tijd besparen",
+      "werkdruk",
+      "werkbelasting",
+      "onderwijskwaliteit",
+      "voorbereidingstijd",
+      "National Foundation for Educational Research",
+      "Education Endowment Foundation",
+      "EEF"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "eef-chatgpt-lesvoorbereiding-science",
+      "stanford-magicschool-onderwijsniveau"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
+      }
+    ]
+  },
+  {
+    "id": "eef-chatgpt-lesvoorbereiding-science",
+    "title": "ChatGPT bij de lesvoorbereiding voor natuurwetenschappen",
+    "providerName": "NFER",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "offerCategory": "knowledge",
+    "subtype": "Gerandomiseerd onderzoek naar lesvoorbereiding",
+    "organizationIds": [],
+    "description": "Engelse docenten gebruikten ChatGPT met een handleiding of bereidden hun lessen zonder generatieve AI voor. Na vijf oefenweken rapporteerden de groepen gemiddeld 56,2 en 81,5 minuten voorbereiding per week voor de onderzochte lessen. Docenten gebruikten ChatGPT vooral voor quizvragen en ideeën voor activiteiten.",
+    "purpose": "Bij de invoering van AI rekening houden met oefentijd en nagaan hoe collega’s het gemaakte lesmateriaal beoordelen.",
+    "availabilityText": "Het onderzoek ging over science in de Engelse leerjaren 7 en 8. De analyse telde 211 docenten. Een panel dat niet wist welke groep het materiaal maakte, zag geen duidelijk kwaliteitsverschil. Dit onderzoek geeft geen uitsluitsel over leerwinst.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees de samenvatting en aanpak bij EEF",
+        "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-preparation-2024-teacher-choices-trial",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het evaluatierapport van NFER (pdf)",
+        "url": "https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de studie in de onderzoeksbank van Stanford",
+        "url": "https://scale.stanford.edu/ai/repository/chatgpt-lesson-preparation-teacher-choices-trial-evaluation-report",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": "2024-12-12",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het evaluatierapport vermeldt in tabel 15 dat 259 docenten zijn ingeloot en 211 geanalyseerd. De tijdvergelijking betreft week 6 tot en met 10. De datum betreft het evaluatierapport.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "ChatGPT in lesson preparation",
+      "Teacher Choices trial",
+      "les voorbereiden",
+      "lessen voorbereiden",
+      "tijd besparen",
+      "voorbereidingstijd",
+      "werkdruk",
+      "quizvragen maken",
+      "lesideeën",
+      "science",
+      "onderbouw",
+      "National Foundation for Educational Research",
+      "Education Endowment Foundation",
+      "EEF"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "eef-aila-lesvoorbereiding",
+      "stanford-magicschool-onderwijsniveau"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
+      }
+    ]
+  },
+  {
+    "id": "meyer-schrijfadvies-docent-ai-2026",
+    "title": "Schrijffeedback van een docent of van AI bij Engels",
+    "providerName": "Leibniz Institute for Science and Mathematics Education",
+    "recordType": "research_project",
+    "legacyType": "Onderzoek",
+    "offerCategory": "knowledge",
+    "subtype": "Samenvatting van een peer-reviewed congresbijdrage",
+    "organizationIds": [],
+    "description": "Bij 391 leerlingen die Engels als vreemde taal leerden, vergeleken Jennifer Meyer en collega’s geschreven docentfeedback met directe of uitgestelde AI-feedback. Ze onderzochten zowel het herschrijven als een volgende schrijfprestatie. De prestatieverschillen waren klein en niet statistisch significant. Leerlingen ervoeren directe feedback als nuttiger en motiverender.",
+    "purpose": "Bij feedback op schrijfwerk de ervaring van leerlingen onderscheiden van de kwaliteit van hun volgende tekst.",
+    "availabilityText": "De Engelstalige samenvatting van juni 2026 is vrij leesbaar. De studie toont niet aan dat beide vormen van feedback gelijkwaardig zijn. De toegang tot de volledige publicatie is niet vastgesteld.",
+    "audiences": [
+      "Docenten",
+      "Schoolleiders",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "subjects": [
+      "Engels"
+    ],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees de samenvatting bij het onderzoeksinstituut IPN",
+        "url": "https://www.leibniz-ipn.de/en/research/publications/comparing-teacher-and-ai-generated-feedback-in-the-writing-classroom",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de studie in de onderzoeksbank van Stanford",
+        "url": "https://scale.stanford.edu/ai/repository/comparing-teacher-and-ai-generated-feedback-writing-classroom-experimental-results-secondary-school-classrooms",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": null,
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Auteurssamenvatting, vergelijking en DOI bij IPN en de vermelding bij Stanford gecontroleerd. De volledige tekst is niet beoordeeld. Alleen de publicatiemaand is bevestigd.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "Comparing teacher and AI-generated feedback in the writing classroom",
+      "Jennifer Meyer",
+      "Engels als vreemde taal",
+      "schrijfvaardigheid",
+      "feedback geven op schrijfwerk",
+      "schrijfopdracht",
+      "schrijffeedback",
+      "herschrijven",
+      "opstel",
+      "feedback vergelijken",
+      "10.1145/3774398.3811602"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "stanford-magicschool-schoolvakken"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
+      }
+    ]
   }
 ]
