@@ -59520,7 +59520,7 @@
     "offerCategory": "software",
     "subtype": "Oefenplatform met AI en mogelijkheid voor onderzoekssamenwerking",
     "organizationIds": [],
-    "description": "Etalia maakt met AI oefenvragen bij de dia’s van een college. De docent controleert de voorgestelde vragen, modelantwoorden en leerdoelen vóór publicatie. Studenten antwoorden in eigen woorden en krijgen AI-feedback. De docent ziet welke fouten per leerdoel vaak voorkomen. Via het contactformulier van Etalia kunt u belangstelling melden voor een pilot of onderzoekssamenwerking. Deelname en kosten staan daarmee nog niet vast. De demo gebruikt fictieve gegevens. De leerwinst is niet vastgesteld.",
+    "description": "Met Etalia maakt een docent oefenvragen bij de leerdoelen van een vak. Studenten beantwoorden open vragen of meerkeuzevragen en krijgen persoonlijke AI-feedback. De docent bekijkt per vraag waar studenten vastlopen en kan daar in het volgende college op terugkomen. Via het contactformulier van Etalia kunt u belangstelling melden voor een pilot of onderzoekssamenwerking. Deelname en kosten staan daarmee nog niet vast. De bronnen geven geen uitsluitsel over leerwinst.",
     "purpose": "Formatief oefenen en bepalen welke onderwerpen in een volgend college extra uitleg vragen.",
     "availabilityText": "Voor een pilot bij uw instelling kiest u in het Engelstalige formulier ‘A pilot at my institution’. Voor onderzoek kiest u ‘Research collaboration’. Etalia neemt vervolgens contact op. Er is geen bevestigde sluitingsdatum.",
     "eligibility": "Etalia beschrijft een pilot bij één afdeling of faculteit. Kies ‘A pilot at my institution’ of ‘Research collaboration’ in het contactformulier. Vraag vooraf naar de kosten, de voorwaarden voor deelname en de verwerking van studentgegevens.",
@@ -59548,7 +59548,7 @@
     "lastVerified": "2026-12-17",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Het instellingsaanbod en de openbare demonstratie van 17 december 2026 beschrijven de werkwijze. Het gekoppelde interesseformulier biedt aparte keuzes voor pilots en onderzoek. Geen effectmeting, deelnamegarantie of vastgesteld tarief.",
+    "verificationNote": "De aanbieder beschrijft op de platform-, docenten- en instellingspagina het oefenen, de feedback en de pilot. Het interesseformulier bevat aparte keuzes voor pilots en onderzoek. Geen onafhankelijk bewijs van een onderwijseffect of tijdwinst.",
     "sourceUrls": [
       {
         "label": "Bekijk het oefenplatform van Etalia",
@@ -59561,8 +59561,8 @@
         "sourceType": "official"
       },
       {
-        "label": "Bekijk de demo met fictieve studentgegevens (3 minuten)",
-        "url": "https://www.youtube.com/watch?v=FQtB_ej5-Co",
+        "label": "Bekijk hoe docenten feedback en groepsresultaten gebruiken",
+        "url": "https://www.etalia.nl/for-teachers",
         "sourceType": "official"
       },
       {
@@ -59583,11 +59583,9 @@
       "formatief toetsen",
       "formatieve feedback",
       "oefenvragen maken",
-      "oefenvragen genereren",
       "oefentoets",
       "persoonlijke feedback",
       "leerdoelen",
-      "veelgemaakte fouten",
       "foutenanalyse",
       "onderwijsonderzoek",
       "onderzoekssamenwerking",
