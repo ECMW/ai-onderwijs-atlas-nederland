@@ -59339,5 +59339,176 @@
         "summary": "Onderzoeksuitkomsten met doelgroep, vergelijking en beperkingen opgenomen na controle van de oorspronkelijke publicatiegegevens."
       }
     ]
+  },
+  {
+    "id": "cu-denver-engl-1020-ai-activiteiten",
+    "title": "ENGL 1020 AI Competency Activities Guide",
+    "providerName": "University of Colorado Denver · Department of English",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Activiteitenbank voor AI-geletterdheid, schrijfvaardigheid en broncontrole",
+    "organizationIds": [],
+    "description": "Docenten kiezen uit uitgewerkte schrijfactiviteiten over de werking en beperkingen van taalmodellen, kritisch gebruik tijdens het schrijfproces, auteurschap, factchecking en transparante vermelding van AI-gebruik. De gids sluit af met werkvormen die lezen, schrijven en ideeën vormen bewust AI-vrij houden.",
+    "purpose": "Studenten laten oefenen met een onderbouwde keuze wanneer AI hun schrijven kan ondersteunen en wanneer eigen lezen, denken en formuleren nodig blijft.",
+    "availabilityText": "De Engelstalige gids van 28 pagina’s is zonder account te openen. Per activiteit staan duur, werkvorm, benodigde materialen, docentstappen en een reflectievraag. De bevestigde lestijden lopen van 15–20 minuten tot een volledig lesuur; enkele opdrachten lopen door als huiswerk.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering"
+    ],
+    "subjects": [
+      "Engels"
+    ],
+    "keywords": [
+      "schrijfvaardigheid",
+      "eerstejaars schrijven",
+      "broncontrole",
+      "hallucinaties controleren",
+      "AI-feedback vergelijken",
+      "auteurschap",
+      "schrijfproces",
+      "AI-gebruik vermelden",
+      "AI use statement",
+      "menselijk oordeel",
+      "zelfstandig denken",
+      "AI-vrij schrijven",
+      "ENGL 1020"
+    ],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Open de volledige activiteitenbank voor ENGL 1020 (pdf)",
+        "url": "https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_1020_ai_activities.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees voor welke leerlingen CU Succeed-colleges zijn bedoeld",
+        "url": "https://clas.ucdenver.edu/cusucceed/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": null,
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële bronnenpagina en alle 28 pdf-pagina’s zijn gecontroleerd. CU Succeed biedt echte CU Denver-colleges op middelbare scholen; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Verschillende activiteiten vragen wel om vooraf gekozen teksten, casussen, voorbeelden of werkbladen.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "cu-denver-engl-2030-ai-activiteiten"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
+      }
+    ]
+  },
+  {
+    "id": "cu-denver-engl-2030-ai-activiteiten",
+    "title": "AI Classroom Activities Guide – ENGL 2030",
+    "providerName": "University of Colorado Denver · Department of English",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Activiteitenbank voor AI, onderzoeksvaardigheden en academisch schrijven",
+    "organizationIds": [],
+    "description": "Studenten vergelijken AI-zoeken met databanken en primaire archieven, volgen verzonnen of verkeerd weergegeven citaties terug, onderzoeken bias en retoriek en maken afwegingen over auteurschap, toezicht, toestemming en maatschappelijke gevolgen. Iedere activiteit bevat concrete stappen en een onderzoeks- of schrijfproduct.",
+    "purpose": "Leren controleren hoe AI de selectie, duiding en verantwoording van bronnen beïnvloedt en de eigen onderzoeksbeslissingen expliciet houden.",
+    "availabilityText": "De Engelstalige gids van 34 pagina’s is zonder account te openen. De meeste losse activiteiten duren 40–60 minuten; enkele duren 60–75 minuten, lopen door als huiswerk of vormen een meerdaags project. Materialen en docentstappen staan per werkvorm vermeld.",
+    "audiences": [
+      "Docenten",
+      "Leerlingen",
+      "Studenten"
+    ],
+    "sectors": [
+      "VO",
+      "WO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Onderzoek",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "subjects": [
+      "Engels"
+    ],
+    "keywords": [
+      "academisch schrijven",
+      "onderzoek schrijven",
+      "bronnen vergelijken",
+      "primaire bronnen",
+      "AI-citaties controleren",
+      "bibliografie controleren",
+      "citation trail",
+      "informatievaardigheden",
+      "epistemische rechtvaardigheid",
+      "bias",
+      "auteurschap",
+      "menselijk oordeel",
+      "AI-vrij onderzoek",
+      "ENGL 2030"
+    ],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Open de volledige activiteitenbank voor ENGL 2030 (pdf)",
+        "url": "https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de activiteitenbank op de officiële CU Denver-bronnenpagina",
+        "url": "https://clas.ucdenver.edu/english/cu-succeed-english-resources",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de officiële cursusomschrijving van ENGL 2030",
+        "url": "https://clas.ucdenver.edu/cusucceed/approved-course-list",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-17",
+    "publicationDate": null,
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële bronnenpagina en alle 34 pdf-pagina’s zijn gecontroleerd. ENGL 2030 is een CU Denver-college over research-based writing dat in CU Succeed ook op middelbare scholen wordt gegeven; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Diverse opdrachten vragen om een vooraf samengesteld bronnenpakket, casus, rubric of archiefkeuze.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "cu-denver-engl-1020-ai-activiteiten"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-17",
+        "type": "added",
+        "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
+      }
+    ]
   }
 ]
