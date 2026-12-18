@@ -50483,7 +50483,7 @@
     "organizationIds": [
       "surf"
     ],
-    "description": "Wat moet je binnen je instelling regelen nu de AI Hub in januari beschikbaar komt en de brede livegang van eduGenAI is uitgesteld tot 1 maart 2027? Leg je vragen op 5 januari voor aan SURF. Voor aanmelden heb je SURFconext nodig.",
+    "description": "Wanneer kan je instelling de AI-hub en eduGenAI gebruiken? Op 5 januari licht SURF de planning toe. Op 19 en 26 januari en 9 februari is er ruimte voor algemene vragen. Op 16 februari gaat het over privacy en compliance, op 2 maart over beheer, integraties en koppelingen.",
     "purpose": "Nagaan welke technische, juridische en organisatorische vragen je instelling nog moet beantwoorden voor de invoering van SURF AI.",
     "audiences": [
       "ICT-professionals",
@@ -50502,25 +50502,58 @@
       "Implementatie en adoptie"
     ],
     "status": "planned",
-    "startDate": "2027-01-05",
-    "endDate": "2027-01-05",
-    "availabilityText": "Online vragenuur op 5 januari 2027 van 13.00 tot 14.00 uur. Gratis na aanmelding via SURFconext.",
-    "eligibility": "Voor medewerkers van bij SURF aangesloten onderwijs- en onderzoeksinstellingen. Geen voorkennis nodig. Controleer de beschikbare momenten na de instellingslogin.",
+    "startDate": null,
+    "endDate": null,
+    "availabilityText": "Zes gratis Nederlandstalige online vragenuurtjes van 13.00 tot 14.00 uur in 2027. Voor 5 januari is er een aparte aanmeldpagina. De andere vijf momenten staan bij elkaar op de tweede pagina van SURF.",
+    "eligibility": "Voor geïnteresseerden in SURF AI voor mbo, hbo, wo en onderzoek. Beide inschrijfroutes vragen om SURFconext. De beschikbaarheid na inloggen is onbekend.",
     "trainingDetails": {
       "format": "Met begeleider",
-      "participation": "Gratis · 5 januari 2027 · 13.00–14.00 uur · Online · Aanmelden via SURFconext",
+      "participation": "Gratis · online · 13.00–14.00 uur · aanmelden via SURFconext",
       "sessions": [
         {
           "date": "2027-01-05",
           "label": "Online over de gewijzigde planning van SURF AI · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-01-19",
+          "label": "Algemene vragen over SURF AI · Online · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-01-26",
+          "label": "Algemene vragen over SURF AI · Online · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-02-09",
+          "label": "Algemene vragen over SURF AI · Online · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-02-16",
+          "label": "Privacy en compliance · Online · 13.00–14.00 uur · Aanmelden via SURFconext"
+        },
+        {
+          "date": "2027-03-02",
+          "label": "Techniek, beheer en koppelingen · Online · 13.00–14.00 uur · Aanmelden via SURFconext"
         }
+      ],
+      "startDates": [
+        "2027-01-05",
+        "2027-01-19",
+        "2027-01-26",
+        "2027-02-09",
+        "2027-02-16",
+        "2027-03-02"
       ]
     },
     "publicationDate": null,
     "sourceUrls": [
       {
-        "label": "Bekijk het vragenuur en meld je aan bij SURF",
+        "label": "Bekijk de sessie van 5 januari en meld je aan",
         "url": "https://www.surf.nl/agenda/online-qa-surf-ai",
+        "sourceType": "official"
+      },
+      {
+        "label": "Kies een sessie van 19 januari tot en met 2 maart",
+        "url": "https://www.surf.nl/agenda/online-qa-surf-ai-2027",
         "sourceType": "official"
       },
       {
@@ -50529,10 +50562,10 @@
         "sourceType": "official"
       }
     ],
-    "lastVerified": "2026-12-17",
+    "lastVerified": "2026-12-18",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De SURF-agenda bevestigt het resterende vragenuur op 5 januari, de tijd en gratis deelname. Het nieuwsbericht van 17 december bevestigt dat SURF daar de gewijzigde planning toelicht. De inschrijfroute vraagt om SURFconext; beschikbaarheid na inloggen is niet gecontroleerd.",
+    "verificationNote": "De twee officiële SURF-agenda’s bevestigen zes data en de tijden. De laatste vijf staan ook bij Npuls. Beide aanmeldpagina’s openen de instellingslogin.",
     "parentIds": [],
     "childIds": [],
     "relatedIds": [],
@@ -50568,6 +50601,11 @@
         "date": "2026-12-17",
         "type": "updated",
         "summary": "Het verstreken vragenuur van 15 december verwijderd. Het resterende vragenuur op 5 januari gekoppeld aan SURF's nieuwe planning voor de AI Hub en eduGenAI."
+      },
+      {
+        "date": "2026-12-18",
+        "type": "updated",
+        "summary": "Vijf vragenuurtjes uit de nieuwe SURF-agenda toegevoegd, met aparte inschrijflinks voor 5 januari en de vervolgreeks."
       }
     ]
   },
@@ -62207,5 +62245,149 @@
       }
     ],
     "sourceMinutes": 60
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "de"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "arbeitsagentur-bewerbung-mit-ki",
+    "title": "Bewerbung mit KI – clever nutzen, kritisch prüfen",
+    "providerName": "Bundesagentur für Arbeit",
+    "subtype": "Les met vijf werkbladen en voorbeeldbrief",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Duits",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "sollicitatiebrief verbeteren",
+      "solliciteren",
+      "leerwerkplek",
+      "sollicitatiebrief schrijven",
+      "beroepsoriëntatie",
+      "stagebrief",
+      "motivatiebrief",
+      "Duits",
+      "brief controleren",
+      "AI-tekst"
+    ],
+    "description": "Hoe verbeter je een sollicitatiebrief die met AI is geschreven? Leerlingen vergelijken een brief voor een leerwerkplek in het groen met een voorbeeldbrief. Met een checklist controleren ze wat ontbreekt en herschrijven ze de tekst in hun eigen woorden.",
+    "purpose": "Leren beoordelen of een Duitstalige sollicitatiebrief bij de kandidaat en de leerwerkplek past.",
+    "availabilityText": "Gratis Duitse les van ongeveer 90 minuten met vijf werkbladen, ook in eenvoudige taal. Leerlingen kennen de opbouw van een brief en werken alleen of in duo’s met internet en een chatbot.",
+    "notes": "Voor de laatste twee leerjaren van het Duitse voortgezet onderwijs op weg naar een beroepsopleiding. Gebruik fictieve gegevens. Kies een chatbot die de school toestaat.",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de vijf werkbladen (pdf)",
+        "url": "https://www.arbeitsagentur.de/bildung/datei/unterrichtsidee-bewerbung-mit-ki_ba025463.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het lesoverzicht van de Bundesagentur für Arbeit",
+        "url": "https://www.arbeitsagentur.de/bildung/lehrende-und-beratende/lb-bewerbung",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De lesopzet en werkbladen in de tien pagina’s tellende pdf zijn gecontroleerd. De maker noemt circa 90 minuten en geen afzonderlijke voorbereidingstijd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Vakdocenten"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "knowledge",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": "2024-04-19",
+    "id": "musiczettel-ai-teaching-music-creation",
+    "title": "MusicZettel S3E12 – AI and teaching music creation",
+    "providerName": "James Humberstone",
+    "subtype": "Vakpodcast met partituur en transcript",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Muziek"
+    ],
+    "keywords": [
+      "muziekonderwijs",
+      "componeren",
+      "muziek maken",
+      "partituur",
+      "beoordelen",
+      "notenschrift",
+      "compositielogboek",
+      "muziekdocent"
+    ],
+    "description": "Wat beoordeel je als een leerling met AI een muziekstuk maakt? Muziekdocent James Humberstone bespreekt het verschil tussen een gegenereerde opname en een uitgeschreven compositie. Bij het voorbeeld Broken Pieces staat de partituur.",
+    "purpose": "De rol van eigen keuzes en notenschrift bij het beoordelen van een compositie bespreken.",
+    "availabilityText": "Engelstalige aflevering met openbare opname, automatisch transcript en partituur. De luisterduur is ongeveer 46 minuten.",
+    "notes": "De voorbeelden beschrijven de mogelijkheden van muzieksoftware in april 2024. De maker waarschuwt dat de automatische transcriptie fouten kan bevatten.",
+    "sourceUrls": [
+      {
+        "label": "Open de aflevering, de partituur en het transcript",
+        "url": "https://humberstone.org/2024/04/19/musiczettel-s3e12-ai-and-teaching-music-creation/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De beschrijving, het transcript en de partituur zijn gecontroleerd. Het audiobestand was bereikbaar. De aflevering is niet integraal beluisterd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
   }
 ]
