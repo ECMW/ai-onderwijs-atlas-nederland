@@ -60558,5 +60558,460 @@
         "summary": "Betaald duaal promotietraject opgenomen na controle van de onderzoeksopdracht, opleiding, arbeidsvoorwaarden en sollicitatiedeadline bij het OM."
       }
     ]
+  },
+  {
+    "id": "nolai-promovendus-docentprofessionalisering-ai",
+    "title": "Promovendus bij NOLAI – Docentprofessionalisering AI in onderwijs",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde promotieplaats",
+    "organizationIds": [
+      "radboud-universiteit",
+      "nolai"
+    ],
+    "providerName": "Radboud Universiteit",
+    "description": "Wat verandert er in de keuzes die leraren zelf maken als ze AI in de klas gebruiken? Je volgt leraren in het basis- en voortgezet onderwijs die samen met onderzoekers en ontwikkelaars educatieve AI uitproberen. Je onderzoekt wat zij leren en welke ondersteuning hun professionele oordeel versterkt.",
+    "purpose": "Onderzoek bij NOLAI en de Radboud Docenten Academie hoe leraren in het po en vo leren werken met AI. In Nijmegen interview je leraren en ontwerp en evalueer je samen met hen vormen van professionalisering. Je kunt vier jaar voltijds of vijf jaar voor 0,8 fte promoveren.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "Promovendi"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "AI-geletterdheid"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 10 januari 2027 via de Radboud Universiteit. De eerste gesprekken zijn op 28 januari. De beoogde startdatum is 1 mei 2027.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-08",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de onderzoeksopdracht en solliciteer bij de Radboud Universiteit",
+        "url": "https://www.ru.nl/werken-bij/vacatures/promovendus-docentprofessionalisering-ai-in-onderwijs",
+        "sourceType": "official"
+      },
+      {
+        "label": "Controleer de aanstelling en uiterste datum in het sollicitatieportaal van Radboud",
+        "url": "https://ru.varbi.com/nl/what%3Ajob/jobID%3A988164/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "nolai",
+      "radboud-universiteit"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-10",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-10",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een relevante master, kennis van de professionele ontwikkeling van leraren en aantoonbare affiniteit met onderzoek naar AI in het onderwijs. Je schrijft goed in het Nederlands en Engels. Je begint met een betaald contract voor 18 maanden. Na een positieve beoordeling volgt verlenging tot vier of vijf jaar.",
+    "applicantTypes": [
+      "Individuele kandidaten met een relevante master"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "PhD",
+      "promotieplaats",
+      "promoveren",
+      "lerarenopleiding",
+      "leraar",
+      "docent",
+      "professionele autonomie",
+      "teacher agency",
+      "handelingsvermogen",
+      "co-creatie",
+      "basisonderwijs",
+      "Nijmegen",
+      "32.007.26"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het sollicitatieportaal van Radboud bevestigt onder nummer 32.007.26 de publicatie op 8 december, één plek en 10 januari als laatste dag. De vacature beschrijft de co-creatieprojecten, beide werktijdfactoren en de beoordeling na 18 maanden.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij Radboud Universiteit."
+      }
+    ]
+  },
+  {
+    "id": "radboudumc-clear-ai-kritisch-denken-communiceren",
+    "title": "Promovendus CLEAR-AI – Kritisch denken en communiceren met generatieve AI",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde promotieplaats",
+    "organizationIds": [],
+    "providerName": "Radboudumc",
+    "description": "Hoe leg je aan een patiënt uit wat er onzeker is aan een overtuigend antwoord van ChatGPT? In CLEAR-AI onderzoek je hoe studenten geneeskunde en biomedische wetenschappen argumenten wegen, bronnen beoordelen en hun oordeel uitleggen aan patiënten en publiek.",
+    "purpose": "Onderzoek bij het Radboudumc in Nijmegen wanneer generatieve AI studenten helpt om zelfstandig te redeneren en wanneer ze er te veel op vertrouwen. Samen met studenten en docenten ontwikkel en toets je onderwijs voor de bachelor- en masteropleidingen geneeskunde en biomedische wetenschappen.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "open_call",
+    "availabilityText": "AcademicTransfer vermeldt 16 januari 2027 om 23.59 uur Nederlandse tijd als uiterste indiening. Radboudumc noemt 17 januari als sluitingsdatum. Solliciteer via de werkgever uiterlijk op 16 januari. De eerste gesprekken zijn op 22 januari.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-18",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Lees de onderzoeksopdracht en solliciteer bij Radboudumc",
+        "url": "https://www.werkenbijradboudumc.nl/vacatures/promovendus-critical-science-communication-literacy-kritisch-denken-en-communiceren-met-generatieve-ai-nijmegen-404841",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de laatste sollicitatiedag bij AcademicTransfer",
+        "url": "https://www.academictransfer.com/nl/jobs/366650/promovendus-critical-science-communication-literacy-kritisch-denken-en-communiceren-met-generatieve-ai/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-16",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-16",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een relevante master, bijvoorbeeld in biomedische wetenschappen, farmacie of bewegingswetenschappen. Uitstekend Nederlands en Engels en interesse in kwalitatief én kwantitatief onderzoek zijn nodig. De betaalde aanstelling is voor 28 tot 36 uur per week in schaal 10A. De werkgever noemt geen contractduur. Houd 16 januari aan als laatste sollicitatiedag, ook al vermeldt Radboudumc 17 januari als sluitingsdatum.",
+    "applicantTypes": [
+      "Individuele kandidaten met een relevante master"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "PhD",
+      "promotieplaats",
+      "promoveren",
+      "Critical science communication literacy",
+      "wetenschapscommunicatie",
+      "kritische informatiebeoordeling",
+      "kritisch denken",
+      "zelfstandig denken",
+      "patiëntcommunicatie",
+      "medisch onderwijs",
+      "GenAI",
+      "Nijmegen",
+      "404841"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Radboudumc vermeldt bij vacature 404841 de sluiting op 17 januari en in de vacaturegegevens 17 januari 00.00 UTC. AcademicTransfer geeft 16 januari als laatste dag en in de sollicitatieroute 23.59 uur in Amsterdam. De Atlas hanteert de vroegste uiterste indiening.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij Radboudumc."
+      }
+    ],
+    "applicationDeadlineAt": "2027-01-16T23:59:00+01:00"
+  },
+  {
+    "id": "tu-delft-promotieonderzoek-ai-ingenieursonderwijs",
+    "title": "TU Delft – Wat kunnen techniekstudenten na oefenen met AI nog zelfstandig?",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde promotieplaats",
+    "organizationIds": [],
+    "providerName": "TU Delft",
+    "description": "Een student leert in een spel met AI een programma sneller te maken. Kan die student weken later bij een nieuw probleem zelfstandig de juiste aanpak kiezen en onderbouwen? Dat is een van de mogelijke onderzoeksvragen bij deze promotieplaats in het technisch onderwijs.",
+    "purpose": "Onderzoek als promovendus aan de TU Delft welke kennis techniekstudenten na het oefenen met AI zelfstandig kunnen toepassen bij een nieuw probleem. Je ontwikkelt en test met docenten en studenten bijvoorbeeld een programmeerspel of een hulpmiddel om leerdoelen, opdrachten en toetsing op elkaar af te stemmen.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering",
+      "Curriculumontwikkeling"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 18 januari 2027 via de knop Apply now bij vacature 4134. Voeg je cv, motivatie van maximaal één A4, onderzoeksverklaring van maximaal twee A4’s, masterdiploma en cijferlijst toe.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-07",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Lees de voorwaarden en solliciteer bij de TU Delft voor PhD Position Engineering Education",
+        "url": "https://careers.tudelft.nl/job/Delft-PhD-Position-Engineering-Education-2628-CD/1379411357/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-18",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-18",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een master of gelijkwaardig diploma in informatica, technisch onderwijs of een verwant vakgebied. Je kunt goed programmeren, kent curriculumontwerp en hebt praktijkervaring met AI in onderwijs of datawetenschap. Engels is vereist. De betaalde voltijdse aanstelling van 36 tot 40 uur duurt in principe vier jaar. Na een eerste contract van 18 maanden volgt bij een positieve beoordeling een verlenging van 30 maanden.",
+    "applicantTypes": [
+      "Individuele kandidaten met een master of gelijkwaardig diploma"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "PhD Position Engineering Education",
+      "promoveren",
+      "promotieplaats",
+      "transfer",
+      "zelfstandig leren",
+      "kennis vasthouden",
+      "programmeren",
+      "technisch onderwijs",
+      "leerdoelen",
+      "toetsontwerp",
+      "feedback",
+      "zelfstandig oordelen",
+      "wat kunnen studenten zonder AI",
+      "4134"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Vacature 4134 bevestigt de contractfasen, 1 fte, de documenten en 18 januari als laatste dag. Het spel en de ontwerptool zijn mogelijke onderzoeksrichtingen. De 38 uur bij de salarisopgave vormen de rekenbasis.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij TU Delft."
+      }
+    ]
+  },
+  {
+    "id": "volda-promotieonderzoek-wiskunde-ai",
+    "title": "Promotieplaats in Volda – Welke wiskunde heb je nodig om AI te begrijpen?",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde promotieplaats",
+    "organizationIds": [],
+    "providerName": "Høgskulen i Volda",
+    "description": "Welke rol spelen modelleren, statistisch redeneren en algoritmisch denken bij het begrijpen van AI? Binnen het Noorse onderzoekscentrum TRUST kun je onderzoeken hoe leerlingen deze vaardigheden ontwikkelen en hoe je dat in de onderwijspraktijk kunt vaststellen.",
+    "purpose": "Doe drie jaar voltijds betaald promotieonderzoek naar wiskundeonderwijs en AI bij Volda University College in Noorwegen. Je werkt na aanstelling met je begeleiders het onderzoeksproject uit en vraagt toelating aan tot het promotieprogramma Education, Language and Culture.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid",
+      "Curriculumontwikkeling"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 4 januari 2027 via Jobbnorge. Gevraagd zijn onder meer een motivatie, cv, diploma’s, cijferlijsten, een schrijfvoorbeeld en twee of drie referenten. Je mag in het Engels solliciteren.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de vacature en solliciteer via Jobbnorge",
+        "url": "https://www.jobbnorge.no/en/available-jobs/job/310457/st-nr-11-2026-phd-position-in-mathematics-education-artificial-intelligence-and-competence-dev",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de onderzoeksopdracht, financiering en voorwaarden van Volda University College (pdf)",
+        "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/310457",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Europa",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-04",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-04",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een master of gelijkwaardig diploma in bijvoorbeeld wiskunde, wiskunde- of informaticadidactiek of onderwijswetenschappen, doorgaans met cijfers op niveau B of hoger. Goed Engels is vereist. Noors of een andere Scandinavische taal is een pluspunt. Na sluiting komt er een openbare sollicitantenlijst. Je kunt in je sollicitatie gemotiveerd om een uitzondering vragen.",
+    "applicantTypes": [
+      "Individuele kandidaten met een master of gelijkwaardig diploma"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "PhD",
+      "promoveren",
+      "wiskundedidactiek",
+      "wiskundige vaardigheden",
+      "lerarenopleiding",
+      "statistiek",
+      "modelleren",
+      "algoritmisch denken",
+      "TRUST",
+      "mathematics education",
+      "Noorwegen",
+      "Jobbnorge",
+      "310457"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het officiële vacaturedocument van Høgskulen i Volda met nummer 310457 bevestigt op pagina 1 de onderzoekslijnen en deadline. Pagina 2 beschrijft de driejarige financiering, talen, benodigde bijlagen en de openbare sollicitantenlijst.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij Høgskulen i Volda."
+      }
+    ]
+  },
+  {
+    "id": "tuebingen-promotieonderzoek-ai-lerarenopleiding",
+    "title": "Promotieplaats in Tübingen – AI, leskwaliteit en de opleiding van leraren",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde promotieplaats",
+    "organizationIds": [],
+    "providerName": "Universität Tübingen",
+    "description": "Hoe kan feedback van AI leraren in opleiding helpen om te zien wat er tijdens een les gebeurt? Je onderzoekt bijvoorbeeld hoe een docent feedback over leskwaliteit kan gebruiken of hoe je een leeromgeving met AI experimenteel kunt evalueren.",
+    "purpose": "Onderzoek hoe AI de professionele ontwikkeling van leraren kan ondersteunen. Het Hector Research Institute in Tübingen biedt een betaalde promotieplaats voor drie jaar met een aanstelling van 75 procent in schaal TV-L E13 en begeleiding binnen het LEAD-netwerk.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "Promovendi"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 13 januari 2027 per e-mail bij het instituut. Bundel je stukken, waaronder je cv en cijferlijsten, in één pdf en vermeld ‘PhD AI and Teacher Education’.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-12-07",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Lees de vacature en sollicitatie-instructies bij de Universität Tübingen",
+        "url": "https://uni-tuebingen.de/fakultaeten/wirtschafts-und-sozialwissenschaftliche-fakultaet/faecher/fachbereich-sozialwissenschaften/hector-institut-fuer-empirische-bildungsforschung/institut/aktuelles/newsfullview-aktuell/article/phd-position-m-f-d-2/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Europa",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-13",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-13",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een uitstekende master of een gelijkwaardig diploma in bijvoorbeeld psychologie, onderwijsonderzoek, cognitiewetenschappen of een lerarenopleiding. Je beheerst zowel Duits als Engels en hebt ervaring met statistische software zoals R, SPSS of Mplus.",
+    "applicantTypes": [
+      "Individuele kandidaten met een master of gelijkwaardig diploma"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "PhD AI and Teacher Education",
+      "promovendus",
+      "promoveren",
+      "teacher education",
+      "lerarenopleiding",
+      "lesobservatie",
+      "leskwaliteit",
+      "feedback",
+      "docentprofessionalisering",
+      "Hector Research Institute",
+      "Duitsland",
+      "Teaching Quality"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De afzonderlijke vacature van 7 december bevestigt de contractomvang, begeleiding, talen, gevraagde statistiekervaring en 13 januari 2027 als deadline voor AI and Teacher Education.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij Universität Tübingen."
+      }
+    ]
   }
 ]
