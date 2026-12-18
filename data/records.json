@@ -60296,5 +60296,175 @@
         "summary": "De Nederlandstalige en Engelstalige reportage over AI-gebruik aan de UT samengebracht op één kenniskaart."
       }
     ]
+  },
+  {
+    "id": "eticas-ai-loopbaanadvies-vo",
+    "title": "AI bij loopbaanadvies op school – When AI enters the classroom",
+    "providerName": "Eticas AI",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "knowledge",
+    "subtype": "Praktijkcasus over een audit van AI bij loopbaanbegeleiding",
+    "organizationIds": [],
+    "description": "Hoe voorkom je dat een leerling een suggestie van een chatbot als definitief beroepsadvies leest? Eticas onderzocht na invoering hoe leerlingen in het voortgezet onderwijs een systeem voor loopbaanadvies gebruikten. In sommige gesprekken klonk het advies stelliger dan bedoeld. Op pagina 9 van het rapport staan de aanbevelingen voor scholen.",
+    "purpose": "Bespreek als decaan of schoolleider met de leverancier hoe leerlingen de beperkingen van het advies te zien krijgen, wanneer een begeleider meekijkt en welke controles na een update opnieuw nodig zijn.",
+    "availabilityText": "De Engelstalige samenvatting en het volledige rapport zijn gratis te lezen zonder account.",
+    "audiences": [
+      "Schoolleiders",
+      "Docenten",
+      "IT-professionals",
+      "Beleidsmakers"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Beleid en governance",
+      "Publieke waarden en ethiek",
+      "Praktijkvoorbeelden"
+    ],
+    "subjects": [],
+    "status": "available",
+    "sourceUrls": [
+      {
+        "label": "Lees de samenvatting van de praktijkcasus bij Eticas",
+        "url": "https://www.eticas.ai/knowledge/when-ai-enters-the-classroom-why-real-world-evidence-matters",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de audit en de aanbevelingen voor scholen (pdf)",
+        "url": "https://www.eticas.ai/s/When-AI-enters-the-classroom_Eticasai.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "publicationDate": "2026-01-20",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Eticas beschrijft de doelgroep en de opdracht op de publicatiepagina van 20 januari 2026. Het rapport bevat de bevindingen en beperkingen op p. 7–8, de aanbevelingen op p. 9 en de opdrachtcontext op p. 11.",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "When AI enters the classroom: Why real-world evidence matters",
+      "beroepskeuze",
+      "loopbaanoriëntatie en -begeleiding",
+      "LOB",
+      "decaan",
+      "mentor",
+      "AI-chatbot",
+      "menselijk toezicht",
+      "inkoop",
+      "evaluatie na invoering",
+      "AI-audit",
+      "monitoring"
+    ],
+    "notes": "Eticas voerde de audit uit in opdracht van een particuliere stichting en werkte samen met de ontwikkelaar. De bevindingen gaan over één systeem. Of leerlingen hierdoor betere loopbaankeuzes maken, is niet onderzocht.",
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "nolai-studiekeuzeproces-met-ai",
+      "npuls-raise-risicobeoordeling-ai"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Praktijkcasus over toezicht op AI bij loopbaanadvies opgenomen na controle van de samenvatting en het auditrapport."
+      }
+    ]
+  },
+  {
+    "id": "spar-studentengroepen-ai-veiligheid-2027",
+    "title": "SPAR – Hoe houd je studenten betrokken bij AI-veiligheid?",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Onderzoeksoproep voor twee deelnemers aan een online onderzoeksproject",
+    "organizationIds": [],
+    "providerName": "SPAR",
+    "description": "Blijven studenten langer meedoen als ze samen een project uitvoeren of als ze een leesgroep vormen? SPAR zoekt twee deelnemers die met organisatoren van universitaire studentengroepen rond AI-veiligheid nieuwe werkvormen testen. Je onderzoekt onder meer wie na zes weken nog meedoet, hoe verbonden studenten zich voelen en hoeveel tijd de organisatie kost.",
+    "purpose": "Test met organisatoren aan twee of drie universiteiten dezelfde aanpak om studenten bij AI-veiligheid te betrekken. Vergelijk bijvoorbeeld een begeleid project met een leesgroep. SPAR heeft twee plekken in dit online onderzoeksproject.",
+    "audiences": [
+      "Studenten",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "open_call",
+    "availabilityText": "Meld je via de projectpagina aan voor Spring 2027. SPAR sluit op 13 januari 2027 aan het einde van de dag (Anywhere on Earth). In Nederland moet je aanmelding vóór 14 januari om 13.00 uur binnen zijn.",
+    "startDate": "2027-02-08",
+    "endDate": "2027-05-10",
+    "publicationDate": null,
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het project, de selectievraag en de aanmeldknop bij SPAR",
+        "url": "https://sparai.org/projects/sp27/spar_project_01m9w2y4kxfe9bna724h4xsxm1/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de planning, voorwaarden en kostenvergoeding bij SPAR",
+        "url": "https://sparai.org/",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-14",
+    "applicationOpenDate": "2026-12-16",
+    "applicationDeadline": "2027-01-14",
+    "applicationDeadlineAt": "2027-01-14T13:00:00+01:00",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je bent minstens 18 jaar en hebt ervaring met het organiseren van een universitaire groep of het leiden van een studentenorganisatie. Een diploma is niet vereist. Je kunt vanuit Nederland deelnemen. Reken op minimaal 12 uur per week van 8 februari tot en met 10 mei 2027. Het werk is onbetaald. SPAR vergoedt goedgekeurde projectkosten.",
+    "applicantTypes": [
+      "Individuele deelnemers"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "Testing new models for University AI Safety groups",
+      "AI safety",
+      "AI-veiligheid",
+      "studentenvereniging",
+      "studentenparticipatie",
+      "studentenbinding",
+      "leesgroep",
+      "studentenorganisatie",
+      "fellowship",
+      "Spring 2027",
+      "vrijwilligerswerk"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De projectpagina bevestigt de twee plekken, het onderzoeksontwerp, de vereiste ervaring en de minimale tijdsinzet. De planning en veelgestelde vragen van SPAR bevestigen de leeftijdsgrens, online deelname, projectkosten en sluiting om 12.00 UTC op de dag na 13 januari. De projectpagina vermeldt geen stipendium.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Onderzoeksoproep over universitaire studentengroepen opgenomen met de deelnamevoorwaarden en het Nederlandse sluitingstijdstip."
+      }
+    ],
+    "notes": "Beschrijf bij je aanmelding in 250 woorden hoe een studentenorganisatie leden betrokken houdt en welke aanpak je niet zou overnemen voor een groep rond AI-veiligheid."
   }
 ]
