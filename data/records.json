@@ -60306,8 +60306,8 @@
     "offerCategory": "knowledge",
     "subtype": "Praktijkcasus over een audit van AI bij loopbaanbegeleiding",
     "organizationIds": [],
-    "description": "Hoe voorkom je dat een leerling een suggestie van een chatbot als definitief beroepsadvies leest? Eticas onderzocht na invoering hoe leerlingen in het voortgezet onderwijs een systeem voor loopbaanadvies gebruikten. In sommige gesprekken klonk het advies stelliger dan bedoeld. Ook probeerden leerlingen uit waar de grenzen van de chatbot lagen.",
-    "purpose": "Bespreek als decaan of schoolleider met de leverancier hoe leerlingen de beperkingen van het advies te zien krijgen, wanneer een begeleider meekijkt en welke controles na een update opnieuw nodig zijn. De aanbevelingen staan op pagina 9.",
+    "description": "Hoe voorkom je dat een leerling een suggestie van een chatbot als definitief beroepsadvies leest? Eticas onderzocht na invoering hoe leerlingen in het voortgezet onderwijs een systeem voor loopbaanadvies gebruikten. In sommige gesprekken klonk het advies stelliger dan bedoeld. Op pagina 9 van het rapport staan de aanbevelingen voor scholen.",
+    "purpose": "Bespreek als decaan of schoolleider met de leverancier hoe leerlingen de beperkingen van het advies te zien krijgen, wanneer een begeleider meekijkt en welke controles na een update opnieuw nodig zijn.",
     "availabilityText": "De Engelstalige samenvatting en het volledige rapport zijn gratis te lezen zonder account.",
     "audiences": [
       "Schoolleiders",
@@ -60387,7 +60387,7 @@
     "organizationIds": [],
     "providerName": "SPAR",
     "description": "Blijven studenten langer meedoen als ze samen een project uitvoeren of als ze een leesgroep vormen? SPAR zoekt twee deelnemers die met organisatoren van universitaire studentengroepen rond AI-veiligheid nieuwe werkvormen testen. Je onderzoekt onder meer wie na zes weken nog meedoet, hoe verbonden studenten zich voelen en hoeveel tijd de organisatie kost.",
-    "purpose": "Test met organisatoren aan twee of drie universiteiten dezelfde aanpak. Vergelijk bijvoorbeeld een begeleid project met een leesgroep en breng de betrokkenheid van studenten in kaart.",
+    "purpose": "Test met organisatoren aan twee of drie universiteiten dezelfde aanpak om studenten bij AI-veiligheid te betrekken. Vergelijk bijvoorbeeld een begeleid project met een leesgroep. SPAR heeft twee plekken in dit online onderzoeksproject.",
     "audiences": [
       "Studenten",
       "Onderzoekers"
@@ -60401,7 +60401,7 @@
       "Publieke waarden en ethiek"
     ],
     "status": "open_call",
-    "availabilityText": "Meld je via de projectpagina aan voor Spring 2027. SPAR sluit op 13 januari 2027 aan het einde van de dag (Anywhere on Earth). In Nederland moet je aanmelding vóór 14 januari om 13.00 uur binnen zijn. Het project loopt online van 8 februari tot en met 10 mei 2027 en vraagt minimaal 12 uur per week. Deelname is vrijwillig en onbetaald. SPAR vergoedt goedgekeurde projectkosten.",
+    "availabilityText": "Meld je via de projectpagina aan voor Spring 2027. SPAR sluit op 13 januari 2027 aan het einde van de dag (Anywhere on Earth). In Nederland moet je aanmelding vóór 14 januari om 13.00 uur binnen zijn.",
     "startDate": "2027-02-08",
     "endDate": "2027-05-10",
     "publicationDate": null,
@@ -60434,7 +60434,7 @@
     "fundingMin": null,
     "fundingMax": null,
     "totalBudget": null,
-    "eligibility": "Je bent minstens 18 jaar en hebt ervaring met het organiseren van een universitaire groep of het leiden van een studentenorganisatie. Een diploma is niet vereist. Je kunt vanuit Nederland deelnemen.",
+    "eligibility": "Je bent minstens 18 jaar en hebt ervaring met het organiseren van een universitaire groep of het leiden van een studentenorganisatie. Een diploma is niet vereist. Je kunt vanuit Nederland deelnemen. Reken op minimaal 12 uur per week van 8 februari tot en met 10 mei 2027. Het werk is onbetaald. SPAR vergoedt goedgekeurde projectkosten.",
     "applicantTypes": [
       "Individuele deelnemers"
     ],
