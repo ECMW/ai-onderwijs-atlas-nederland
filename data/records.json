@@ -1,5 +1,81 @@
 [
   {
+    "id": "tu-delft-ai-education-learning-processes-2027",
+    "title": "AI & Education series | Gabrielle Martins van Jaarsveld",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Onderzoeksseminar",
+    "organizationIds": [],
+    "providerName": "TU Delft · Teaching Academy",
+    "description": "Welke leerprocessen moeten studenten doorlopen als generatieve AI al een verzorgd eindproduct kan maken? Gabrielle Martins van Jaarsveld presenteert een raamwerk uit een lopend onderzoek naar meer dan 150 leertheorieën en bespreekt hoe docenten daarmee leeractiviteiten en toetsing kunnen ontwerpen.",
+    "purpose": "De leerprocessen achter een leeruitkomst expliciet maken en nagaan of de leeractiviteit en toetsing die processen nog uitlokken wanneer studenten AI gebruiken.",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "WO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Curriculumontwikkeling",
+      "Toetsing en examinering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-19",
+    "endDate": "2027-01-19",
+    "availabilityText": "Op 19 januari 2027 in het Teaching Lab van TU Delft. Inloop met lunch van 12.30 tot 12.45 uur, seminar van 12.45 tot 13.30 uur en aansluitend informeel gesprek tot 14.00 uur. Vooraf aanmelden is nodig.",
+    "eligibility": "Voor collega's van TU Delft met belangstelling voor AI en onderwijs. Het aanmeldformulier vraagt de eigen TU Delft-faculteit of afdeling. De organisator vermeldt geen tarief.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "19 januari 2027 · 12.45–13.30 uur · Teaching Lab, Delft · Alleen TU Delft-medewerkers · Vooraf aanmelden · Kosten onbekend"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het seminar en meld u aan bij de TU Delft Teaching Academy",
+        "url": "https://www.tudelft.nl/evenementen/2027/teaching-academy/ai-education-series-gabrielle-martins-van-jaarsveld",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële agendapagina bevestigt inhoud, spreker, datum, tijd, locatie en aanmeldroute. Het openbare formulier vraagt bij welke TU Delft-faculteit of afdeling de deelnemer werkt. De pagina nodigt alle geïnteresseerde collega's uit, maar vermeldt geen tarief en benoemt de voertaal niet afzonderlijk. Het gepresenteerde raamwerk komt uit lopend onderzoek; effect op leren is niet vastgesteld.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "tu-delft-student-docentendag-ai-onderwijs-2027"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "restricted",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "unknown"
+    ],
+    "keywords": [
+      "Behind the Learning Outcome",
+      "leerprocessen",
+      "leeruitkomsten",
+      "generatieve AI",
+      "toetsontwerp",
+      "curriculumontwerp",
+      "Gabrielle Martins van Jaarsveld",
+      "IDEE",
+      "Teaching Lab",
+      "Delft"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Seminar gecontroleerd op programma, doelgroep, datum, tijd, locatie en aanmeldroute. Tarief en voertaal zijn niet bevestigd; het raamwerk komt uit lopend onderzoek."
+      }
+    ]
+  },
+  {
     "id": "vu-ctl-shorts-genai-januari-2027",
     "title": "VU CTL Shorts – GenAI-workshops januari 2027",
     "recordType": "training",
