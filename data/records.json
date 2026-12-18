@@ -61013,5 +61013,102 @@
         "summary": "Promotieplaats opgenomen na controle van de onderzoeksopdracht, aanstelling, toelatingseisen en sollicitatiedeadline bij Universität Tübingen."
       }
     ]
+  },
+  {
+    "id": "om-leiden-duaal-promoveren-ai-transformatie-software",
+    "title": "Duaal promotietraject AI-ondersteunde transformatie van complexe softwaresystemen",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde duale promotieplaats bij het Openbaar Ministerie en de Universiteit Leiden",
+    "organizationIds": [
+      "universiteit-leiden"
+    ],
+    "providerName": "Openbaar Ministerie",
+    "description": "Hoe ontdek je welke functies van een oud computersysteem in een nieuw systeem moeten terugkomen? In het AI4Legacy Lab onderzoek je hoe AI afhankelijkheden tussen programma’s kan blootleggen. Je onderzoekt ook hoe je vroeg kunt testen of de nieuwe onderdelen goed samenwerken.",
+    "purpose": "Combineer een betaalde baan bij het Openbaar Ministerie in Utrecht met een promotie aan de Universiteit Leiden. In zes jaar onderzoek je hoe ontwikkelaars kennis en functies uit bestaande software betrouwbaar kunnen hergebruiken. Je werkt gemiddeld drie dagen per week bij IVOM en besteedt twee dagen aan onderzoek. Je volgt onderwijs aan de Graduate School en begeleidt studenten.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "IT-professionals"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Data en infrastructuur"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 10 januari 2027 via het OM met een motivatiebrief en een cv zonder foto. De online gesprekken zijn op 18 en 19 januari. Op 27 januari volgt de selectiedag in Utrecht. De procedure bevat een casus.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de onderzoeksopdracht en solliciteer bij het Openbaar Ministerie",
+        "url": "https://werkenbijhetom.nl/ad/duaal-promotietraject-ai-ondersteunde-transformatie-van-complexe-softwaresystemen/47e3ar",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "universiteit-leiden",
+      "om-leiden-duaal-promoveren-ai-wetgeving-software"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-10",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-10",
+    "applicationDeadlineAt": "2027-01-10T23:59:00+01:00",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een master in Software Engineering, Informatica of AI en beheerst het Nederlands en Engels uitstekend. Je bent minimaal één dag per week in Leiden. Het OM biedt een aanstelling van maximaal 36 uur per week in schaal 12 van de CAO Rijk. Het eerste contract duurt één jaar, met uitzicht op een vast dienstverband. Voor indiensttreding is een VOG-P nodig.",
+    "applicantTypes": [
+      "Individuele kandidaten met een afgeronde master"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "promotieplaats",
+      "duaal promoveren",
+      "duale PhD",
+      "promovendus",
+      "AI4Legacy",
+      "IVOM",
+      "Universiteit Leiden",
+      "Utrecht",
+      "legacysoftware",
+      "softwareontwikkeling",
+      "softwaremodernisering",
+      "software engineering",
+      "hergebruik van software",
+      "koppelvlakken",
+      "afhankelijkheden",
+      "digitale overheid"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het OM beschrijft twee promotietrajecten bij IVOM. Deze vacature gaat over de transformatie van bestaande software, met begeleiding door de Universiteit Leiden. De sollicitatie-instructie noemt 10 januari 2027 als laatste dag. Het deadlineveld geeft 22.59 UTC, in Nederland 23.59 uur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Tweede duale promotieplaats bij IVOM opgenomen na controle van de onderzoeksopdracht, aanstelling en deadline bij het OM."
+      }
+    ],
+    "subjects": [
+      "Informatica"
+    ]
   }
 ]
