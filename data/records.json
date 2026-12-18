@@ -61655,5 +61655,89 @@
         "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Onderzoekers",
+      "Promovendi",
+      "Docent-onderzoekers",
+      "Scriptiebegeleiders"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en",
+      "de"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "cwik-ai-gebruik-onderzoekslogboek",
+    "title": "Open Science–compliant documentation of prompts and AI use in publication projects",
+    "providerName": "Jan Christopher Cwik",
+    "subtype": "Onderzoekslogboek met sjablonen en checklists",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "keywords": [
+      "AI-gebruik verantwoorden",
+      "onderzoeksintegriteit",
+      "prompts vastleggen",
+      "open science",
+      "AI-verklaring",
+      "onderzoeksmethode",
+      "menselijke controle",
+      "transparantie",
+      "publiceren",
+      "logboek",
+      "AI-gebruik in onderzoek",
+      "onderzoekslogboek",
+      "Disclosure is not documentation"
+    ],
+    "description": "Hoe leg je vast wat AI bijdroeg aan een analyse of artikel? In het logboek noteer je per taak de gebruikte tool en versie, de invoer, de uitkomst en wat je zelf controleerde of veranderde. De auteur onderscheidt lichte taalcorrecties van werk dat de inhoud van het onderzoek beïnvloedt.",
+    "purpose": "Onderzoekers helpen om later te reconstrueren welke keuzes zij zelf maakten en wat er met AI-uitvoer gebeurde.",
+    "availabilityText": "Gratis Word-sjablonen, checklists en voorbeeldverklaringen in het Engels en Duits via Open Science Framework. Het bijbehorende Engelstalige artikel is vrij te lezen.",
+    "notes": "De auteur beschrijft hoe je gevoelige invoer op hoofdlijnen kunt vastleggen. Het is een voorstel voor onderzoekspraktijken. Controleer ook de eigen afspraken van instelling en tijdschrift.",
+    "sourceUrls": [
+      {
+        "label": "Open de sjablonen en checklists op OSF",
+        "url": "https://osf.io/a439j/",
+        "sourceType": "official"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42613630/",
+        "label": "Lees de samenvatting en volg de link naar het artikel",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de projectgegevens bij OSF (technische metadata)",
+        "url": "https://api.osf.io/v2/nodes/a439j/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het OSF-project, de bestandenlijst en het logboeksjabloon zijn vergeleken met het artikel in Research Integrity and Peer Review (DOI 10.1186/s41073-026-00245-8). De datum van het artikel is niet overgenomen als publicatiedatum van de bestanden.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
   }
 ]
