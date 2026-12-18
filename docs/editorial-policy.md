@@ -48,6 +48,11 @@ voor geneeskundestudenten. De kaart beschrijft hoe studenten in Rotterdam
 het initiatief namen en vermeldt Consultium als aanbieder. De toelating
 geldt alleen voor Smartium.
 
+Op 18 december 2026 is ZorgGesprek+ van AI Zorg Academy afzonderlijk
+toegelaten als gesprekstrainer voor mbo-zorgstudenten. De kaart beschrijft
+oefenen met fictieve gegevens. De toelating geldt alleen voor deze app en
+houdt geen oordeel in over de verwerking van gespreksgegevens.
+
 Boeken en materialen blijven onderdeel van de volledige zoekcatalogus en de
 filters. Zij hebben op verzoek van Eva geen afzonderlijke link in het hoofdmenu;
 bestaande links naar het boekenoverzicht blijven werken.

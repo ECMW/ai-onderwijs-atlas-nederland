@@ -2563,6 +2563,15 @@ test('excluded software stays out of results and filters while materials and leg
     assert.ok(!ids({type:'Pilot'}).includes(smartium.id));
     publicApps.push(smartium.id);
   }
+  const trainer = data.find(item => item.id === 'ai-zorg-academy-zorggesprek' && !item.publicationExclusion);
+  if (trainer) {
+    assert.equal(trainer.recordType, 'product');
+    assert.equal(trainer.providerName, 'AI Zorg Academy · Practoraat Zorg en Technologie');
+    assert.ok(ids({type:'software', sector:'MBO', audience:'Studenten', vak:'Verpleegkunde'}).includes(trainer.id));
+    assert.ok(!materials.includes(trainer.id));
+    assert.ok(!ids({type:'Pilot'}).includes(trainer.id));
+    publicApps.push(trainer.id);
+  }
   assert.deepEqual(software.sort(), publicApps.sort());
   for (const sector of ['PO', 'HBO']) {
     assert.equal(ids({ theme: 'Professionalisering', sector }).includes(iris), irisPublished, sector);
