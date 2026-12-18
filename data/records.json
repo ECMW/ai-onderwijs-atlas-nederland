@@ -37354,7 +37354,7 @@
       "vrije-universiteit-amsterdam"
     ],
     "providerName": "Vrije Universiteit Amsterdam",
-    "description": "Nederlandstalig scholingspakket met vier sessies, slides, interactieve opdrachten, een e-learning, eindopdracht, rubric, toetsmatrijs en exit-ticket over AI, prompten, kritisch gebruik en AI-tools in het werk.",
+    "description": "AI-scholingspakket voor VU-bibliotheekmedewerkers, met een toetsmatrijs die de leerdoelen aan de taxonomie van Bloom koppelt. Het Nederlandstalige pakket bevat vier sessies over AI, prompten, kritisch gebruik en AI-tools op het werk, met slides, interactieve opdrachten, een e-learning, eindopdracht, rubric en exit-ticket.",
     "purpose": "Universiteitsbibliotheekmedewerkers en aangepaste doelgroepen een herbruikbaar traject bieden voor kritische en praktische AI-geletterdheid.",
     "audiences": [
       "Onderwijsontwikkelaars",
@@ -37371,7 +37371,7 @@
     "status": "pilot",
     "availabilityText": "De collectie, downloads en gekoppelde Wikiwijs-e-learning zijn gratis openbaar toegankelijk zonder account.",
     "publicationDate": "2026-02-02",
-    "lastVerified": "2026-11-08",
+    "lastVerified": "2026-12-18",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -37408,12 +37408,17 @@
     "notes": "Edusources vermeldt CC BY 4.0 voor de collectie; de gekoppelde Wikiwijs-e-learning vermeldt CC BY-SA 4.0. Raadpleeg per bestand de specifieke licentie. De Edusources-detailpagina, alle genoemde downloadlinks, de Wikiwijs-inhoudsopgave, inleiding, leerdoelen en colofon zijn gecontroleerd. Niet alle slides en opdrachten zijn volledig gelezen. De bron noemt medewerkers van de Universiteitsbibliotheek VU als oorspronkelijke doelgroep en geeft aan dat aanpassing voor andere doelgroepen mogelijk is.",
     "offerCategory": "materials",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "Actuele Edusources-detailpagina met negen materiaalonderdelen en metadata gecontroleerd; de gekoppelde Wikiwijs-e-learning steekproefsgewijs gelezen op inleiding, leerdoelen, inhoudsopgave en licentie. Controle op 8 november 2026; vergeleken met alle canonieke records op ID, titel, aanbieder, URL en inhoudelijke overlap.",
+    "verificationNote": "Actuele Edusources-detailpagina met negen materiaalonderdelen en metadata gecontroleerd; de gekoppelde Wikiwijs-e-learning steekproefsgewijs gelezen op inleiding, leerdoelen, inhoudsopgave en licentie. Controle op 8 november 2026; vergeleken met alle canonieke records op ID, titel, aanbieder, URL en inhoudelijke overlap. Op 18 december 2026 opnieuw gecontroleerd op doelgroep en de koppeling van de toetsmatrijs aan de leerdoelen volgens Bloom.",
     "changeHistory": [
       {
         "date": "2026-11-08",
         "type": "added",
         "summary": "Toegevoegd na primaire broncontrole en vergelijking met de bestaande Atlas."
+      },
+      {
+        "date": "2026-12-18",
+        "type": "updated",
+        "summary": "Doelgroep en functie van de toetsmatrijs verduidelijkt op basis van de beschrijving bij de makercollectie."
       }
     ]
   },
