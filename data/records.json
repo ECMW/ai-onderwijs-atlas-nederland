@@ -1,5 +1,87 @@
 [
   {
+    "id": "bjet-ai-literacy-teacher-education-rubric-2026",
+    "title": "Development and evaluation of artificial intelligence literacy training for teacher education students",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Open-access onderzoek met beoordelingsrubric",
+    "organizationIds": [],
+    "providerName": "Tam Hong Le et al. · University of Oulu",
+    "description": "Open-access onderzoek naar een tweedelige AI-geletterdheidstraining voor lerarenopleidingen, met volledige workshopstructuur en een rubric met acht criteria om AI-ondersteunde lesplannen op pedagogiek, samenhang, toetsing, AI-inzet en ethiek te beoordelen.",
+    "purpose": "Lerarenopleiders en studenten een onderbouwde beoordelingsrubric en workshopopzet bieden voor het ontwerpen en kritisch beoordelen van lesplannen waarin generatieve AI wordt gebruikt.",
+    "audiences": [
+      "Lerarenopleiders",
+      "Studenten",
+      "Onderwijsontwikkelaars",
+      "Onderzoekers"
+    ],
+    "sectors": [
+      "HBO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Curriculumontwikkeling",
+      "Toetsing en examinering",
+      "Publieke waarden en ethiek",
+      "Onderzoek"
+    ],
+    "status": "available",
+    "availabilityText": "Het volledige Engelstalige artikel is open access. Appendix 1 beschrijft de workshoptaken; Appendix 3 bevat de complete rubric met acht criteria en vier beheersingsniveaus. De rubric is in het artikel opgenomen en niet als afzonderlijk bewerkbaar bestand aangeboden.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": "2026-01-27",
+    "sourceUrls": [
+      {
+        "label": "Open-access artikel en rubric bij Wiley",
+        "url": "https://bera-journals.onlinelibrary.wiley.com/doi/10.1111/bjet.70047",
+        "sourceType": "authoritative"
+      },
+      {
+        "label": "Uitgeversregistratie van titel en DOI bij Crossref",
+        "url": "https://api.crossref.org/works/10.1111/bjet.70047/transform/text/bibliography",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De volledige HTML-publicatie bij de uitgever is gecontroleerd, inclusief workshopopzet, deelnemers, meetmethode, resultaten, beperkingen en de volledige rubric in Appendix 3. De twee modules duurden elk twee uur; in de laatste iteratie kwam daar één uur voor de opdracht bij. Dit is trainingsduur, geen lesduur of voorbereidingstijd. De uitgeversregistratie bij Crossref bevestigt de titel, auteurs, DOI en CC BY 4.0-licentie voor de publicatie.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "license": "CC BY 4.0 voor de publicatie, volgens de uitgeversregistratie bij Crossref.",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "lesson plan assignment rubric",
+      "lesplan rubric",
+      "lerarenopleiding",
+      "teacher education",
+      "AI literacy training",
+      "TPACK",
+      "AI-pedagogiek",
+      "authentieke toetsing",
+      "ethiek",
+      "generatieve AI"
+    ],
+    "notes": "De proef omvatte eerst 14 masterstudenten en daarna 29 laatstejaarsstudenten aan een lerarenopleiding; 24 studenten leverden een lesplan in. Beoordelaars vonden een duidelijk verschil tussen zelfgerapporteerde competentie en de kwaliteit van de lesplannen. De auteurs beperken de generaliseerbaarheid door de kleine steekproef en korte interventie; langetermijneffecten en vakspecifieke toepasbaarheid zijn niet vastgesteld.",
+    "offerCategory": "materials",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Open-access onderzoek toegevoegd na controle van workshopopzet, volledige rubric, deelnemers, resultaten en beperkingen bij de oorspronkelijke uitgever."
+      }
+    ]
+  },
+  {
     "id": "teacher4ai-kickstart-onderwijs-rotterdam-2027",
     "title": "AI Kickstart voor onderwijs",
     "recordType": "training",
