@@ -53,6 +53,7 @@ GENERIC_TOKENS = {
     "in", "op", "onderwijs", "nederland", "organisatie", "product", "platform",
 }
 PRIVATE_HOSTS = {"localhost", "localhost.localdomain"}
+MAX_RECORD_CHANGES = 5
 ALLOWED_CHANGED_FILE = "data/records.json"
 PROPOSAL_DECISION_FILE = "data/proposal-decisions.json"
 TRUSTED_ALLOWED_CHANGED_FILES = {
@@ -554,7 +555,7 @@ def review_records(
     touched_ids = sorted(set(added_ids) | (set(modified) if trusted_automation else set()))
     if not touched_ids:
         errors.append("Er is geen nieuw record gevonden.")
-    if len(touched_ids) > 5:
+    if len(touched_ids) > MAX_RECORD_CHANGES:
         errors.append("Verwerk per automatisch verzoek maximaal vijf records.")
 
     all_ids = set(candidate_by_id)
