@@ -61279,5 +61279,381 @@
         "summary": "Themadag over het maken van gelijkwaardige toetsopgaven met AI opgenomen na controle van de uitnodiging, de agenda en het inschrijfformulier."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "microbit-createai-eerste-lessen",
+    "title": "First lessons with micro:bit CreateAI",
+    "providerName": "Micro:bit Educational Foundation",
+    "subtype": "Zeven lessen met lesplannen en werkbladen",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "keywords": [
+      "bovenbouw",
+      "basisschool",
+      "groep 6",
+      "groep 7",
+      "groep 8",
+      "machine learning",
+      "bewegingsdata",
+      "AI zonder computer",
+      "trainingsdata",
+      "bias",
+      "MakeCode"
+    ],
+    "description": "Hoe leert een computer een beweging herkennen? Kinderen van 9 tot 12 jaar sorteren eerst kaarten volgens regels. Daarna verzamelen ze zelf bewegingsdata en testen ze of hun model de bewegingen van klasgenoten ook herkent.",
+    "purpose": "Leerlingen laten ontdekken wie een model over het hoofd ziet als de trainingsgegevens te weinig verschillen.",
+    "availabilityText": "Zeven gratis Engelstalige lessen van elk 30–40 minuten. De eerste twee kunnen zonder micro:bit. Vanaf les 3 is een micro:bit V2 met batterijhouder nodig en een computer of tablet. De apparatuur is niet inbegrepen.",
+    "notes": "Voor extra testrondes in les 7 kan meer tijd nodig zijn. De maker geeft geen vaste voorbereidingstijd.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de zeven lessen voor 9–12 jaar",
+        "url": "https://microbit.org/teach/lessons/first-lessons-with-microbit-createai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Start met les 1 zonder micro:bit",
+        "url": "https://microbit.org/teach/lessons/introducing-ai/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de benodigdheden vanaf les 3",
+        "url": "https://microbit.org/teach/lessons/adding-labels-and-collecting-data/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het overzicht en de zeven lesplannen vermelden de doelgroep, lesstappen en tijdsindicaties. De materialenlijst van les 3 noemt micro:bit V2. Deze reeks verschilt van de acht lessen voor 11–14 jaar.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "4tu-schools-hoe-werkt-ai",
+    "title": "Hoe werkt AI?",
+    "providerName": "4TU.Schools",
+    "subtype": "Klassikale introductieles met quiz",
+    "sectors": [
+      "VO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "keywords": [
+      "brugklas",
+      "onderbouw",
+      "havo",
+      "vwo",
+      "klas 1",
+      "klas 2",
+      "AI herkennen",
+      "AI of geen AI",
+      "black box",
+      "algoritme",
+      "quiz"
+    ],
+    "description": "Een stoplicht en de kijktips van Netflix. Waar komt AI aan te pas? In 25 dia’s met quizvragen vergelijken leerlingen in havo en vwo 1 en 2 alledaagse voorbeelden. Ze bespreken ook waarom het soms lastig is om uit te leggen hoe een AI-systeem tot een uitkomst komt.",
+    "purpose": "Leerlingen laten onderbouwen wanneer een toepassing wel of geen AI gebruikt.",
+    "availabilityText": "20 minuten. De gratis les opent in LessonUp zonder account. De docent neemt de dia’s vooraf door. De instructie noemt een laptop per leerling.",
+    "sourceMinutes": 20,
+    "notes": "Geen voorkennis vereist. Voor het doornemen van de les staat geen tijd vermeld.",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de quiz in LessonUp",
+        "url": "https://www.lessonup.com/nl/lesson/cM8rdK5sSgEZzr8Fp",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het lesaanbod van 4TU.Schools",
+        "url": "https://www.4tuschools.nl/lesaanbod/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De lespagina en het overzicht van 4TU.Schools vermelden 20 minuten en leerjaar 1–2. Doelgroep, instructie, quizvoorbeelden, benodigdheden en toegang gecontroleerd.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Praktijkbegeleiders",
+      "Studenten"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "ai-zorg-academy-ethiek-dilemmaspel",
+    "title": "AI-ethiek dilemmaspel voor zorgteams",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "subtype": "Interactieve gesprekskaarten",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Verpleegkunde",
+      "Communicatie"
+    ],
+    "keywords": [
+      "zorg en welzijn",
+      "beroepsethiek",
+      "stage",
+      "dilemmakaarten",
+      "overdracht",
+      "cliëntgegevens",
+      "AI in de zorg",
+      "gesprek met collega",
+      "professioneel oordeel"
+    ],
+    "description": "Een collega laat ChatGPT overdrachten schrijven en controleert ze niet. Spreek je die collega aan? Per ronde krijgt de groep vijf van de zestien dilemma’s. Deelnemers kiezen eerst wat ze zouden doen en draaien de kaart om voor reflectievragen.",
+    "purpose": "Met zorgstudenten en hun praktijkbegeleiders bespreken wie verantwoordelijk blijft bij het gebruik van AI op de werkvloer.",
+    "availabilityText": "Gratis online te spelen, zonder account. Voor het bespreken van de vijf kaarten staat geen vaste tijd.",
+    "notes": "De maker richt zich op zorgteams. De inzet bij stagebegeleiding in het mbo is een toepassing voor het onderwijs.",
+    "sourceUrls": [
+      {
+        "label": "Start het dilemmaspel en draai de kaarten om",
+        "url": "https://aizorgacademy.nl/ai-ethiek-dilemmaspel/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De startpagina, spelregels, selectie van vijf uit zestien kaarten en de casus over overdrachten zijn gecontroleerd. De kaartteksten zijn gespreksmateriaal.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "hogeschool-van-amsterdam"
+    ],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Toetsdeskundigen",
+      "Examencommissies"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Curriculumontwikkeling"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "hva-genai-toetsscan",
+    "title": "GenAI toetsscan vanuit Constructive Alignment",
+    "providerName": "Hogeschool van Amsterdam",
+    "subtype": "Toetsscan met invulblad en keuzekaarten",
+    "sectors": [
+      "HBO"
+    ],
+    "keywords": [
+      "toets aanpassen",
+      "toetsontwerp",
+      "toets herontwerpen",
+      "leerdoelen",
+      "leeractiviteiten",
+      "toetsing",
+      "beoordelen",
+      "toetsvorm",
+      "generatieve AI",
+      "toetsprogramma"
+    ],
+    "description": "Meet je toets nog wat studenten zelf moeten kunnen als ze generatieve AI gebruiken? Het docententeam legt voor één onderwijseenheid de leerdoelen, leeractiviteiten en toetsing naast elkaar. Met de keuzekaarten bespreekt het team welke aanpassing nodig is.",
+    "purpose": "Bepalen waar de samenhang tussen oefenen, toetsen en leerdoelen onder druk staat en welke verandering daarbij past.",
+    "availabilityText": "Gratis te downloaden bij het Onderwijs- en Innovatieplein. De scan bestaat uit vijf stappen, met een overzicht in Excel en losse keuzekaarten. Er staat geen vaste duur voor de hele scan.",
+    "notes": "De HvA adviseert een onderwijskundig adviseur te betrekken. De scan kan ook aanleiding geven om het curriculum breder te bekijken.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de toetsscan, het invulblad en de keuzekaarten",
+        "url": "https://www.hva.nl/onderwijs-en-innovatieplein/genaitoetsscan",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Het overzicht van de HvA, de toetsscan versie 3.0 van 9 april 2026 en de keuzekaarten zijn gecontroleerd. De tijd in een voorbeeld op een kaart geldt niet voor de volledige scan.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Scriptiebegeleiders"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": "2026-11-21",
+    "id": "ai-write-onderzoeksartikel-controleren",
+    "title": "Using AI to read and understand research articles",
+    "providerName": "AI Write · Elisabeth Wulff Sahlén en Sofia Hort",
+    "subtype": "Engelstalig lesplan met twee onderdelen",
+    "sectors": [
+      "WO"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Engels",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "academisch lezen",
+      "wetenschappelijk artikel",
+      "AI-samenvatting controleren",
+      "bronnen controleren",
+      "kritisch denken",
+      "literatuuronderzoek",
+      "broncontrole",
+      "begrijpend lezen",
+      "B2",
+      "OER 13"
+    ],
+    "description": "Welke bewering uit de AI-samenvatting vind je terug in het artikel? Studenten vatten vooraf zelf een wetenschappelijk artikel samen en markeren lastige passages. In de les vergelijken ze beide samenvattingen, zoeken ze bewijs in de tekst en onderzoeken ze wat de AI weglaat.",
+    "purpose": "Studenten laten controleren of een samenvatting de inhoud van een onderzoeksartikel goed weergeeft en moeilijke passages beter laten begrijpen.",
+    "availabilityText": "Circa anderhalf uur. Het overzicht noemt 90 minuten, de afzonderlijke stappen tellen op tot 95 minuten. Gratis lesplan in PDF en Word voor Engels vanaf B2+. Voor de oefening is een AI-tool nodig die pdf’s kan lezen.",
+    "notes": "De docent bekijkt vooraf een video en probeert de prompts uit. Daarvoor is geen tijd genoemd. Gebruik alleen een artikel dat je in de gekozen omgeving mag uploaden.",
+    "sourceUrls": [
+      {
+        "label": "Download het lesplan van AI Write (versie 3)",
+        "url": "https://zenodo.org/records/24418272",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Versie 3 van 21 november 2026 en het Word-lesplan zijn gecontroleerd op doelgroep, voorbereiding, opdrachten en tijd. Vanwege de verschillende totalen is geen exacte filterduur ingevuld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
+      }
+    ]
   }
 ]
