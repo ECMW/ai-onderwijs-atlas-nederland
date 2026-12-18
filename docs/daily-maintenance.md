@@ -289,6 +289,45 @@ Zij verlaagt nooit branchbescherming, omzeilt geen checks en mergeert geen exter
 blijft de PR ongemerged en vermeldt het runrapport de exacte blokkade. Wanneer geen betrouwbare wijziging
 beschikbaar is, maakt zij geen lege commit of PR.
 
+### Vondsten met een bronprobleem afzonderlijk behandelen
+
+Controleer eerst de inhoud, de oorspronkelijke bronnen en overlap. Gebruik voor de lokale
+voorselectie een privébestand buiten de repository. Het bevat `baseSha` (de volledige SHA
+van de gecontroleerde `origin/main`) en `records` (een lijst van volledige nieuwe of
+gewijzigde records, in prioriteitsvolgorde). Neem geen bestaande kaart op om haar te
+verwijderen. Bewaar het invoerbestand tot alle vondsten zijn verwerkt.
+
+```sh
+git fetch origin main
+python scripts/select_daily_records.py PAD_NAAR_VOORSTELLEN
+python scripts/select_daily_records.py PAD_NAAR_VOORSTELLEN --apply
+```
+
+Zonder `--apply` is de controle alleen-lezen. Met `--apply` wordt alleen in een schone
+werkboom op `origin/main` en een eigen `agent/daily-atlas-`-tak geschreven. Gebruik
+daarna de uitkomst van die laatste controle. De eerste controle is optioneel.
+
+- `selected` bevat maximaal vijf wijzigingen. Genereer de projectie opnieuw met
+  `python scripts/generate_data.py`. Voer de gewone gegevens-, bron-, product- en
+  mergecontroles uit op de uiteindelijke selectie. Bij een lege selectie volgt geen PR.
+- `held` noemt de geparkeerde wijzigingen en oorzaken. Bewaar die privé. Een nieuwe
+  kaart met een falende bron blijft buiten de selectie. Bij een correctie blijft de
+  oude kaart met haar historie staan. Nieuwe verwijzingen en samenvoegingen worden
+  samen met hun benodigde wijzigingen beoordeeld. Haal nooit een bron weg om een
+  controle te laten slagen. Verwerk een gekoppeld voorstelbesluit pas met de bijbehorende
+  toegelaten wijziging en controleer het besluitlog afzonderlijk.
+- `next` bevat de overige kandidaten voor de volgende groep. Controleer ze na de
+  merge opnieuw tegen de dan actuele basis in dezelfde ronde. Bewaar hun volgorde.
+  `unchanged` behoeft geen nieuwe publicatie.
+
+Faalt een latere controle aantoonbaar op één vermelding, leg dan eerst het bewijs
+privé vast. Herhaal de selectie met `--hold ID` (herhaalbaar) in een schone werkboom
+op de actuele basis. Werk een eigen open gegevens-PR bij met de opnieuw opgebouwde
+selectie. Een gewijzigde kandidaat vereist opnieuw alle controles op de nieuwe SHA.
+Bij een probleem met de basis, bevoegdheid, werkstroom, besluiten, de hele verbinding
+of onduidelijke herkomst van de fout blijft publicatie geblokkeerd. De voorselectie
+kan geen commit of PR goedkeuren en schrijft geen bronrapport in de repository.
+
 ### Controle van een dagelijkse gegevens-PR
 
 Haal met `git fetch origin main` de actuele basis op. Draai op de schone, gecommitteerde
