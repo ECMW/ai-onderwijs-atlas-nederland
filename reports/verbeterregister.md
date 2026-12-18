@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 18 december 2026 · Open promotieplaatsen op sluitingsdatum
+
+**Vraag en waarneming.** Een docent wil in Nederland promoveren op AI en professionalisering. Op 390 en 1280 pixels verwees de onderzoeksroute naar vacaturebanken en een promotiepilot. De zes concrete plaatsen in het aanbod waren daar niet samen te filteren. De [vacature van NOLAI bij Radboud](https://www.ru.nl/werken-bij/vacatures/promovendus-docentprofessionalisering-ai-in-onderwijs) noemt 10 januari 2027 als uiterste reactiedatum.
+
+**Keuze.** [Open promotieplaatsen](https://aionderwijsatlas.nl/#promotieplaatsen) is rechtstreeks te vinden naast Agenda, via Onderzoek en vanuit zoekvragen zoals ‘PhD vacatures’. Dezelfde gecontroleerde records, sluitingsregels en detailpagina’s blijven in gebruik. Dit bespaart kandidaten het nalopen van afzonderlijke oproepen en vraagt geen tweede lijst. Subsidies voor instellingen en algemene opleidingen blijven op hun eigen route. Het risico van veroudering zit vooral in vervroegde sluiting bij de werkgever.
+
+**Proef.** Op beide breedtes staan zes plaatsen uit drie landen op volgorde van sluiting. Nederland en Professionalisering leveren alleen NOLAI op. Gecontroleerd met aanraken en toetsenbord, inclusief detail, terugkeer, focus, selectie-URL, afdrukweergave en een lege combinatie. Ook getest bij 320 en 640 pixels en met 200% vergroting. Bij gesimuleerde dagsluiting verdwijnt Volda en blijft de opgeslagen selectie voor Noorwegen leeg. Een aparte test controleert het exacte sluitingstijdstip. De lesgids en de vorige toetsafspraak openen vanaf Uitgelicht. De onderbouwde keuze voor 21 december blijft staan.
+
+**Aanname en vervolg.** De vindbaarheid is technisch getoetst. Hoeveel kandidaten hun weg naar de werkgever vinden is onbekend. Controleer bij de volgende vacature de landnaam, het onderwerp en de plaats in de lijst. Herhaal na 4 januari de bewaarde selectie voor Noorwegen.
+
 ## 17 december 2026 · Computers & Education en de route naar AIM-PRO
 
 **Waarneming.** Een lerarenopleider zoekt via Papers de publicatie van Zhou, Tondeur en Cromphaut over het ontwerpen van AI-scholing. Op 390 en 1280 pixels bevatte de openbare editie vier tijdschriften en zeventien papers. [Het artikel](https://doi.org/10.1016/j.compedu.2026.105820) ontbrak. De uitgever meldt 10 december 2026 als eerste online datum. Het tijdschriftnummer verschijnt in april 2027.

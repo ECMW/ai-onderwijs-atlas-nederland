@@ -85,6 +85,15 @@ zijn ongewijzigd: een ontdekkingsbron geldt niet automatisch als bewijs voor and
 
 ### Subsidies en calls
 
+Voor [open promotieplaatsen](https://aionderwijsatlas.nl/#promotieplaatsen) controleer je de
+vacature bij de werkgever. Leg bij een concrete positie `funding_call` vast met het woord
+`promotieplaats` in `subtype` of als apart trefwoord. Gebruik voor nieuwe plaatsen de
+Nederlandse landnaam van de standplaats in `geographicScope` en specifieke onderwerpen in
+`themes` of `subjects`. Controleer de sluitingsdatum en neem een exact tijdstip alleen
+met bevestigde tijdzone op. Toets de combinatie land en onderwerp in het overzicht.
+Een algemene vacaturebank, promotieopleiding of subsidie voor een consortium hoort daar
+niet tussen. Alleen publieke plaatsen met effectieve status `open_call` verschijnen.
+
 De dagelijkse signaalcyclus volgt de rondeoverzichten van NWO, NKO en Regieorgaan SIA, het AIDO-programma
 van Npuls, de Europese Digital Europe-oproepen bij RVO, de Nederlandse Erasmus+-deadlines,
 de MSCA Staff Exchanges-kalender en het aanvraagloket van de onderzoeksprijs Sopra Steria – Institut de France. Nieuwe

@@ -8,7 +8,7 @@ const catalogue = fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf
 const boot = "  addEventListener('hashchange', route); addEventListener('popstate', route); route();";
 assert.equal(catalogue.split(boot).length, 2, 'Test hook must replace exactly the route startup');
 const instrumented = catalogue.replace(boot, `  window.testCatalogue = {
-    agendaEntries, agendaList, agendaHref, meeting: window.AtlasTime.meeting,
+    doctorateEntries, openDoctorates, agendaEntries, agendaList, agendaHref, meeting: window.AtlasTime.meeting,
     pilotSheetText, renderPilotDecision, renderWorksheet, renderMinutesCheck, renderStudentAssignment, renderExamCases,
     renderLearningEvidence, renderPracticeGuide, practiceCasesMarkup,
     commercialLabel, commercialBadge, commercialDetails, offerFacts, costLabel, publicationDate, addedDate, datedOffers, newOffersMarkup, papersMarkup, paperRis, requestPaperEdition, matchingPapers, comparisonTitle, sortRecords, stateHref, parseState, hasIntent, resultsMarkup, simpleCard,
@@ -44,6 +44,33 @@ function load(records = [], hash = '#zoeken', overrides = {}) {
   context.window.testCatalogue.parseState();
   return context.window.testCatalogue;
 }
+
+test('open PhDs use explicit position labels, country and topics, then actual application deadlines', () => {
+  const opening = (id, fields = {}) => ({...record(id), recordType:'funding_call', status:'open_call',
+    subtype:'Betaalde duale promotieplaats', applicationDeadline:'2027-01-10', geographicScope:'Nederland', ...fields});
+  const api = load([
+    opening('unknown', {applicationDeadline:''}),
+    opening('date'),
+    opening('time', {applicationDeadlineAt:'2027-01-10T10:00:00+01:00'}),
+    opening('first', {subtype:'PhD', keywords:['promotieplaats','Noorwegen','wiskundedidactiek'],
+      geographicScope:'Europa', themes:['Onderzoek','AI-geletterdheid'], applicationDeadline:'2027-01-04'}),
+    opening('german', {keywords:['Duitsland'], geographicScope:'Europa', applicationDeadline:'2027-01-13'}),
+    opening('future', {applicationOpenDate:'2027-01-11', applicationDeadline:'2027-01-14'}),
+    opening('hidden', {publicationExclusion:{}}), opening('closed', {status:'closed_call'}),
+    opening('grant', {subtype:'Financiering',keywords:['promoveren','PhD']}),
+    opening('pilot', {recordType:'programme', keywords:['promotieplaats']}),
+  ]);
+  const all = api.doctorateEntries();
+  const list = date => api.openDoctorates(all, Date.parse(date));
+  const ids = date => Array.from(list(date), e => e.record.id);
+  const start = '2027-01-04T22:59:59Z';
+  assert.deepEqual(ids(start), ['first','time','date','german','unknown']);
+  assert.deepEqual(Array.from(list(start)[0].topics), ['Wiskundedidactiek','AI-geletterdheid']);
+  assert.deepEqual(Array.from(list(start), e => e.country), ['Noorwegen','Nederland','Nederland','Duitsland','Nederland']);
+  assert.deepEqual(ids('2027-01-04T23:00:00Z'), ['time','date','german','unknown']);
+  assert.deepEqual(ids('2027-01-10T09:00:00Z'), ['date','german','unknown']);
+  assert.deepEqual(ids('2027-01-10T23:00:00Z'), ['german','future','unknown']);
+});
 
 test('short speaking tasks match inspreken while other uses of zelf keep their terms', () => {
   const {lessonQueryGroups} = load();
@@ -2317,7 +2344,8 @@ test('research page exposes only public record links, current call statuses and 
   setup([talis]).researchPage();
   assert.match(main.innerHTML, /href="#item\/oecd-talis-2024-database-ai-onderwijs"/);
   assert.match(main.innerHTML, /zelfrapportage[\s\S]+formulier/);
-  for (const query of ['phd','promotieplek','promoveren','promovendi']) {
+  for (const query of ['phd','promotieplek','promoveren','promovendi','promotieplaatsen','phd vacatures']) {
+    assert.ok(api.suggestionData(query).flatMap(group => group.items).some(item => item.href === '#promotieplaatsen'));
     assert.ok(api.suggestionData(query).flatMap(group => group.items).some(item => item.href.startsWith('#onderzoek')));
     const results = load([], '#zoeken?q=' + query + '&sector=WO').resultsMarkup();
     assert.match(results, /href="#onderzoek\?[^"]*sector=WO[^"]*">Onderzoek doen of promoveren<\/a>/);

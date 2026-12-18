@@ -826,6 +826,22 @@ body:has(.learner-sheet) > .site-header, body:has(.learner-sheet) > footer { dis
 .lesson-directory [data-quick-lessons] a { padding-block: .4rem; }
 .lesson-directory .lesson-time { display: block; color: var(--brand-bluegray-deep); font-size: .94rem; }
 .catalog-home .agenda-home { margin-inline-start: .5rem; font-weight: 650; }
+.catalog-home .home-dates { display: inline-flex; gap: .25rem; }
+.doctorate-page .agenda-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) auto; }
+.doctorate-list { padding: 0; list-style: none; border: 1px solid var(--brand-sand); border-radius: .65rem; }
+.doctorate-list .agenda-row { grid-template-columns: 10rem minmax(0, 1fr); }
+.doctorate-list .agenda-info { grid-column: 2 / -1; }
+.doctorate-list h2 { margin: 0; max-width: none; text-wrap: pretty; line-height: 1.3; font-size: 1.18rem; }
+.doctorate-date { background: var(--brand-mist); color: var(--brand-bluegray-deep); padding: .5rem .65rem; border-radius: .4rem; font-size: .94rem; }
+@media (max-width: 42rem) {
+  .catalog-home .home-dates { display: flex; gap: 1rem; }
+  .catalog-home .agenda-home { margin-inline-start: 0; }
+  .doctorate-page .agenda-controls, .doctorate-list .agenda-row { grid-template-columns: minmax(0, 1fr); }
+  .doctorate-list .agenda-info { grid-column: 1; }
+  .doctorate-page header h1 { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .doctorate-list h2 { font-size: 1.1rem; }
+  .doctorate-date { justify-self: start; padding: .3rem .6rem; }
+}
 .agenda-page { max-width: 62rem; margin: auto; padding: 1.65rem 1.25rem 3rem; color: var(--brand-ink); }
 .agenda-page h1 { margin: 0; font-size: clamp(2rem,4vw,2.7rem); }
 .agenda-page header p { margin: .25rem 0 1.1rem; }

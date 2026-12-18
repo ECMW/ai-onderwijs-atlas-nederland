@@ -1214,12 +1214,33 @@ test('the open agenda moves a finished meeting out of the count and keeps keyboa
   assert.equal(app.document.activeElement, list.querySelector('details summary'));
 });
 
+test('PhD listings expire in place and the keyboard returns to the country filter', () => {
+  const vacancy = { id:'phd', title:'AI in lerarenopleidingen', recordType:'funding_call', subtype:'Promotieplaats',
+    geographicScope:'Nederland', status:'open_call', verificationStatus:'verified', themes:['Professionalisering'],
+    sourceUrls:[{url:'https://example.org/phd', sourceType:'official'}], applicationDeadline:'2027-01-04',
+    applicationDeadlineAt:'2027-01-04T10:00:00+01:00' };
+  const app = boot({now:'2027-01-04T08:59:59Z', href:'https://example.org/atlas/#promotieplaatsen', replacements:{
+    'data/data-v2.js': `window.ATLAS_RECORDS=${JSON.stringify({metadata:{}, records:[vacancy]})};`
+  }});
+  assert.deepEqual(app.errors, []);
+  const list = app.main.querySelector('[data-doctorate-list]');
+  const count = app.main.querySelector('.agenda-summary strong');
+  assert.equal(count.textContent, '1 open promotieplaats');
+  list.querySelector('[data-doctorate-id]').focus();
+  app.runTimersAt('2027-01-04T09:00:00Z');
+  assert.equal(count.textContent, '0 open promotieplaatsen');
+  assert.match(list.innerHTML, /vacaturebanken/);
+  assert.equal(app.document.activeElement, app.main.querySelector('#doctorate-country'));
+});
+
 test('the sixth homepage task and direct research links open all three goals and preserve the return context', () => {
   const app = boot({href:'https://example.org/atlas/'});
+  assert.ok(app.main.querySelector('a[href="#promotieplaatsen"]'));
   assert.equal(app.document.querySelectorAll('.practice-links .practice-link').length, 6);
   assert.match(app.main.innerHTML, /<a class="practice-link" href="#onderzoek"><strong>Onderzoek doen of promoveren/);
   app.navigate('#onderzoek');
   assert.ok(app.document.querySelector('#research-heading'));
+  assert.ok(app.main.querySelector('a[href="#promotieplaatsen"]'));
   assert.match(app.main.innerHTML, /Ik zoek een promotieplaats[\s\S]*Ik doe al onderzoek[\s\S]*Met mijn onderwijsinstelling praktijkonderzoek doen/);
   assert.match(app.main.innerHTML, /www\.kennisrotonde\.nl\/vraag-en-antwoord/);
   app.navigate('#zoeken?sector=HBO&vak=Wiskunde&type=Subsidie&status=Gepland');
