@@ -61192,5 +61192,92 @@
     "subjects": [
       "Informatica"
     ]
+  },
+  {
+    "id": "plexs-cito-themadag-ai-toetsversies-2027",
+    "title": "Themadag Cito – AI, vakvernieuwing en examinering",
+    "providerName": "PLEXS en Cito",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Themadag",
+    "organizationIds": [
+      "cito"
+    ],
+    "description": "Hoe maak je met AI twee versies van een toets met gelijkwaardige opgaven? Tijdens deze themadag van PLEXS en Cito verken je hoe je zulke opgaven ontwerpt. Ook het beoordelen van praktische vaardigheden en de herziening van examenprogramma’s komen aan bod.",
+    "purpose": "Voorbeelden bekijken van het ontwerpen van toetsvarianten met AI en bespreken hoe je praktische vaardigheden beoordeelt.",
+    "audiences": [
+      "Docenten",
+      "Examencommissies",
+      "Toetsdeskundigen"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Toetsing en examinering"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-11",
+    "endDate": "2027-01-11",
+    "availabilityText": "Op maandag 11 januari 2027 van 10.00 tot 16.30 uur in Arnhem. Deelname kost € 175. Er zijn maximaal 40 plaatsen. Je plaats is pas zeker na bevestiging per e-mail.",
+    "eligibility": "Voor docenten, examensecretarissen en leden van examencommissies in het voortgezet onderwijs. Ook niet-leden van PLEXS kunnen zich aanmelden.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "11 januari 2027 · 10.00–16.30 uur · Arnhem · € 175 · Ook voor niet-leden van PLEXS · Maximaal 40 plaatsen, deelname na bevestiging per e-mail"
+    },
+    "publicationDate": "2026-12-07",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de themadag en de aanmeldlink bij PLEXS",
+        "url": "https://plexs.info/nieuws/themadag-cito-nu-ook-open-voor-niet-leden-4ejs4u",
+        "sourceType": "official"
+      },
+      {
+        "label": "Controleer de tijden in de agenda van PLEXS",
+        "url": "https://plexs.info/agenda/themadag-3-28",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "PLEXS bevestigt de inhoud, de datum, Arnhem, het tarief en deelname voor leden en niet-leden. De agenda vermeldt de tijden. Het aanmeldformulier noemt maximaal 40 plaatsen en een afzonderlijke plaatsingsbevestiging. Het aantal vrije plaatsen is onbekend.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "cito"
+    ],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "PLEXS",
+      "Cito",
+      "examencommissie",
+      "examensecretaris",
+      "toetsversies",
+      "gelijkwaardige opgaven",
+      "toetsvarianten",
+      "toetsontwerp",
+      "toetsvragen maken",
+      "praktische vaardigheden",
+      "beoordelen",
+      "vakvernieuwing",
+      "examinering",
+      "syllabi",
+      "Arnhem",
+      "themadag"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Themadag over het maken van gelijkwaardige toetsopgaven met AI opgenomen na controle van de uitnodiging, de agenda en het inschrijfformulier."
+      }
+    ]
   }
 ]
