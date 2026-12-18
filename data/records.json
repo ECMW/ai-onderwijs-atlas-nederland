@@ -1,5 +1,113 @@
 [
   {
+    "id": "teacher4ai-kickstart-onderwijs-rotterdam-2027",
+    "title": "AI Kickstart voor onderwijs",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Praktische introductieworkshop",
+    "organizationIds": [],
+    "providerName": "Teacher4AI",
+    "description": "Introductieworkshop van drie uur voor onderwijsprofessionals zonder AI-ervaring. Deelnemers oefenen met vragen aan generatieve AI voor lesvoorbereiding, toetsvragen, rubrics en feedback en bespreken kritisch beoordelen, privacy, menselijk toezicht en bias.",
+    "purpose": "Een eerste praktische basis leggen om AI-output voor lesmateriaal, toetsing en feedback te maken en kritisch te beoordelen.",
+    "audiences": [
+      "Docenten",
+      "Praktijkbegeleiders",
+      "Onderwijsmedewerkers"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI",
+      "Toetsing en examinering",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "planned",
+    "startDate": null,
+    "endDate": null,
+    "availabilityText": "Los te volgen workshops op 8 januari, 5 februari en 5 maart 2027 in Rotterdam. Elke editie duurt drie uur, kost €299 inclusief btw en bevat drie online Academy-modules. Een laptop met moderne browser is nodig; de organisator zegt dat vooraf geen accounts of installaties nodig zijn.",
+    "eligibility": "Voor docenten, praktijkbegeleiders en onderwijsmedewerkers zonder AI-ervaring. De organisator bevestigt expliciet voorbeelden voor het beroepsonderwijs en geschiktheid voor mbo-docenten.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Per workshop inschrijven · Rotterdam · 3 uur · €299 inclusief btw · Laptop met moderne browser meenemen",
+      "startDates": [
+        "2027-01-08",
+        "2027-02-05",
+        "2027-03-05"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-08",
+          "label": "09.00–12.00 uur · Scheepvaartkwartier, Rotterdam · €299 inclusief btw"
+        },
+        {
+          "date": "2027-02-05",
+          "label": "13.00–16.00 uur · Kralingen, Rotterdam · €299 inclusief btw"
+        },
+        {
+          "date": "2027-03-05",
+          "label": "09.00–12.00 uur · Scheepvaartkwartier, Rotterdam · €299 inclusief btw"
+        }
+      ],
+      "publicRegistration": {
+        "checkedOn": "2026-12-18",
+        "dates": [
+          "2027-01-08"
+        ],
+        "validBefore": "2027-01-01"
+      }
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk inhoud, data, locaties, kosten en inschrijving bij Teacher4AI",
+        "url": "https://teacher4ai.net/kickstart-onderwijs/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële detailpagina bevestigt inhoud, doelgroep, benodigdheden, drie startdata, tijden, locaties en prijs. De openbare bestelroute voor 8 januari is gecontroleerd tot het formulier met het juiste product en bedrag; niets is ingevuld of gekocht en het tijdelijke winkelmandje is daarna leeggemaakt. De voertaal en vrije plaatsen voor februari en maart zijn niet afzonderlijk bevestigd. De aanbieder doet nalevingsclaims over de AI Act; die zijn niet als effect- of compliancebewijs overgenomen.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "commercial",
+    "commercialEvidence": {
+      "url": "https://teacher4ai.net/kickstart-onderwijs/",
+      "note": "De aanbieder verkoopt deze losse workshop voor €299 inclusief btw en biedt op dezelfde pagina een openbare bestelroute aan.",
+      "checkedOn": "2026-12-18"
+    },
+    "language": [
+      "unknown"
+    ],
+    "keywords": [
+      "AI Kickstart",
+      "mbo-docenten",
+      "beroepsonderwijs",
+      "lesvoorbereiding",
+      "toetsvragen",
+      "rubrics",
+      "feedback",
+      "privacy",
+      "bias",
+      "menselijk toezicht",
+      "Rotterdam"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Workshop toegevoegd na controle van inhoud, mbo-doelgroep, benodigdheden, drie startdata, tijden, locaties, prijs en de openbare bestelroute voor de eerstvolgende editie."
+      }
+    ]
+  },
+  {
     "id": "tu-delft-ai-education-learning-processes-2027",
     "title": "AI & Education series | Gabrielle Martins van Jaarsveld",
     "recordType": "training",
