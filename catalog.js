@@ -731,7 +731,7 @@
     </section>`).join('');
   }
 
-  let refreshAgenda;
+  let refreshListing;
   function renderAgenda() {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
     const option = (value, label, key) => `<option value="${value}"${params.get(key) === value ? ' selected' : ''}>${label}</option>`;
@@ -787,7 +787,7 @@
       sessionSet('atlas.lastSearch', href());
       if (location.hash !== href()) window.history.replaceState(window.history.state, '', href());
     };
-    refreshAgenda = refresh;
+    refreshListing = refresh;
     sector.onchange = cost.onchange = open.onchange = refresh;
     reset.onclick = () => { sector.value = cost.value = ''; open.checked = false; refresh(); sector.focus(); };
     main.querySelector('[data-agenda-share]').onclick = () => shareCurrentSelection('Komende bijeenkomsten over AI in het onderwijs', PUBLIC_ATLAS + href(), 'de agenda');
@@ -804,6 +804,128 @@
       if (earlier) earlier.open = true;
       restoreCardFocus(target, view.y);
     }
+    return !!target;
+  }
+
+  function deadlineDay(record) {
+    return validDate(record.applicationDeadline) || validDate(record.fundingDeadline) || deadlineInstant(record).slice(0, 10);
+  }
+  function compareDeadlines(a, b) {
+    const byDay = (deadlineDay(a) || '9999-12-31').localeCompare(deadlineDay(b) || '9999-12-31');
+    if (byDay) return byDay;
+    const first = deadlineInstant(a), second = deadlineInstant(b);
+    if (first && second) return Date.parse(first) - Date.parse(second);
+    return Number(Boolean(second)) - Number(Boolean(first));
+  }
+
+  function doctorateEntries() {
+    const entries = [];
+    for (const record of records) {
+      if (record.recordType !== 'funding_call') continue;
+      const keywords = new Set((record.keywords || []).map(normalize));
+      if (!/\bpromotieplaats(?:en)?\b/.test(normalize(record.subtype || '')) && !keywords.has('promotieplaats')) continue;
+      // Older European calls specify their country as a keyword instead of a scope.
+      const scope = record.geographicScope?.split(';')[0].trim();
+      const country = scope && !['Europa', 'Internationaal'].includes(scope)
+        ? (scope === 'Vlaanderen' ? 'België' : scope)
+        : ['Duitsland', 'Noorwegen'].find(name => keywords.has(normalize(name))) || 'Land niet vermeld';
+      const fields = ['Juridische informatica', 'Kritisch denken', 'Lerarenopleiding', 'Medisch onderwijs',
+        'Technisch onderwijs', 'Wiskundedidactiek'].filter(name => keywords.has(normalize(name)));
+      const topics = [...new Set([...fields, ...(record.subjects || []), ...recordThemes(record)])]
+        .filter(topic => topic && topic !== 'Onderzoek');
+      entries.push({record, country, topics});
+    }
+    return entries.sort((a, b) => compareDeadlines(a.record, b.record) || a.record.title.localeCompare(b.record.title, 'nl'));
+  }
+
+  function openDoctorates(entries, now) {
+    const today = dutchCalendar.format(now);
+    return entries.filter(({record}) => effectiveStatus(record, today, now) === 'open_call');
+  }
+
+  function renderDoctorates() {
+    const all = doctorateEntries();
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    document.title = 'Open promotieplaatsen rond AI en onderwijs | ' + atlasTitle;
+    main.innerHTML = `<section class="agenda-page doctorate-page">
+      <header><h1 tabindex="-1">Open promotieplaatsen</h1>
+        <p>De eerstvolgende sluitingsdatum staat bovenaan. Bekijk de voorwaarden en solliciteer bij de aanbieder.</p>
+      </header>
+      <div class="agenda-controls">
+        <label>Land<select id="doctorate-country"></select></label>
+        <label>Onderwerp<select id="doctorate-topic"></select></label>
+        <button class="btn secondary" type="button" data-doctorate-reset>Wis filters</button>
+      </div>
+      <div class="agenda-summary"><strong role="status" aria-atomic="true"></strong>
+        <button type="button" data-doctorate-share>Deel deze selectie</button></div>
+      <p id="action-feedback" aria-live="polite"></p>
+      <div data-doctorate-list></div>
+      <a href="#onderzoek">Meer over onderzoek doen en promoveren</a>
+    </section>`;
+    const country = main.querySelector('#doctorate-country');
+    const topic = main.querySelector('#doctorate-topic');
+    const list = main.querySelector('[data-doctorate-list]');
+    const reset = main.querySelector('[data-doctorate-reset]');
+    const href = () => {
+      const query = new URLSearchParams();
+      if (country.value) query.set('land', country.value);
+      if (topic.value) query.set('onderwerp', topic.value);
+      return '#promotieplaatsen' + (query.toString() ? '?' + query : '');
+    };
+    function options(select, label, entries, field, key) {
+      const selected = signature ? select.value : params.get(key);
+      const values = new Set(entries.flatMap(e => e[field]));
+      // A shared selection must not silently broaden when the last matching call closes.
+      if (selected && all.flatMap(e => e[field]).includes(selected)) values.add(selected);
+      const names = [...values].sort((a, b) => a.localeCompare(b, 'nl'));
+      select.innerHTML = `<option value="">${label}</option>` + names.map(name =>
+        `<option${name === selected ? ' selected' : ''}>${escapeHtml(name)}</option>`).join('');
+    }
+    let signature = '';
+    function refresh(force = false) {
+      const now = Date.now(), today = dutchCalendar.format(now);
+      const entries = openDoctorates(all, now);
+      const next = [today, ...entries.map(entry => entry.record.id)].join('|');
+      if (!force && next === signature) return;
+      if (next !== signature) {
+        options(country, 'Alle landen', entries, 'country', 'land');
+        options(topic, 'Alle onderwerpen', entries, 'topics', 'onderwerp');
+        signature = next;
+      }
+      const filtered = entries.filter(e => (!country.value || e.country === country.value) &&
+        (!topic.value || e.topics.includes(topic.value)));
+      const focused = document.activeElement?.dataset?.doctorateId;
+      list.innerHTML = filtered.length ? `<ol class="doctorate-list" role="list">${filtered.map(({record, country, topics}) =>
+        `<li class="agenda-row">
+          <div class="doctorate-date">${deadlineDay(record) ? `Sluit <strong>${escapeHtml(practicalDateRows(record, false, today)[0][1])}</strong>` : 'Sluitingsdatum onbekend'}</div>
+          <div class="agenda-info">
+            <h2><a data-doctorate-id="${escapeHtml(record.id)}" href="#item/${encodeURIComponent(record.id)}">${escapeHtml(record.title)}</a></h2>
+            <p class="agenda-meta">${escapeHtml(country)} · ${escapeHtml(record.providerName)}</p>
+            ${topics.length ? `<p>${escapeHtml(topics.join(' · '))}</p>` : ''}
+          </div>
+        </li>`).join('')}</ol>`
+        : `<p class="agenda-empty">${entries.length ? 'Geen promotieplaatsen voor deze combinatie. Wis de filters of kies een ander land of onderwerp.' : 'Er staan nu geen open promotieplaatsen in de Atlas. Bekijk ook de vacaturebanken op de onderzoekspagina.'}</p>`;
+      if (focused) (linkFor(focused) || country).focus({preventScroll:true});
+      main.querySelector('.agenda-summary strong').textContent = filtered.length === 1 ? '1 open promotieplaats' : filtered.length + ' open promotieplaatsen';
+      reset.disabled = !country.value && !topic.value;
+      setActionFeedback('');
+      sessionSet('atlas.lastSearch', href());
+      if (location.hash !== href()) window.history.replaceState(window.history.state, '', href());
+    }
+    const linkFor = id => list.querySelector(`[data-doctorate-id="${CSS.escape(id)}"]`);
+    refreshListing = refresh;
+    country.onchange = topic.onchange = () => refresh(true);
+    reset.onclick = () => { country.value = topic.value = ''; refresh(true); country.focus(); };
+    main.querySelector('[data-doctorate-share]').onclick = () => shareCurrentSelection('Open promotieplaatsen rond AI en onderwijs', PUBLIC_ATLAS + href(), 'deze selectie');
+    list.onclick = event => {
+      const link = event.target.closest('[data-doctorate-id]');
+      if (link) saveReturnView({doctorateId:link.dataset.doctorateId, y:scrollY});
+    };
+    refresh();
+    restoreReturnView();
+    const view = resultView();
+    const target = view.doctorateId && linkFor(view.doctorateId);
+    if (target) restoreCardFocus(target, view.y);
     return !!target;
   }
 
@@ -1118,15 +1240,10 @@
     if (!isFundingSelection()) return ranked;
     const priority = {open_call:0, planned:1, in_development:1, closed_call:3, archived:3};
     const ranks = new Map(ranked.map(record => [record, priority[effectiveStatus(record)] ?? 2]));
-    const deadlineDay = record => validDate(record.applicationDeadline) || validDate(record.fundingDeadline) || deadlineInstant(record).slice(0, 10) || '9999-12-31';
     return ranked.sort((a, b) => {
       const byStatus = ranks.get(a) - ranks.get(b);
       if (byStatus || ranks.get(a) !== 0) return byStatus;
-      const byDay = deadlineDay(a).localeCompare(deadlineDay(b));
-      if (byDay) return byDay;
-      const first = deadlineInstant(a), second = deadlineInstant(b);
-      if (first && second) return Date.parse(first) - Date.parse(second);
-      return Number(Boolean(second)) - Number(Boolean(first));
+      return compareDeadlines(a, b);
     });
   }
   function classroomPriority(record, sectors) {
@@ -2961,7 +3078,8 @@
   }
   function researchQuery(query) {
     return ['phd', 'promoveren', 'promovendus', 'promovenda', 'promovendi', 'promotieonderzoek',
-      'promotieplek', 'promotieplaats', 'phd vacature', 'phd vacatures'].includes(normalize(query));
+      'promotieplek', 'promotieplekken', 'promotieplaats', 'promotieplaatsen', 'open promotieplaatsen', 'duaal promoveren',
+      'phd vacature', 'phd vacatures'].includes(normalize(query));
   }
   function papersQuery(query) {
     return /^(?:(?:recente |nieuwe )?(?:papers?|wetenschappelijk artikel|wetenschappelijke artikelen)(?: over ai (?:en|in het) onderwijs)?|artikelen over ai (?:en|in het) onderwijs)$/.test(normalize(query));
@@ -2987,7 +3105,9 @@
     ].join('');
     main.innerHTML = `<article class="personal-page research-page"><nav class="practice-back"><a href="${escapeHtml(backHref)}">← ${fromFunding ? 'Terug naar subsidies en calls' : 'Terug naar praktijktaken'}</a></nav>
       <header class="page-intro"><h1 id="research-heading" tabindex="-1">Onderzoek doen of promoveren</h1></header>
-      <section><h2>Ik zoek een promotieplaats</h2><p>U solliciteert bij het project of de werkgever die de PhD-vacature publiceert. Bij MSCA Doctoral Networks vraagt het consortium de financiering aan.</p>
+      <section><h2>Ik zoek een promotieplaats</h2>
+        <p><a class="btn" href="#promotieplaatsen">Bekijk open promotieplaatsen</a></p>
+        <p>Filter op land en onderwerp. U solliciteert bij het project of de werkgever die de PhD-vacature publiceert. Bij MSCA Doctoral Networks vraagt het consortium de financiering aan.</p>
         <ul><li><a href="https://www.academictransfer.com/nl/functietype/phd/" target="_blank" rel="noopener noreferrer">PhD-vacatures in Nederland op AcademicTransfer ↗</a></li>
           <li><a href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" rel="noopener noreferrer">Onderzoeksvacatures in Europa op EURAXESS ↗</a><p>Kies bij ‘Academic Level’ voor ‘PhD Positions’. Voor Nederland kiest u bij ‘Country’ voor ‘Netherlands’.</p></li>
           ${resource('tuebingen-ai-center-innovation-phd', 'Innovation PhD van het Tübingen AI Center', 'In deze Duitse promotiepilot combineren kandidaten met een STEM-kwalificatie op masterniveau AI-onderzoek met het ontwikkelen van een start-up.', true)}</ul></section>
@@ -3082,7 +3202,7 @@
         work = `<p class="lesson-shortcut">${jump}<a class="btn secondary" href="${escapeHtml(materials)}">Gratis Nederlandstalig lesmateriaal</a> ${lessonDirectoryLink()}</p>` + lessonStartSection();
       }
       else if (researchQuery(state.q)) {
-        work = `<p><a class="btn secondary" href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Onderzoek doen of promoveren</a></p>`;
+        work = `<p><a class="btn" href="#promotieplaatsen">Open promotieplaatsen</a> <a class="btn secondary" href="${escapeHtml(stateHref().replace('#zoeken', '#onderzoek'))}">Onderzoek doen of promoveren</a></p>`;
       }
       else if (papersQuery(state.q)) work = '<p><a class="btn secondary" href="#papers">Papers over AI en onderwijs</a></p>';
       else if (normalize(state.q) === 'afspraken') {
@@ -3405,7 +3525,7 @@
       return primaryDifference || a.localeCompare(b, 'nl');
     });
     const results = resultsMarkup();
-    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a class="lesson-home" href="lesmateriaal/">Les kiezen</a> <a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a>${isHome ? ' <a class="agenda-home" href="#agenda">Agenda</a>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
+    main.innerHTML = `<section class="catalog${isHome ? ' catalog-home' : ''}"><header class="catalog-intro"><h1>${isHome ? 'Wat zoekt u voor uw onderwijs?' : 'Zoek AI-aanbod voor uw onderwijs'}</h1><p>Doorzoek ${records.length} handreikingen, trainingen, boeken, lesmaterialen en meer. Combineer uw zoekterm met de filters.</p><a class="lesson-home" href="lesmateriaal/">Les kiezen</a> <a data-home-guide href="${ASSESSMENT_GUIDE.href}"${isHome ? '' : ' hidden'}>Keuzegids: AI &amp; Toetsing</a>${isHome ? ' <span class="home-dates"><a class="agenda-home" href="#agenda">Agenda</a> <a class="agenda-home" href="#promotieplaatsen">Promotieplaatsen</a></span>' : ''}</header><div class="catalog-grid"><div class="catalog-sidebar" aria-label="Zoeken en filteren"><h2 class="sidebar-title">Zoeken en filteren</h2>${searchForm(isHome ? 'home-search' : 'catalog-search')}<button class="mobile-filter btn secondary" type="button" aria-controls="filters" aria-expanded="false">${filterButtonText()}</button><a class="material-proposal-link home-submit" href="#bijdragen">Lesmateriaal voorstellen</a>${catalogFilterPanel(typeOptions, audienceOptions, organizationOptions)}</div><section class="results" id="results-panel">${results}</section></div></section>`;
     bindSearchPage();
     const view = resultView();
     if (restoring || view.focusId) {
@@ -4061,7 +4181,8 @@
     const fromDirectory = lastSearch.startsWith('lesmateriaal/');
     const fromNewOffers = lastSearch.split('?')[0] === '#nieuw';
     const fromAgenda = lastSearch.split('?')[0] === '#agenda';
-    const backLabel = fromAgenda ? '← Terug naar de agenda' : fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
+    const fromDoctorates = lastSearch.split('?')[0] === '#promotieplaatsen';
+    const backLabel = fromDoctorates ? '← Terug naar promotieplaatsen' : fromAgenda ? '← Terug naar de agenda' : fromDirectory ? '← Terug naar uw lesselectie' : lastSearch.startsWith('#onderzoek') ? '← Terug naar Onderzoek doen of promoveren'
       : lastSearch.split('?')[0] === '#boeken' ? '← Terug naar uw boekenlijst' : fromNewOffers ? '← Terug naar Nieuw aanbod'
       : lastSearch === '#praktijkgids' ? '← Terug naar Hulp bij AI-vragen'
       : lastSearch.startsWith('#vergelijken?') ? 'Terug naar vergelijking' : '← Terug naar resultaten';
@@ -4105,7 +4226,7 @@
       <header class="detail-hero"><div class="detail-hero-top"><span class="eyebrow">${escapeHtml(offerLabel(record))}</span>${commercialBadge(record)}</div><h1>${escapeHtml(record.title)}</h1>${availabilityNotice(record)}
         ${keyFacts ? `<p class="material-key-facts">${escapeHtml(keyFacts)}</p>` : ''}${summary ? `<p class="material-summary">${escapeHtml(summary)}</p>` : ''}${materialAction}
         ${practical ? `<p class="material-summary">${escapeHtml(practical)}</p>` : ''}${materialReuse(record, sources)}${lessonOptions}<p class="listing-notice">${LISTING_NOTICE}</p></header>
-      <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromAgenda ? 'Agenda' : fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
+      <section class="detail-shell"><nav class="detail-nav" aria-label="Terugnavigatie"><a class="back-results" href="${escapeHtml(lastSearch)}">${backLabel}</a><span>Home / ${fromDoctorates ? 'Promotieplaatsen' : fromAgenda ? 'Agenda' : fromDirectory ? 'Lesgids' : fromNewOffers ? 'Nieuw aanbod' : lastSearch.startsWith('#onderzoek') ? 'Onderzoek' : 'Resultaten'} / ${escapeHtml(record.title)}</span></nav>
       <div class="detail-pick">${sheetPickMarkup(record)}<div class="picked-actions" data-detail-actions ${sheetPicks.size ? '' : 'hidden'}>${pickedActionLinks('detail')}</div></div>
       <div class="detail-layout"><article>
         ${funding ? `<section class="funding-conditions"><h2>Aanvraag en voorwaarden</h2><dl>
@@ -4221,7 +4342,9 @@
     if (guidance.length) sections.push({label:'Verder met uw vraag', items:guidance});
     if (papersQuery(query)) sections.push({label:'Onderzoek', items:[{label:'Papers over AI en onderwijs', meta:'Nieuwste publicaties uit de gevolgde bronnen', href:'#papers'}]});
     if (researchQuery(query)) {
-      sections.push({ label: 'Praktijkvraag', items: [{label:'Onderzoek doen of promoveren', meta:'Promotieplaatsen en praktijkonderzoek', href:stateHref().replace('#zoeken', '#onderzoek')}] });
+      sections.push({ label: 'Praktijkvraag', items: [
+        {label:'Open promotieplaatsen', meta:'Kies land en onderwerp', href:'#promotieplaatsen'},
+        {label:'Onderzoek doen of promoveren', meta:'Promotieplaatsen en praktijkonderzoek', href:stateHref().replace('#zoeken', '#onderzoek')}] });
     }
     if (teamTrialQuery(query)) sections.push({ label: 'Zelf aan de slag', items: [
       { label: 'Teamproef met AI', meta: 'Proefkaart voor het teamoverleg', href: '#teamproef' }
@@ -4728,7 +4851,7 @@
     clearTimeout(debounceTimer);
     if (window.ATLAS_STARTUP?.status === 'failed') { window.ATLAS_STARTUP.fail(); return; }
     const path = (location.hash.slice(1) || 'home').split('?')[0];
-    if (path !== 'agenda') refreshAgenda = undefined;
+    refreshListing = undefined;
     if (!path.startsWith('item/')) document.title = atlasTitle;
     // One navigation may emit popstate and then hashchange after the first keystroke.
     const formRoute = ['notulen-controleren', 'ai-bij-mijn-opdracht', 'toetsafspraak', 'toolkeuze'].includes(path);
@@ -4738,7 +4861,7 @@
     document.querySelector('.site-header')?.classList.remove('open');
     document.querySelector('.menu')?.setAttribute('aria-expanded', 'false');
     const guides = {
-      'mijn-atlas': renderProfile, agenda: renderAgenda,
+      'mijn-atlas': renderProfile, agenda: renderAgenda, promotieplaatsen: renderDoctorates,
       'praktijkgids': renderPracticeGuide, 'wat-werkt': renderLearningEvidence,
       'toolkeuze': renderToolChoice, 'pilotbesluit': renderPilotDecision, 'regels-in-de-praktijk': renderPracticeRules,
       'notulen-controleren': renderMinutesCheck, 'ai-bij-mijn-opdracht': renderStudentAssignment,
@@ -4810,7 +4933,7 @@
     const previousDay = dutchCalendar.format(since);
     const today = dutchCalendar.format(now);
     todayCache = {checkedAt: now, value: today};
-    if (main.querySelector('.agenda-page')) { refreshAgenda?.(); return; }
+    if (main.querySelector('.agenda-page')) { refreshListing?.(); return; }
     const changed = record => effectiveStatus(record, previousDay, since) !== effectiveStatus(record, today, now);
     if (location.hash.startsWith('#item/')) {
       const id = decodeURIComponent(location.hash.slice(6).split('?')[0]);
