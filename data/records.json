@@ -61820,5 +61820,386 @@
         "summary": "De gesprekstrainer voor mbo-zorgstudenten opgenomen na controle van de uitleg en de toegang tot de oefenscenario’s."
       }
     ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": "2023-10-24",
+    "id": "pinnguaq-spraakherkenning-scratch",
+    "title": "Introduction to AI Machine Learning via Teachable Machines",
+    "providerName": "Pinnguaq",
+    "subtype": "Les spraakherkenning met Scratch",
+    "sectors": [
+      "PO"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "keywords": [
+      "spraakassistent",
+      "stem herkennen",
+      "spraakherkenning",
+      "geluid herkennen",
+      "spraakcommando",
+      "slimme speaker",
+      "machine learning",
+      "Alien Language",
+      "bovenbouw",
+      "groep 6",
+      "groep 7",
+      "groep 8"
+    ],
+    "description": "Hoe leert een spraakassistent mijn stem herkennen? In deze les draait het om de woorden die je uitspreekt. Leerlingen bedenken twee woorden voor links en rechts en nemen die op. Ook nemen ze apart het achtergrondgeluid op. Ze trainen een model en testen in Scratch of een figuurtje de goede kant op beweegt.",
+    "purpose": "Ontdekken hoe een computer gesproken opdrachten van elkaar en van omgevingsgeluid leert onderscheiden.",
+    "availabilityText": "Gratis Engelstalige les voor de bovenbouw van het basisonderwijs (Ontario, grades 4–6). Ervaring met Scratch 3, een computer met microfoon en Machine Learning for Kids zijn nodig. Geen vaste lestijd vermeld.",
+    "notes": "De herkenning van een spreker zelf komt niet aan bod. Gebruik verzonnen woorden en volg de schoolafspraken voor geluidsopnamen.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het stappenplan en de Scratch-blokken bij Pinnguaq",
+        "url": "https://pinnguaq.com/learn/introduction-ai-machine-learning-teachable-machines/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De handleiding, voorbeeldblokken, start zonder registratie en het sjabloon Alien Language zijn gecontroleerd. De stemopname zelf is niet getest.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "ai-detem-sound-transformations",
+    "title": "Music Education I – Sound Transformations",
+    "providerName": "AI dětem (AI for Children)",
+    "subtype": "Muziekles met presentatie",
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "subjects": [
+      "Muziek",
+      "Digitale geletterdheid"
+    ],
+    "keywords": [
+      "muziek maken",
+      "muziek maken met AI",
+      "componeren",
+      "klankkleur",
+      "instrumenten",
+      "geluid",
+      "Tone Transfer",
+      "Song Maker",
+      "bovenbouw",
+      "onderbouw"
+    ],
+    "description": "Hoe maak ik muziek met AI? Leerlingen nemen een kort geluid op en laten Tone Transfer het als een instrument klinken. Ze raden op gehoor welk instrument ze horen, vergelijken de klankkleur met het origineel en maken een eigen muziekstuk.",
+    "purpose": "Herkennen welke eigenschappen van een instrument een AI-model kan nabootsen en welke verschillen hoorbaar blijven.",
+    "availabilityText": "Engelstalige les van 45–90 minuten voor 10–16 jaar. Gratis lesplan en presentatie. Nodig zijn een computer, scherm, luidsprekers, instrumenten en een microfoon. De handleiding noemt geen registratie voor Tone Transfer en Song Maker.",
+    "notes": "De maker waarschuwt voor onvolkomenheden in de Engelse vertaling. De optionele map met voorbeeldgeluiden vroeg om een Google-login. De klas kan ook zelf instrumenten of omgevingsgeluid opnemen.",
+    "sourceUrls": [
+      {
+        "label": "Open de muziekles voor 10–16 jaar",
+        "url": "https://kurikulum.aidetem.cz/en/methodological-materials/music-education-01-sound-transformations/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het lesplan (pdf)",
+        "url": "https://kurikulum.aidetem.cz/metodikyeng/digicomp/Digi-competence-AI_humanities-music-01_lesson-plan.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de presentatie (pdf)",
+        "url": "https://kurikulum.aidetem.cz/metodikyeng/digicomp/Digi-competence-AI_humanities-music-01_presentation.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "Lesplan, presentatie en startschermen van beide muziekapps gecontroleerd. De presentatie vermeldt 45 minuten, de lespagina en het plan vermelden 45–90 minuten. Geen afzonderlijke voorbereidingstijd opgegeven.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "MBO-studenten",
+      "Praktijkbegeleiders"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "de"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "ki-schools-kok-menutekst",
+    "title": "KI im Beruf Köchin/Koch EFZ – menuteksten controleren",
+    "providerName": "KI Schools",
+    "subtype": "Praktijkoefening voor koks in opleiding",
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Horeca",
+      "Taalvaardigheid"
+    ],
+    "keywords": [
+      "AI-menu",
+      "allergenen",
+      "menukaart",
+      "menu controleren",
+      "ingrediënten",
+      "menutekst",
+      "horeca",
+      "kok",
+      "keuken",
+      "vertalen",
+      "vaktaal"
+    ],
+    "description": "Hoe controleer ik allergenen in een AI-menu? Studenten schrijven eerst zelf een menutekst. Ze laten een taalmodel een versie en een vertaling maken en vergelijken de teksten op vaktermen, ingrediënten en vermeldingen van allergenen.",
+    "purpose": "Nagaan welke informatie over een gerecht verandert wanneer AI de beschrijving schrijft of vertaalt.",
+    "availabilityText": "Gratis Duitstalige opdracht voor de Zwitserse beroepsschool. Ga naar ‘KI im Berufsalltag üben’, Übung 2. Studenten hebben toegang nodig tot een AI-tool die de school toestaat. Er staat geen lestijd bij.",
+    "notes": "De oefening gaat over het vergelijken van teksten. Voor informatie aan gasten blijft de voedselveiligheidscontrole van het leerbedrijf nodig. Er is geen los werkblad of antwoordmodel.",
+    "sourceUrls": [
+      {
+        "label": "Ga naar de praktijkoefeningen voor koks en kies Übung 2",
+        "url": "https://ki-schools.ch/ki-profile/koechin-koch-efz/#was-wie-wo",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De maker beschrijft in de tweede oefening voor Köchin/Koch EFZ het schrijven, vertalen en controleren van een menu. KI Schools is een particuliere Zwitserse informatiesite. Mbo duidt de Nederlandse toepassing van de opdracht.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [
+      "hogeschool-inholland",
+      "hogeschool-van-amsterdam"
+    ],
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Curriculumontwikkeling"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "rocva-inholland-hva-ai-inclusiescan",
+    "title": "AI-inclusiescan voor educatief materiaal",
+    "providerName": "ROC van Amsterdam – Flevoland, Hogeschool Inholland en Hogeschool van Amsterdam",
+    "subtype": "Handleiding en prompt voor lesontwerp",
+    "sectors": [
+      "MBO",
+      "HBO"
+    ],
+    "subjects": [
+      "Leermiddelenkeuze",
+      "Docentprofessionalisering"
+    ],
+    "keywords": [
+      "genderbias",
+      "inclusief ontwerpen",
+      "lesontwerp",
+      "stereotypering",
+      "genderrollen",
+      "inclusie",
+      "toegankelijk lesmateriaal",
+      "vooroordelen",
+      "curriculum"
+    ],
+    "description": "Hoe test ik een ontwerp op genderbias? Met de AI-inclusiescan onderzoeken docenten en onderwijsontwikkelaars bijvoorbeeld welke rollen mannen en vrouwen krijgen in hun lesmateriaal. Ze wegen de suggesties zelf en beslissen welke voorbeelden of bronnen ze aanpassen.",
+    "purpose": "Een lesontwerp controleren op stereotiepe voorbeelden, ontbrekende perspectieven en toegankelijkheid.",
+    "availabilityText": "Gratis Nederlandstalige handleiding, scan en losse prompt voor mbo en hbo. De handleiding noemt tien minuten voor een eerste scan. Voor gebruik is een door de instelling goedgekeurde AI-omgeving nodig.",
+    "notes": "Gebruik alleen materiaal dat je mag delen, zonder persoonsgegevens of vertrouwelijke informatie. De scan geeft aanknopingspunten voor reflectie en is geen keurmerk.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de handleiding, scan en losse prompt bij het ROC",
+        "url": "https://www.rocva.nl/mbo-open-leermaterialen/ai-inclusiescan-voor-educatief-materiaal",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De drie downloads van de makers zijn gecontroleerd. De handleiding beschrijft de eerste scan. De tien minuten zijn geen lesduur. De scan behandelt onder meer stereotypering en genderrollen.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ]
+  },
+  {
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "organizationIds": [],
+    "audiences": [
+      "Docenten",
+      "Studenten",
+      "Onderzoekers"
+    ],
+    "themes": [
+      "Onderzoek",
+      "AI-geletterdheid"
+    ],
+    "status": "available",
+    "offerCategory": "materials",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "en"
+    ],
+    "geographicScope": "Internationaal",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "id": "mit-dcai-selectiebias-trainingsdata",
+    "title": "Dataset Creation and Curation",
+    "providerName": "MIT – Introduction to Data-Centric AI",
+    "subtype": "College met beeldvoorbeelden en bespreekvragen",
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "subjects": [
+      "Informatica",
+      "Statistiek"
+    ],
+    "keywords": [
+      "selectiebias",
+      "steekproefbias",
+      "trainingsdata",
+      "trainingsgegevens",
+      "representativiteit",
+      "steekproef",
+      "validatieset",
+      "dataset",
+      "selection bias",
+      "machine learning"
+    ],
+    "description": "Hoe ontdek ik selectiebias in trainingsdata? Waarom herkent een model een koe in een weiland wel en op een andere plek niet? Aan de hand van twee foto’s vergelijken studenten de situaties in de trainingsdata met de omstandigheden waarin het model moet werken.",
+    "purpose": "Nagaan welke groepen of situaties ontbreken en hoe je gegevens voor een onafhankelijke test kiest.",
+    "availabilityText": "Gratis Engelstalige collegestof met voorbeelden en vragen, zonder account. Het MIT-rooster reserveert 60 minuten voor dit college. De cursus veronderstelt basiskennis van machine learning en Python.",
+    "notes": "Het voorbeeld laat een mogelijke verklaring zien voor een verkeerde voorspelling. De collegepagina bevat geen kant-en-klare audit van een eigen dataset.",
+    "sourceUrls": [
+      {
+        "label": "Lees het college vanaf het eerste voorbeeld",
+        "url": "https://dcai.csail.mit.edu/2024/dataset-creation-curation/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de volgorde en de collegetijd bij MIT",
+        "url": "https://dcai.csail.mit.edu/2024/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De collegepagina, afbeelding en het rooster van 22 januari 2024 zijn gecontroleerd. De 60 minuten slaan op het college van 12.00 tot 13.00 uur. Het afzonderlijke programmeerpracticum gaat over verschillen tussen beoordelaars.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
+      }
+    ],
+    "sourceMinutes": 60
   }
 ]
