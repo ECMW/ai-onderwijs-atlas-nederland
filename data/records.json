@@ -61863,9 +61863,12 @@
     "keywords": [
       "spraakassistent",
       "stem herkennen",
+      "mijn stem",
       "spraakherkenning",
       "geluid herkennen",
       "spraakcommando",
+      "Scratch met je stem bedienen",
+      "spraakbesturing",
       "slimme speaker",
       "machine learning",
       "Alien Language",
@@ -61874,7 +61877,7 @@
       "groep 7",
       "groep 8"
     ],
-    "description": "Hoe leert een spraakassistent mijn stem herkennen? In deze les draait het om de woorden die je uitspreekt. Leerlingen bedenken twee woorden voor links en rechts en nemen die op. Ook nemen ze apart het achtergrondgeluid op. Ze trainen een model en testen in Scratch of een figuurtje de goede kant op beweegt.",
+    "description": "Hoe leert een spraakassistent herkennen wat je zegt? Leerlingen bedenken twee woorden voor links en rechts en nemen die op. Ook nemen ze apart het achtergrondgeluid op. Ze trainen een model en testen in Scratch of een figuurtje de goede kant op beweegt.",
     "purpose": "Ontdekken hoe een computer gesproken opdrachten van elkaar en van omgevingsgeluid leert onderscheiden.",
     "availabilityText": "Gratis Engelstalige les voor de bovenbouw van het basisonderwijs (Ontario, grades 4–6). Ervaring met Scratch 3, een computer met microfoon en Machine Learning for Kids zijn nodig. Geen vaste lestijd vermeld.",
     "notes": "De herkenning van een spreker zelf komt niet aan bod. Gebruik verzonnen woorden en volg de schoolafspraken voor geluidsopnamen.",
@@ -62095,6 +62098,8 @@
     "keywords": [
       "genderbias",
       "inclusief ontwerpen",
+      "lesmateriaal inclusiever maken",
+      "stereotypen",
       "lesontwerp",
       "stereotypering",
       "genderrollen",
@@ -62170,6 +62175,7 @@
       "trainingsdata",
       "trainingsgegevens",
       "representativiteit",
+      "representatieve steekproef",
       "steekproef",
       "validatieset",
       "dataset",
