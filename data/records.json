@@ -60466,5 +60466,97 @@
       }
     ],
     "notes": "Beschrijf bij je aanmelding in 250 woorden hoe een studentenorganisatie leden betrokken houdt en welke aanpak je niet zou overnemen voor een groep rond AI-veiligheid."
+  },
+  {
+    "id": "om-leiden-duaal-promoveren-ai-wetgeving-software",
+    "title": "Duaal promotietraject AI-ondersteunde vertaling van wet- en regelgeving naar software",
+    "recordType": "funding_call",
+    "legacyType": "Call",
+    "subtype": "Betaalde duale promotieplaats bij het Openbaar Ministerie en de Universiteit Leiden",
+    "organizationIds": [
+      "universiteit-leiden"
+    ],
+    "providerName": "Openbaar Ministerie",
+    "description": "Een wet verandert. Welke delen van een bestaand computersysteem moeten dan mee veranderen? In het AI4Legacy Lab onderzoek je hoe AI juristen en softwareontwikkelaars daarbij kan helpen. Hoe kun je elke voorgestelde wijziging herleiden tot een wetsartikel en waar blijft het oordeel van een deskundige nodig?",
+    "purpose": "Combineer een betaalde baan bij het Openbaar Ministerie met promotieonderzoek aan de Universiteit Leiden naar de vertaling van wetgeving naar software met AI. In dit zesjarige traject werk je gemiddeld drie dagen per week bij IVOM en doe je twee dagen onderzoek. Je volgt onderwijs aan de Graduate School en begeleidt studenten.",
+    "audiences": [
+      "Onderzoekers",
+      "Studenten",
+      "IT-professionals"
+    ],
+    "sectors": [
+      "WO",
+      "Onderzoek"
+    ],
+    "themes": [
+      "Onderzoek",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "open_call",
+    "availabilityText": "Solliciteer uiterlijk 10 januari 2027 bij het OM met een motivatiebrief en een cv zonder foto. De online kennismakingsgesprekken zijn op 18 en 19 januari. De selectiedag is op 27 januari in Utrecht.",
+    "startDate": null,
+    "endDate": null,
+    "publicationDate": null,
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de onderzoeksopdracht, arbeidsvoorwaarden en sollicitatieknop bij het OM",
+        "url": "https://werkenbijhetom.nl/ad/duaal-promotietraject-ai-ondersteunde-vertaling-van-wet-en-regelgeving-naar-soft/v8s9mg",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "universiteit-leiden"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "fundingAmount": null,
+    "fundingDeadline": "2027-01-10",
+    "applicationOpenDate": null,
+    "applicationDeadline": "2027-01-10",
+    "applicationDeadlineAt": "2027-01-10T23:59:00+01:00",
+    "fundingMin": null,
+    "fundingMax": null,
+    "totalBudget": null,
+    "eligibility": "Je hebt een master in Software Engineering, Informatica of AI en beheerst het Nederlands en Engels uitstekend. Je bent minstens één dag per week in Leiden. Het OM biedt één plek in Utrecht voor maximaal 36 uur per week, in schaal 12 van de CAO Rijk. Het eerste contract duurt één jaar, met uitzicht op een vast dienstverband. Voor indiensttreding is een VOG-P nodig.",
+    "applicantTypes": [
+      "Individuele kandidaten met een afgeronde master"
+    ],
+    "callStatus": "open_call",
+    "recurrence": null,
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "duaal promoveren",
+      "promotieplaats",
+      "promovendus",
+      "PhD",
+      "AI4Legacy",
+      "legacysoftware",
+      "IVOM",
+      "Informatievoorziening Openbaar Ministerie",
+      "Universiteit Leiden",
+      "wetswijziging",
+      "softwareontwikkeling",
+      "juridische informatica",
+      "menselijke controle",
+      "herleidbaarheid",
+      "digitale overheid"
+    ],
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De vacature bij het OM bevestigt de onderzoeksopdracht, de begeleiding door de Universiteit Leiden, de verdeling van de werkweek en de contractduur. De sollicitatie-instructie noemt 10 januari 2027 als laatste dag. Het deadlineveld van het OM vermeldt 22.59 UTC, in Nederland 23.59 uur.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "Betaald duaal promotietraject opgenomen na controle van de onderzoeksopdracht, opleiding, arbeidsvoorwaarden en sollicitatiedeadline bij het OM."
+      }
+    ]
   }
 ]
