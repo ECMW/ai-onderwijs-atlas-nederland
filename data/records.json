@@ -61739,5 +61739,86 @@
         "summary": "Toegevoegd na controle van de oorspronkelijke bronnen, de toegang en de afbakening ten opzichte van bestaand aanbod."
       }
     ]
+  },
+  {
+    "id": "ai-zorg-academy-zorggesprek",
+    "title": "ZorgGesprek+ – zorggesprekken oefenen met AI",
+    "providerName": "AI Zorg Academy · Practoraat Zorg en Technologie",
+    "recordType": "product",
+    "legacyType": "Product",
+    "offerCategory": "software",
+    "subtype": "Gesprekstrainer voor mbo-zorgstudenten",
+    "organizationIds": [],
+    "description": "Hoe draag je een zorgwekkende situatie over aan een collega? Mbo-zorgstudenten oefenen zonder account met een AI-cliënt of collega. Ze kiezen maximaal twee leerdoelen en stellen de moeilijkheid in. Na afloop geeft de trainer feedback, bijvoorbeeld op de opbouw van de overdracht of het omgaan met boosheid. Gebruik alleen fictieve gegevens.",
+    "purpose": "Een intakegesprek of overdracht oefenen vóór de stage en gericht een gesprekstechniek herhalen.",
+    "availabilityText": "Gratis in de browser. Kies een kant-en-klaar oefengesprek of stel zelf een scenario samen. De maker geeft geen vaste oefenduur op.",
+    "notes": "De feedback is bedoeld om te oefenen. De trainer geeft geen formele beoordeling of certificaat.",
+    "audiences": [
+      "Studenten",
+      "Docenten",
+      "Praktijkbegeleiders"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Zorg en gezondheid",
+      "Verpleegkunde",
+      "Communicatie"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "zorg en welzijn",
+      "zorggesprek oefenen",
+      "overdracht oefenen",
+      "intake oefenen",
+      "stage",
+      "gespreksvoering",
+      "intakegesprek",
+      "SBAR",
+      "de-escalatie",
+      "motiverende gespreksvoering",
+      "rollenspel",
+      "AI-patiënt",
+      "slechtnieuwsgesprek"
+    ],
+    "status": "available",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "lastVerified": "2026-12-18",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "language": [
+      "nl"
+    ],
+    "geographicScope": "Nederland",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Kies een oefengesprek in ZorgGesprek+",
+        "url": "https://gesprekoefenen.aizorgacademy.nl/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de uitleg en de gesprekstechnieken",
+        "url": "https://aizorgacademy.nl/tools/zorggesprek/",
+        "sourceType": "official"
+      }
+    ],
+    "verificationNote": "De aanbieder beschrijft toegang, leerdoelen, gesprekstechnieken en feedback. In de trainer zijn de scenariokeuze, intake en overdracht gecontroleerd. De kwaliteit van de gegenereerde feedback en de verwerking van gespreksgegevens zijn niet onafhankelijk beoordeeld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-18",
+        "type": "added",
+        "summary": "De gesprekstrainer voor mbo-zorgstudenten opgenomen na controle van de uitleg en de toegang tot de oefenscenario’s."
+      }
+    ]
   }
 ]
