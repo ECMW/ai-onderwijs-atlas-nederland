@@ -276,18 +276,24 @@
   function lessonFieldLimit(key) {
     return key === 'q' ? 320 : key === 'vak' ? 1024 : 160;
   }
+  // Training data are a lesson topic, not a professional development event.
+  const isTrainingRequest = raw => /\b(?:training(?!s(?:data|gegevens|sets?)\b)\w*|workshops?|webinars?)\b/i.test(raw);
+  // Normalization maps hyphens to spaces. Both sides of "en/of" accept the
+  // same wording. A missing AI login alone never proves account-free access.
+  const requirement = String.raw`(?:een )?((?:eigen )?(?:(?:leerling(?:en)?|student(?:en)?) ?|ai )?accounts?|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)`;
+  const condition = new RegExp(String.raw`\b(?:volledig )?(?:zonder|geen) ${requirement}(?: (?:en|of) ${requirement})?(?: (?:nodig|vereist))?\b|\bunplugged\b`, 'g');
   function lessonRequest(raw, subjects, {guide = false} = {}) {
     if (!raw || raw.length > lessonFieldLimit('q')) return null;
     const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:een|drie)\s+kwartier\b|(?:1|een)\s+(?:les)?uur\b)/gi;
     const times = [...raw.matchAll(time)];
-    if (times.length && (times.length > 1 || /\b(?:minimaal|minstens|precies|langer|meer|ten minste|per|voorbereiding\w*|nabespreking|pauze|training\w*|workshops?|webinars?)\b/i.test(raw) ||
+    if (times.length && (times.length > 1 || isTrainingRequest(raw) ||
+        /\b(?:minimaal|minstens|precies|langer|meer|ten minste|per|voorbereiding\w*|nabespreking|pauze)\b/i.test(raw) ||
         /\d/.test(raw.replace(time, '').replace(/\bgroep\s+[1-8](?:\s+en\s+[1-8])?\b/gi, '')))) return null;
     const timed = times[0];
     const lessonHour = Boolean(timed && /lesuur/i.test(timed[0]));
     const minutes = !timed || lessonHour ? null : Number(timed[1]) ||
       (/drie\s+kwartier/i.test(timed[0]) ? 45 : /kwartier/i.test(timed[0]) ? 15 : /half/i.test(timed[0]) ? 30 : 60);
     const needs = new Set();
-    const condition = /\b(?:zonder|geen) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)(?: (?:en|of) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?))?(?: (?:nodig|vereist))?\b|\bunplugged\b/g;
     const {text:words, cost, language} = queryRequirements(raw.replace(time, ' '));
     const normalized = normalize(words);
     const mentionsMobile = /\b(?:smartphones?|telefoons?|mobieltjes?|tablets?)\b/.test(normalized);
@@ -299,7 +305,7 @@
           laptopCondition = second ? 'zonder ' + word : phrase;
           continue;
         }
-        needs.add(word === 'ai account' ? 'aiAccount' : /^(account|inlog|login)/.test(word) ? 'account' : 'device');
+        needs.add(/\bai accounts?$/.test(word) ? 'aiAccount' : /(?:accounts?|inlog(?:gen)?|login)$/.test(word) ? 'account' : 'device');
       }
       return ' ' + laptopCondition + ' ';
     });
@@ -352,5 +358,5 @@
       request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:lessonFieldLimit('vak'), lessonFieldLimit, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, classroomQuestion, lessonPhraseWords, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
+  window.AtlasSearch = {SUBJECT_LIMIT:lessonFieldLimit('vak'), lessonFieldLimit, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, classroomQuestion, lessonPhraseWords, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, isTrainingRequest, lessonRequest, lessonTerms, schoolNames, NEEDS};
 })();

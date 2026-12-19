@@ -346,6 +346,11 @@ test('a shared lesson directory selection reopens with the same sector, subject 
   const unknownList = noAccount.document.querySelector('[data-uncertain] ul');
   assert.equal(unknownList.children.length, 1);
   assert.ok(unknownList.querySelector('a').getAttribute('href').includes('doelles'));
+  for (const phrase of ['zonder leerlingaccount', 'geen studentenaccount nodig', 'volledig zonder account']) {
+    const result = open(base + '#selectie?sector=VO&q=' + encodeURIComponent(phrase) + '&minuten=45', true);
+    assert.deepEqual(result.visible(), [], phrase);
+    assert.ok(result.document.querySelector('[data-uncertain] a').getAttribute('href').includes('doelles'));
+  }
   assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account&minuten=45', true).visible(), ['doelles']);
   assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account+zonder+computer&minuten=45', true).visible(), ['doelles']);
   const unspecified = open(base + '#selectie?q=vo+voedselweb+1+lesuur', true);

@@ -3232,12 +3232,14 @@
   // in a series. Never move a search there if it would drop an active filter.
   function lessonDestination(raw, base) {
     const request = window.AtlasSearch.lessonRequest(raw, subjectNames);
-    if (!request || /\b(?:tools?|apps?|webinars?|training\w*|workshops?|cursus(?:sen)?|subsidies?|boeken?|boek|handboek|scholing|studiedag)\b/i.test(raw)) return;
+    if (!request || window.AtlasSearch.isTrainingRequest(raw) ||
+        /\b(?:tools?|apps?|cursus(?:sen)?|subsidies?|boeken?|boek|handboek|scholing|studiedag)\b/i.test(raw)) return;
     if (activeFilters(base).some(([key, selected]) => key === 'type'
       ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return;
     const {sector, subject, minutes, topic, needs} = request;
     if (!minutes && !request.lessonHour && !needs.length && assessmentAction(normalize(raw))) return;
     const lessonIntent = subject || base.vak || sector || base.sector || (minutes && needs.length) ||
+      (!topic && needs.includes('account')) ||
       window.AtlasSearch.classroomQuestion(normalize(raw)) ||
       /\b(?:les|lesmateriaal)\b/i.test(raw);
     if (!lessonIntent) return;
