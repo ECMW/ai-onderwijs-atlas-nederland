@@ -62466,5 +62466,93 @@
         "summary": "Toegevoegd na controle van de schoolgerichte inhoud, tijdzone, kosten en openbare Zoom-inschrijving."
       }
     ]
+  },
+  {
+    "id": "your-voice-is-power-ai-songwriting-45-min",
+    "title": "What is the role of AI in songwriting?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Muziekles over AI, auteursrecht en eigen makerschap",
+    "providerName": "Your Voice is Power",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "VO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Muziek",
+      "Burgerschap",
+      "Digitale geletterdheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "keywords": [
+      "songwriting",
+      "songtekst",
+      "songteksten",
+      "auteursrecht",
+      "copyright",
+      "plagiaat",
+      "AI-lyrics",
+      "menselijke creativiteit",
+      "makerschap",
+      "muziek",
+      "Indigenous role model"
+    ],
+    "description": "Wat voegen leerlingen zelf en een AI toe aan een songtekst? Ze schrijven eerst een eigen refrein, laten de Songwriter Bot lyrics maken en vergelijken beide versies. Daarna bespreken ze plagiaat, auteursrecht, vooroordelen en de vraag wanneer AI wel of niet bij songwriting past.",
+    "purpose": "Eigen en gegenereerde songteksten vergelijken en een beargumenteerde keuze maken over AI-gebruik, makerschap en auteursrecht.",
+    "availabilityText": "Engelstalige les voor grades 6 en hoger. De standaardroute duurt 45 minuten: gebruik geen leerlingwerkboek, maar voer de activiteiten klassikaal uit met het meegeleverde verhaal en de voorbeeldlyrics. Nodig zijn een computer of Chromebook, internet, toetsenbord en muis. Een account is niet nodig.",
+    "sourceMinutes": 45,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de les, docentbronnen en de route van 45 minuten",
+        "url": "https://www.yourvoiceispower.ca/ai/songwriter/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk de zelfstandige cursus en alle lesstappen",
+        "url": "https://www.yourvoiceispower.ca/ai/songwriter/course/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Controleer de techniek, gegevensverwerking en filters van de Songwriter Bot",
+        "url": "https://www.yourvoiceispower.ca/ai/songwriter-bot-technical-specifications/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De lespagina, de volledige zelfstandige cursus en de actuele technische specificaties zijn gecontroleerd. De maker bevestigt grades 6+, 45 minuten voor de standaardroute en geen account. De gelinkte Teacher Guide, slides en het leerlingwerkboek zijn bereikbaar, maar niet volledig uitgelezen; de 45-minutenroute en benodigde keuzes staan ook op de openbare lespagina.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "stanford-craft-ai-ethiek-muziek",
+      "ai-detem-sound-transformations"
+    ],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "unknown",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De Canadese les verbindt songwriting aan verhalen van Indigenous role models en aan Truth and Reconciliation. De huidige technische pagina noemt Claude Haiku 5.5 via Amazon Bedrock en een uitwijkmogelijkheid naar Anthropic. Prompts en antwoorden worden in dienstlogs in Oregon 90 dagen bewaard. Gebruik daarom alleen openbare of fictieve lesinformatie, deel geen persoonsgegevens en volg de eigen goedkeuringsroute van de school.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de lesroute van 45 minuten, de zelfstandige cursus, de technische vereisten en de actuele gegevensverwerking."
+      }
+    ]
   }
 ]
