@@ -62646,5 +62646,408 @@
         "summary": "Bij de maker opnieuw gecontroleerd dat leerlingen de papieren opdracht zonder account kunnen doen. De toegang tot de opdracht staat nu los van de optionele video vermeld."
       }
     ]
+  },
+  {
+    "id": "digital-schoolhouse-ai-unplugged",
+    "title": "Hour of AI: AI unplugged",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Les met tekenopdracht en werkbladen",
+    "providerName": "Digital Schoolhouse",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "PO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Informatica"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "bovenbouw",
+      "groep 7",
+      "groep 8",
+      "generatieve AI",
+      "trainingsdata",
+      "leren van voorbeelden",
+      "kat tekenen",
+      "katten",
+      "unplugged",
+      "zonder computer"
+    ],
+    "description": "Hoe leert generatieve AI van voorbeelden? Leerlingen vanaf 9 jaar leggen getekende cirkels over elkaar en verzamelen op een werkblad kenmerken van katten. De klas gebruikt veelvoorkomende kenmerken om samen een kat te tekenen.",
+    "purpose": "Met tekeningen laten zien hoe patronen in trainingsdata de uitkomst van een opdracht beïnvloeden.",
+    "availabilityText": "De Engelstalige les duurt 60 minuten. Leerlingen werken zonder computer en zonder account. De docent kan de handleiding en de werkbladen gratis downloaden. Leg transparante vellen en tekenspullen klaar.",
+    "sourceMinutes": 60,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de les bij Digital Schoolhouse",
+        "url": "https://www.digitalschoolhouse.org.uk/Hour-of-AI/ai-unplugged",
+        "sourceType": "official"
+      },
+      {
+        "label": "Docentenhandleiding (pdf)",
+        "url": "https://www.digitalschoolhouse.org.uk/Hour-of-AI/DSH-teaching-guide-AI-unplugged.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Werkbladen (pdf)",
+        "url": "https://www.digitalschoolhouse.org.uk/Hour-of-AI/DSH-worksheets-AI-unplugged.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker vermeldt 9 jaar en ouder en beschrijft uitvoering zonder digitale technologie. De handleiding noemt op de eerste pagina een uur voor de les. De werkbladen openen rechtstreeks.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "thetech-machine-learning-unplugged"
+    ],
+    "geographicScope": "Verenigd Koninkrijk",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De tekenopdracht illustreert patroonherkenning. De leerlingen trainen zelf geen digitaal model.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
+      }
+    ]
+  },
+  {
+    "id": "cs4fn-brain-in-a-bag",
+    "title": "The Brain-in-a-bag Activity",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Klassikale demonstratie of workshop met spelkaarten",
+    "providerName": "Teaching London Computing / CS4FN (Queen Mary University of London)",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "VO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Informatica",
+      "Biologie"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "brugklas",
+      "neuraal netwerk",
+      "neuronen",
+      "kunstmatige intelligentie",
+      "netwerk naspelen",
+      "signalen doorgeven",
+      "speelkaarten",
+      "unplugged",
+      "zonder computer"
+    ],
+    "description": "Hoe laat ik de brugklas een neuraal netwerk naspelen? Zeven leerlingen geven signalen door met touwen en buisjes. Ze volgen elk een eigen regel en testen of het netwerk reageert op twee rode of twee zwarte speelkaarten.",
+    "purpose": "Laten zien hoe een netwerk van eenvoudige beslisregels kleuren kan herkennen en hoe dat model is geïnspireerd op zenuwcellen.",
+    "availabilityText": "De Engelstalige handleiding noemt 60 minuten voor de workshop met de hele klas. Een demonstratie met zeven vrijwilligers duurt 20 tot 30 minuten. Leerlingen werken zonder computer en zonder account. De docent kan de materialen gratis downloaden en legt per netwerk zes touwen, zes buisjes en zeven regelkaarten klaar.",
+    "sourceMinutes": 60,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de activiteit bij Teaching London Computing",
+        "url": "https://teachinglondoncomputing.org/resources/inspiring-unplugged-classroom-activities/the-brain-in-a-bag-activity/",
+        "sourceType": "official"
+      },
+      {
+        "label": "Handleiding met regels en kaarten (pdf)",
+        "url": "https://teachinglondoncomputing.org/wp-content/uploads/2014/11/activity-brain-in-a-bag.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De handleiding onderscheidt op pagina 1 de demonstratie en de workshop. De voorbereiding en de rolverdeling staan in de instructies. De klassikale opdracht gebruikt fysieke spelmaterialen.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "geogebra-greg-petrics-artificial-neural-network-example"
+    ],
+    "geographicScope": "Verenigd Koninkrijk",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De regels liggen vooraf vast. Het netwerk leert tijdens dit spel niet zelfstandig van de voorbeelden.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
+      }
+    ]
+  },
+  {
+    "id": "newsweise-ki-berufswahl",
+    "title": "KI und Berufswahl: Welcher Beruf ist noch sicher?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Les met nieuwsbronnen, spreekkaart en schrijfopdracht",
+    "providerName": "newsweise.ch",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "MBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Duits",
+      "Burgerschap",
+      "Taalvaardigheid"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "AI en beroepskeuze",
+      "loopbaanoriëntatie",
+      "beroepen",
+      "arbeidsmarkt",
+      "beroepsopleiding",
+      "bronnen vergelijken",
+      "feit of mening",
+      "advies",
+      "spreekvaardigheid",
+      "schrijfvaardigheid"
+    ],
+    "description": "Wat betekent AI voor mijn beroepskeuze? Studenten van 16 tot 20 jaar vergelijken een video, een radiofragment en een tekst van de Zwitserse omroep SRF. Ze onderscheiden een controleerbaar cijfer van een advies en onderbouwen hun eigen standpunt met een bron.",
+    "purpose": "In de les Duits of bij loopbaanoriëntatie uitleggen welke uitspraken over de toekomst van een beroep door de bronnen worden ondersteund.",
+    "availabilityText": "De Duitstalige les duurt volgens de maker 40 tot 45 minuten. De opdracht is gratis en werkt zonder account in de browser. Er is een afdrukbaar werkblad met spreekkaart. Voor de audio en de video is internet nodig.",
+    "sourceMinutes": 45,
+    "publicationDate": "2026-11-21",
+    "sourceUrls": [
+      {
+        "label": "Open de les en de SRF-bronnen",
+        "url": "https://newsweise.ch/lesson/abu-thema-ki-berufswahl",
+        "sourceType": "official"
+      },
+      {
+        "label": "Bekijk het werkblad en de spreekkaart om af te drukken",
+        "url": "https://newsweise.ch/print/abu-thema-ki-berufswahl/worksheet",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De lespagina voor het Zwitserse beroepsonderwijs noemt doelgroep, taalactiviteiten, duur en toegang zonder login. De afdruk bevat de opdrachten en de spreekkaart. Het tijdfilter gebruikt de bovengrens van 45 minuten.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "mbomediawijs-chatgpt-beroepspraktijk"
+    ],
+    "geographicScope": "Europa",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "de"
+    ],
+    "notes": "De beroepen en cijfers gaan over Zwitserland. Gebruik ze als bron voor het gesprek en trek er geen conclusies uit over de Nederlandse arbeidsmarkt.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
+      }
+    ]
+  },
+  {
+    "id": "raft-check-a-confident-claim",
+    "title": "Check a confident claim",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Papieren duo-opdracht met gesimuleerde onderzoeksgegevens",
+    "providerName": "RAFT for Ethical AI Use (Chase Cookson)",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "HBO",
+      "WO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Statistiek",
+      "Argumentatie",
+      "Informatievaardigheden"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "kritisch denken",
+      "oorzaak en gevolg",
+      "causaliteit",
+      "controlegroep",
+      "onderzoeksmethoden",
+      "bewering controleren",
+      "AI-antwoord",
+      "gemiddelde",
+      "voor- en nameting"
+    ],
+    "description": "Bewijst een hogere gemiddelde score dat een workshop werkt? In een fictief onderzoek stijgt het gemiddelde van 60 vrijwilligers van 52 naar 61. Studenten strepen de onbewezen conclusies in een gesimuleerd AI-antwoord door en formuleren in tweetallen een zin die de gegevens wel ondersteunen.",
+    "purpose": "Onderscheiden wat een voor- en nameting laat zien, welke oorzaak niet is aangetoond en welk aanvullend bewijs nodig zou zijn.",
+    "availabilityText": "De Engelstalige opdracht duurt 15 minuten en is gratis. Studenten werken op papier zonder computer en zonder account. Het werkblad staat op pagina 2 van de pdf, de aanwijzingen voor de docent op pagina 5.",
+    "sourceMinutes": 15,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de casus en de voorbeeldformulering",
+        "url": "https://raftframework.org/resources/classroom-activities/claim-check",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download de werkbladen en docentuitleg (pdf)",
+        "url": "https://raftframework.org/downloads/RAFT-15-Minute-Classroom-Activities.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker geeft een tijdschema tot minuut 15 en beschrijft uitvoering met werkblad en pen. De gesimuleerde gegevens, de studentopdracht en de aanwijzingen voor begeleiding zijn gecontroleerd.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "nottingham-onderzoek-causaliteit-controleren"
+    ],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De cijfers zijn verzonnen voor deze oefening. Er is geen controlegroep en er zijn geen gegevens over de afzonderlijke deelnemers.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
+      }
+    ]
+  },
+  {
+    "id": "critical-ai-literacy-verification-ladder",
+    "title": "Practice the Verification Ladder",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Oefening met onderzoeksartikel, werkblad en twee uitwerkingen",
+    "providerName": "Critical AI Literacy",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "WO",
+      "HBO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Studenten"
+    ],
+    "subjects": [
+      "Informatievaardigheden",
+      "Onderwijsonderzoek",
+      "Argumentatie"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI"
+    ],
+    "keywords": [
+      "bronnen controleren",
+      "bewering toetsen",
+      "literatuuronderzoek",
+      "wetenschappelijk artikel",
+      "AI-detectie",
+      "AI-detectoren",
+      "kritisch denken",
+      "onderzoeksvaardigheden",
+      "conclusie controleren",
+      "antwoordmodel"
+    ],
+    "description": "Klopt het aantal onderzochte AI-detectoren en geeft de samenvatting de conclusie goed weer? Studenten toetsen twee beweringen aan het onderzoek van Weber-Wulff en collega’s uit 2023. Ze wijzen aan waar het bewijs staat en herschrijven een onjuiste bewering.",
+    "purpose": "Een getal en een conclusie in een AI-antwoord afzonderlijk controleren aan de hand van de oorspronkelijke publicatie.",
+    "availabilityText": "De gratis Engelstalige oefening duurt circa 15 minuten. Studenten gebruiken de webpagina of het afdrukbare werkblad zonder account. De bronnotities en de link naar het artikel staan bij de opdracht. De twee uitwerkingen staan op de website.",
+    "sourceMinutes": 15,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de oefening, het artikel en de twee uitwerkingen",
+        "url": "https://criticalailiteracy.net/verification-ladder-activity.html",
+        "sourceType": "official"
+      },
+      {
+        "label": "Download het werkblad voor studenten (pdf)",
+        "url": "https://criticalailiteracy.net/Verification_Ladder_Activity_Worksheet.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De maker noemt de tijd en geeft twee voorbeeldclaims, bronnotities en uitwerkingen. Het openbare werkblad bevat de bronverwijzing en ruimte voor de eigen controle. Het abstract van Weber-Wulff en collega’s (doi:10.1007/s40979-023-00146-z) bevestigt het aantal systemen en de strekking van de conclusie. Er is geen chatbot nodig.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "flair-ai-source-checking-lab"
+    ],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De opdracht gaat over de onderzochte hulpmiddelen uit 2023. De resultaten geven geen oordeel over alle huidige detectoren.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
+      }
+    ]
   }
 ]
