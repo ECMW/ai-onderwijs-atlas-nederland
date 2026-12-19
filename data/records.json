@@ -62607,7 +62607,7 @@
     ],
     "description": "Leerlingen van 7 tot 14 jaar beoordelen vijf fictieve bewijssituaties rond dierenbeelden. Ze kiezen of een foto, AI-beeld of bewerking door de beschikbare herkomstinformatie wordt ondersteund, benoemen welk bewijs nog ontbreekt en mogen concluderen dat de oorsprong onzeker blijft.",
     "purpose": "Een AI-afbeelding van dieren niet op uiterlijke foutjes beoordelen, maar de herkomst en het beschikbare bewijs controleren.",
-    "availabilityText": "De Engelstalige papieren activiteit duurt circa 15 minuten en heeft een antwoordmodel. Een video van 4 minuten is optioneel; de maker biedt ook een geschreven route zonder YouTube. Daardoor past de complete route binnen 30 minuten. Betaling, account en AI-tool zijn niet nodig.",
+    "availabilityText": "De Engelstalige papieren opdracht duurt circa 15 minuten en heeft een antwoordmodel. Leerlingen werken gratis en zonder account. Ze hebben geen AI-tool nodig. De video van 4 minuten is optioneel. De geschreven uitleg en de vijf bewijskaarten zijn ook zonder YouTube te gebruiken. De activiteit past met of zonder video binnen 30 minuten.",
     "sourceMinutes": 15,
     "publicationDate": null,
     "sourceUrls": [
@@ -62639,6 +62639,11 @@
         "date": "2026-12-19",
         "type": "added",
         "summary": "Toegevoegd na controle van de volledige activiteit, het antwoordmodel, de toegang, de afzonderlijke tijdsduren en de bewijsgrenzen."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "Bij de maker opnieuw gecontroleerd dat leerlingen de papieren opdracht zonder account kunnen doen. De toegang tot de opdracht staat nu los van de optionele video vermeld."
       }
     ]
   }
