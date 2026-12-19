@@ -63074,5 +63074,100 @@
         "summary": "Toegevoegd na controle van de opdracht, doelgroep, tijdsduur en toegang bij de maker."
       }
     ]
+  },
+  {
+    "id": "ap-gemini-in-de-klas-johannes-fontanus-college",
+    "title": "Google Gemini in de klas – advies aan het Johannes Fontanus College",
+    "recordType": "practice_example",
+    "legacyType": "Praktijkvoorbeeld",
+    "subtype": "Advies na voorafgaande raadpleging",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "knowledge",
+    "description": "Mogen leerlingen Google Gemini gebruiken als ze hebben geleerd wat ze wel en niet mogen invoeren? Het Johannes Fontanus College in Barneveld vroeg de Autoriteit Persoonsgegevens (AP) om advies na een DPIA. De AP vond de maatregelen tegen ongeoorloofd gebruik in deze situatie voldoende. Toch adviseerde ze de school te wachten met de voorgenomen inzet. Zo moest de school eerst de lokale risicoanalyse voor Google Workspace uitvoeren en passende afspraken maken met Google.",
+    "purpose": "Schoolleiders en privacyprofessionals kunnen de negen adviezen naast hun eigen plan leggen. Hoe controleert de school of leerlingen de instructies kennen? Wie evalueert het gebruik? Wat regelt de verwerkersovereenkomst over de rol van Google en doorgifte van gegevens?",
+    "audiences": [
+      "Schoolleiders",
+      "Bestuurders",
+      "Privacyprofessionals",
+      "FG's",
+      "IT-professionals",
+      "Docenten"
+    ],
+    "sectors": [
+      "VO"
+    ],
+    "themes": [
+      "Privacy en AVG",
+      "Beleid en governance",
+      "Veilige AI-omgeving",
+      "Praktijkvoorbeelden"
+    ],
+    "status": "available",
+    "availabilityText": "Open het advies op pagina 8–9 voor het risico dat leerlingen gevoelige persoonsgegevens in een chatbot typen. Op pagina 18–20 staan de negen adviezen, waaronder het onderzoeken van Europese alternatieven. De beoordeling geldt voor de door deze school beschreven situatie.",
+    "publicationDate": "2026-12-18",
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De AP publiceerde het advies en de begeleidende brief op 18 december 2026. De brief van 4 september 2026 vermeldt kenmerk 2026-011970. Paragraaf 6.2 en hoofdstuk 8 onderscheiden het gemelde restrisico van de overige voorwaarden. De bronnen geven geen uitsluitsel over de beoordeling van een latere inrichting.",
+    "sourceUrls": [
+      {
+        "label": "Lees de toelichting van de Autoriteit Persoonsgegevens",
+        "url": "https://autoriteitpersoonsgegevens.nl/documenten/ap-ai-in-de-klas-mag-maar-niet-op-deze-manier",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open het AP-advies (pdf, negen adviezen op p. 18–20)",
+        "url": "https://autoriteitpersoonsgegevens.nl/system/files?file=2026-12/Advies%20Google%20Gemini.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de begeleidende brief van 4 september 2026 (pdf, 4 pagina’s)",
+        "url": "https://autoriteitpersoonsgegevens.nl/system/files?file=2026-12/Begeleidende%20brief%20Advies%20Google%20Gemini.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "gemini-for-education",
+      "algemene-verordening-gegevensbescherming-avg"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "AI in de klas mag, maar niet op deze manier",
+      "mag ik Gemini gebruiken",
+      "leerlinggegevens",
+      "privacy",
+      "AVG",
+      "DPIA",
+      "voorafgaande raadpleging",
+      "restrisico",
+      "AP",
+      "JFC",
+      "Google Workspace for Education",
+      "verwerkersovereenkomst",
+      "SIVON",
+      "digitale autonomie",
+      "AI op school",
+      "chatbot",
+      "persoonsgegevens invoeren",
+      "functionaris gegevensbescherming"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Het AP-advies, de begeleidende brief en de publicatiedatum gecontroleerd. De duiding is beperkt tot de voorgenomen inzet op deze school."
+      }
+    ]
   }
 ]
