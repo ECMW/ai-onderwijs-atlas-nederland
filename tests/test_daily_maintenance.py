@@ -1,12 +1,13 @@
 import json
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from maintenance_core import classify
+from maintenance_core import classify, source_due
 from maintenance_normalize import FetchResult, fold, normalize_html
 from maintenance_proposals import active_proposals, proposals_for_event
 from maintenance_validation import enrich, validate, enrich_and_validate
@@ -344,6 +345,28 @@ class DailyMaintenanceTests(unittest.TestCase):
                     "schedule", "extraction", "allowedRecordTypes", "operational"}
         self.assertTrue(sources)
         self.assertTrue(all(required <= source.keys() for source in sources))
+
+    def test_ap_overviews_signal_new_publications_without_archiving_older_links(self):
+        sources = {s["id"]: s for s in json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8"))}
+        for path in ("documenten", "actueel"):
+            with self.subTest(path=path):
+                source = sources["source-ap-" + path]
+                self.assertTrue(source["enabled"])
+                self.assertTrue(source_due(source, {"lastAttempt": "2026-12-19T08:30:00Z"},
+                                           at=datetime(2026, 12, 19, 9, tzinfo=timezone.utc)))
+                self.assertEqual("discovery", source["sourceRole"])
+                self.assertEqual("https://autoriteitpersoonsgegevens.nl/" + path, source["baseUrl"])
+                snippet = f'<main><a href="/{path}/ai-in-de-klas">AI in de klas</a></main>'
+                units = normalize_html(snippet, source["baseUrl"], self.config)["units"]
+                self.assertEqual([source["baseUrl"] + "/ai-in-de-klas"], [u["url"] for u in units])
+                event = {"type": "CHANGED", "actionable": True, "detectedAt": "2026-12-19T09:00:00Z",
+                         "addedUnits": units}
+                proposals = enrich_and_validate(proposals_for_event(source, event, [], self.config))
+                self.assertEqual(["investigate"], [p["action"] for p in proposals])
+                self.assertFalse(proposals[0]["publicationAllowed"])
+                event.update(addedUnits=[], removedUnits=units)
+                record = {"id": "test", "title": "AI in de klas", "sourceUrls": units}
+                self.assertEqual([], proposals_for_event(source, event, [record], self.config))
 
     def test_proposal_has_machine_and_human_report_paths(self):
         event = {"type": "UNREACHABLE", "sourceId": self.source["id"],

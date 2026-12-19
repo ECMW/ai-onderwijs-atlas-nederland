@@ -83,6 +83,22 @@ pas na respectievelijk zeven en 28 dagen opnieuw gecontroleerd. Kennisnet, SURF,
 SLO, UNESCO AI en onderwijs, edusources en de bestaande TNO-bronnen staan op `daily`. Hun bronrollen
 zijn ongewijzigd: een ontdekkingsbron geldt niet automatisch als bewijs voor andermans aanbod.
 
+### Autoriteit Persoonsgegevens
+
+De dagelijkse broncontrole volgt [Documenten](https://autoriteitpersoonsgegevens.nl/documenten)
+en [Actueel](https://autoriteitpersoonsgegevens.nl/actueel) als ontdekkingsbronnen. De eerste
+controle legt de uitgangssituatie vast. Op overzichten met `extraction.paginated` schuiven
+oudere links uit beeld. De controle bewaart het signaal in het bronverschil en slaat het
+archiefvoorstel over. Beoordeel wijzigingen aan de hand van de oorspronkelijke publicatie.
+
+Bekijk in de ochtendronde beide overzichten tot de vorige controle, ook buiten de automatisch
+herkende titels. Controleer zowel Onderwijs als Algoritmes & AI. Raadpleeg zo nodig de feeds
+voor [documenten](https://autoriteitpersoonsgegevens.nl/feed/publication/rss.xml) en
+[nieuws](https://autoriteitpersoonsgegevens.nl/feed/article/rss.xml). Noteer hiaten in de
+privéoverdracht. Lees de detailpagina en bijlagen, onderscheid advies, besluit en praktijkcasus
+en controleer op een bestaande kaart over dezelfde zaak. Benoem voor wie de bron bruikbaar is
+en begrens conclusies tot de onderzochte situatie en periode.
+
 ### Subsidies en calls
 
 Voor [open promotieplaatsen](https://aionderwijsatlas.nl/#promotieplaatsen) controleer je de

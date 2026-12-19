@@ -1,5 +1,18 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Onderwijsadviezen van de AP terugvinden
+
+De maandelijkse controle van de homepage miste het advies over Gemini op school. Bij een
+proef met de bestaande broncontrole gaf alleen [Documenten](https://autoriteitpersoonsgegevens.nl/documenten)
+deze link terug. [Actueel](https://autoriteitpersoonsgegevens.nl/actueel) gaf andere AI-berichten.
+Beide overzichten waren bereikbaar en worden voortaan dagelijks gevolgd. Zo kan een school
+de oorspronkelijke casus vinden als die buiten het thema Onderwijs verschijnt.
+
+Een proef met een nieuwe en een doorgeschoven link controleert dat een vondst eerst wordt
+onderzocht en dat plaatsmaken voor recenter nieuws geen archiefvoorstel oplevert. De dekking
+van de trefwoorden blijft onzeker. Vergelijk bij de eerstvolgende nieuwe AP-publicatie de
+bronmelding met de handmatige controle van beide thema’s en de bijlagen.
+
 ## 19 december 2026 · Wie moet inloggen om de les af te maken?
 
 **Waarneming.** Op telefoon en desktop stond de [interviewopdracht van Davidson](https://kawilliams.github.io/teaching/hci/assignments/hw2) bij ‘wo needfinding zonder studentenaccount’. De opdracht is vrij leesbaar. Stap 6 vraagt twee uploads in Moodle. Ook de gidsen [ENGL 1020](https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_1020_ai_activities.pdf#page=4) en [ENGL 2030](https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=6) stonden bij ‘zonder leerlingaccount’, hoewel de benodigde tools en archieven per opdracht verschillen.

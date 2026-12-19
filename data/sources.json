@@ -2573,5 +2573,71 @@
     "sourceType": "official",
     "sectors": [],
     "notes": "Controleer nieuwe links op bruikbaar materiaal, praktijkvoorbeelden en scholing. Ga voor aanbod van derden door naar de oorspronkelijke maker. Controleer op overlap met Tussen de lessen door en bestaande Atlas-kaarten."
+  },
+  {
+    "id": "source-ap-documenten",
+    "name": "Autoriteit Persoonsgegevens – Documenten",
+    "owner": "Autoriteit Persoonsgegevens",
+    "baseUrl": "https://autoriteitpersoonsgegevens.nl/documenten",
+    "sourceRole": "discovery",
+    "trustLevel": "official",
+    "enabled": true,
+    "schedule": {
+      "frequency": "daily"
+    },
+    "extraction": {
+      "type": "html",
+      "scope": "page",
+      "paginated": true
+    },
+    "allowedRecordTypes": [
+      "guidance",
+      "practice_example",
+      "policy_document"
+    ],
+    "operational": {
+      "lastSuccessfulCheck": null,
+      "lastContentHash": null,
+      "lastStatus": "never_checked",
+      "consecutiveFailures": 0
+    },
+    "notes": "Controleer advies, besluit of casus op de eigen detailpagina en lees de bijlagen. Vergelijk met de andere AP-rubriek. Een verschoven overzichtslink zegt niets over de geldigheid van een publicatie.",
+    "themes": [],
+    "sectors": [],
+    "sourceType": "official",
+    "organizationId": "autoriteit-persoonsgegevens"
+  },
+  {
+    "id": "source-ap-actueel",
+    "name": "Autoriteit Persoonsgegevens – Actueel",
+    "owner": "Autoriteit Persoonsgegevens",
+    "baseUrl": "https://autoriteitpersoonsgegevens.nl/actueel",
+    "sourceRole": "discovery",
+    "trustLevel": "official",
+    "enabled": true,
+    "schedule": {
+      "frequency": "daily"
+    },
+    "extraction": {
+      "type": "html",
+      "scope": "page",
+      "paginated": true
+    },
+    "allowedRecordTypes": [
+      "guidance",
+      "practice_example",
+      "policy_document"
+    ],
+    "operational": {
+      "lastSuccessfulCheck": null,
+      "lastContentHash": null,
+      "lastStatus": "never_checked",
+      "consecutiveFailures": 0
+    },
+    "notes": "Controleer advies, besluit of casus op de eigen detailpagina en lees de bijlagen. Vergelijk met de andere AP-rubriek. Een verschoven overzichtslink zegt niets over de geldigheid van een publicatie.",
+    "themes": [],
+    "sectors": [],
+    "sourceType": "official",
+    "organizationId": "autoriteit-persoonsgegevens"
   }
 ]
