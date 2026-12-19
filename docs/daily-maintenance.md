@@ -360,6 +360,8 @@ Controleer bij zo’n gemiste vraag eerst of het materiaal al in de Atlas staat 
 
 **Toegang bij de materiaalscan.** Neem voor po, vo, mbo, hbo en wo per ronde een concrete lesvraag en varieer de accountvoorwaarde. Vergelijk ‘zonder leerlingaccount’ of ‘zonder studentenaccount’ met ‘zonder account’ en ‘zonder AI-account’. Controleer bij de maker de hele route van de leerling, inclusief werkblad, verplichte hulpmiddelen, eventuele schoollogin en inleveren. Een gratis download of een les zonder AI-account kan nog andere aanmeldingen vereisen.
 
+Leg in de praktische informatie vast wie moet inloggen en bij welke stap. Als de volledige leerlingroute is gecontroleerd, schrijf dan bijvoorbeeld ‘Leerlingen hoeven niet in te loggen.’ of ‘Studenten hebben geen eigen account nodig.’ Vermeld een eventueel docentaccount afzonderlijk. Geldt de uitzondering voor één missie of werkvorm, noem die in dezelfde zin. Controleer in de lesgids of de kaart alleen bij de bevestigde voorwaarden verschijnt.
+
 Vermeld bij een bevestigde papieren of openbare route welke onderdelen zonder account uitvoerbaar zijn. Houd eventuele optionele video’s, docentaccounts en de voorbereiding apart. Laat onbevestigde eisen onbekend. Controleer in de lesgids of dezelfde activiteit bij gelijkblijvende sector en tijd terugkomt en of een kortere tijdslimiet haar uitsluit. Onderscheid in de taakuitkomst een gemiste formulering, ontbrekend bronbewijs en ontbrekend aanbod.
 
 ### Dagelijkse productverbetering

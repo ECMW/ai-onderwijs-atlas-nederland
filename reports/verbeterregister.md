@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Wie moet inloggen om de les af te maken?
+
+**Waarneming.** Op telefoon en desktop stond de [interviewopdracht van Davidson](https://kawilliams.github.io/teaching/hci/assignments/hw2) bij ‘wo needfinding zonder studentenaccount’. De opdracht is vrij leesbaar. Stap 6 vraagt twee uploads in Moodle. Ook de gidsen [ENGL 1020](https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_1020_ai_activities.pdf#page=4) en [ENGL 2030](https://clas.ucdenver.edu/english/sites/default/files/attached-files/engl_2030_ai_activities.pdf#page=6) stonden bij ‘zonder leerlingaccount’, hoewel de benodigde tools en archieven per opdracht verschillen.
+
+**Keuze.** Behoud de gewone zoekresultaten en gebruik bij twijfel de bestaande lijst met ontbrekende informatie. Een vraag zonder leerling- of studentenaccount mag een les met een docentlogin vinden als de leerlingroute is bevestigd. Voor ‘zonder account’ blijft de strengere eis gelden. Dat voorkomt verrassingen in de klas en houdt de toegang tot bronnen voor onderzoekers intact. Een extra filter per platform zou beheer vragen bij elke wijziging in de inlogprocedure.
+
+**Proef.** De drie kaarten vallen uit de bevestigde selectie. Bij de gecombineerde proef met de broncorrecties is [Het volgende woord](https://www.lessonup.com/nl/lesson/Jjno8dB7etWAxjrbL) vindbaar voor po in 45 minuten zonder leerlingaccount. Het dobbelspel blijft buiten de selectie bij 30 minuten. Getoetst op 390 en 1280 pixels, met toetsenbord, dubbele schaal, een gedeelde selectie, terugkeer en herladen. Voor vo en mbo blijft een uitzondering binnen één missie beperkt tot die missie.
+
+**Aanname en vervolg.** De praktische informatie beschrijft de route van de maker. Scholen kunnen een eigen inleverroute verplichten. Controleer bij de volgende ronde een activiteit die vrij start en alleen voor het opslaan van voortgang een login vraagt.
+
 ## 19 december 2026 · Lessen vinden zonder leerlingaccount
 
 **Waarneming.** In de browser leverden vijf volledige docentvragen met ‘zonder leerlingaccount’ of ‘zonder studentenaccount’ geen treffers op. Bij de vraag over selectiebias zag de Atlas bovendien het woord ‘trainingsdata’ aan voor scholing. Daardoor vielen ook de lesvoorwaarden weg.
