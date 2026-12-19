@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Een toets aanpassen of nakijken met AI
+
+**Waarneming.** Op 390 en 1280 pixels leverde ‘Toetsen nakijken met AI’ vier resultaten op. Bij ‘Hoe kijk ik in het mbo een toets na met AI?’ kreeg de docent nul resultaten en de suggestie om alleen op ‘kijk’ te zoeken. ‘Bestaande toets aanpassen vanwege AI’ gaf ook nul. Een vraag over toetsontwerp met het woord ‘studenten’ kon rechtstreeks in de lesgids belanden.
+
+**Keuze.** Herken de handeling vóór de keuze tussen catalogus en lesgids. Verbind ‘kijk … na’ met nakijken en ‘toets aanpassen’ met toetsontwerp. Gebruik de bestaande keuzegids voor herontwerp en de bestaande bronkaarten voor nakijken. Een AI-antwoord controleren en toestemming vragen voor het delen van leerlingwerk blijven aparte vragen. Dit vraagt geen extra bronlabels of externe zoekdienst.
+
+**Proef.** Dezelfde breedtes gaven bij de mbo-vraag de SURF-publicatie over examinering en bij herontwerp twaalf resultaten en de keuzegids. Bij vijf verschillende toetsvragen stond de beoogde bron bovenaan voor po (Radboud), vo (Kennisnet), mbo (SURF), hbo (HvA) en wo (Universiteit Antwerpen). De zesde bron, York, kwam naar voren bij nakijken in het hoger onderwijs. Alle zes bronpagina’s gingen open. Ook toetsenbord, aanraking, een smalle weergave bij dubbele schaal, de kopieerwaarde, de terugroute en beide uitgelichte bestemmingen zijn gecontroleerd.
+
+**Aanname en vervolg.** Dit zijn redactionele zoekproeven. Of docenten de gekozen bron gebruiken blijft onbekend. Herhaal met andere formuleringen en een vereiste toetsvorm of taal. Controleer dan ook of een te specifieke vraag terecht geen resultaat geeft.
+
 ## 19 december 2026 · Zoeken met een smartphone en zonder laptops
 
 **Waarneming.** Een mbo-docent zoekt een opdracht van hoogstens 20 minuten waarin studenten prompts leren schrijven op hun smartphone. Na een volledige vraag via de startpagina leidde ‘geen laptops beschikbaar’ tot de voorwaarde ‘zonder computer voor leerlingen’ in de lesgids. Dat kan lessen met een smartphone ten onrechte uitsluiten.

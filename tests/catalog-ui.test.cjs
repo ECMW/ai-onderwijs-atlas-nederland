@@ -3939,6 +3939,81 @@ test('complete practical questions surface the relevant source with and without 
   }
 });
 
+test('assessment questions distinguish redesign from marking and keep explicit requirements', () => {
+  const guide = 'thema/ai-en-toetsing/';
+  const api = load([]);
+  for (const q of ['Bestaande toets aanpassen vanwege AI',
+    'Hoe pas ik mijn hbo-toets aan als studenten ChatGPT gebruiken?',
+    'Hoe kan ik in het mbo een toets aanpassen als studenten AI gebruiken?',
+    'Hoe pas ik mijn toets aan als studenten ChatGPT gebruiken?']) {
+    api.setState({});
+    const criteria = api.criteriaForQuery(q, {});
+    assert.equal(criteria.q, 'toetsontwerp', q);
+    assert.ok(!api.lessonDestination(q, {}), q);
+    assert.equal(api.suggestionData(q).flatMap(group => group.items).filter(item => item.href === guide).length, 1, q);
+    api.setState(criteria);
+    assert.ok(api.resultsMarkup().includes(guide), q);
+  }
+  for (const q of ['Toetsen nakijken met AI', 'Hoe kijk ik toetsen na met AI?',
+    'Hoe pas ik mijn bestaande hbo-toets scheikunde aan vanwege AI?',
+    'Hoe pas ik mijn toets aan met ChatGPT?', 'Hoe pas ik een toets aan vanwege AI zonder account?']) {
+    api.setState(api.criteriaForQuery(q, {}));
+    assert.ok(!api.resultsMarkup().includes(guide), q);
+  }
+  const filters = {sector:'PO', cost:'paid', language:'Engels'};
+  const restricted = api.criteriaForQuery('Bestaande toets aanpassen vanwege AI', filters);
+  for (const [key, value] of Object.entries(filters)) assert.equal(restricted[key], value);
+  api.setState(restricted);
+  assert.ok(!api.resultsMarkup().includes(guide));
+});
+
+test('assessment questions find the intended source across sectors without changing who checks what', () => {
+  const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(rows);
+  for (const [sector, id, ...questions] of [
+    ['PO', 'whitepaper-nakijken-met-ai-vijf-vragen',
+      'Waar moet ik op letten als ik in het basisonderwijs met AI wil nakijken?',
+      'Hoe kan ik de toetsen van mijn leerlingen in het primair onderwijs nakijken met AI?'],
+    ['VO', 'toetsing-en-generatieve-ai-in-het-voortgezet-onderwijs',
+      'Hoe kom ik er bij een werkstuk achter wat een leerling zelf kan als AI is gebruikt?',
+      'Hoe kom ik er in het vo bij een werkstuk achter wat een leerling zelf kan als AI is gebruikt?'],
+    ['MBO', 'surf-ai-bij-examinering-nakijken',
+      'Hoe kijk ik in het mbo een toets na met AI?',
+      'Hoe houd ik als mbo-examinator zelf controle als AI een cijfer voorstelt?',
+      'Hoe kijk ik in het mbo toetsen na met AI?'],
+    ['HBO', 'hva-genai-toetsscan',
+      'Hoe controleer ik met mijn hbo-team of onze toets nog bij de leerdoelen past als studenten AI gebruiken?'],
+    ['WO', 'uantwerpen-genai-meerkeuzevragen',
+      'Hoe maak ik met AI geloofwaardige foute antwoorden voor een meerkeuzevraag op een tentamen?',
+      'Hoe maak ik in het wo met AI geloofwaardige foute antwoorden voor een meerkeuzevraag op een tentamen?'],
+    ['HBO', 'york-ai-assisted-marking-feedback-human-oversight',
+      'Hoe kan ik in het hbo toetsen van mijn studenten met AI nakijken?'],
+    ['WO', 'york-ai-assisted-marking-feedback-human-oversight',
+      'Hoe kan ik toetsen nakijken met AI in het wo?']
+  ]) {
+    for (const question of questions) {
+      for (const base of [{sector}, {}]) {
+        assert.ok(!api.lessonDestination(question, base), question);
+        const criteria = api.criteriaForQuery(question, base);
+        api.setState(criteria);
+        const matches = api.sortRecords(api.recordsForCriteria(criteria));
+        assert.equal(matches[0]?.id, id, question);
+        if (base.sector) assert.ok(matches.every(item => item.sectors.includes(sector)));
+      }
+    }
+  }
+  const checkAnswer = api.criteriaForQuery('Hoe kan ik een AI-antwoord nakijken?', {});
+  api.setState(checkAnswer);
+  assert.equal(api.sortRecords(api.recordsForCriteria(checkAnswer))[0]?.id, 'vu-accuse-ai-antwoord-nakijken');
+  for (const q of ['Hoe kijk ik in het mbo een toets na met AI in het Engels?',
+    'Hoe kijk ik in het mbo een toets na met AI voor aardrijkskunde?',
+    'Hoe laat ik leerlingen een toets nakijken met AI?']) {
+    const criteria = api.criteriaForQuery(q, {});
+    assert.ok(!api.recordsForCriteria(criteria).some(item => item.id === 'surf-ai-bij-examinering-nakijken'), q);
+  }
+});
+
 test('procurement is an optional related search with the same filters, never a supplier verdict', () => {
   const rows = [{...record('inkoop', undefined, 'AI beoordelen voor inkoop'), audiences:['Bestuurders']}];
   const api = load(rows);
