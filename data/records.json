@@ -62564,5 +62564,82 @@
         "summary": "De beschrijving sluit nu aan op de gecontroleerde docentvraag over zelf en met AI schrijven, vergelijken en auteursrecht; de broninhoud is ongewijzigd."
       }
     ]
+  },
+  {
+    "id": "ai-education-kids-animal-detectives",
+    "title": "Real or AI? Animal Detectives",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "offerCategory": "materials",
+    "subtype": "Papieren beeldcontrole met korte video en antwoordmodel",
+    "providerName": "AI Education for Kids",
+    "organizationIds": [],
+    "status": "available",
+    "sectors": [
+      "PO"
+    ],
+    "audiences": [
+      "Docenten",
+      "Leerlingen"
+    ],
+    "subjects": [
+      "Digitale geletterdheid",
+      "Burgerschap"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Lesgeven en leren met AI",
+      "Publieke waarden en ethiek"
+    ],
+    "keywords": [
+      "groep 8",
+      "bovenbouw",
+      "AI-afbeelding",
+      "dieren",
+      "beeldcontrole",
+      "beeldverificatie",
+      "herkomst",
+      "provenance",
+      "nepbeeld",
+      "AI-detectie",
+      "zonder account",
+      "les binnen 30 minuten"
+    ],
+    "description": "Leerlingen van 7 tot 14 jaar beoordelen vijf fictieve bewijssituaties rond dierenbeelden. Ze kiezen of een foto, AI-beeld of bewerking door de beschikbare herkomstinformatie wordt ondersteund, benoemen welk bewijs nog ontbreekt en mogen concluderen dat de oorsprong onzeker blijft.",
+    "purpose": "Een AI-afbeelding van dieren niet op uiterlijke foutjes beoordelen, maar de herkomst en het beschikbare bewijs controleren.",
+    "availabilityText": "De Engelstalige papieren activiteit duurt circa 15 minuten en heeft een antwoordmodel. Een video van 4 minuten is optioneel; de maker biedt ook een geschreven route zonder YouTube. Daardoor past de complete route binnen 30 minuten. Betaling, account en AI-tool zijn niet nodig.",
+    "sourceMinutes": 15,
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Open de les, papieren activiteit en het antwoordmodel",
+        "url": "https://www.aieducationforkids.com/watch-and-learn/real-or-ai-animal-detectives",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De volledige makerspagina, de vijf fictieve bewijskaarten, printinstructie, antwoorden, tijdsduur, leeftijd, toegang en veiligheidsgrenzen zijn gecontroleerd. De externe YouTube-opname is niet afzonderlijk beluisterd; de maker publiceert nog geen brongeverifieerd transcript. De zelfstandige geschreven route en papieren activiteit zijn zonder de video uitvoerbaar.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "thetech-machine-learning-unplugged"
+    ],
+    "geographicScope": "Internationaal",
+    "accessType": "public",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "notes": "De maker presenteert dit primair als begeleide gezinsles, maar verwijst expliciet naar gebruik van de papieren activiteit in de klas. Er is geen aparte downloadbare PDF: de pagina zelf bevat de kaarten en het antwoordmodel en biedt een printknop. De activiteit gebruikt fictieve herkomstinformatie; leerlingen hoeven geen eigen foto's of persoonsgegevens te uploaden. Geen open hergebruiklicentie vastgesteld.",
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de volledige activiteit, het antwoordmodel, de toegang, de afzonderlijke tijdsduren en de bewijsgrenzen."
+      }
+    ]
   }
 ]
