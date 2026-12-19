@@ -124,7 +124,9 @@ def proposals_for_event(source: dict, event: dict, records: list[dict], config: 
                 "sourceUrls": [{"label": "Official source", "url": unit["url"], "sourceType": "official"}]
             }
         proposals.append(proposal)
-    for unit in event.get("removedUnits", []):
+    # A link moving to page two of a news feed says nothing about the detail page.
+    removed = [] if source.get("extraction", {}).get("paginated") else event.get("removedUnits", [])
+    for unit in removed:
         matches = find_matches(unit, records)
         action = "archive" if matches else "investigate"
         proposals.append(make_proposal(source, event, action, matches[0]["id"] if matches else unit["url"],
