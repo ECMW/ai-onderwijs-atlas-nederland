@@ -4227,6 +4227,39 @@ test('full teacher requests reach the relevant public material, including after 
     'Ik wil kunststudenten AI laten gebruiken'));
 });
 
+test('lesson account requirements survive sector questions without dropping time, topic or a second condition', () => {
+  const api = load([]);
+  const params = q => Object.fromEntries(new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]));
+  for (const [question, sector, minuten, topic] of [
+    ['Ik zoek voor groep 8 een les waarin leerlingen een AI-afbeelding van dieren controleren, zonder leerlingaccount, in 30 minuten.',
+      'PO', '30', 'groep 8 leerlingen ai afbeelding dieren controleren'],
+    ['Ik zoek voor het vo een les over fake of fact, zonder leerlingaccount, in 10 minuten.',
+      'VO', '10', 'fake fact'],
+    ['Ik zoek voor het mbo een les over spraakrapportage controleren in 10 minuten zonder studentenaccount.',
+      'MBO', '10', 'spraakrapportage controleren'],
+    ['Ik zoek voor het hbo een les over ethiek in de zorg in 25 minuten zonder studentenaccount.',
+      'HBO', '25', 'ethiek zorg'],
+    ['Ik zoek voor het wo een les over selectiebias in trainingsdata in 60 minuten zonder studentenaccount.',
+      'WO', '60', 'selectiebias trainingsdata']
+  ]) {
+    for (const wording of ['zonder account', 'volledig zonder account', 'geen leerlingaccount nodig',
+      'zonder een eigen leerling-account', 'zonder studentenaccount', 'geen studentaccounts vereist']) {
+      const q = question.replace(/zonder (?:leerling|studenten)account/, wording);
+      assert.deepEqual(params(q), {sector, minuten, q:topic + ' zonder account'}, q);
+    }
+  }
+  assert.deepEqual(params('zonder leerlingaccount'), {q:'zonder account'});
+  assert.equal(params('vo mediawijsheid zonder computer en leerlingaccounts').q,
+    'mediawijsheid zonder computer zonder account');
+  assert.equal(params('vo mediawijsheid zonder AI-account en studentenaccount').q, 'mediawijsheid zonder account');
+  assert.equal(params('vo mediawijsheid zonder eigen AI-account').q, 'mediawijsheid zonder ai-account');
+  assert.match(params('groep 8 dieren zonder leerlingaccount met eigen login verplicht').q, /login verplicht/);
+  for (const other of ['wo training selectiebias 60 minuten zonder studentenaccount',
+    'wo trainingsdag over trainingsdata zonder account', 'AI-tools zonder leerlingaccount']) {
+    assert.ok(!api.lessonDestination(other, {}), other);
+  }
+});
+
 test('the guide receives the activity, grade and maximum time, even without a sector code', () => {
   const api = load([]);
   const params = q => Object.fromEntries(new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]));

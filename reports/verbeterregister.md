@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Lessen vinden zonder leerlingaccount
+
+**Waarneming.** In de browser leverden vijf volledige docentvragen met ‘zonder leerlingaccount’ of ‘zonder studentenaccount’ geen treffers op. Bij de vraag over selectiebias zag de Atlas bovendien het woord ‘trainingsdata’ aan voor scholing. Daardoor vielen ook de lesvoorwaarden weg.
+
+**Keuze.** Herken de accountvoorwaarde in de gedeelde zoekregels van startpagina en lesgids. Gebruik de bestaande, strengere selectie ‘Zonder account’. Alleen bevestiging dat een AI-account overbodig is, volstaat hiervoor niet. Laat trainingsdata als lesonderwerp staan. De materiaalscan controleert de volledige leerlingroute bij de maker, ook als het werkblad openbaar is.
+
+**Proef.** Op 390 en 1280 pixels vinden dezelfde vragen nu één activiteit bij dierenbeelden (po), Fake of Fact (vo), spraakrapportage (mbo) en selectiebias (wo) en twee bij ethiek in de zorg (hbo). De gelijkwaardige vraag met ‘volledig zonder account’ geeft dezelfde treffers. Het dierenmateriaal van 15 minuten verdwijnt bij een grens van 10 minuten. Ook de terugroute, herladen, toetsenbord, aanraking, dubbele schaal en beide uitgelichte bestemmingen zijn gecontroleerd.
+
+**Aanname en vervolg.** Een docent kan met ‘zonder leerlingaccount’ ook bedoelen dat een eigen docentlogin wel mag. Bij ontbrekend bewijs blijft zo’n les buiten de bevestigde selectie. Toets bij de volgende ronde een les met alleen een docentlogin en een les waarbij leerlingen alsnog moeten inloggen om werk in te leveren.
+
 ## 19 december 2026 · Een toets aanpassen of nakijken met AI
 
 **Waarneming.** Op 390 en 1280 pixels leverde ‘Toetsen nakijken met AI’ vier resultaten op. Bij ‘Hoe kijk ik in het mbo een toets na met AI?’ kreeg de docent nul resultaten en de suggestie om alleen op ‘kijk’ te zoeken. ‘Bestaande toets aanpassen vanwege AI’ gaf ook nul. Een vraag over toetsontwerp met het woord ‘studenten’ kon rechtstreeks in de lesgids belanden.

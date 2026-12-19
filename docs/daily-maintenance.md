@@ -358,6 +358,10 @@ Gebruik bij herhaalde zoekacties zonder resultaat de bestaande [geaggregeerde te
 
 Controleer bij zo’n gemiste vraag eerst of het materiaal al in de Atlas staat onder een andere naam. Probeer dezelfde taak in alledaagse woorden, met de vakterm en waar relevant in enkelvoud en meervoud. Houd de filters gelijk. Vergelijk de eerste drie resultaten in de catalogus en controleer bij lessen ook de lesgids. Blijft een passende bron buiten beeld door de formulering, voeg dan alleen aantoonbaar gelijkwaardige varianten toe aan de gedeelde zoekregels. Test ook een verwante maar andere taak en een extra voorwaarde die de treffer moet uitsluiten. Gebruik hiervoor openbare termen en zelfbedachte voorbeelden. Houd de bezoekersgegevens buiten de repository.
 
+**Toegang bij de materiaalscan.** Neem voor po, vo, mbo, hbo en wo per ronde een concrete lesvraag en varieer de accountvoorwaarde. Vergelijk ‘zonder leerlingaccount’ of ‘zonder studentenaccount’ met ‘zonder account’ en ‘zonder AI-account’. Controleer bij de maker de hele route van de leerling, inclusief werkblad, verplichte hulpmiddelen, eventuele schoollogin en inleveren. Een gratis download of een les zonder AI-account kan nog andere aanmeldingen vereisen.
+
+Vermeld bij een bevestigde papieren of openbare route welke onderdelen zonder account uitvoerbaar zijn. Houd eventuele optionele video’s, docentaccounts en de voorbereiding apart. Laat onbevestigde eisen onbekend. Controleer in de lesgids of dezelfde activiteit bij gelijkblijvende sector en tijd terugkomt en of een kortere tijdslimiet haar uitsluit. Onderscheid in de taakuitkomst een gemiste formulering, ontbrekend bronbewijs en ontbrekend aanbod.
+
 ### Dagelijkse productverbetering
 
 Open elke dag de actuele uitgave op het publieke domein, het [verbeterregister](../reports/verbeterregister.md), de open PR's en issues en de vorige taakuitkomst. Gebruik de resultaten van de bestaande broncontroles. Ligt een wijziging nog ter beoordeling, controleer de kandidaat en de publieke versie apart.
