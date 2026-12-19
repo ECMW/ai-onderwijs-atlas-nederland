@@ -289,11 +289,19 @@
     const needs = new Set();
     const condition = /\b(?:zonder|geen) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)(?: (?:en|of) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?))?(?: (?:nodig|vereist))?\b|\bunplugged\b/g;
     const {text:words, cost, language} = queryRequirements(raw.replace(time, ' '));
-    let text = normalize(words).replace(condition, (phrase, first, second) => {
+    const normalized = normalize(words);
+    const mentionsMobile = /\b(?:smartphones?|telefoons?|mobieltjes?|tablets?)\b/.test(normalized);
+    let text = normalized.replace(condition, (phrase, first, second) => {
+      let laptopCondition = '';
       for (const word of second ? [first, second] : [first]) {
+        // With a mobile device in the request, lack of a laptop is not an unplugged lesson.
+        if (mentionsMobile && /laptop/.test(word || '')) {
+          laptopCondition = second ? 'zonder ' + word : phrase;
+          continue;
+        }
         needs.add(word === 'ai account' ? 'aiAccount' : /^(account|inlog|login)/.test(word) ? 'account' : 'device');
       }
-      return ' ';
+      return ' ' + laptopCondition + ' ';
     });
     if (requestOpening.test(text) || /^hoe /.test(text)) {
       text = text.replace(/\bbasisschoolleerlingen\b/g, 'basisonderwijs leerlingen');
