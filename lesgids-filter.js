@@ -11,6 +11,7 @@
   };
   const {normalize, lessonQueryGroups, matchesWithContext, groupsMatch, wordMatches} = window.AtlasSearch;
   const query = form.querySelector('[data-filter-query]');
+  if (query) query.maxLength = window.AtlasSearch.lessonFieldLimit('q');
   const subjects = form.querySelector('[data-filter-subject]');
   const goals = form.querySelector('[data-filter-goal]');
   const activities = form.querySelector('[data-filter-activity]');
@@ -561,7 +562,7 @@
     const params = new URLSearchParams(raw);
     for (const [key, field] of Object.entries(fields)) {
       if (choices.includes(field)) readChoice(field, params.get(key) || '');
-      else field.value = (params.get(key) || '').slice(0, field === subjects ? window.AtlasSearch.SUBJECT_LIMIT : 160);
+      else field.value = (params.get(key) || '').slice(0, window.AtlasSearch.lessonFieldLimit(key));
     }
     if (advancedFields.some(field => field.value.trim())) advanced.open = true;
     update();

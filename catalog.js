@@ -1287,6 +1287,10 @@
   }
 
   function interpretNaturalQuery(rawQuery, normalized, practice) {
+    // In a classroom task "onderzoek" describes the activity. Do not
+    // restrict results to organisations in the separate research sector.
+    const classroom = window.AtlasSearch.classroomQuestion(normalized);
+    const researchContext = classroom && /\b(?:tijdens|bij|in) (?:hun |het )?onderzoek\b/.test(normalized);
     let residual = ` ${normalized} `;
     const found = { audience: [], theme: [], sector: [], type: [], scholingsvorm: [] };
     const consume = phrase => { residual = residual.replaceAll(` ${normalize(phrase)} `, ' '); };
@@ -1320,10 +1324,14 @@
       if (phrasePresent(remaining, alias)) { found.audience.push(role); consume('als ' + alias); consume(alias); }
     });
     Object.entries(THEME_RULES).forEach(([theme, terms]) => {
+      if (researchContext && theme === 'Onderzoek') return;
       const matches = terms.filter(term => phrasePresent(remaining, term));
       if (matches.length) { found.theme.push(theme); matches.forEach(consume); }
     });
-    SECTORS.forEach(sector => { if (phrasePresent(normalized, sector)) { found.sector.push(sector); consume(sector); } });
+    SECTORS.forEach(sector => {
+      if (researchContext && sector === 'Onderzoek') return;
+      if (phrasePresent(normalized, sector)) { found.sector.push(sector); consume(sector); }
+    });
     Object.entries(TYPE_QUERY_RULES).forEach(([type, terms]) => {
       const matches = terms.filter(term => phrasePresent(remaining, term));
       if (matches.length) { found.type.push(type); matches.forEach(consume); }
@@ -1334,12 +1342,12 @@
     // Keep the question intact until the lesson parser has seen "hoe kan ik ... laten".
     const structured = Object.values(found).some(items => items.length);
     const remainingQuery = residual.trim();
-    const topic = structured && !practice && remainingQuery.startsWith('hoe ')
+    const topic = structured && !practice && (classroom || remainingQuery.startsWith('hoe '))
       ? lessonQuestionTopic(remainingQuery) : remainingQuery;
     const words = topic.split(/\s+/);
     const keep = structured && !practice ? window.AtlasSearch.lessonPhraseWords(words) : null;
     const rest = words.filter((token, i) => keep?.has(i) ||
-      (token && !QUERY_STOPWORDS.has(token) && !REQUEST_WORDS.has(token) && !(practice && token === 'ai')));
+      (token && !QUERY_STOPWORDS.has(token) && !REQUEST_WORDS.has(token) && !(classroom && token === 'hun') && !(practice && token === 'ai')));
     if (practice?.keyword) rest.push(practice.keyword);
     if (!rest.length && practice?.fallback) rest.push(practice.fallback);
     return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
@@ -3168,6 +3176,7 @@
       ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return;
     const {sector, subject, minutes, topic, needs} = request;
     const lessonIntent = subject || base.vak || sector || base.sector || (minutes && needs.length) ||
+      window.AtlasSearch.classroomQuestion(normalize(raw)) ||
       /\b(?:les|lesmateriaal)\b/i.test(raw);
     if (!lessonIntent) return;
     const params = new URLSearchParams();
@@ -3177,7 +3186,7 @@
       if (inferred || current.length) params.set(key, inferred || current.join(','));
     }
     const q = window.AtlasSearch.lessonTerms(request);
-    if (q.length > 160) return;
+    if (q.length > window.AtlasSearch.lessonFieldLimit('q')) return;
     if (q) params.set('q', q);
     if (minutes) params.set('minuten', minutes);
     return {href:'lesmateriaal/#selectie?' + params, minutes};
@@ -4096,7 +4105,7 @@
     }
     for (const [key, value] of params) {
       if (!['sector', 'vak', 'q', 'language', 'cost', 'gebruik', 'doel', 'activiteit', 'minuten'].includes(key) || params.getAll(key).length !== 1 ||
-          !value.trim() || value.length > (key === 'vak' ? window.AtlasSearch.SUBJECT_LIMIT : 160) || /[\u0000-\u001f\u007f]/.test(value)) return '';
+          !value.trim() || value.length > window.AtlasSearch.lessonFieldLimit(key) || /[\u0000-\u001f\u007f]/.test(value)) return '';
       if (key === 'minuten' && (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return '';
       if (key === 'sector' && value.split(',').some(sector => !SECTORS.includes(sector) && !records.some(item => item.offerCategory === 'materials' && item.sectors?.includes(sector)))) return '';
     }
