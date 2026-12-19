@@ -498,7 +498,7 @@
   function questionGroups(query) {
     if (!/^(?:hoe|waarom|beoordelen|controleren|verantwoorden)\b|\b(?:tijdens hun|als ai)\b/.test(query) ||
         !/\b(?:ai|leerlingen|studenten|kinderen)\b/.test(query) || /\b(?:zonder|geen|niet|in de klas)\b/.test(query)) return null;
-    const topic = lessonQuestionTopic(query)
+    let topic = lessonQuestionTopic(query)
       .replace(/^hoe (?:beoordeel je|beoordelen jullie) /, 'beoordelen ')
       .replace(/^(?:controleren je|hoe controleren (?:we|wij)) /, 'controleren ')
       .replace(/^hoe (?:verantwoord (?:ik|je)|verantwoorden (?:we|wij)) /, 'verantwoorden ')
@@ -508,6 +508,22 @@
       .replace(/\b(?:dat|die) geschreven (?:is|werd) (?:(?:met|door) )?ai\b/g, 'geschreven ai')
       .replace(/\b(?:is|werd) geschreven\b/g, 'geschreven')
       .replace(/\bnog zelf\b/g, 'zelf');
+    if (/\btoets\b/.test(query) && /\bleerdoelen\b/.test(query)) {
+      topic = query.replace(/^hoe (?:controleer|check) ik /, '')
+        .replace(/\b(?:met|mijn|onze|of|nog|bij|de|past|aansluit op|als|in|het)\b/g, ' ');
+    }
+    if (/\bcijfer\b/.test(query) && /\bcontrole\b/.test(query)) {
+      topic = query.replace(/^hoe (?:houd|behoud) ik /, '')
+        .replace(/\bvoorstelt\b/, 'voorgesteld').replace(/\b(?:als|een|in|het)\b/g, ' ');
+    }
+    if (/\b(?:werkstuk|verslag|opdracht)\b/.test(topic)) {
+      topic = topic.replace(/^hoe kom ik er (.+?) achter wat /, '$1 ')
+        .replace(/\bals ai is gebruikt\b/, 'ai');
+    }
+    if (/\bmeerkeuze(?:vraag|vragen)\b/.test(topic)) {
+      topic = topic.replace(/\bgeloofwaardige\b/g, 'geloofwaardig')
+        .replace(/\b(?:foute|onjuiste) (?:antwoorden|antwoordopties)\b/g, 'afleiders');
+    }
     const groups = queryGroups(topic, undefined, true);
     // “AI met kinderen” alone would match nearly everything for pupils.
     if (groups.length < 3) return null;
@@ -1286,6 +1302,48 @@
     return Boolean(state.all === '1' || state.q || FILTER_KEYS.some(key => values(key).length) || state.sort !== 'relevant');
   }
 
+  // Recognise the teacher's action before a question about students is
+  // sent to the lesson directory. Marking and redesign need different sources.
+  function assessmentAction(text) {
+    if (!/\b(?:ai|chatgpt)\b/.test(text) ||
+        /\b(?:niet|geen|zonder|mag|mogen|fraude|uploaden|les|lessen|lesmateriaal|werkblad|training|cursus|boek)\b/.test(text)) return '';
+    if (/\b(?:nakijken|na te kijken)\b|^hoe kijk(?:en)? .*?\bna\b/.test(text) &&
+        /\b(?:toets(?:en)?|tentamens?|examens?|met ai (?:wil |laten )?nakijken|nakijken met ai)\b/.test(text)) return 'mark';
+    if (/\b(?:toets(?:en)?|tentamen|examen)\b/.test(text) && /\b(?:aanpassen|pas .* aan|herontwerp|herontwerpen|herzie|herzien|bestendig)\b/.test(text)) return 'design';
+    if (/^hoe /.test(text) && (/\btoets\b/.test(text) && /\bleerdoelen\b/.test(text) ||
+        /\bcijfer\b/.test(text) && /\bcontrole\b/.test(text) ||
+        /\bmeerkeuze(?:vraag|vragen)\b/.test(text) ||
+        /^hoe kom ik er .* achter wat /.test(text) && /\b(?:werkstuk|verslag|opdracht)\b/.test(text))) return 'question';
+    return '';
+  }
+  // Only fold known sentence frames. Keep every other word (e.g. the
+  // subject, an exam format or a product) as an additional requirement.
+  function assessmentTopic(action, text) {
+    if (!action) return '';
+    const question = text.replace(/\b(?:in het|voor het)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (action === 'question') return question;
+    const topic = question.replace(/^waar moet ik op letten als ik /, '')
+      .replace(/^(?:hoe )?(?:kan ik|kunnen we|kunnen wij|ik wil|we willen) /, '');
+    if (action === 'mark') {
+      const words = topic.replace(/^hoe kijk(?:en)? (?:ik|we|wij) (?:(.+?) )?na\b/, '$1 nakijken')
+        .replace(/\bna te kijken\b/g, 'nakijken')
+        .replace(/\bmet behulp van\b/g, 'met')
+        .replace(/\bai (?:gebruiken|inzetten) om\b/g, 'ai')
+        .replace(/\bvan (?:mijn |de )?(?:leerlingen|studenten)\b/g, ' ')
+        .replace(/\b(?:een|de|deze|het|mijn|met|wil|laten|toets|toetsen|in|voor)\b/g, ' ').replace(/\s+/g, ' ').trim();
+      return /^(?:nakijken ai|ai nakijken)$/.test(words) ? 'nakijken met AI' : words;
+    }
+    if (action === 'design') {
+      if (/\bai bestendig\b/.test(topic)) return topic.replace(/\b(?:mijn|een|de|maken)\b/g, ' ').replace(/\s+/g, ' ').trim();
+      const extra = topic.replace(/\b(?:als|wanneer|nu) (?:mijn |de )?(?:studenten|leerlingen) (?:generatieve )?(?:ai|chatgpt) gebruiken\b/g, '')
+        .replace(/\b(?:vanwege|door|met|bij|aan) (?:generatieve )?ai\b/g, '')
+        .replace(/\bvoor (?:studenten|leerlingen) die (?:generatieve )?(?:ai|chatgpt) gebruiken\b/g, '')
+        .replace(/\b(?:hoe|ik|we|wij|mijn|onze|een|de|bestaande|aanpassen|pas|aan|herontwerp|herontwerpen|herzie|herzien)\b/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+      return ['toetsontwerp', extra].filter(Boolean).join(' ');
+    }
+    return '';
+  }
   function interpretNaturalQuery(rawQuery, normalized, practice) {
     // In a classroom task "onderzoek" describes the activity. Do not
     // restrict results to organisations in the separate research sector.
@@ -1340,8 +1398,11 @@
       found.theme = found.theme.filter(theme => theme !== 'Subsidies en financiering');
     }
     // Keep the question intact until the lesson parser has seen "hoe kan ik ... laten".
+    const action = assessmentAction(normalized);
+    if (action === 'mark' && !found.theme.length) found.theme.push('Toetsing en examinering');
     const structured = Object.values(found).some(items => items.length);
     const remainingQuery = residual.trim();
+    const assessment = assessmentTopic(action, remainingQuery);
     const topic = structured && !practice && (classroom || remainingQuery.startsWith('hoe '))
       ? lessonQuestionTopic(remainingQuery) : remainingQuery;
     const words = topic.split(/\s+/);
@@ -1350,7 +1411,7 @@
       (token && !QUERY_STOPWORDS.has(token) && !REQUEST_WORDS.has(token) && !(classroom && token === 'hun') && !(practice && token === 'ai')));
     if (practice?.keyword) rest.push(practice.keyword);
     if (!rest.length && practice?.fallback) rest.push(practice.fallback);
-    return { q: structured ? rest.join(' ') : rawQuery.trim(), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
+    return { q: assessment || (structured ? rest.join(' ') : rawQuery.trim()), ...Object.fromEntries(Object.entries(found).map(([key, items]) => [key, [...new Set(items)].join(',')])) };
   }
   const inferredFilterKeys = ['audience', 'theme', 'sector', 'type', 'cost', 'language', 'vak', 'scholingsvorm'];
   function inferredChoices(criteria) {
@@ -3175,6 +3236,7 @@
     if (activeFilters(base).some(([key, selected]) => key === 'type'
       ? selected.some(type => type !== 'materials') : !['sector', 'vak', 'language', 'cost'].includes(key))) return;
     const {sector, subject, minutes, topic, needs} = request;
+    if (!minutes && !request.lessonHour && !needs.length && assessmentAction(normalize(raw))) return;
     const lessonIntent = subject || base.vak || sector || base.sector || (minutes && needs.length) ||
       window.AtlasSearch.classroomQuestion(normalize(raw)) ||
       /\b(?:les|lesmateriaal)\b/i.test(raw);
@@ -3224,6 +3286,8 @@
       else if (teamTrialQuery(state.q)) work = teamTrialEntry();
       else {
         const tool = assessmentToolLink(state.q);
+        if (/\bnakijken\b/.test(normalize(state.q)) ||
+            (normalize(state.q) === 'toetsontwerp' && taskGuideMatches(ASSESSMENT_GUIDE, state))) return '';
         if (tool || values('theme').includes(ASSESSMENT_CRITERIA.theme) ||
             ['toets', 'toetsontwerp'].includes(normalize(state.q))) work = assessmentEntry(tool);
       }
