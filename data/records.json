@@ -47684,7 +47684,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-19",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -47721,7 +47721,7 @@
     ],
     "description": "Waarom kan een chatbot iets schrijven dat heel aannemelijk klinkt en toch onjuist is? Leerlingen bedenken in groepjes drie mogelijke vervolgwoorden. Een dobbelsteen bepaalt welk woord ze toevoegen. De groepjes vergelijken hun zinnen en bespreken of je aan een goedlopende zin kunt zien dat hij waar is.",
     "purpose": "Met een eenvoudig kansspel uitleggen hoe een taalmodel tekst aanvult en waarom een antwoord controle nodig kan hebben.",
-    "availabilityText": "De les duurt 45 minuten. Open op de lespagina onder ‘Instructies’ de docentenhandleiding. Het kopieerblad staat op pagina 9. Reken op één dobbelsteen per groepje. De leerkracht kan voor de demonstratie het meegeleverde voorbeeld gebruiken. Leerlingen hebben geen chatbotaccount nodig.",
+    "availabilityText": "De les duurt 45 minuten. Open onder ‘Instructies’ de docentenhandleiding. Het kopieerblad staat op pagina 9. Leg per groepje een dobbelsteen klaar. Leerlingen hoeven niet in te loggen. De leerkracht bedient de chatbot op het digibord met een docentaccount of leest het voorbeeldantwoord voor.",
     "sourceUrls": [
       {
         "label": "Open de les met de handleiding en het kopieerblad",
@@ -47735,6 +47735,11 @@
         "date": "2026-12-13",
         "type": "added",
         "summary": "De zestien dia’s en bijbehorende lesinstructie zijn gecontroleerd. De pdf is zonder account via de bijlage geopend. Op pagina 9 staan de spelregels en invultabel, op pagina 10 de zinsbegins voor de leerkracht."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "De leerkracht kan de chatbot zelf bedienen of het voorbeeld voorlezen. De leerlingen spelen het woordspel op papier."
       }
     ]
   },
@@ -57288,7 +57293,7 @@
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
     "language": [
@@ -57335,7 +57340,7 @@
     ],
     "description": "Bachelorstudenten informatica stellen interviewvragen op en interviewen minstens drie mensen over het gebruik van persoonlijke gezondheidsgegevens. Met aparte toestemming van de deelnemer mogen ze AI gebruiken om een transcript samen te vatten. De studenten analyseren de interviews zelf. Ze brengen voor één gesprek in kaart wat iemand zegt, denkt, doet en voelt en onderbouwen opvallende verschillen met citaten.",
     "purpose": "Leren doorvragen, tegenstrijdigheden herkennen en aan de hand van een empathy map bepalen wat gebruikers nodig hebben.",
-    "availabilityText": "De Engelstalige opdracht is gratis te lezen zonder account. Elk interview duurt 20 tot 60 minuten. Daar komen voorbereiding en analyse bij. Het voorbeeldformulier vraagt geen toestemming voor AI-gebruik. Regel dat volgens stap 3 apart en controleer vooraf de afspraken van de eigen instelling over interviewgegevens. De inleverroute via Moodle hoort bij de cursus.",
+    "availabilityText": "De Engelstalige opdracht is gratis te lezen zonder account. Elk interview duurt 20 tot 60 minuten. Daar komen voorbereiding en analyse bij. Het voorbeeldformulier vraagt geen toestemming voor AI-gebruik. Regel dat volgens stap 3 apart en controleer vooraf de afspraken van de eigen instelling over interviewgegevens. In de oorspronkelijke cursus leveren studenten het verslag en de toestemmingsformulieren als twee aparte uploads in via Moodle.",
     "sourceUrls": [
       {
         "label": "Open Homework 2 – Needfinding bij Katy Williams",
@@ -57349,6 +57354,11 @@
         "date": "2026-12-16",
         "type": "added",
         "summary": "De interviewopdracht, de voorwaarden voor optionele AI-hulp en het bijbehorende voorbeeldformulier gecontroleerd. De tijdsduur geldt per interview."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "De openbare instructie en de twee afzonderlijke uploads in Moodle onderscheiden op basis van stap 6 van de opdracht."
       }
     ],
     "publicationDate": null
@@ -58424,9 +58434,9 @@
       "Publieke waarden en ethiek"
     ],
     "status": "available",
-    "availabilityText": "Begin in de klas bij dia 2. De notities bevatten antwoorden. Deel alleen het werkboekje van aigesnapt.nl/kraakkit/ met de klas (p. 15–18). Controleer vooraf welke tools de school toestaat en test de opdracht in Eye2.ai. Voor de demonstratie van instellingen heeft de docent een eigen account bij een chatbot en een beamer nodig.",
+    "availabilityText": "Begin bij dia 2. De notities bevatten antwoorden. Deel alleen het werkboekje van aigesnapt.nl/kraakkit/ met de klas (p. 15–18). Toon op dia 5 de stappen of demonstreer ze met je eigen chatbotaccount. Voor missie 2 hoeven leerlingen niet in te loggen. Voor missie 3 gebruiken duo’s Eye2.ai op een telefoon of laptop of kijken ze mee bij een ander duo. Controleer vooraf welke tools de school toestaat en test Eye2.ai.",
     "publicationDate": null,
-    "lastVerified": "2026-12-17",
+    "lastVerified": "2026-12-19",
     "verificationStatus": "verified",
     "sourceUrls": [
       {
@@ -58481,6 +58491,11 @@
         "date": "2026-12-17",
         "type": "added",
         "summary": "Les 4 van AI Ontcijferd afzonderlijk opgenomen met een bronduur van 50 minuten en een verwijzing naar het bijbehorende werkboekje."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "De docentnotities bij dia 5 en 9 onderscheiden de demonstratie, de toegang bij missie 2 en het gebruik van Eye2.ai bij missie 3."
       }
     ],
     "subjects": [
@@ -59665,7 +59680,7 @@
     "organizationIds": [],
     "description": "Docenten kiezen uit uitgewerkte schrijfactiviteiten over de werking en beperkingen van taalmodellen, kritisch gebruik tijdens het schrijfproces, auteurschap, factchecking en transparante vermelding van AI-gebruik. De gids sluit af met werkvormen die lezen, schrijven en ideeën vormen bewust AI-vrij houden.",
     "purpose": "Studenten laten oefenen met een onderbouwde keuze wanneer AI hun schrijven kan ondersteunen en wanneer eigen lezen, denken en formuleren nodig blijft.",
-    "availabilityText": "De Engelstalige gids van 28 pagina’s is zonder account te openen. Per activiteit staan duur, werkvorm, benodigde materialen, docentstappen en een reflectievraag. De bevestigde lestijden lopen van 15–20 minuten tot een volledig lesuur; enkele opdrachten lopen door als huiswerk.",
+    "availabilityText": "De Engelstalige gids van 29 pagina’s is zonder account te openen. Per activiteit staan duur, werkvorm, benodigde materialen, docentstappen en een reflectievraag. De bevestigde lestijden lopen van 15–20 minuten tot een volledig lesuur; enkele opdrachten lopen door als huiswerk. Voor de vergelijking op pagina 4 gebruiken groepjes twee of drie AI-tools. Controleer per tool of studenten moeten inloggen.",
     "audiences": [
       "Docenten",
       "Leerlingen",
@@ -59711,11 +59726,11 @@
         "sourceType": "official"
       }
     ],
-    "lastVerified": "2026-12-17",
+    "lastVerified": "2026-12-19",
     "publicationDate": null,
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële bronnenpagina en alle 28 pdf-pagina’s zijn gecontroleerd. CU Succeed biedt echte CU Denver-colleges op middelbare scholen; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Verschillende activiteiten vragen wel om vooraf gekozen teksten, casussen, voorbeelden of werkbladen.",
+    "verificationNote": "De pdf telt 29 pagina’s. De activiteit en de benodigdheden zijn in de gids gecontroleerd. CU Succeed biedt echte CU Denver-colleges op middelbare scholen; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Verschillende activiteiten vragen wel om vooraf gekozen teksten, casussen, voorbeelden of werkbladen.",
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
@@ -59733,6 +59748,11 @@
         "date": "2026-12-17",
         "type": "added",
         "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "Toegang tot de gids onderscheiden van het gebruik van meerdere AI-tools bij de vergelijking op pagina 4. Het aantal pagina’s is bij de bron gecontroleerd en aangepast."
       }
     ]
   },
@@ -59747,7 +59767,7 @@
     "organizationIds": [],
     "description": "Studenten vergelijken AI-zoeken met databanken en primaire archieven, volgen verzonnen of verkeerd weergegeven citaties terug, onderzoeken bias en retoriek en maken afwegingen over auteurschap, toezicht, toestemming en maatschappelijke gevolgen. Iedere activiteit bevat concrete stappen en een onderzoeks- of schrijfproduct.",
     "purpose": "Leren controleren hoe AI de selectie, duiding en verantwoording van bronnen beïnvloedt en de eigen onderzoeksbeslissingen expliciet houden.",
-    "availabilityText": "De Engelstalige gids van 34 pagina’s is zonder account te openen. De meeste losse activiteiten duren 40–60 minuten; enkele duren 60–75 minuten, lopen door als huiswerk of vormen een meerdaags project. Materialen en docentstappen staan per werkvorm vermeld.",
+    "availabilityText": "De Engelstalige gids van 35 pagina’s is zonder account te openen. De meeste losse activiteiten duren 40–60 minuten; enkele duren 60–75 minuten, lopen door als huiswerk of vormen een meerdaags project. Materialen en docentstappen staan per werkvorm vermeld. Voor de archiefopdracht op pagina 6 hebben studenten bij sommige archieven een account of instellingslogin nodig.",
     "audiences": [
       "Docenten",
       "Leerlingen",
@@ -59800,11 +59820,11 @@
         "sourceType": "official"
       }
     ],
-    "lastVerified": "2026-12-17",
+    "lastVerified": "2026-12-19",
     "publicationDate": null,
     "verificationStatus": "verified",
     "verificationMethod": "agent_primary_source_review",
-    "verificationNote": "De officiële bronnenpagina en alle 34 pdf-pagina’s zijn gecontroleerd. ENGL 2030 is een CU Denver-college over research-based writing dat in CU Succeed ook op middelbare scholen wordt gegeven; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Diverse opdrachten vragen om een vooraf samengesteld bronnenpakket, casus, rubric of archiefkeuze.",
+    "verificationNote": "De pdf telt 35 pagina’s. De activiteit en de benodigdheden zijn in de gids gecontroleerd. ENGL 2030 is een CU Denver-college over research-based writing dat in CU Succeed ook op middelbare scholen wordt gegeven; daarom gebruikt de Atlas VO en WO. De gids bevestigt geen docentvoorbereidingstijd. Diverse opdrachten vragen om een vooraf samengesteld bronnenpakket, casus, rubric of archiefkeuze.",
     "accessType": "public",
     "costType": "free",
     "commercialStatus": "unknown",
@@ -59822,6 +59842,11 @@
         "date": "2026-12-17",
         "type": "added",
         "summary": "De officiële bronnenpagina en de volledige gids gecontroleerd op doelgroep, activiteiten, lestijden, benodigdheden, docentstappen en grenzen rond voorbereiding en hergebruik."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "De mogelijke extra toegangseisen bij digitale archieven op pagina 6 vermeld. Het aantal pagina’s is bij de bron gecontroleerd en aangepast."
       }
     ]
   },
