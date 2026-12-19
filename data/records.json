@@ -45377,7 +45377,7 @@
     "title": "Echt of nep? Werkblad de detective",
     "providerName": "VeiligOnline.nl",
     "subtype": "Werkblad met antwoorden voor de leerkracht",
-    "description": "Leerlingen beoordelen een filmpje over gratis skins, een foto van een haai in een straat en een spraakbericht met een geldvraag. Ze kiezen per situatie een controle en bespreken wat ze bij een nepfoto van een klasgenoot kunnen doen.",
+    "description": "In dit tekstwerkblad oefenen leerlingen 15 minuten met broncontrole bij beschreven situaties uit een les van 45 minuten. Ze kiezen een controlevraag bij een filmpje over gratis skins, een foto van een haai in een straat en een spraakbericht met een geldvraag. Ze bespreken ook wat ze bij een nepfoto van een klasgenoot kunnen doen.",
     "purpose": "De afzender en herkomst van een online bericht controleren en een passende vervolgstap kiezen.",
     "audiences": [
       "Docenten",
@@ -45426,7 +45426,7 @@
     "legacyType": "Handreiking",
     "organizationIds": [],
     "status": "available",
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-19",
     "verificationStatus": "verified",
     "parentIds": [],
     "childIds": [],
@@ -45440,6 +45440,11 @@
         "date": "2026-12-08",
         "type": "added",
         "summary": "De afdrukbare opdracht voor groep 7 en 8 en de inzet met aanpassing voor de brugklas gecontroleerd bij de maker."
+      },
+      {
+        "date": "2026-12-19",
+        "type": "updated",
+        "summary": "De afdruk bij de maker bevestigt dat leerlingen beschreven situaties krijgen en per situatie een controlevraag kiezen. De werktijd van 15 minuten uit een les van 45 minuten is herbevestigd."
       }
     ],
     "publicationDate": null
