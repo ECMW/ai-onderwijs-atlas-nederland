@@ -4117,6 +4117,61 @@ test('assessment searches keep the task and AI but do not require a separate occ
   assert.ok(!api.queryMatches({...guidance, title:'Training nakijken door AI'}, 'training nakijken met AI'));
 });
 
+test('full teacher requests reach the relevant public material, including after filter extraction', () => {
+  const rows = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(rows);
+  for (const [sector, id, question] of [
+    ['PO', 'generation-ai-zelfrijdende-auto-scratch', 'Hoe laat ik basisschoolleerlingen in Scratch een zelfrijdende auto maken?'],
+    ['VO', 'stanford-craft-ai-ethiek-muziek', 'Hoe bespreek ik in het voortgezet onderwijs of je met AI de stem van een artiest mag gebruiken?'],
+    ['MBO', 'ki-schools-kok-menutekst', 'Ik wil horecastudenten een AI-menutekst op ingrediënten en allergenen laten controleren.'],
+    ['MBO', 'ki-schools-kok-menutekst', 'Ik zoek een opdracht voor horecastudenten om een AI-menutekst op ingrediënten en allergenen te controleren.'],
+    ['HBO', 'bjet-ai-literacy-teacher-education-rubric-2026', 'Ik wil pabostudenten een AI-lesplan met een rubric beoordelen.'],
+    ['HBO', 'bjet-ai-literacy-teacher-education-rubric-2026', 'Hoe kunnen studenten een AI-lesplan met een rubric beoordelen?'],
+    ['HBO', 'saxion-sollicitatiegesprek-oefenen', 'Hoe laat ik hbo-studenten in tweetallen een sollicitatiegesprek oefenen met AI-vragen?'],
+    ['WO', 'cwik-ai-gebruik-onderzoekslogboek', 'Ik wil promovendi hun AI-gebruik tijdens onderzoek laten vastleggen en verantwoorden.'],
+    ['WO', 'uantwerpen-chatgpt-taalcoach-frans', 'Hoe leren wo-studenten de feedback van ChatGPT op hun Franse tekst beoordelen?']
+  ]) {
+    for (const base of [{}, {sector}]) {
+      const guide = api.lessonDestination(question, base);
+      const criteria = guide ? Object.fromEntries(new URLSearchParams(guide.href.split('?')[1])) : api.criteriaForQuery(question, base);
+      if (base.sector || guide) assert.equal(criteria.sector, sector, question);
+      api.setState(criteria);
+      assert.equal(api.sortRecords(api.recordsForCriteria(criteria))[0]?.id, id, question);
+    }
+  }
+  const research = api.criteriaForQuery('Ik zoek onderzoek naar leerlingen en studenten', {});
+  assert.equal(research.sector, 'Onderzoek');
+  const lesson = title => ({...record('lesson', undefined, title), offerCategory:'materials'});
+  const menu = 'Ik wil horecastudenten een AI-menu op allergenen laten controleren';
+  for (const missing of ['Studenten AI-menu allergenen controleren', 'Horeca AI-menu allergenen controleren',
+    'Horeca studenten AI-menu controleren', 'Horeca studenten AI-menu allergenen vertalen']) {
+    assert.ok(!api.queryMatches(lesson(missing), menu), missing);
+  }
+  assert.ok(!api.queryMatches(lesson('Studenten gebruiken kunstmatige intelligentie en AI'),
+    'Ik wil kunststudenten AI laten gebruiken'));
+});
+
+test('the guide receives the activity, grade and maximum time, even without a sector code', () => {
+  const api = load([]);
+  const params = q => Object.fromEntries(new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]));
+  assert.deepEqual(params('Ik zoek voor groep 8 een les waarin leerlingen een AI-afbeelding van dieren controleren, zonder account, in 30 minuten.'),
+    {sector:'PO', q:'groep 8 leerlingen ai afbeelding dieren controleren zonder account', minuten:'30'});
+  assert.deepEqual(params('Ik zoek een mbo-les van een uur over gezichtsherkenning bij een concert.'),
+    {sector:'MBO', q:'gezichtsherkenning concert', minuten:'60'});
+  const song = 'Ik wil leerlingen in 45 minuten vergelijken wat zij zelf en een AI aan een songtekst toevoegen en auteursrecht bespreken.';
+  for (const [duration, minuten] of [['45 minuten','45'], ['drie kwartier','45'], ['60 min','60'], ['een kwartier','15']]) {
+    assert.deepEqual(params(song.replace('45 minuten', duration)),
+      {q:'leerlingen vergelijken wat zij zelf ai aan songtekst toevoegen auteursrecht bespreken', minuten});
+  }
+  for (const time of ['minstens een uur', 'een kwartier tot een uur', 'een uur voorbereiding']) {
+    assert.equal(api.lessonDestination(song.replace('45 minuten', time), {}), undefined);
+  }
+  const long = 'Ik zoek voor mijn leerlingen in het voortgezet onderwijs een les waarin zij vergelijken wat zij zelf en een AI aan een songtekst toevoegen en auteursrecht bespreken, zonder account, in 45 minuten.';
+  assert.deepEqual(params(long), {sector:'VO', q:'leerlingen zij vergelijken wat zij zelf ai aan songtekst toevoegen auteursrecht bespreken zonder account', minuten:'45'});
+  assert.equal(api.lessonDestination(song, {type:'Training'}), undefined);
+});
+
 test('multi-part lesson searches preserve level, goal and hard constraints across both entry points', () => {
   const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;

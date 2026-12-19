@@ -234,7 +234,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       const metadata = card.querySelector('[data-directory-language]');
       metadata.dataset.gebruik = card.dataset.id === 'ander-doel' ? 'team' : 'klas';
       if (card.dataset.id === 'doelles') {
-        metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik';
+        metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik leerlingen';
         metadata.dataset.device = 'free';
         metadata.dataset.account = 'ai-free';
       }
@@ -268,6 +268,24 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       reset:() => { fields.forEach(field => { field.value = ''; }); events.dispatchEvent(new Event('reset')); }};
   }
   const base = 'https://example.org/lesmateriaal/';
+  {
+    const activity = 'Ik zoek voor het vo een les waarin leerlingen binnen drie kwartier zonder computer een voedselweb tekenen.';
+    const results = question => open(base + '#selectie?q=' + encodeURIComponent(question), true).visible();
+    assert.deepEqual(results(activity), ['doelles']);
+    // A condition near the end must also survive sharing and reopening.
+    const long = 'Ik zoek voor mijn leerlingen in het voortgezet onderwijs een les waarin leerlingen bij biologie zonder computer een voedselweb tekenen, binnen drie kwartier';
+    assert.ok((long + ' zonder account').length > 160);
+    const selection = open(base + '#selectie?q=' + encodeURIComponent(long), true);
+    assert.deepEqual(selection.visible(), ['doelles']);
+    const restored = open(await selection.share(), true);
+    assert.equal(restored.form.querySelector('[data-filter-query]').value, long);
+    assert.deepEqual(restored.visible(), ['doelles']);
+    assert.deepEqual(results(long + ' zonder account'), []);
+    for (const moreSpecific of [activity.replace('drie kwartier', '40 minuten'), activity.replace('computer', 'account'),
+      activity.replace('voedselweb', 'voedselweb met walvissen'), activity.replace('het vo', 'groep 8')]) {
+      assert.deepEqual(results(moreSpecific), [], moreSpecific);
+    }
+  }
   // Replay actual guide handlers. The optional module receives a confirmed
   // edit, never a link, a restored value or each individual keystroke.
   const guide = open(base + '#selectie?sector=VO&q=voedselweb');

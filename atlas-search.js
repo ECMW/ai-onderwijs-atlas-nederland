@@ -46,6 +46,12 @@
   // Only lesson searches use classroom phrasing. Keep provider, book and other
   // catalogue searches literal, and keep every remaining concept mandatory.
   const LESSON_TERMS = [
+    // Both the specialism and the learner must be present. Do not split
+    // arbitrary compounds (e.g. "kunststudenten" vs "kunstmatige").
+    ['horecastudenten', 'horeca studenten'],
+    ['pabostudenten', 'pabo studenten', 'lerarenopleiding studenten'],
+    ['basisschoolleerlingen', 'basisonderwijs leerlingen'],
+    ['spelen', 'speelt'],
     ['nepfoto', 'nepfotos', 'nepfoto s'], ['nepstem', 'nepstemmen'],
     ['nepvideo', 'nepvideo s', 'nepvideos', 'nepfilmpje', 'nepfilmpjes'],
     ['voorspelt', 'voorspellen'], ['stroomverbruik', 'elektriciteitsverbruik', 'energieverbruik'],
@@ -109,8 +115,27 @@
   }
 
   const lessonOpening = /^(?:(?:ik zoek|waar vind ik|waar kan ik) )?(?:een )?(?:les(?:sen|materiaal|opdracht)?|werkvorm|oefening|klasopdracht|lesactiviteit)\b/;
+  // Only interpret sentence framing around a class activity. Keep searches
+  // for literal titles, providers and names outside the lesson vocabulary.
+  const requestOpening = /^(?:ik (?:wil|zoek|zou graag)|(?:wij|we) (?:willen|zoeken)|waar vind ik|hoe zorg ik ervoor dat)\b/;
+  function classroomQuestion(text) {
+    return (requestOpening.test(text) || /^hoe (?:laat|kan|kunnen|leer|leren)\b/.test(text)) &&
+      /\b(?:[a-z]*studenten|leerlingen|promovendi|groep [1-8]|(?:les|lesopdracht|opdracht|oefening|werkvorm) (?:waarin|waarbij|waarmee|om))\b/.test(text);
+  }
   function lessonQuestionTopic(normalized) {
-    let topic = normalized.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
+    let topic = normalized;
+    const classroom = classroomQuestion(normalized);
+    if (classroom) {
+      topic = topic.replace(requestOpening, '').trim()
+        .replace(/^(?:een )?opdracht voor /, '')
+        .replace(/\b(?:les|opdracht|lesopdracht|oefening|werkvorm) (?:waarin|waarbij|waarmee|om)\b/g, ' ')
+        .replace(/\bom (?=.+ te [a-z]+en\b)/, '')
+        .replace(/\b(?:waarin|waarbij|waarmee) (?=(?:mijn |de )?(?:[a-z]*studenten|leerlingen|promovendi)\b)/g, '')
+        .replace(/\b(?:tijdens|bij) (?=(?:hun |het )?onderzoek\b)/g, '')
+        .replace(/\bwillen (?=[a-z]{2,}en\b)/g, '')
+        .replace(/\s+/g, ' ').trim();
+    }
+    topic = topic.replace(/^hoe oefen (?:ik |we |wij )?/, 'oefenen ')
       .replace(/^hoe (?:controleer|check|verifieer|controleren|checken|verifieren) (?:ik|je|we|wij) (?:de |een |mijn )?(bronnen|bron)\b/, '$1 controleren')
       .replace(/^hoe (?:controleer|check) (?:ik |we |wij )?/, 'controleren ')
       .replace(/^hoe (?:beoordeel ik|beoordelen (?:we|wij)) /, 'beoordelen ')
@@ -123,7 +148,7 @@
     if (/^waar kan ik\b/.test(normalized)) topic = topic.replace(/ vinden$/, '');
     const question = topic !== normalized;
     // In a teacher question, keep the activity after the auxiliary "laten".
-    if (/^hoe (?:kan ik|kunnen (?:we|wij)) /.test(normalized)) {
+    if (classroom || /^hoe (?:kan ik|kunnen (?:we|wij)) /.test(normalized)) {
       topic = topic.replace(/\blaten (?=[a-z]{2,}en\b)/, '');
     }
     if (question) {
@@ -153,6 +178,9 @@
     if (checkImages) images.push(['ai', 'nepbeeld'], ['ai', 'nepfoto']);
     for (const group of groups) {
       const word = group[0][0];
+      if (word === 'pabo' && (question || goal)) group.push(['lerarenopleiding']);
+      if (word === 'gebruiken' && /\b(?:mag|mogen|toegestaan)\b/.test(topic)) group.push(['gebruik']);
+      if (word === 'maken' && /\bscratch\b/.test(topic)) group.push(['programmeren']);
       if (sourceCheck && word === 'uitspraak' && /\bai uitspraak\b/.test(topic)) group.push(['bewering']);
       if (word === 'bronnen' && /\b(?:bestaan|bestaat)\b/.test(topic)) {
         group.push(['literatuurverwijzingen'], ['referenties']);
@@ -243,15 +271,21 @@
     if (languages.size > 1 || costs.size > 1 || (!languages.size && !costs.size)) return plain;
     return {text, cost:[...costs][0] || '', language:[...languages][0] || ''};
   }
+  // Keep the end of a full question (often the time or access condition)
+  // through the handoff, the shared selection and the return from a card.
+  function lessonFieldLimit(key) {
+    return key === 'q' ? 320 : key === 'vak' ? 1024 : 160;
+  }
   function lessonRequest(raw, subjects, {guide = false} = {}) {
-    if (!raw || raw.length > 160) return null;
-    const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:1|een)\s+lesuur\b)/gi;
+    if (!raw || raw.length > lessonFieldLimit('q')) return null;
+    const time = /\b(?:in\s+|binnen\s+|max(?:imaal|\.)?\s+|tot\s+)?(?:([1-9]\d{0,2})\s*min(?:uut|uten)?\b\.?|(?:een\s+)?half\s*uur\b|(?:een|drie)\s+kwartier\b|(?:1|een)\s+(?:les)?uur\b)/gi;
     const times = [...raw.matchAll(time)];
     if (times.length && (times.length > 1 || /\b(?:minimaal|minstens|precies|langer|meer|ten minste|per|voorbereiding\w*|nabespreking|pauze|training\w*|workshops?|webinars?)\b/i.test(raw) ||
         /\d/.test(raw.replace(time, '').replace(/\bgroep\s+[1-8](?:\s+en\s+[1-8])?\b/gi, '')))) return null;
     const timed = times[0];
     const lessonHour = Boolean(timed && /lesuur/i.test(timed[0]));
-    const minutes = timed && !lessonHour ? Number(timed[1] || 30) : null;
+    const minutes = !timed || lessonHour ? null : Number(timed[1]) ||
+      (/drie\s+kwartier/i.test(timed[0]) ? 45 : /kwartier/i.test(timed[0]) ? 15 : /half/i.test(timed[0]) ? 30 : 60);
     const needs = new Set();
     const condition = /\b(?:zonder|geen) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?)(?: (?:en|of) (?:een )?(ai account|account|inlog(?:gen)?|login|computers?|(?:leerling)?laptops?))?(?: (?:nodig|vereist))?\b|\bunplugged\b/g;
     const {text:words, cost, language} = queryRequirements(raw.replace(time, ' '));
@@ -261,10 +295,14 @@
       }
       return ' ';
     });
+    if (requestOpening.test(text) || /^hoe /.test(text)) {
+      text = text.replace(/\bbasisschoolleerlingen\b/g, 'basisonderwijs leerlingen');
+    }
     const practical = Boolean(timed || needs.size);
     if (/^opdracht\b.*\bgroep [1-8]\b/.test(text)) text = text.replace(/^opdracht\b/, 'lesopdracht');
     // Keep an explicitly requested worksheet or case in the search terms.
     const classroom = lessonOpening.test(text) ||
+      ((guide || practical || /\b(?:les|lesopdracht|werkvorm|oefening)\b/.test(text)) && classroomQuestion(text)) ||
       /^(?:(?:ik zoek|waar vind ik) )?(?:een )?(?:werkblad|casus (?:over|voor))\b/.test(text) ||
       /^hoe (?:laat|kan|kunnen|leer|leren)\b.*\b(?:laten|leerlingen|studenten)\b/.test(text);
     // A name like "Universiteit Utrecht" remains a maker search in the guide.
@@ -306,5 +344,5 @@
       request.lessonHour ? '1 lesuur' : ''].filter(Boolean).join(' ');
   }
   // A shared selection can contain several comma-separated subjects.
-  window.AtlasSearch = {SUBJECT_LIMIT:1024, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, lessonPhraseWords, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
+  window.AtlasSearch = {SUBJECT_LIMIT:lessonFieldLimit('vak'), lessonFieldLimit, normalize, SYNONYMS, QUERY_STOPWORDS, queryGroups, classroomQuestion, lessonPhraseWords, lessonQuestionTopic, lessonQueryGroups, matchesWithContext, levenshtein, phrasePresent, wordMatches, groupsMatch, queryRequirements, lessonRequest, lessonTerms, schoolNames, NEEDS};
 })();

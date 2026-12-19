@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Volledige docentvragen in de Atlas en de lesgids
+
+**Vraag en waarneming.** Vindt een docent met een hele zin hetzelfde materiaal als met losse trefwoorden? In de browser lukte dat bij één van vijf proefvragen. Bij de menutekst voor horecastudenten, de rubric voor een AI-lesplan en het onderzoekslogboek voor promovendi stond de bron al in de Atlas. De zoekfunctie eiste ook hulpwoorden of las ‘tijdens onderzoek’ als sector. Voor groep 8 ontbreekt een bevestigde activiteit over het controleren van een AI-dierenfoto in 30 minuten zonder account. Dat blijft een inhoudelijke leemte.
+
+**Keuze.** Herken de vraagvorm in de gedeelde zoekfunctie. Houd handeling, doelgroep en onderwerp bij elkaar. Lees een uur als 60 minuten en laat een lesuur open. Een hele vraag kan nu tot 320 tekens mee naar de lesgids, ook in een gedeelde selectie. Dit voorkomt dat de laatste voorwaarde wegvalt. Alleen bekende samenstellingen krijgen alternatieven. ‘Kunststudenten’ mag geen treffer opleveren op ‘kunstmatige’ en ‘studenten’. Zo hoeven makers hun beschrijvingen niet voor elke formulering aan te passen.
+
+**Proef.** Voor en na op 390 en 1366 pixels. Alle vier beschikbare doelen staan nu bovenaan. Voor PO lukte het met de filterbubbel in groep 8 en met dieren classificeren in 45 minuten. Bij vijf vooraf apart gekozen vragen ging de eerste juiste treffer van twee naar vijf sectoren. Het ging om een Scratch-auto, de stem van een artiest, gezichtsherkenning bij een concert, een sollicitatiegesprek en feedback op een Franse tekst. Ook gecontroleerd met toetsenbord, aanraken, 200% vergroting, een heropende selectielink, strengere tijdsgrenzen en onbekende accountvereisten. Uitgelicht bereikt de lesgids en de vorige toetsafspraak. Geen nieuwe aanwijzing om de keuze voor 21 december te wijzigen.
+
+**Aanname en vervolg.** Dit zijn redactionele proeven. Of docenten met hun eigen woorden even snel slagen is nog onbekend. Herhaal de proef met andere opdrachten en zoek bij de volgende materiaalronde gericht naar de ontbrekende PO-activiteit. Controleer de externe toegang tot de rubric en het logboek opnieuw. De geautomatiseerde browser kreeg bij Wiley en OSF een toegangscontrole.
+
 ## 18 december 2026 · Open promotieplaatsen op sluitingsdatum
 
 **Vraag en waarneming.** Een docent wil in Nederland promoveren op AI en professionalisering. Op 390 en 1280 pixels verwees de onderzoeksroute naar vacaturebanken en een promotiepilot. De zes concrete plaatsen in het aanbod waren daar niet samen te filteren. De [vacature van NOLAI bij Radboud](https://www.ru.nl/werken-bij/vacatures/promovendus-docentprofessionalisering-ai-in-onderwijs) noemt 10 januari 2027 als uiterste reactiedatum.
