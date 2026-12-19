@@ -4172,6 +4172,28 @@ test('the guide receives the activity, grade and maximum time, even without a se
   assert.equal(api.lessonDestination(song, {type:'Training'}), undefined);
 });
 
+test('a smartphone without laptops does not imply a lesson without devices', () => {
+  const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
+    .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;
+  const api = load(materials);
+  const destination = q => new URLSearchParams(api.lessonDestination(q, {}).href.split('?')[1]);
+  const question = 'Ik zoek een praktijkopdracht voor mijn mbo-les digitale geletterdheid waarin studenten zelf een AI-chatbot prompts leren geven. Harde lesvoorwaarde: de opdracht moet uitvoerbaar zijn op een smartphone (geen laptops beschikbaar in het lokaal) en mag maximaal 20 minuten duren.';
+  const mobile = destination(question);
+  assert.equal(mobile.get('sector'), 'MBO');
+  assert.equal(mobile.get('vak'), 'Digitale geletterdheid');
+  assert.equal(mobile.get('minuten'), '20');
+  assert.match(mobile.get('q'), /smartphone.*geen laptops/);
+  assert.doesNotMatch(mobile.get('q'), /zonder computer/);
+
+  const mixed = destination('mbo prompts op de telefoon in 20 minuten zonder account en laptops');
+  assert.match(mixed.get('q'), /telefoon.*zonder laptops.*zonder account/);
+  assert.doesNotMatch(mixed.get('q'), /zonder computer/);
+
+  const unplugged = destination('mbo digitale geletterdheid 20 min prompts zonder computers of telefoons voor leerlingen');
+  assert.match(unplugged.get('q'), /zonder computer/);
+  assert.equal(unplugged.get('minuten'), '20');
+});
+
 test('multi-part lesson searches preserve level, goal and hard constraints across both entry points', () => {
   const materials = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/data-v2.js'), 'utf8')
     .trim().slice('window.ATLAS_RECORDS='.length, -1)).records;

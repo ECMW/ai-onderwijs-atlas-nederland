@@ -1,5 +1,15 @@
 # Verbeterregister AI & Onderwijs Atlas Nederland
 
+## 19 december 2026 · Zoeken met een smartphone en zonder laptops
+
+**Waarneming.** Een mbo-docent zoekt een opdracht van hoogstens 20 minuten waarin studenten prompts leren schrijven op hun smartphone. Na een volledige vraag via de startpagina leidde ‘geen laptops beschikbaar’ tot de voorwaarde ‘zonder computer voor leerlingen’ in de lesgids. Dat kan lessen met een smartphone ten onrechte uitsluiten.
+
+**Keuze.** Zodra een docent ook een mobiel apparaat noemt, blijven smartphone en laptopvoorwaarde in de zoektekst. De zoekroute neemt MBO, Digitale geletterdheid en de tijdsgrens mee. Een expliciete vraag zonder computers blijft wel een lesvoorwaarde. Er komt geen nieuw apparaatfilter of bronlabel. Daarvoor is makerinformatie over de gebruikte apparaten per les nodig.
+
+**Proef.** Vóór en na op 390 en 1280 pixels. De smartphonevraag gaf beide keren nul treffers. Na de wijziging vervalt de onterechte voorwaarde en blijft de smartphonevraag zichtbaar. De controlezin met ‘zonder computers of telefoons’ behoudt de voorwaarde. Met ‘mbo burgerschap fake of fact in 10 minuten zonder computer’ staat de bestaande digibordstarter op één. De aparte, volledige vraag over deepfakes voor mbo 2/3 zonder leerlingaccount blijft op nul uitkomen.
+
+**Aanname en vervolg.** Mobiele geschiktheid van gevonden materiaal vraagt bevestiging van de maker. Toets een concrete opdracht van maximaal 20 minuten opnieuw zodra de instructie én gebruik op een smartphone controleerbaar zijn.
+
 ## 19 december 2026 · Volledige docentvragen in de Atlas en de lesgids
 
 **Vraag en waarneming.** Vindt een docent met een hele zin hetzelfde materiaal als met losse trefwoorden? In de browser lukte dat bij één van vijf proefvragen. Bij de menutekst voor horecastudenten, de rubric voor een AI-lesplan en het onderzoekslogboek voor promovendi stond de bron al in de Atlas. De zoekfunctie eiste ook hulpwoorden of las ‘tijdens onderzoek’ als sector. Voor groep 8 ontbreekt een bevestigde activiteit over het controleren van een AI-dierenfoto in 30 minuten zonder account. Dat blijft een inhoudelijke leemte.
