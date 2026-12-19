@@ -63169,5 +63169,86 @@
         "summary": "Het AP-advies, de begeleidende brief en de publicatiedatum gecontroleerd. De duiding is beperkt tot de voorgenomen inzet op deze school."
       }
     ]
+  },
+  {
+    "id": "oasis-scripted-by-ai-mbo-2027",
+    "title": "GLU x Nimeto x OASIS – Scripted by AI",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Praktische schrijfworkshop",
+    "organizationIds": [],
+    "providerName": "Grafisch Lyceum Utrecht, Nimeto en OASIS",
+    "description": "Praktische workshop waarin vakdocenten en professionals generatieve AI gebruiken om teksten te schrijven, herschrijven en redigeren. Deelnemers oefenen met de 3P-methodiek: primen, prompten en polishen, en bespreken hoe zij een eigen stijl en boodschap behouden.",
+    "purpose": "Mbo-vakdocenten en professionals laten oefenen met een vaste werkwijze voor AI-ondersteund schrijf- en redactiewerk.",
+    "audiences": [
+      "Docenten",
+      "Vakdocenten",
+      "Professionals",
+      "Onderwijsmedewerkers"
+    ],
+    "sectors": [
+      "MBO"
+    ],
+    "subjects": [
+      "Nederlands",
+      "Marketing en communicatie"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Lesgeven en leren met AI"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "availabilityText": "Betaalde workshop op 20 januari 2027 van 08.30 tot 12.30 uur bij Grafisch Lyceum Utrecht, Vondellaan 178 in Utrecht. Deelname kost €175. Neem een laptop en lader mee. De organisator vraagt deelnemers vooraf met minimaal één chatbot te oefenen en adviseert een betaald of zakelijk account.",
+    "eligibility": "Voor professionals in onder meer onderwijs, marketing, communicatie, IT en redactie. De OASIS-context en de officiële beschrijving noemen collega-vakdocenten uit creatieve mbo-vakscholen expliciet.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "€175 · 20 januari 2027 · 08.30–12.30 uur · Grafisch Lyceum Utrecht · Laptop en chatbotaccount nodig · Vooraf aanmelden"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk programma, voorwaarden, kosten en aanmelding bij de organisator",
+        "url": "https://edih-dhnw.nl/event/oasis-scripted-by-ai/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De officiële detailpagina bevestigt inhoud, datum, tijd, locatie, prijs, benodigdheden, mbo-context en openbare aanmeldroute. De route is alleen tot de openbare aanmeldknop gecontroleerd; er is niets ingevuld of verzonden. Een betaald account wordt aanbevolen, niet als afzonderlijke deelnameprijs opgegeven. De training staat volgens de pagina los van het EDIH-aanbod.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "registration_required",
+    "costType": "paid",
+    "commercialStatus": "unknown",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "OASIS",
+      "Grafisch Lyceum Utrecht",
+      "Nimeto",
+      "creatieve mbo-vakscholen",
+      "schrijven met AI",
+      "herschrijven",
+      "redigeren",
+      "primen",
+      "prompten",
+      "polishen",
+      "vakdocenten",
+      "Utrecht"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Workshop toegevoegd na controle van inhoud, mbo-context, datum, tijd, locatie, kosten, benodigdheden en openbare aanmeldroute."
+      }
+    ]
   }
 ]
