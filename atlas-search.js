@@ -245,7 +245,8 @@
   // Both entry points use the same reading. Keep the rest of the question
   // searchable and never turn a range, minimum or preparation time into a cap.
   const NEEDS = {
-    aiAccount: 'Zonder AI-account', account: 'Zonder account', device: 'Zonder computer voor leerlingen'
+    aiAccount: 'Zonder AI-account', learnerAccount: 'Zonder leerling- of studentenaccount',
+    account: 'Zonder account', device: 'Zonder computer voor leerlingen'
   };
   // An education sector is a filter, even when written out in a question.
   // Keep school levels (e.g. havo) as requirements within that sector.
@@ -295,7 +296,10 @@
       (/drie\s+kwartier/i.test(timed[0]) ? 45 : /kwartier/i.test(timed[0]) ? 15 : /half/i.test(timed[0]) ? 30 : 60);
     const needs = new Set();
     const {text:words, cost, language} = queryRequirements(raw.replace(time, ' '));
-    const normalized = normalize(words);
+    // The label also travels in shared links. Keep the scope on reload.
+    const normalized = normalize(words)
+      .replace(/\bzonder leerling of studentenaccount\b/g, 'zonder leerlingaccount')
+      .replace(/\bzonder account voor (?:leerlingen|studenten)\b/g, 'zonder leerlingaccount');
     const mentionsMobile = /\b(?:smartphones?|telefoons?|mobieltjes?|tablets?)\b/.test(normalized);
     let text = normalized.replace(condition, (phrase, first, second) => {
       let laptopCondition = '';
@@ -305,10 +309,16 @@
           laptopCondition = second ? 'zonder ' + word : phrase;
           continue;
         }
-        needs.add(/\bai accounts?$/.test(word) ? 'aiAccount' : /(?:accounts?|inlog(?:gen)?|login)$/.test(word) ? 'account' : 'device');
+        if (/\bai accounts?$/.test(word)) needs.add('aiAccount');
+        else if (/(?:leerling|student)(?:en)? ?accounts?$/.test(word)) needs.add('learnerAccount');
+        else if (/(?:accounts?|inlog(?:gen)?|login)$/.test(word)) needs.add('account');
+        else needs.add('device');
       }
       return ' ' + laptopCondition + ' ';
     });
+    if (needs.has('learnerAccount')) {
+      text = text.replace(/\b(?:maar )?(?:een )?docent(?:en)? ?(?:account|login) (?:is )?(?:toegestaan|mag)(?: maar)?\b/g, ' ').trim();
+    }
     if (requestOpening.test(text) || /^hoe /.test(text)) {
       text = text.replace(/\bbasisschoolleerlingen\b/g, 'basisonderwijs leerlingen');
     }
@@ -323,7 +333,10 @@
     const explicitCode = /\b(?:po|vo|mbo|hbo|wo)\b/.test(text);
     const guideFilters = guide && (cost || language);
     if (!practical && !classroom && !(guide && explicitCode) && !guideFilters) return null;
-    if (needs.has('account')) needs.delete('aiAccount');
+    if (needs.has('account')) {
+      needs.delete('aiAccount');
+      needs.delete('learnerAccount');
+    }
     const codes = new Set();
     for (const [sector, names] of Object.entries(schoolNames)) {
       for (const name of [sector.toLowerCase(), ...(classroom || practical ? names : [])]) {

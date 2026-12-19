@@ -187,7 +187,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     ['ander-vak', 'VO', 'Aardrijkskunde', 'Voedselweb tekenen'], ['ander-doel', 'VO', 'Biologie', 'Planten herkennen'],
     ['kiemproef', 'VO', 'Biologie', 'Een eerlijke vergelijking bij kieming'], ['oefenvragen', '', 'Wiskunde', 'Procenten berekenen']
   ];
-  function open(href, timed = false, shortcut = '', savedState = null) {
+  function open(href, timed = false, shortcut = '', savedState = null, account = 'ai-free') {
     const location = new URL(href), document = new Element('document'), events = new EventTarget();
     const cards = cases.map(([id, sector]) => {
       const worksheet = id === 'kiemproef' || id === 'oefenvragen';
@@ -236,7 +236,7 @@ test('a shared lesson directory selection reopens with the same sector, subject 
       if (card.dataset.id === 'doelles') {
         metadata.dataset.searchContext = 'unplugged energieverbruik waterverbruik leerlingen';
         metadata.dataset.device = 'free';
-        metadata.dataset.account = 'ai-free';
+        metadata.dataset.account = account;
       }
       if (card.dataset.id === 'ander-doel') metadata.dataset.account = 'required';
       if (card.dataset.id === 'doelles') metadata.dataset.goalContext = 'relaties controleren';
@@ -352,6 +352,15 @@ test('a shared lesson directory selection reopens with the same sector, subject 
     assert.ok(result.document.querySelector('[data-uncertain] a').getAttribute('href').includes('doelles'));
   }
   assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account&minuten=45', true).visible(), ['doelles']);
+  const teacherDemo = q => open(base + '#selectie?sector=VO&q=' + encodeURIComponent(q) +
+    '&minuten=45', true, '', null, 'learner-free').visible();
+  for (const q of ['zonder leerlingaccount', 'zonder leerling- of studentenaccount', 'geen studentenaccount nodig',
+    'docentaccount toegestaan maar geen leerlingaccount', 'zonder computer en leerlingaccount']) {
+    assert.deepEqual(teacherDemo(q), ['doelles'], q);
+  }
+  for (const q of ['zonder account', 'zonder inloggen', 'zonder AI-account', 'zonder AI-account en leerlingaccount']) {
+    assert.deepEqual(teacherDemo(q), [], q);
+  }
   assert.deepEqual(open(base + '#selectie?sector=VO&q=zonder+AI-account+zonder+computer&minuten=45', true).visible(), ['doelles']);
   const unspecified = open(base + '#selectie?q=vo+voedselweb+1+lesuur', true);
   assert.deepEqual(unspecified.visible(), []);

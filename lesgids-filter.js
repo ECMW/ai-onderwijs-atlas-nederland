@@ -79,6 +79,7 @@
   if (!cards.length) return;
   function requirementStatus(item, key) {
     if (key === 'device') return item.device;
+    if (item.account === 'learner-free') return key === 'learnerAccount' ? 'free' : 'unknown';
     if (item.account === 'ai-free') return key === 'aiAccount' ? 'free' : 'unknown';
     return item.account;
   }
@@ -116,7 +117,8 @@
     return link;
   }
   const missingLabel = key => key === 'device' ? 'Computergebruik onbekend' :
-    key === 'aiAccount' ? 'AI-account onbekend' : 'Accountvereiste onbekend';
+    key === 'aiAccount' ? 'AI-account onbekend' :
+    key === 'learnerAccount' ? 'Inlog voor leerlingen of studenten onbekend' : 'Accountvereiste onbekend';
   function showUncertain(items) {
     if (!uncertain) return;
     const list = uncertain.querySelector('ul');

@@ -4245,13 +4245,23 @@ test('lesson account requirements survive sector questions without dropping time
     for (const wording of ['zonder account', 'volledig zonder account', 'geen leerlingaccount nodig',
       'zonder een eigen leerling-account', 'zonder studentenaccount', 'geen studentaccounts vereist']) {
       const q = question.replace(/zonder (?:leerling|studenten)account/, wording);
-      assert.deepEqual(params(q), {sector, minuten, q:topic + ' zonder account'}, q);
+      const scope = /leerling|student/.test(wording) ? 'zonder leerling- of studentenaccount' : 'zonder account';
+      assert.deepEqual(params(q), {sector, minuten, q:topic + ' ' + scope}, q);
     }
   }
-  assert.deepEqual(params('zonder leerlingaccount'), {q:'zonder account'});
+  const learner = 'zonder leerling- of studentenaccount';
+  assert.deepEqual(params('zonder leerlingaccount'), {q:learner});
+  assert.deepEqual(params(learner), {q:learner});
+  assert.deepEqual(params('po dobbelsteen 45 minuten docentaccount toegestaan maar geen leerlingaccount'),
+    {sector:'PO', minuten:'45', q:'dobbelsteen ' + learner});
+  assert.equal(params('hbo oorzaak en gevolg zonder account voor studenten').q, 'oorzaak gevolg ' + learner);
+  assert.equal(params('mbo zonder leerlingaccount maar een docentaccount is toegestaan').q, learner);
+  assert.equal(params('vo zonder leerlingaccount en account').q, 'zonder account');
+  assert.match(params('mbo inleveren zonder leerlingaccount').q, /inleveren/);
+  assert.match(params('vo met docentaccount verplicht zonder leerlingaccount').q, /docentaccount verplicht/);
   assert.equal(params('vo mediawijsheid zonder computer en leerlingaccounts').q,
-    'mediawijsheid zonder computer zonder account');
-  assert.equal(params('vo mediawijsheid zonder AI-account en studentenaccount').q, 'mediawijsheid zonder account');
+    'mediawijsheid zonder computer ' + learner);
+  assert.equal(params('vo mediawijsheid zonder AI-account en studentenaccount').q, 'mediawijsheid zonder ai-account ' + learner);
   assert.equal(params('vo mediawijsheid zonder eigen AI-account').q, 'mediawijsheid zonder ai-account');
   assert.match(params('groep 8 dieren zonder leerlingaccount met eigen login verplicht').q, /login verplicht/);
   for (const other of ['wo training selectiebias 60 minuten zonder studentenaccount',

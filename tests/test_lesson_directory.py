@@ -229,6 +229,16 @@ class LessonDirectoryTests(unittest.TestCase):
             ('Je kunt zonder account geen werkblad openen.', 'unknown', 'unknown'),
             ('Zonder inloggen kun je de les niet downloaden.', 'unknown', 'unknown'),
             ('Een AI-account is niet nodig. Een laptop nodig.', 'ai-free', 'required'),
+            ('De docent gebruikt een docentaccount. Leerlingen hoeven niet in te loggen.', 'learner-free', 'unknown'),
+            ('De docent logt in. Leerlingen hoeven niet in te loggen. De lesbrief opent zonder account.', 'learner-free', 'unknown'),
+            ('Docentenaccount vereist. Leerlingen hoeven niet in te loggen.', 'learner-free', 'unknown'),
+            ('De leerling logt in. De lesbrief opent zonder account.', 'unknown', 'unknown'),
+            ('Studenten hebben geen eigen account nodig.', 'learner-free', 'unknown'),
+            ('Alleen voor missie 2 hoeven leerlingen niet in te loggen.', 'unknown', 'unknown'),
+            ('Leerlingen hoeven niet in te loggen. Inleveren via Moodle.', 'unknown', 'unknown'),
+            ('Leerlingen hoeven niet in te loggen. Voor uploaden is een schoolaccount nodig.', 'required', 'unknown'),
+            ('Zonder account te lezen. Verslag uploaden in Brightspace.', 'unknown', 'unknown'),
+            ('De gids is zonder account te openen. De software verschilt per activiteit.', 'unknown', 'unknown'),
             ('Zonder computer. Voor de volledige les is een computer nodig.', 'unknown', 'required'),
         ]:
             with self.subTest(info=info):

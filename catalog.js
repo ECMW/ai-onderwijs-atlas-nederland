@@ -3239,7 +3239,7 @@
     const {sector, subject, minutes, topic, needs} = request;
     if (!minutes && !request.lessonHour && !needs.length && assessmentAction(normalize(raw))) return;
     const lessonIntent = subject || base.vak || sector || base.sector || (minutes && needs.length) ||
-      (!topic && needs.includes('account')) ||
+      (!topic && (needs.includes('account') || needs.includes('learnerAccount'))) ||
       window.AtlasSearch.classroomQuestion(normalize(raw)) ||
       /\b(?:les|lesmateriaal)\b/i.test(raw);
     if (!lessonIntent) return;

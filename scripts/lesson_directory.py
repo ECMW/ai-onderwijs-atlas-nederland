@@ -45,6 +45,8 @@ TEAM_AUDIENCES = {
 LEARNER_AUDIENCES = {"Leerlingen", "Studenten", "MBO-studenten", "Promovendi"}
 NO_ACCOUNT = re.compile(r"\b(?:zonder (?:inloggen|apparaat of account|(?:ai-)?account)|"
                         r"(?:geen (?:ai-)?account|(?:ai-)?account is niet) (?:nodig|vereist))\b")
+LEARNER_ACCESS = re.compile(r"(?:^|[.!?]\s+)(?:leerlingen|studenten) "
+                            r"(?:hoeven niet in te loggen|hebben geen eigen account nodig)[.!]")
 
 
 def lesson_conditions(record, *, classroom=False):
@@ -73,11 +75,28 @@ def lesson_conditions(record, *, classroom=False):
     elif access == "public":
         # A lesson can require a service account even when the PDF is public.
         evidence = NO_ACCOUNT.search(text)
-        remaining = NO_ACCOUNT.sub("", fields)
-        if re.search(r"\b(?:account (?:is )?(?:nodig|vereist|per student)|vraagt [^.]*-account)\b", remaining):
+        remaining = NO_ACCOUNT.sub("", LEARNER_ACCESS.sub("", fields))
+        # Opening a guide says nothing about separate activities or handing in
+        # work through a course platform. Preserve the material in ordinary searches.
+        separate_access = re.search(
+            r"\b(?:moodle|brightspace|blackboard|inleverroute|instellingslogin|schoollogin|"
+            r"(?:inleveren|uploaden) (?:in|via|op) (?:de |het )?(?:canvas|elo|leeromgeving))\b", fields
+        ) or (re.search(r"\b(?:per activiteit|losse activiteiten|per werkvorm)\b", text)
+              and re.search(r"\b(?:gids|bundel|handleiding|activiteitenbank)\b", text))
+        if re.search(r"\b(?:(?:school|student(?:en)?|leerling)?account (?:is )?(?:nodig|vereist|per student)|"
+                     r"vraagt [^.]*-account)\b", remaining):
             account = "required"
-        elif evidence and not re.search(r"account|inlog|login|aanmeld|registratie|ai-omgeving|beeldgenerator|toegangsbeperkingen", remaining):
-            account = "ai-free" if "ai-account" in evidence[0] else "free"
+        elif not separate_access:
+            barrier = (r"account|inlog|login|log(?:t|gen)? in\b|in te loggen|aanmeld|registratie|"
+                       r"ai-omgeving|beeldgenerator|toegangsbeperkingen")
+            if evidence and not re.search(barrier, remaining):
+                account = "ai-free" if "ai-account" in evidence[0] else "free"
+            elif LEARNER_ACCESS.search(text):
+                # Only a whole-lesson statement can qualify. Do not ignore a
+                # second requirement for learners, even if the teacher signs in.
+                rest = re.sub(r"\b(?:docent(?:en)?account|de (?:docent|leerkracht) logt in)\b", "", remaining)
+                if not re.search(barrier, rest):
+                    account = "learner-free"
 
     # “Unplugged” alone can refer to one activity in a digital course.
     device = "unknown"
