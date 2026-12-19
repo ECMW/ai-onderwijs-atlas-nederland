@@ -62389,5 +62389,82 @@
         "summary": "Opgenomen na controle van de oorspronkelijke inhoud, doelgroep en toegang."
       }
     ]
+  },
+  {
+    "id": "ecis-cost-behind-prompt-schools-2027",
+    "title": "The Cost Behind the Prompt: AI, Energy, and Thoughtful Use in Schools",
+    "providerName": "ECIS",
+    "recordType": "training",
+    "legacyType": "Training",
+    "subtype": "Online webinar",
+    "organizationIds": [],
+    "description": "Wat kosten AI-prompts aan energie en andere hulpbronnen? Een facilitator voor digitaal leren bespreekt met leraren en schoolleiders de milieu-impact aan de hand van peer-reviewed bronnen. Deelnemers krijgen twee kaders voor klasgesprekken en één kader voor beslissingen op schoolniveau.",
+    "purpose": "Met leerlingen en collega’s een controleerbaar gesprek voeren over de milieu-impact van AI-gebruik.",
+    "audiences": [
+      "Leraren",
+      "Docenten",
+      "Schoolleiders"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Professionalisering",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "planned",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "availabilityText": "Gratis online op 20 januari 2027 van 16.00 tot 17.00 uur Nederlandse tijd. Kies Register Here op de ECIS-pagina om u via Zoom aan te melden.",
+    "eligibility": "Voor leraren en schoolleiders in het primair en voortgezet onderwijs. De voertaal is Engels.",
+    "trainingDetails": {
+      "format": "Met begeleider",
+      "participation": "Gratis · 20 januari 2027 · 16.00–17.00 uur Nederlandse tijd · Online · Engels · Aanmelden via Zoom"
+    },
+    "publicationDate": null,
+    "sourceUrls": [
+      {
+        "label": "Bekijk het gratis webinar en meld u via ECIS aan",
+        "url": "https://ecis.org/event/ai-use-in-schools/",
+        "sourceType": "official"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "ECIS bevestigt 20 januari 2027, gratis deelname en 15.00 tot 16.00 uur Londense tijd. Dat is 16.00 tot 17.00 uur in Nederland. De openbare Zoom-inschrijfroute is bereikbaar. De schoolgerichte doelgroep onderbouwt po en vo.",
+    "parentIds": [],
+    "childIds": [],
+    "relatedIds": [
+      "kennisnet-klimaat-rekenkracht-ai",
+      "npuls-ai-duurzaamheid-verkenning-2026",
+      "goethe-hidden-cost-ai-energie-grondstoffen"
+    ],
+    "geographicScope": "Internationaal",
+    "accessType": "registration_required",
+    "costType": "free",
+    "commercialStatus": "unknown",
+    "language": [
+      "en"
+    ],
+    "keywords": [
+      "duurzaamheid",
+      "milieu-impact",
+      "energieverbruik",
+      "AI-prompts",
+      "klasgesprek",
+      "schoolbeleid",
+      "webinar",
+      "ECIS"
+    ],
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Toegevoegd na controle van de schoolgerichte inhoud, tijdzone, kosten en openbare Zoom-inschrijving."
+      }
+    ]
   }
 ]
