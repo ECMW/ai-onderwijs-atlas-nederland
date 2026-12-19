@@ -63250,5 +63250,413 @@
         "summary": "Workshop toegevoegd na controle van inhoud, mbo-context, datum, tijd, locatie, kosten, benodigdheden en openbare aanmeldroute."
       }
     ]
+  },
+  {
+    "id": "ap-spreekbeurt-werkstuk-ai",
+    "title": "Informatie voor een spreekbeurt of werkstuk over AI",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Leesbron voor leerlingen",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "materials",
+    "description": "Wil je een spreekbeurt houden of een werkstuk maken over AI? De Autoriteit Persoonsgegevens (AP) legt uit waarom je op YouTube of TikTok juist dat volgende filmpje ziet. De uitleg gaat ook over wat een chatbot met je vragen doet en waarom een antwoord dat goed klinkt toch fout kan zijn.",
+    "purpose": "Leerlingen kunnen een voorbeeld kiezen en aan de klas uitleggen hoe een algoritme werkt. Vijf vragen helpen hen nadenken over wat ze aan een chatbot vertellen, welke informatie klopt, hoe ze nepbeelden herkennen, waarvoor ze AI gebruiken en voor wie AI goed werkt.",
+    "audiences": [
+      "Leerlingen",
+      "Docenten"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "AI-geletterdheid",
+      "Privacy en AVG",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Nederlandse webpagina voor leerlingen. De uitleg en de vijf vragen zijn vrij te lezen. De AP noemt geen vaste lesduur of leerjaar.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De AP richt de tekst rechtstreeks tot leerlingen. De indeling bij po en vo is een redactionele inschatting op basis van taal en voorbeelden. Het gaat om achtergrondinformatie voor eigen werk.",
+    "sourceUrls": [
+      {
+        "label": "Lees de uitleg en de vijf vragen van de AP",
+        "url": "https://autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/algoritmes-ai-en-de-avg/informatie-voor-spreekbeurt-of-werkstuk-over-ai",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "spreekbeurt AI",
+      "werkstuk over kunstmatige intelligentie",
+      "aanbevelingsalgoritme",
+      "YouTube",
+      "TikTok",
+      "filmpjes",
+      "chatbot",
+      "nepbeeld",
+      "privacy",
+      "uitleg voor kinderen",
+      "AP"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "De uitleg en de vijf vragen op de leerlingenpagina van de AP gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "ap-risicos-adaptief-leren-learning-analytics",
+    "title": "Risico’s van algoritmes en AI in het onderwijs",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Risico’s van adaptief leren en learning analytics",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "knowledge",
+    "description": "Wat zijn de risico’s van adaptieve leersystemen? Als software de verkeerde oefening kiest, moet een leraar dat kunnen opmerken en bijsturen. De Autoriteit Persoonsgegevens (AP) beschrijft welke kennis en tijd dat vraagt. Ook laat ze zien waarom profielen van studenten tot een oneerlijke behandeling kunnen leiden.",
+    "purpose": "Een onderwijsteam kan twee vragen naast het eigen systeem leggen. Wanneer kan de docent de keuze van het programma corrigeren? Wat is het doel van learning analytics en welke conclusies mag het team uit de gegevens trekken?",
+    "audiences": [
+      "Docenten",
+      "Onderwijsontwikkelaars",
+      "Schoolleiders",
+      "Privacyprofessionals",
+      "IT-professionals"
+    ],
+    "sectors": [
+      "PO",
+      "VO",
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Lesgeven en leren met AI",
+      "Privacy en AVG",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Lees de voorbeelden over adaptieve leersystemen en het gebruik van studiedata. De pagina verwijst voor de onderbouwing naar hoofdstuk 4 van de najaarsrapportage van 2023.",
+    "publicationDate": null,
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De AP werkte de themapagina op 4 september 2024 bij. De voorbeelden komen uit de rapportage van najaar 2023. Ze beschrijven risico’s en geven geen oordeel over een specifiek product.",
+    "sourceUrls": [
+      {
+        "label": "Lees de onderwijsvoorbeelden en risico’s bij de AP",
+        "url": "https://autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/risicos-algoritmes-ai-ontwikkelingen-in-nederland/risicos-algoritmes-en-ai-in-het-onderwijs",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "npuls-learning-analytics-in-de-praktijk"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "adaptief leren",
+      "adaptieve leersystemen",
+      "learning analytics",
+      "risico’s van learning analytics",
+      "menselijk toezicht",
+      "ingrijpen",
+      "oefensoftware",
+      "profilering",
+      "studiedata",
+      "leerlingvolgsysteem",
+      "AP"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "De onderwijsvoorbeelden, reikwijdte en herkomst van de risicoanalyse bij de AP gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "ap-transparantie-digitale-leermiddelen",
+    "title": "Digitale leermiddelen in de klas – wat gebeurt er met leerlinggegevens?",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Oproep aan scholen en leveranciers",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "knowledge",
+    "description": "Gebruikt de leverancier leerlinggegevens om AI te trainen? De Autoriteit Persoonsgegevens (AP) laat zien waar scholen het zicht op gegevens kunnen verliezen, bijvoorbeeld als leveranciers van oefensoftware samengaan. De oproep gaat over de informatie die scholen nodig hebben om leerlingen en ouders te vertellen wat er met hun gegevens gebeurt.",
+    "purpose": "Leg bij de aanschaf of verlenging van een digitaal leermiddel de afspraken met de leverancier naast de zes punten voor scholen. Bespreek met de functionaris gegevensbescherming welke informatie ontbreekt en welke afspraken aangepast moeten worden.",
+    "audiences": [
+      "Schoolleiders",
+      "Bestuurders",
+      "ICT-coördinatoren",
+      "Privacyprofessionals",
+      "FG's"
+    ],
+    "sectors": [
+      "PO",
+      "VO"
+    ],
+    "themes": [
+      "Privacy en AVG",
+      "Beleid en governance",
+      "Veilige AI-omgeving"
+    ],
+    "status": "available",
+    "availabilityText": "In de pdf staan op pagina 2 en 3 voorbeelden uit de klas en vragen over hergebruik van gegevens. Op pagina 6 staan zes stappen voor scholen.",
+    "publicationDate": "2026-03-30",
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De AP richt deze oproep uitdrukkelijk tot het primair en voortgezet onderwijs en leveranciers. De vraag over AI-training staat op pagina 3. Of een specifieke leverancier leerlinggegevens gebruikt, moet de school afzonderlijk nagaan.",
+    "sourceUrls": [
+      {
+        "label": "Lees de oproep over transparantie van digitale leermiddelen",
+        "url": "https://autoriteitpersoonsgegevens.nl/documenten/oproep-transparantie-digitale-leermiddelen",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de voorbeelden en de zes stappen voor scholen (pdf, 7 pagina’s)",
+        "url": "https://autoriteitpersoonsgegevens.nl/system/files?file=2026-04/Oproep%20transparantie%20digitale%20leermiddelen_0.pdf",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "algemene-verordening-gegevensbescherming-avg"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "digitale leermiddelen",
+      "privacyrisico’s",
+      "invoer leerlinggegevens",
+      "AI trainen",
+      "leverancier",
+      "inkoop",
+      "leerlingdata",
+      "transparantie",
+      "schoolsoftware",
+      "ouders informeren",
+      "verwerkersovereenkomst",
+      "AP"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "De oproep, de voorbeelden van gegevensgebruik en de zes stappen voor po en vo in de bijlage gecontroleerd."
+      }
+    ]
+  },
+  {
+    "id": "ap-online-proctoring-en-privacy",
+    "title": "Online proctoring en privacy – checklist voor toetsen en tentamens",
+    "recordType": "guidance",
+    "legacyType": "Handreiking",
+    "subtype": "Checklist voor online toezicht",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "knowledge",
+    "description": "Hoe kan ik online proctoring inzetten bij een tentamen? De Autoriteit Persoonsgegevens (AP) begint bij de keuze van de toetsvorm. Kan een werkstuk of essay hetzelfde doel bereiken? Als een algoritme videobeelden beoordeelt en een signaal geeft, adviseert de AP om altijd een mens te laten beoordelen of er mogelijk fraude is gepleegd.",
+    "purpose": "Docenten en examencommissies kunnen met de checklist nagaan waarom toezicht nodig is, welke vorm het minst ingrijpt en wat studenten vooraf moeten weten. Bespreek met de privacyprofessional ook de risicoanalyse en de afspraken met de leverancier.",
+    "audiences": [
+      "Docenten",
+      "Toetsdeskundigen",
+      "Examencommissies",
+      "Privacyprofessionals",
+      "FG's"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Toetsing en examinering",
+      "Privacy en AVG",
+      "Publieke waarden en ethiek"
+    ],
+    "status": "available",
+    "availabilityText": "Open de pdf op pagina 3 voor de checklist. Op pagina 1 staan alternatieven en de rol van een mens bij automatische controle. De themapagina licht fraudedetectie bij thuistentamens toe.",
+    "publicationDate": "2020-10-02",
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "De AP publiceerde de aanbevelingen op 2 oktober 2020. De pdf is in mei 2025 bijgewerkt en bevat nog een verwijzing naar coronamaatregelen. De checklist en de toelichting op geautomatiseerde controle zijn afzonderlijk nagegaan.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk de aanbevelingen van de AP voor onderwijsinstellingen",
+        "url": "https://autoriteitpersoonsgegevens.nl/documenten/aanbevelingen-online-proctoring-onderwijs",
+        "sourceType": "official"
+      },
+      {
+        "label": "Open de checklist op pagina 3 (pdf, 3 pagina’s)",
+        "url": "https://autoriteitpersoonsgegevens.nl/system/files?file=2025-06/Online%20proctoring%20%26%20privacy%20-%20Aanbevelingen%20voor%20onderwijsinstellingen.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de uitleg over toezicht en automatische fraudedetectie",
+        "url": "https://autoriteitpersoonsgegevens.nl/themas/onderwijs/digitaal-afstandsonderwijs/online-proctoring",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "online proctoring",
+      "tentamen",
+      "thuis tentamen maken",
+      "online toetsen",
+      "toezicht op afstand",
+      "digitale surveillance",
+      "webcam",
+      "fraudedetectie",
+      "beeldanalyse",
+      "DPIA",
+      "menselijke beoordeling",
+      "AP"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "De oorspronkelijke publicatie, de checklist van mei 2025 en de uitleg over geautomatiseerde controle bij de AP nagegaan."
+      }
+    ]
+  },
+  {
+    "id": "ap-duo-uitwonendenbeurs-risicoprofiel",
+    "title": "Hoe controleerde DUO de uitwonendenbeurs?",
+    "recordType": "practice_example",
+    "legacyType": "Praktijkvoorbeeld",
+    "subtype": "Onderzoeksrapport over algoritmische selectie",
+    "organizationIds": [
+      "autoriteit-persoonsgegevens"
+    ],
+    "providerName": "Autoriteit Persoonsgegevens",
+    "offerCategory": "knowledge",
+    "description": "Waarom kreeg een mbo-student een hogere risicoscore dan een hbo- of wo-student? De Autoriteit Persoonsgegevens (AP) onderzocht hoe DUO studenten selecteerde voor controle van de uitwonendenbeurs. Onderwijssoort, afstand tot de ouders en leeftijd wogen mee. Na de berekening volgde een handmatige selectie. De AP concludeerde dat DUO het onderscheid tussen groepen onvoldoende kon rechtvaardigen en dat de werkwijze discriminerend was.",
+    "purpose": "Studenten en onderzoekers kunnen de selectiestappen reconstrueren. Welke keuzes lagen al vast in het algoritme toen een medewerker de lijst bekeek? Hoe had DUO kunnen toetsen of de criteria bepaalde groepen benadeelden?",
+    "audiences": [
+      "Studenten",
+      "Docenten",
+      "Onderzoekers",
+      "Beleidsmakers",
+      "Privacyprofessionals"
+    ],
+    "sectors": [
+      "MBO",
+      "HBO",
+      "WO"
+    ],
+    "themes": [
+      "Publieke waarden en ethiek",
+      "Praktijkvoorbeelden",
+      "Onderzoek",
+      "Privacy en AVG"
+    ],
+    "status": "available",
+    "availabilityText": "Lees de korte toelichting of bekijk pagina 11–14 van het rapport voor de selectie en de drie risicofactoren. De conclusie staat op pagina 24. Het gaat om de eerdere werkwijze van DUO.",
+    "publicationDate": "2024-11-11",
+    "lastVerified": "2026-12-19",
+    "verificationStatus": "verified",
+    "verificationMethod": "agent_primary_source_review",
+    "verificationNote": "Het AP-rapport van 11 november 2024 onderzoekt de geautomatiseerde risicoclassificatie in de eerste stap van de controle. De casus beschrijft een selectiealgoritme. De publicatie geeft geen beoordeling van de huidige werkwijze.",
+    "sourceUrls": [
+      {
+        "label": "Bekijk het onderzoeksrapport van de AP over DUO",
+        "url": "https://autoriteitpersoonsgegevens.nl/documenten/onderzoeksrapport-fraudeaanpak-duo",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees hoe de selectie werkte (pdf, 24 pagina’s)",
+        "url": "https://autoriteitpersoonsgegevens.nl/system/files?file=2024-11/Onderzoeksrapport%20DUO%20fraudeaanpak.pdf",
+        "sourceType": "official"
+      },
+      {
+        "label": "Lees de samenvatting van het onderzoek door de AP",
+        "url": "https://autoriteitpersoonsgegevens.nl/actueel/fraudeaanpak-duo-discriminerend-en-illegaal",
+        "sourceType": "official"
+      }
+    ],
+    "relatedIds": [
+      "cpb-selectiviteitsscan-algoritmes-2025"
+    ],
+    "parentIds": [],
+    "childIds": [],
+    "geographicScope": "Nederland",
+    "accessType": "public",
+    "costType": "free",
+    "language": [
+      "nl"
+    ],
+    "keywords": [
+      "DUO",
+      "uitwonendenbeurs",
+      "studiefinanciering",
+      "fraudeaanpak",
+      "huisbezoek",
+      "risicoprofiel",
+      "selectiecriteria",
+      "discriminatie",
+      "algoritmische discriminatie",
+      "kansengelijkheid",
+      "bias",
+      "controleerde",
+      "AP"
+    ],
+    "notes": null,
+    "changeHistory": [
+      {
+        "date": "2026-12-19",
+        "type": "added",
+        "summary": "Het vroegere selectieproces en de conclusie vergeleken met de AP-toelichting en het onderzoeksrapport."
+      }
+    ]
   }
 ]
